@@ -4,51 +4,62 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoMetadataCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaVideoMetadataCallOutput.TypeValue
-        public var id: String
-        public var callId: String
-        public var execution: OpenAI.BetaVideoMetadataCallOutput.Execution
-        public var output: OpenAI.BetaVideoMetadataCallOutput.Output
-        public var agent: OpenAI.BetaAgentTag?
+    public struct BetaToolSearchCallItemParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaToolSearchCallItemParam.TypeValue
+        public var arguments: JSON
+        public var agent: OpenAI.BetaAgentTagParam?
+        public var id: String?
+        public var callId: String?
+        public var execution: OpenAI.BetaToolSearchCallItemParam.Execution?
+        public var status: OpenAI.BetaToolSearchCallItemParam.Status?
 
-        public init(id: String, callId: String, execution: OpenAI.BetaVideoMetadataCallOutput.Execution, output: OpenAI.BetaVideoMetadataCallOutput.Output, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(
+            arguments: JSON,
+            agent: OpenAI.BetaAgentTagParam? = nil,
+            id: String? = nil,
+            callId: String? = nil,
+            execution: OpenAI.BetaToolSearchCallItemParam.Execution? = nil,
+            status: OpenAI.BetaToolSearchCallItemParam.Status? = nil
+        ) {
+            self.arguments = arguments
+            self.agent = agent
             self.id = id
             self.callId = callId
             self.execution = execution
-            self.output = output
-            self.agent = agent
-            self.type = .videoMetadataCallOutput
+            self.status = status
+            self.type = .toolSearchCall
         }
 
         private init(
-            type: OpenAI.BetaVideoMetadataCallOutput.TypeValue,
-            id: String,
-            callId: String,
-            execution: OpenAI.BetaVideoMetadataCallOutput.Execution,
-            output: OpenAI.BetaVideoMetadataCallOutput.Output,
-            agent: OpenAI.BetaAgentTag?
+            type: OpenAI.BetaToolSearchCallItemParam.TypeValue,
+            arguments: JSON,
+            agent: OpenAI.BetaAgentTagParam?,
+            id: String?,
+            callId: String?,
+            execution: OpenAI.BetaToolSearchCallItemParam.Execution?,
+            status: OpenAI.BetaToolSearchCallItemParam.Status?
         ) {
             self.type = type
+            self.arguments = arguments
+            self.agent = agent
             self.id = id
             self.callId = callId
             self.execution = execution
-            self.output = output
-            self.agent = agent
+            self.status = status
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput.TypeValue {
+extension OpenAI.BetaToolSearchCallItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput.Execution {
+extension OpenAI.BetaToolSearchCallItemParam.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client": .client
             case "server": .server
+            case "client": .client
             default: .other(rawValue)
             }
     }
@@ -57,50 +68,55 @@ extension OpenAI.BetaVideoMetadataCallOutput.Execution {
 
     public var description: String {
         switch self {
-        case .client: "client"
         case .server: "server"
+        case .client: "client"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["width", "height", "duration_seconds", "has_audio"]) { return .betaVideoMetadata(try OpenAI.BetaVideoMetadata.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaVideoMetadata(let value): try OpenAI.BetaVideoMetadata.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.BetaToolSearchCallItemParam.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput {
+extension OpenAI.BetaToolSearchCallItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCallOutput = "video_metadata_call_output"
+        case toolSearchCall = "tool_search_call"
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput {
+extension OpenAI.BetaToolSearchCallItemParam {
     public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
         case server
+        case client
         case other(String)
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case betaVideoMetadata(OpenAI.BetaVideoMetadata)
-        indirect case text(String)
-        case other(JSON)
+extension OpenAI.BetaToolSearchCallItemParam {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
     }
 }

@@ -1,73 +1,36 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaWebSearchImageResult: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaWebSearchImageResult.TypeValue
-        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var sourceWebsiteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var thumbnailUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var caption: String?
-        public var imageWidth: Int64?
-        public var imageHeight: Int64?
-        public var thumbnailWidth: Int64?
-        public var thumbnailHeight: Int64?
+    public struct BetaDoubleClickAction: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaDoubleClickAction.TypeValue
+        public var x: Int64
+        public var y: Int64
+        public var keys: [String]?
 
-        public init(
-            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            sourceWebsiteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            thumbnailUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            caption: String? = nil,
-            imageWidth: Int64? = nil,
-            imageHeight: Int64? = nil,
-            thumbnailWidth: Int64? = nil,
-            thumbnailHeight: Int64? = nil
-        ) {
-            self.imageUrl = imageUrl
-            self.sourceWebsiteUrl = sourceWebsiteUrl
-            self.thumbnailUrl = thumbnailUrl
-            self.caption = caption
-            self.imageWidth = imageWidth
-            self.imageHeight = imageHeight
-            self.thumbnailWidth = thumbnailWidth
-            self.thumbnailHeight = thumbnailHeight
-            self.type = .imageResult
+        public init(x: Int64, y: Int64, keys: [String]? = nil) {
+            self.x = x
+            self.y = y
+            self.keys = keys
+            self.type = .doubleClick
         }
 
-        private init(
-            type: OpenAI.BetaWebSearchImageResult.TypeValue,
-            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            sourceWebsiteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
-            thumbnailUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
-            caption: String?,
-            imageWidth: Int64?,
-            imageHeight: Int64?,
-            thumbnailWidth: Int64?,
-            thumbnailHeight: Int64?
-        ) {
+        private init(type: OpenAI.BetaDoubleClickAction.TypeValue, x: Int64, y: Int64, keys: [String]?) {
             self.type = type
-            self.imageUrl = imageUrl
-            self.sourceWebsiteUrl = sourceWebsiteUrl
-            self.thumbnailUrl = thumbnailUrl
-            self.caption = caption
-            self.imageWidth = imageWidth
-            self.imageHeight = imageHeight
-            self.thumbnailWidth = thumbnailWidth
-            self.thumbnailHeight = thumbnailHeight
+            self.x = x
+            self.y = y
+            self.keys = keys
         }
     }
 }
 
-extension OpenAI.BetaWebSearchImageResult.TypeValue {
+extension OpenAI.BetaDoubleClickAction.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaWebSearchImageResult {
+extension OpenAI.BetaDoubleClickAction {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageResult = "image_result"
+        case doubleClick = "double_click"
     }
 }

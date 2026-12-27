@@ -4,25 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveProgrammaticToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveProgrammaticToolInputParam.TypeValue
+    public struct LiveMCPToolChoiceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveMCPToolChoiceParam.TypeValue
+        public var serverLabel: String
+        public var name: String?
 
-        public init() {
-            self.type = .programmaticToolCalling
+        public init(serverLabel: String, name: String? = nil) {
+            self.serverLabel = serverLabel
+            self.name = name
+            self.type = .mcp
         }
 
-        private init(type: OpenAI.LiveProgrammaticToolInputParam.TypeValue) {
+        private init(type: OpenAI.LiveMCPToolChoiceParam.TypeValue, serverLabel: String, name: String?) {
             self.type = type
+            self.serverLabel = serverLabel
+            self.name = name
         }
     }
 }
 
-extension OpenAI.LiveProgrammaticToolInputParam.TypeValue {
+extension OpenAI.LiveMCPToolChoiceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveProgrammaticToolInputParam {
+extension OpenAI.LiveMCPToolChoiceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case programmaticToolCalling = "programmatic_tool_calling"
+        case mcp
     }
 }

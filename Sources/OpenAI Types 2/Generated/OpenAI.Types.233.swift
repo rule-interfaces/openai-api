@@ -4,55 +4,26 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentOutputCommandExecutionOutputDelta: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta.TypeValue
-        public var eventId: String
-        public var sessionId: String
-        public var itemId: String
-        public var outputIndex: Int64
-        public var delta: String
-        public var turnId: String?
-        public var obfuscation: String?
+    public struct MultiAgentConfigResource: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
+        public var maxConcurrentSubagents: Int64?
 
-        public init(eventId: String, sessionId: String, itemId: String, outputIndex: Int64, delta: String, turnId: String? = nil, obfuscation: String? = nil) {
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.delta = delta
-            self.turnId = turnId
-            self.obfuscation = obfuscation
-            self.type = .agentOutputCommandExecutionOutputDelta
-        }
-
-        private init(
-            type: OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta.TypeValue,
-            eventId: String,
-            sessionId: String,
-            itemId: String,
-            outputIndex: Int64,
-            delta: String,
-            turnId: String?,
-            obfuscation: String?
-        ) {
-            self.type = type
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.delta = delta
-            self.turnId = turnId
-            self.obfuscation = obfuscation
+        public init(enabled: Bool, maxConcurrentSubagents: Int64? = nil) {
+            self.enabled = enabled
+            self.maxConcurrentSubagents = maxConcurrentSubagents
         }
     }
 }
 
-extension OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SessionBudgetControlResource: Hashable, Sendable, JSON.Coded {
+        public var limit: Int64?
+        public var consumed: Int64?
 
-extension OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentOutputCommandExecutionOutputDelta = "agent.output.command_execution_output.delta"
+        public init(limit: Int64? = nil, consumed: Int64? = nil) {
+            self.limit = limit
+            self.consumed = consumed
+        }
     }
 }

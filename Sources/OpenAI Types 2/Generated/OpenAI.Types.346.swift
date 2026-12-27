@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveCodeInterpreterToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveCodeInterpreterToolInputParam.TypeValue
+    public struct LiveToolSearchToolInputParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveToolSearchToolInputParam.TypeValue
 
         public init() {
-            self.type = .codeInterpreter
+            self.type = .toolSearch
         }
 
-        private init(type: OpenAI.LiveCodeInterpreterToolInputParam.TypeValue) {
+        private init(type: OpenAI.LiveToolSearchToolInputParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.LiveCodeInterpreterToolInputParam.TypeValue {
+extension OpenAI.LiveToolSearchToolInputParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveCodeInterpreterToolInputParam {
+extension OpenAI.LiveToolSearchToolInputParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case codeInterpreter = "code_interpreter"
+        case toolSearch = "tool_search"
     }
 }

@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseLogProb: Hashable, Sendable, JSON.Coded {
-        public var token: String
-        public var logprob: Double
-        public var topLogprobs: [OpenAI.ResponseLogProb.TopLogprobs]?
+    public struct RefusalContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.RefusalContent.TypeValue
+        public var refusal: String
 
-        public init(token: String, logprob: Double, topLogprobs: [OpenAI.ResponseLogProb.TopLogprobs]? = nil) {
-            self.token = token
-            self.logprob = logprob
-            self.topLogprobs = topLogprobs
+        public init(refusal: String) {
+            self.refusal = refusal
+            self.type = .refusal
+        }
+
+        private init(type: OpenAI.RefusalContent.TypeValue, refusal: String) {
+            self.type = type
+            self.refusal = refusal
         }
     }
 }
 
-extension OpenAI.ResponseLogProb {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TopLogprobs: Hashable, Sendable, JSON.Coded {
-        public var token: String?
-        public var logprob: Double?
+extension OpenAI.RefusalContent.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(token: String? = nil, logprob: Double? = nil) {
-            self.token = token
-            self.logprob = logprob
-        }
+extension OpenAI.RefusalContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case refusal
     }
 }

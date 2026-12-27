@@ -1,43 +1,32 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPListTools: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPListTools.TypeValue
-        public var id: String
-        public var serverLabel: String
-        public var tools: [OpenAI.BetaMCPListToolsTool]
-        public var agent: OpenAI.BetaAgentTag?
-        public var error: String?
+    public struct LocalEnvironmentParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LocalEnvironmentParam.TypeValue
+        public var skills: [OpenAI.LocalSkillParam]?
 
-        public init(id: String, serverLabel: String, tools: [OpenAI.BetaMCPListToolsTool], agent: OpenAI.BetaAgentTag? = nil, error: String? = nil) {
-            self.id = id
-            self.serverLabel = serverLabel
-            self.tools = tools
-            self.agent = agent
-            self.error = error
-            self.type = .mcpListTools
+        public init(skills: [OpenAI.LocalSkillParam]? = nil) {
+            self.skills = skills
+            self.type = .local
         }
 
-        private init(type: OpenAI.BetaMCPListTools.TypeValue, id: String, serverLabel: String, tools: [OpenAI.BetaMCPListToolsTool], agent: OpenAI.BetaAgentTag?, error: String?) {
+        private init(type: OpenAI.LocalEnvironmentParam.TypeValue, skills: [OpenAI.LocalSkillParam]?) {
             self.type = type
-            self.id = id
-            self.serverLabel = serverLabel
-            self.tools = tools
-            self.agent = agent
-            self.error = error
+            self.skills = skills
         }
     }
 }
 
-extension OpenAI.BetaMCPListTools.TypeValue {
+extension OpenAI.LocalEnvironmentParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMCPListTools {
+extension OpenAI.LocalEnvironmentParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpListTools = "mcp_list_tools"
+        case local
     }
 }

@@ -4,28 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageContentResourceOutputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MessageContentResourceOutputText.TypeValue
-        public var text: String
+    public struct WebSearchActionResourceFindInPage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.WebSearchActionResourceFindInPage.TypeValue
+        public var url: String?
+        public var pattern: String?
 
-        public init(text: String) {
-            self.text = text
-            self.type = .outputText
+        public init(url: String? = nil, pattern: String? = nil) {
+            self.url = url
+            self.pattern = pattern
+            self.type = .findInPage
         }
 
-        private init(type: OpenAI.MessageContentResourceOutputText.TypeValue, text: String) {
+        private init(type: OpenAI.WebSearchActionResourceFindInPage.TypeValue, url: String?, pattern: String?) {
             self.type = type
-            self.text = text
+            self.url = url
+            self.pattern = pattern
         }
     }
 }
 
-extension OpenAI.MessageContentResourceOutputText.TypeValue {
+extension OpenAI.WebSearchActionResourceFindInPage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MessageContentResourceOutputText {
+extension OpenAI.WebSearchActionResourceFindInPage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case outputText = "output_text"
+        case findInPage = "find_in_page"
     }
 }

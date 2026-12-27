@@ -4,28 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionInputTextParamInputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionInputTextParamInputText.TypeValue
-        public var text: String
+    public struct McpTransportResourceStdio: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpTransportResourceStdio.TypeValue
+        public var command: String
+        public var args: [String]
+        public var cwd: String
+        public var envVars: [String]
 
-        public init(text: String) {
-            self.text = text
-            self.type = .inputText
+        public init(command: String, args: [String], cwd: String, envVars: [String]) {
+            self.command = command
+            self.args = args
+            self.cwd = cwd
+            self.envVars = envVars
+            self.type = .stdio
         }
 
-        private init(type: OpenAI.SessionInputTextParamInputText.TypeValue, text: String) {
+        private init(type: OpenAI.McpTransportResourceStdio.TypeValue, command: String, args: [String], cwd: String, envVars: [String]) {
             self.type = type
-            self.text = text
+            self.command = command
+            self.args = args
+            self.cwd = cwd
+            self.envVars = envVars
         }
     }
 }
 
-extension OpenAI.SessionInputTextParamInputText.TypeValue {
+extension OpenAI.McpTransportResourceStdio.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionInputTextParamInputText {
+extension OpenAI.McpTransportResourceStdio {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
+        case stdio
     }
 }

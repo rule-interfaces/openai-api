@@ -4,59 +4,48 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaOutputMessage: Hashable, Sendable, JSON.Coded {
+    public struct InputMessageResource: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: OpenAI.BetaOutputMessage.TypeValue
-        public let role: OpenAI.BetaOutputMessage.Role
-        public var content: [OpenAI.BetaOutputMessageContent]
-        public var status: OpenAI.BetaOutputMessage.Status
-        public var agent: OpenAI.BetaAgentTag?
-        public var phase: OpenAI.BetaOutputMessage.Phase?
+        public let type: OpenAI.InputMessageResource.TypeValue
+        public var role: OpenAI.InputMessageResource.Role
+        public var content: [OpenAI.ReturnedInputContent]
+        public var status: OpenAI.InputMessageResource.Status?
 
-        public init(id: String, content: [OpenAI.BetaOutputMessageContent], status: OpenAI.BetaOutputMessage.Status, agent: OpenAI.BetaAgentTag? = nil, phase: OpenAI.BetaOutputMessage.Phase? = nil) {
+        public init(id: String, role: OpenAI.InputMessageResource.Role, content: [OpenAI.ReturnedInputContent], status: OpenAI.InputMessageResource.Status? = nil) {
             self.id = id
+            self.role = role
             self.content = content
             self.status = status
-            self.agent = agent
-            self.phase = phase
             self.type = .message
-            self.role = .assistant
         }
 
         private init(
             id: String,
-            type: OpenAI.BetaOutputMessage.TypeValue,
-            role: OpenAI.BetaOutputMessage.Role,
-            content: [OpenAI.BetaOutputMessageContent],
-            status: OpenAI.BetaOutputMessage.Status,
-            agent: OpenAI.BetaAgentTag?,
-            phase: OpenAI.BetaOutputMessage.Phase?
+            type: OpenAI.InputMessageResource.TypeValue,
+            role: OpenAI.InputMessageResource.Role,
+            content: [OpenAI.ReturnedInputContent],
+            status: OpenAI.InputMessageResource.Status?
         ) {
             self.id = id
             self.type = type
             self.role = role
             self.content = content
             self.status = status
-            self.agent = agent
-            self.phase = phase
         }
     }
 }
 
-extension OpenAI.BetaOutputMessage.TypeValue {
+extension OpenAI.InputMessageResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaOutputMessage.Role {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaOutputMessage.Phase {
+extension OpenAI.InputMessageResource.Role {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "commentary": .commentary
-            case "final_answer": .finalAnswer
+            case "user": .user
+            case "system": .system
+            case "developer": .developer
             default: .other(rawValue)
             }
     }
@@ -65,14 +54,15 @@ extension OpenAI.BetaOutputMessage.Phase {
 
     public var description: String {
         switch self {
-        case .commentary: "commentary"
-        case .finalAnswer: "final_answer"
+        case .user: "user"
+        case .system: "system"
+        case .developer: "developer"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaOutputMessage.Status {
+extension OpenAI.InputMessageResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -95,27 +85,22 @@ extension OpenAI.BetaOutputMessage.Status {
     }
 }
 
-extension OpenAI.BetaOutputMessage {
+extension OpenAI.InputMessageResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case message
     }
 }
 
-extension OpenAI.BetaOutputMessage {
-    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assistant
-    }
-}
-
-extension OpenAI.BetaOutputMessage {
-    public enum Phase: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case commentary
-        case finalAnswer
+extension OpenAI.InputMessageResource {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case user
+        case system
+        case developer
         case other(String)
     }
 }
 
-extension OpenAI.BetaOutputMessage {
+extension OpenAI.InputMessageResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

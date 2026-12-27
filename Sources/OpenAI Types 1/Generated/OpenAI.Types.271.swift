@@ -121,7 +121,6 @@ extension OpenAI.CostsResult.QuantityUnit {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("tokens"),
@@ -136,6 +135,7 @@ extension OpenAI.CostsResult.QuantityUnit {
                 {
                     return .choice(try OpenAI.CostsResult.QuantityUnit.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

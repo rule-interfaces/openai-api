@@ -3,38 +3,32 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaToolSearchToolParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaToolSearchToolParam.TypeValue
-        public var execution: OpenAI.BetaToolSearchToolParam.Execution?
-        public var description: String?
-        public var parameters: JSON?
+    public struct BetaApplyPatchToolParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaApplyPatchToolParam.TypeValue
+        public var allowedCallers: [OpenAI.BetaApplyPatchToolParam.AllowedCallers]?
 
-        public init(execution: OpenAI.BetaToolSearchToolParam.Execution? = nil, description: String? = nil, parameters: JSON? = nil) {
-            self.execution = execution
-            self.description = description
-            self.parameters = parameters
-            self.type = .toolSearch
+        public init(allowedCallers: [OpenAI.BetaApplyPatchToolParam.AllowedCallers]? = nil) {
+            self.allowedCallers = allowedCallers
+            self.type = .applyPatch
         }
 
-        private init(type: OpenAI.BetaToolSearchToolParam.TypeValue, execution: OpenAI.BetaToolSearchToolParam.Execution?, description: String?, parameters: JSON?) {
+        private init(type: OpenAI.BetaApplyPatchToolParam.TypeValue, allowedCallers: [OpenAI.BetaApplyPatchToolParam.AllowedCallers]?) {
             self.type = type
-            self.execution = execution
-            self.description = description
-            self.parameters = parameters
+            self.allowedCallers = allowedCallers
         }
     }
 }
 
-extension OpenAI.BetaToolSearchToolParam.TypeValue {
+extension OpenAI.BetaApplyPatchToolParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaToolSearchToolParam.Execution {
+extension OpenAI.BetaApplyPatchToolParam.AllowedCallers {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "server": .server
-            case "client": .client
+            case "direct": .direct
+            case "programmatic": .programmatic
             default: .other(rawValue)
             }
     }
@@ -43,23 +37,23 @@ extension OpenAI.BetaToolSearchToolParam.Execution {
 
     public var description: String {
         switch self {
-        case .server: "server"
-        case .client: "client"
+        case .direct: "direct"
+        case .programmatic: "programmatic"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaToolSearchToolParam {
+extension OpenAI.BetaApplyPatchToolParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearch = "tool_search"
+        case applyPatch = "apply_patch"
     }
 }
 
-extension OpenAI.BetaToolSearchToolParam {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case server
-        case client
+extension OpenAI.BetaApplyPatchToolParam {
+    public enum AllowedCallers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case direct
+        case programmatic
         case other(String)
     }
 }

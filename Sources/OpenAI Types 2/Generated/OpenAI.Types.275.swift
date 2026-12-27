@@ -1,37 +1,58 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchActionFind: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.WebSearchActionFind.TypeValue
-        public var pattern: String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public enum SpendLimitEnforcementStatus: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case choice(OpenAI.SpendLimitEnforcementStatus.Choice)
+        case other(JSON)
+    }
+}
 
-        public init(pattern: String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.pattern = pattern
-            self.url = url
-            self.type = .findInPage
-        }
+extension OpenAI.SpendLimitEnforcementStatus.Choice {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "inactive": .inactive
+            case "enforcing": .enforcing
+            default: .other(rawValue)
+            }
+    }
 
-        private init(type: OpenAI.WebSearchActionFind.TypeValue, pattern: String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?) {
-            self.type = type
-            self.pattern = pattern
-            self.url = url
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inactive: "inactive"
+        case .enforcing: "enforcing"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenAI.WebSearchActionFind.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.SpendLimitEnforcementStatus {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("inactive"), .string("enforcing")].contains(json) { return .choice(try OpenAI.SpendLimitEnforcementStatus.Choice.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .choice(let value): try OpenAI.SpendLimitEnforcementStatus.Choice.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenAI.WebSearchActionFind {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case findInPage = "find_in_page"
+extension OpenAI.SpendLimitEnforcementStatus {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inactive
+        case enforcing
+        case other(String)
     }
 }

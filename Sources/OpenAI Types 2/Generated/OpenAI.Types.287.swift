@@ -4,68 +4,46 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UsageImagesResult: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.UsageImagesResult.Object
-        public var images: Int64
-        public var numModelRequests: Int64
-        public var source: String?
-        public var size: String?
-        public var projectId: String?
-        public var userId: String?
-        public var apiKeyId: String?
-        public var model: String?
+    public struct RunStepDetailsToolCallsFunctionObject: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: OpenAI.RunStepDetailsToolCallsFunctionObject.TypeValue
+        public var function: OpenAI.RunStepDetailsToolCallsFunctionObject.Function
 
-        public init(
-            images: Int64,
-            numModelRequests: Int64,
-            source: String? = nil,
-            size: String? = nil,
-            projectId: String? = nil,
-            userId: String? = nil,
-            apiKeyId: String? = nil,
-            model: String? = nil
-        ) {
-            self.images = images
-            self.numModelRequests = numModelRequests
-            self.source = source
-            self.size = size
-            self.projectId = projectId
-            self.userId = userId
-            self.apiKeyId = apiKeyId
-            self.model = model
-            self.object = .organizationUsageImagesResult
+        public init(id: String, function: OpenAI.RunStepDetailsToolCallsFunctionObject.Function) {
+            self.id = id
+            self.function = function
+            self.type = .function
         }
 
-        private init(
-            object: OpenAI.UsageImagesResult.Object,
-            images: Int64,
-            numModelRequests: Int64,
-            source: String?,
-            size: String?,
-            projectId: String?,
-            userId: String?,
-            apiKeyId: String?,
-            model: String?
-        ) {
-            self.object = object
-            self.images = images
-            self.numModelRequests = numModelRequests
-            self.source = source
-            self.size = size
-            self.projectId = projectId
-            self.userId = userId
-            self.apiKeyId = apiKeyId
-            self.model = model
+        private init(id: String, type: OpenAI.RunStepDetailsToolCallsFunctionObject.TypeValue, function: OpenAI.RunStepDetailsToolCallsFunctionObject.Function) {
+            self.id = id
+            self.type = type
+            self.function = function
         }
     }
 }
 
-extension OpenAI.UsageImagesResult.Object {
+extension OpenAI.RunStepDetailsToolCallsFunctionObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UsageImagesResult {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case organizationUsageImagesResult = "organization.usage.images.result"
+extension OpenAI.RunStepDetailsToolCallsFunctionObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case function
+    }
+}
+
+extension OpenAI.RunStepDetailsToolCallsFunctionObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Function: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var arguments: String
+        public var output: String?
+
+        public init(name: String, arguments: String, output: String? = nil) {
+            self.name = name
+            self.arguments = arguments
+            self.output = output
+        }
     }
 }

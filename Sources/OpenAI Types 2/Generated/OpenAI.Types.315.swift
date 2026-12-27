@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TextFormatParamJsonSchema: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.TextFormatParamJsonSchema.TypeValue
-        public var schema: JSON
+    public struct PersistedAgentToolResourceComputerUse: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolResourceComputerUse.TypeValue
+        public var includeScreenshots: Bool
 
-        public init(schema: JSON) {
-            self.schema = schema
-            self.type = .jsonSchema
+        public init(includeScreenshots: Bool) {
+            self.includeScreenshots = includeScreenshots
+            self.type = .computerUse
         }
 
-        private init(type: OpenAI.TextFormatParamJsonSchema.TypeValue, schema: JSON) {
+        private init(type: OpenAI.PersistedAgentToolResourceComputerUse.TypeValue, includeScreenshots: Bool) {
             self.type = type
-            self.schema = schema
+            self.includeScreenshots = includeScreenshots
         }
     }
 }
 
-extension OpenAI.TextFormatParamJsonSchema.TypeValue {
+extension OpenAI.PersistedAgentToolResourceComputerUse.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.TextFormatParamJsonSchema {
+extension OpenAI.PersistedAgentToolResourceComputerUse {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jsonSchema = "json_schema"
+        case computerUse = "computer_use"
     }
 }

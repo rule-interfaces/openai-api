@@ -4,63 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RateLimitUtilizationCondition: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RateLimitUtilizationCondition.TypeValue
-        public var threshold: Double
-        public var metric: OpenAI.RateLimitUtilizationCondition.Metric
-        public var consecutiveMinutes: Int64
+    public struct UploadedJwksVerification: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.UploadedJwksVerification.TypeValue
+        public var jwks: JSON
 
-        public init(threshold: Double, metric: OpenAI.RateLimitUtilizationCondition.Metric, consecutiveMinutes: Int64) {
-            self.threshold = threshold
-            self.metric = metric
-            self.consecutiveMinutes = consecutiveMinutes
-            self.type = .rateLimitUtilization
+        public init(jwks: JSON) {
+            self.jwks = jwks
+            self.type = .uploadedJwks
         }
 
-        private init(type: OpenAI.RateLimitUtilizationCondition.TypeValue, threshold: Double, metric: OpenAI.RateLimitUtilizationCondition.Metric, consecutiveMinutes: Int64) {
+        private init(type: OpenAI.UploadedJwksVerification.TypeValue, jwks: JSON) {
             self.type = type
-            self.threshold = threshold
-            self.metric = metric
-            self.consecutiveMinutes = consecutiveMinutes
+            self.jwks = jwks
         }
     }
 }
 
-extension OpenAI.RateLimitUtilizationCondition.TypeValue {
+extension OpenAI.UploadedJwksVerification.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RateLimitUtilizationCondition.Metric {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "rpm": .rpm
-            case "tpm": .tpm
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .rpm: "rpm"
-        case .tpm: "tpm"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.RateLimitUtilizationCondition {
+extension OpenAI.UploadedJwksVerification {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case rateLimitUtilization = "rate_limit_utilization"
-    }
-}
-
-extension OpenAI.RateLimitUtilizationCondition {
-    public enum Metric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rpm
-        case tpm
-        case other(String)
+        case uploadedJwks = "uploaded_jwks"
     }
 }

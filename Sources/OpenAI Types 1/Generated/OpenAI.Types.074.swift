@@ -1,124 +1,49 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComparisonFilter: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.ComparisonFilter.TypeValue
-        public var key: String
-        public var value: OpenAI.ComparisonFilter.Value
+    public struct ImageRefParam2: Hashable, Sendable, JSON.Coded {
+        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var fileId: String?
 
-        public init(type: OpenAI.ComparisonFilter.TypeValue, key: String, value: OpenAI.ComparisonFilter.Value) {
-            self.type = type
-            self.key = key
-            self.value = value
+        public init(imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, fileId: String? = nil) {
+            self.imageUrl = imageUrl
+            self.fileId = fileId
         }
     }
 }
 
-extension OpenAI.ComparisonFilter.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "eq": .eq
-            case "ne": .ne
-            case "gt": .gt
-            case "gte": .gte
-            case "lt": .lt
-            case "lte": .lte
-            case "in": .`in`
-            case "nin": .nin
-            default: .other(rawValue)
-            }
-    }
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DeletedVideoResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.DeletedVideoResource.Object
+        public var deleted: Bool
+        public var id: String
 
-    public var rawValue: String { description }
+        public init(deleted: Bool, id: String) {
+            self.deleted = deleted
+            self.id = id
+            self.object = .videoDeleted
+        }
 
-    public var description: String {
-        switch self {
-        case .eq: "eq"
-        case .ne: "ne"
-        case .gt: "gt"
-        case .gte: "gte"
-        case .lt: "lt"
-        case .lte: "lte"
-        case .`in`: "in"
-        case .nin: "nin"
-        case .other(let value): value
+        private init(object: OpenAI.DeletedVideoResource.Object, deleted: Bool, id: String) {
+            self.object = object
+            self.deleted = deleted
+            self.id = id
         }
     }
 }
 
-extension OpenAI.ComparisonFilter.Value.List {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension OpenAI.DeletedVideoResource.Object {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.ComparisonFilter.Value {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.ComparisonFilter.Value.List.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.ComparisonFilter.Value.List.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.ComparisonFilter.Value {
-    public enum List: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        case other(JSON)
-    }
-}
-
-extension OpenAI.ComparisonFilter {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case eq
-        case ne
-        case gt
-        case gte
-        case lt
-        case lte
-        case `in`
-        case nin
-        case other(String)
-    }
-}
-
-extension OpenAI.ComparisonFilter {
-    public enum Value: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        indirect case flag(Bool)
-        indirect case list([OpenAI.ComparisonFilter.Value.List])
-        case other(JSON)
+extension OpenAI.DeletedVideoResource {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case videoDeleted = "video.deleted"
     }
 }

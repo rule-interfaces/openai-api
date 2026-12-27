@@ -4,83 +4,57 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaToolSearchCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaToolSearchCall.TypeValue
+    public struct BetaReasoningItem: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaReasoningItem.TypeValue
         public var id: String
-        public var execution: OpenAI.BetaToolSearchCall.Execution
-        public var arguments: JSON
-        public var status: OpenAI.BetaToolSearchCall.Status
+        public var summary: [OpenAI.BetaSummaryTextContent]
         public var agent: OpenAI.BetaAgentTag?
-        public var callId: String?
-        public var createdBy: String?
+        public var encryptedContent: String?
+        public var content: [OpenAI.BetaReasoningTextContent]?
+        public var status: OpenAI.BetaReasoningItem.Status?
 
         public init(
             id: String,
-            execution: OpenAI.BetaToolSearchCall.Execution,
-            arguments: JSON,
-            status: OpenAI.BetaToolSearchCall.Status,
+            summary: [OpenAI.BetaSummaryTextContent],
             agent: OpenAI.BetaAgentTag? = nil,
-            callId: String? = nil,
-            createdBy: String? = nil
+            encryptedContent: String? = nil,
+            content: [OpenAI.BetaReasoningTextContent]? = nil,
+            status: OpenAI.BetaReasoningItem.Status? = nil
         ) {
             self.id = id
-            self.execution = execution
-            self.arguments = arguments
-            self.status = status
+            self.summary = summary
             self.agent = agent
-            self.callId = callId
-            self.createdBy = createdBy
-            self.type = .toolSearchCall
+            self.encryptedContent = encryptedContent
+            self.content = content
+            self.status = status
+            self.type = .reasoning
         }
 
         private init(
-            type: OpenAI.BetaToolSearchCall.TypeValue,
+            type: OpenAI.BetaReasoningItem.TypeValue,
             id: String,
-            execution: OpenAI.BetaToolSearchCall.Execution,
-            arguments: JSON,
-            status: OpenAI.BetaToolSearchCall.Status,
+            summary: [OpenAI.BetaSummaryTextContent],
             agent: OpenAI.BetaAgentTag?,
-            callId: String?,
-            createdBy: String?
+            encryptedContent: String?,
+            content: [OpenAI.BetaReasoningTextContent]?,
+            status: OpenAI.BetaReasoningItem.Status?
         ) {
             self.type = type
             self.id = id
-            self.execution = execution
-            self.arguments = arguments
-            self.status = status
+            self.summary = summary
             self.agent = agent
-            self.callId = callId
-            self.createdBy = createdBy
+            self.encryptedContent = encryptedContent
+            self.content = content
+            self.status = status
         }
     }
 }
 
-extension OpenAI.BetaToolSearchCall.TypeValue {
+extension OpenAI.BetaReasoningItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaToolSearchCall.Execution {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "server": .server
-            case "client": .client
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .server: "server"
-        case .client: "client"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaToolSearchCall.Status {
+extension OpenAI.BetaReasoningItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -103,21 +77,13 @@ extension OpenAI.BetaToolSearchCall.Status {
     }
 }
 
-extension OpenAI.BetaToolSearchCall {
+extension OpenAI.BetaReasoningItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearchCall = "tool_search_call"
+        case reasoning
     }
 }
 
-extension OpenAI.BetaToolSearchCall {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case server
-        case client
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaToolSearchCall {
+extension OpenAI.BetaReasoningItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

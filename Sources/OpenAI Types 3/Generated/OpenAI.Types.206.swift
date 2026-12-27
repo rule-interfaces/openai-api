@@ -4,40 +4,46 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPApprovalResponse: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPApprovalResponse.TypeValue
-        public var approvalRequestId: String
-        public var approve: Bool
-        public var agent: OpenAI.BetaAgentTag?
-        public var id: String?
-        public var reason: String?
+    public struct BetaFunctionShellCallOutputContent: Hashable, Sendable, JSON.Coded {
+        public var stdout: String
+        public var stderr: String
+        public var outcome: OpenAI.BetaFunctionShellCallOutputContent.Outcome
+        public var createdBy: String?
 
-        public init(approvalRequestId: String, approve: Bool, agent: OpenAI.BetaAgentTag? = nil, id: String? = nil, reason: String? = nil) {
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
-            self.agent = agent
-            self.id = id
-            self.reason = reason
-            self.type = .mcpApprovalResponse
-        }
-
-        private init(type: OpenAI.BetaMCPApprovalResponse.TypeValue, approvalRequestId: String, approve: Bool, agent: OpenAI.BetaAgentTag?, id: String?, reason: String?) {
-            self.type = type
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
-            self.agent = agent
-            self.id = id
-            self.reason = reason
+        public init(stdout: String, stderr: String, outcome: OpenAI.BetaFunctionShellCallOutputContent.Outcome, createdBy: String? = nil) {
+            self.stdout = stdout
+            self.stderr = stderr
+            self.outcome = outcome
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaMCPApprovalResponse.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.BetaFunctionShellCallOutputContent.Outcome {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("exit") { return .betaFunctionShellCallOutputExitOutcome(try OpenAI.BetaFunctionShellCallOutputExitOutcome.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("timeout") {
+                    return .betaFunctionShellCallOutputTimeoutOutcome(try OpenAI.BetaFunctionShellCallOutputTimeoutOutcome.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaFunctionShellCallOutputTimeoutOutcome(let value): try OpenAI.BetaFunctionShellCallOutputTimeoutOutcome.coder.json(value)
+                case .betaFunctionShellCallOutputExitOutcome(let value): try OpenAI.BetaFunctionShellCallOutputExitOutcome.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenAI.BetaMCPApprovalResponse {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpApprovalResponse = "mcp_approval_response"
+extension OpenAI.BetaFunctionShellCallOutputContent {
+    public enum Outcome: Hashable, Sendable, JSON.Coded {
+        indirect case betaFunctionShellCallOutputTimeoutOutcome(OpenAI.BetaFunctionShellCallOutputTimeoutOutcome)
+        indirect case betaFunctionShellCallOutputExitOutcome(OpenAI.BetaFunctionShellCallOutputExitOutcome)
+        case other(JSON)
     }
 }

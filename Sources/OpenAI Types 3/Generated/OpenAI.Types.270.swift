@@ -1,30 +1,26 @@
 public import JSON
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum MessageContentResource: Hashable, Sendable, JSON.Coded {
-        indirect case messageContentResourceInputText(OpenAI.MessageContentResourceInputText)
-        indirect case messageContentResourceInputImage(OpenAI.MessageContentResourceInputImage)
-        indirect case messageContentResourceOutputText(OpenAI.MessageContentResourceOutputText)
+    public enum InputContentResource: Hashable, Sendable, JSON.Coded {
+        indirect case inputContentResourceInputText(OpenAI.InputContentResourceInputText)
+        indirect case inputContentResourceInputImage(OpenAI.InputContentResourceInputImage)
         case other(JSON)
     }
 }
 
-extension OpenAI.MessageContentResource {
+extension OpenAI.InputContentResource {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("input_text") { return .messageContentResourceInputText(try OpenAI.MessageContentResourceInputText.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_image") { return .messageContentResourceInputImage(try OpenAI.MessageContentResourceInputImage.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("output_text") { return .messageContentResourceOutputText(try OpenAI.MessageContentResourceOutputText.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_text") { return .inputContentResourceInputText(try OpenAI.InputContentResourceInputText.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_image") { return .inputContentResourceInputImage(try OpenAI.InputContentResourceInputImage.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .messageContentResourceInputText(let value): try OpenAI.MessageContentResourceInputText.coder.json(value)
-                case .messageContentResourceInputImage(let value): try OpenAI.MessageContentResourceInputImage.coder.json(value)
-                case .messageContentResourceOutputText(let value): try OpenAI.MessageContentResourceOutputText.coder.json(value)
+                case .inputContentResourceInputText(let value): try OpenAI.InputContentResourceInputText.coder.json(value)
+                case .inputContentResourceInputImage(let value): try OpenAI.InputContentResourceInputImage.coder.json(value)
                 case .other(let value): value
                 }
             }

@@ -3,28 +3,17 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPToolExecutionError: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPToolExecutionError.TypeValue
-        public var content: JSON
+    public struct BetaVideoCrop: Hashable, Sendable, JSON.Coded {
+        public var width: Int64
+        public var height: Int64
+        public var x: Int64
+        public var y: Int64
 
-        public init(content: JSON) {
-            self.content = content
-            self.type = .mcpToolExecutionError
+        public init(width: Int64, height: Int64, x: Int64, y: Int64) {
+            self.width = width
+            self.height = height
+            self.x = x
+            self.y = y
         }
-
-        private init(type: OpenAI.BetaMCPToolExecutionError.TypeValue, content: JSON) {
-            self.type = type
-            self.content = content
-        }
-    }
-}
-
-extension OpenAI.BetaMCPToolExecutionError.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaMCPToolExecutionError {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpToolExecutionError = "mcp_tool_execution_error"
     }
 }

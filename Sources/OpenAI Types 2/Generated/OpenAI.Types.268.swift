@@ -4,25 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheUnavailableDiagnosticsBody: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue
+    public struct SummaryTextContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SummaryTextContent.TypeValue
+        public var text: String
 
-        public init() {
-            self.type = .unavailable
+        public init(text: String) {
+            self.text = text
+            self.type = .summaryText
         }
 
-        private init(type: OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue) {
+        private init(type: OpenAI.SummaryTextContent.TypeValue, text: String) {
             self.type = type
+            self.text = text
         }
     }
 }
 
-extension OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue {
+extension OpenAI.SummaryTextContent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheUnavailableDiagnosticsBody {
+extension OpenAI.SummaryTextContent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case unavailable
+        case summaryText = "summary_text"
     }
 }

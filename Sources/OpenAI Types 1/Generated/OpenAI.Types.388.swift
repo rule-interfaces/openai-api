@@ -3,34 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaDoubleClickAction: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaDoubleClickAction.TypeValue
-        public var x: Int64
-        public var y: Int64
-        public var keys: [String]?
+    public struct BetaScreenshotParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaScreenshotParam.TypeValue
 
-        public init(x: Int64, y: Int64, keys: [String]? = nil) {
-            self.x = x
-            self.y = y
-            self.keys = keys
-            self.type = .doubleClick
+        public init() {
+            self.type = .screenshot
         }
 
-        private init(type: OpenAI.BetaDoubleClickAction.TypeValue, x: Int64, y: Int64, keys: [String]?) {
+        private init(type: OpenAI.BetaScreenshotParam.TypeValue) {
             self.type = type
-            self.x = x
-            self.y = y
-            self.keys = keys
         }
     }
 }
 
-extension OpenAI.BetaDoubleClickAction.TypeValue {
+extension OpenAI.BetaScreenshotParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaDoubleClickAction {
+extension OpenAI.BetaScreenshotParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case doubleClick = "double_click"
+        case screenshot
     }
 }

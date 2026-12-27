@@ -1,20 +1,38 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum ReasoningModeEnum: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case choice(OpenAI.ReasoningModeEnum.Choice)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ToolChoiceAllowed: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ToolChoiceAllowed.TypeValue
+        public var mode: OpenAI.ToolChoiceAllowed.Mode
+        public var tools: [JSON]
+
+        public init(mode: OpenAI.ToolChoiceAllowed.Mode, tools: [JSON]) {
+            self.mode = mode
+            self.tools = tools
+            self.type = .allowedTools
+        }
+
+        private init(type: OpenAI.ToolChoiceAllowed.TypeValue, mode: OpenAI.ToolChoiceAllowed.Mode, tools: [JSON]) {
+            self.type = type
+            self.mode = mode
+            self.tools = tools
+        }
     }
 }
 
-extension OpenAI.ReasoningModeEnum.Choice {
+extension OpenAI.ToolChoiceAllowed.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ToolChoiceAllowed.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "standard": .standard
-            case "pro": .pro
+            case "auto": .auto
+            case "required": .required
             default: .other(rawValue)
             }
     }
@@ -23,36 +41,23 @@ extension OpenAI.ReasoningModeEnum.Choice {
 
     public var description: String {
         switch self {
-        case .standard: "standard"
-        case .pro: "pro"
+        case .auto: "auto"
+        case .required: "required"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ReasoningModeEnum {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isString && [.string("standard"), .string("pro")].contains(json) { return .choice(try OpenAI.ReasoningModeEnum.Choice.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .choice(let value): try OpenAI.ReasoningModeEnum.Choice.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.ToolChoiceAllowed {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case allowedTools = "allowed_tools"
     }
 }
 
-extension OpenAI.ReasoningModeEnum {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case standard
-        case pro
+extension OpenAI.ToolChoiceAllowed {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case required
         case other(String)
     }
 }

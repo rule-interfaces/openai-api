@@ -3,28 +3,40 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFunctionShellCallOutputExitOutcome: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaFunctionShellCallOutputExitOutcome.TypeValue
-        public var exitCode: Int64
+    public struct BetaContainerFileCitationBody: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaContainerFileCitationBody.TypeValue
+        public var containerId: String
+        public var fileId: String
+        public var startIndex: Int64
+        public var endIndex: Int64
+        public var filename: String
 
-        public init(exitCode: Int64) {
-            self.exitCode = exitCode
-            self.type = .exit
+        public init(containerId: String, fileId: String, startIndex: Int64, endIndex: Int64, filename: String) {
+            self.containerId = containerId
+            self.fileId = fileId
+            self.startIndex = startIndex
+            self.endIndex = endIndex
+            self.filename = filename
+            self.type = .containerFileCitation
         }
 
-        private init(type: OpenAI.BetaFunctionShellCallOutputExitOutcome.TypeValue, exitCode: Int64) {
+        private init(type: OpenAI.BetaContainerFileCitationBody.TypeValue, containerId: String, fileId: String, startIndex: Int64, endIndex: Int64, filename: String) {
             self.type = type
-            self.exitCode = exitCode
+            self.containerId = containerId
+            self.fileId = fileId
+            self.startIndex = startIndex
+            self.endIndex = endIndex
+            self.filename = filename
         }
     }
 }
 
-extension OpenAI.BetaFunctionShellCallOutputExitOutcome.TypeValue {
+extension OpenAI.BetaContainerFileCitationBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFunctionShellCallOutputExitOutcome {
+extension OpenAI.BetaContainerFileCitationBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case exit
+        case containerFileCitation = "container_file_citation"
     }
 }

@@ -1,72 +1,43 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoMetadataCallItemParam: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let type: OpenAI.VideoMetadataCallItemParam.TypeValue
-        public var id: String
-        public var execution: OpenAI.VideoMetadataCallItemParam.Execution
-        public var videoId: String?
-        public var fileId: String?
+    public struct UrlCitationBody: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.UrlCitationBody.TypeValue
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var startIndex: Int64
+        public var endIndex: Int64
+        public var title: String
 
-        public init(callId: String, id: String, execution: OpenAI.VideoMetadataCallItemParam.Execution, videoId: String? = nil, fileId: String? = nil) {
-            self.callId = callId
-            self.id = id
-            self.execution = execution
-            self.videoId = videoId
-            self.fileId = fileId
-            self.type = .videoMetadataCall
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, startIndex: Int64, endIndex: Int64, title: String) {
+            self.url = url
+            self.startIndex = startIndex
+            self.endIndex = endIndex
+            self.title = title
+            self.type = .urlCitation
         }
 
-        private init(callId: String, type: OpenAI.VideoMetadataCallItemParam.TypeValue, id: String, execution: OpenAI.VideoMetadataCallItemParam.Execution, videoId: String?, fileId: String?) {
-            self.callId = callId
+        private init(type: OpenAI.UrlCitationBody.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, startIndex: Int64, endIndex: Int64, title: String) {
             self.type = type
-            self.id = id
-            self.execution = execution
-            self.videoId = videoId
-            self.fileId = fileId
+            self.url = url
+            self.startIndex = startIndex
+            self.endIndex = endIndex
+            self.title = title
         }
     }
 }
 
-extension OpenAI.VideoMetadataCallItemParam.TypeValue {
+extension OpenAI.UrlCitationBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.VideoMetadataCallItemParam.Execution {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "client": .client
-            case "server": .server
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .client: "client"
-        case .server: "server"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.VideoMetadataCallItemParam {
+extension OpenAI.UrlCitationBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCall = "video_metadata_call"
-    }
-}
-
-extension OpenAI.VideoMetadataCallItemParam {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
-        case other(String)
+        case urlCitation = "url_citation"
     }
 }

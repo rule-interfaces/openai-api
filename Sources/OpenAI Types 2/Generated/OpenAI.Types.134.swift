@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseCodeInterpreterCallInProgressEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseCodeInterpreterCallInProgressEvent.TypeValue
+    public struct ResponseFileSearchCallSearchingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseFileSearchCallSearchingEvent.TypeValue
         public var outputIndex: Int64
         public var itemId: String
         public var sequenceNumber: Int64
@@ -14,10 +14,10 @@ extension OpenAI {
             self.outputIndex = outputIndex
             self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCodeInterpreterCallInProgress
+            self.type = .responseFileSearchCallSearching
         }
 
-        private init(type: OpenAI.ResponseCodeInterpreterCallInProgressEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseFileSearchCallSearchingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.type = type
             self.outputIndex = outputIndex
             self.itemId = itemId
@@ -26,12 +26,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ResponseCodeInterpreterCallInProgressEvent.TypeValue {
+extension OpenAI.ResponseFileSearchCallSearchingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseCodeInterpreterCallInProgressEvent {
+extension OpenAI.ResponseFileSearchCallSearchingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCodeInterpreterCallInProgress = "response.code_interpreter_call.in_progress"
+        case responseFileSearchCallSearching = "response.file_search_call.searching"
     }
 }

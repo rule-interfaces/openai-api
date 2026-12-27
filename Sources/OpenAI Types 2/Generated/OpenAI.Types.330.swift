@@ -4,34 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MoveParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MoveParam.TypeValue
-        public var x: Int64
-        public var y: Int64
-        public var keys: [String]?
+    public struct WaitParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.WaitParam.TypeValue
 
-        public init(x: Int64, y: Int64, keys: [String]? = nil) {
-            self.x = x
-            self.y = y
-            self.keys = keys
-            self.type = .move
+        public init() {
+            self.type = .wait
         }
 
-        private init(type: OpenAI.MoveParam.TypeValue, x: Int64, y: Int64, keys: [String]?) {
+        private init(type: OpenAI.WaitParam.TypeValue) {
             self.type = type
-            self.x = x
-            self.y = y
-            self.keys = keys
         }
     }
 }
 
-extension OpenAI.MoveParam.TypeValue {
+extension OpenAI.WaitParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MoveParam {
+extension OpenAI.WaitParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case move
+        case wait
     }
 }

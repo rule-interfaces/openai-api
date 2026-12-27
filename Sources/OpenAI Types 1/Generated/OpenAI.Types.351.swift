@@ -3,28 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionRequestMessageContentPartRefusal: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionRequestMessageContentPartRefusal.TypeValue
-        public var refusal: String
+    public struct DirectToolCallCaller: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.DirectToolCallCaller.TypeValue
 
-        public init(refusal: String) {
-            self.refusal = refusal
-            self.type = .refusal
+        public init() {
+            self.type = .direct
         }
 
-        private init(type: OpenAI.ChatCompletionRequestMessageContentPartRefusal.TypeValue, refusal: String) {
+        private init(type: OpenAI.DirectToolCallCaller.TypeValue) {
             self.type = type
-            self.refusal = refusal
         }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartRefusal.TypeValue {
+extension OpenAI.DirectToolCallCaller.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartRefusal {
+extension OpenAI.DirectToolCallCaller {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case refusal
+        case direct
     }
 }

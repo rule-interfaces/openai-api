@@ -1,38 +1,48 @@
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public indirect enum RealtimeAudioFormatsForm: Hashable, Sendable, Form.Coded {
-        case pcmAudioFormat(OpenAI.RealtimeAudioFormatsForm.PcmAudioFormat)
-        case pcmuAudioFormat(OpenAI.RealtimeAudioFormatsForm.PcmuAudioFormat)
-        case pcmaAudioFormat(OpenAI.RealtimeAudioFormatsForm.PcmaAudioFormat)
+    public enum RealtimeAudioFormats: Hashable, Sendable, JSON.Coded {
+        indirect case pcmAudioFormat(OpenAI.RealtimeAudioFormats.PcmAudioFormat)
+        indirect case pcmuAudioFormat(OpenAI.RealtimeAudioFormats.PcmuAudioFormat)
+        indirect case pcmaAudioFormat(OpenAI.RealtimeAudioFormats.PcmaAudioFormat)
+        case other(JSON)
     }
 }
 
-extension OpenAI.RealtimeAudioFormatsForm {
-    public static var fields: OpenAI.Choices<Self> {
+extension OpenAI.RealtimeAudioFormats {
+    public static var coder: OpenAI.Alternatives<Self> {
         .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = OpenAI.read(OpenAI.RealtimeAudioFormatsForm.PcmAudioFormat.fields, node) { return .pcmAudioFormat(value) }
-                if let value = OpenAI.read(OpenAI.RealtimeAudioFormatsForm.PcmuAudioFormat.fields, node) { return .pcmuAudioFormat(value) }
-                if let value = OpenAI.read(OpenAI.RealtimeAudioFormatsForm.PcmaAudioFormat.fields, node) { return .pcmaAudioFormat(value) }
-                throw .shape(path: [], expected: "one of 3 forms")
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .pcmAudioFormat(try OpenAI.RealtimeAudioFormats.PcmAudioFormat.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .pcmuAudioFormat(try OpenAI.RealtimeAudioFormats.PcmuAudioFormat.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject { return .pcmaAudioFormat(try OpenAI.RealtimeAudioFormats.PcmaAudioFormat.coder.parse(json: json)) }
+                return .other(json)
             },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+            write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .pcmAudioFormat(let value): try OpenAI.RealtimeAudioFormatsForm.PcmAudioFormat.fields.serialize(value, into: &node)
-                case .pcmuAudioFormat(let value): try OpenAI.RealtimeAudioFormatsForm.PcmuAudioFormat.fields.serialize(value, into: &node)
-                case .pcmaAudioFormat(let value): try OpenAI.RealtimeAudioFormatsForm.PcmaAudioFormat.fields.serialize(value, into: &node)
+                case .pcmAudioFormat(let value): try OpenAI.RealtimeAudioFormats.PcmAudioFormat.coder.json(value)
+                case .pcmuAudioFormat(let value): try OpenAI.RealtimeAudioFormats.PcmuAudioFormat.coder.json(value)
+                case .pcmaAudioFormat(let value): try OpenAI.RealtimeAudioFormats.PcmaAudioFormat.coder.json(value)
+                case .other(let value): value
                 }
             }
         )
     }
 }
 
-extension OpenAI.RealtimeAudioFormatsForm {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PcmAudioFormat: Hashable, Sendable, Form.Coded {
+extension OpenAI.RealtimeAudioFormats {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PcmAudioFormat: Hashable, Sendable, JSON.Coded {
         public var type: String?
         public var rate: Int64?
 
@@ -43,9 +53,9 @@ extension OpenAI.RealtimeAudioFormatsForm {
     }
 }
 
-extension OpenAI.RealtimeAudioFormatsForm {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PcmuAudioFormat: Hashable, Sendable, Form.Coded {
+extension OpenAI.RealtimeAudioFormats {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PcmuAudioFormat: Hashable, Sendable, JSON.Coded {
         public var type: String?
 
         public init(type: String? = nil) {
@@ -54,9 +64,9 @@ extension OpenAI.RealtimeAudioFormatsForm {
     }
 }
 
-extension OpenAI.RealtimeAudioFormatsForm {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PcmaAudioFormat: Hashable, Sendable, Form.Coded {
+extension OpenAI.RealtimeAudioFormats {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PcmaAudioFormat: Hashable, Sendable, JSON.Coded {
         public var type: String?
 
         public init(type: String? = nil) {

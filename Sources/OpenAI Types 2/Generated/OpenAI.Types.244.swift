@@ -4,40 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolConfigParamFunction: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolConfigParamFunction.TypeValue
-        public var name: String
-        public var description: String
-        public var parameters: JSON
-        public var deferLoading: Bool?
-        public var async: Bool?
+    public struct RotateVaultCredentialAuthParamStaticBearer: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue
+        public var token: String
 
-        public init(name: String, description: String, parameters: JSON, deferLoading: Bool? = nil, async: Bool? = nil) {
-            self.name = name
-            self.description = description
-            self.parameters = parameters
-            self.deferLoading = deferLoading
-            self.async = async
-            self.type = .function
+        public init(token: String) {
+            self.token = token
+            self.type = .staticBearer
         }
 
-        private init(type: OpenAI.PersistedAgentToolConfigParamFunction.TypeValue, name: String, description: String, parameters: JSON, deferLoading: Bool?, async: Bool?) {
+        private init(type: OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue, token: String) {
             self.type = type
-            self.name = name
-            self.description = description
-            self.parameters = parameters
-            self.deferLoading = deferLoading
-            self.async = async
+            self.token = token
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamFunction.TypeValue {
+extension OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamFunction {
+extension OpenAI.RotateVaultCredentialAuthParamStaticBearer {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case function
+        case staticBearer = "static_bearer"
     }
 }

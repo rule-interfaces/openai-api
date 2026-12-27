@@ -1,52 +1,40 @@
 public import JSON
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 public import OpenAI_Types_3
 public import OpenAI_Types_4
 
 extension OpenAI {
-    public enum PersistedAgentToolResource: Hashable, Sendable, JSON.Coded {
-        indirect case persistedAgentToolResourceFunction(OpenAI.PersistedAgentToolResourceFunction)
-        indirect case persistedAgentToolResourceToolSearch(OpenAI.PersistedAgentToolResourceToolSearch)
-        indirect case persistedAgentToolResourceProgrammaticToolCalling(OpenAI.PersistedAgentToolResourceProgrammaticToolCalling)
-        indirect case persistedAgentToolResourceMcp(OpenAI.PersistedAgentToolResourceMcp)
-        indirect case persistedAgentToolResourceWebSearch(OpenAI.PersistedAgentToolResourceWebSearch)
-        indirect case persistedAgentToolResourceComputerUse(OpenAI.PersistedAgentToolResourceComputerUse)
-        indirect case persistedAgentToolResourceAutomations(OpenAI.PersistedAgentToolResourceAutomations)
-        indirect case persistedAgentToolResourceMemory(OpenAI.PersistedAgentToolResourceMemory)
-        indirect case persistedAgentToolResourceHistory(OpenAI.PersistedAgentToolResourceHistory)
+    public enum BetaVideoInputItemParam: Hashable, Sendable, JSON.Coded {
+        indirect case betaVideoMetadataCallItemParam(OpenAI.BetaVideoMetadataCallItemParam)
+        indirect case betaVideoReadCallItemParam(OpenAI.BetaVideoReadCallItemParam)
+        indirect case betaVideoMetadataCallOutputItemParam(OpenAI.BetaVideoMetadataCallOutputItemParam)
+        indirect case betaVideoReadCallOutputItemParam(OpenAI.BetaVideoReadCallOutputItemParam)
         case other(JSON)
     }
 }
 
-extension OpenAI.PersistedAgentToolResource {
+extension OpenAI.BetaVideoInputItemParam {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("mcp") { return .persistedAgentToolResourceMcp(try OpenAI.PersistedAgentToolResourceMcp.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("function") { return .persistedAgentToolResourceFunction(try OpenAI.PersistedAgentToolResourceFunction.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("web_search") { return .persistedAgentToolResourceWebSearch(try OpenAI.PersistedAgentToolResourceWebSearch.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("programmatic_tool_calling") {
-                    return .persistedAgentToolResourceProgrammaticToolCalling(try OpenAI.PersistedAgentToolResourceProgrammaticToolCalling.coder.parse(json: json))
+                if json.isObject && json["type"] == .string("video_read_call") && json["status"] == .string("completed") {
+                    return .betaVideoReadCallItemParam(try OpenAI.BetaVideoReadCallItemParam.coder.parse(json: json))
                 }
-                if json.isObject && json["type"] == .string("computer_use") { return .persistedAgentToolResourceComputerUse(try OpenAI.PersistedAgentToolResourceComputerUse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("tool_search") { return .persistedAgentToolResourceToolSearch(try OpenAI.PersistedAgentToolResourceToolSearch.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("automations") { return .persistedAgentToolResourceAutomations(try OpenAI.PersistedAgentToolResourceAutomations.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("memory") { return .persistedAgentToolResourceMemory(try OpenAI.PersistedAgentToolResourceMemory.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("history") { return .persistedAgentToolResourceHistory(try OpenAI.PersistedAgentToolResourceHistory.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("video_read_call_output") && json["status"] == .string("completed") {
+                    return .betaVideoReadCallOutputItemParam(try OpenAI.BetaVideoReadCallOutputItemParam.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("video_metadata_call") { return .betaVideoMetadataCallItemParam(try OpenAI.BetaVideoMetadataCallItemParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("video_metadata_call_output") {
+                    return .betaVideoMetadataCallOutputItemParam(try OpenAI.BetaVideoMetadataCallOutputItemParam.coder.parse(json: json))
+                }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .persistedAgentToolResourceFunction(let value): try OpenAI.PersistedAgentToolResourceFunction.coder.json(value)
-                case .persistedAgentToolResourceToolSearch(let value): try OpenAI.PersistedAgentToolResourceToolSearch.coder.json(value)
-                case .persistedAgentToolResourceProgrammaticToolCalling(let value): try OpenAI.PersistedAgentToolResourceProgrammaticToolCalling.coder.json(value)
-                case .persistedAgentToolResourceMcp(let value): try OpenAI.PersistedAgentToolResourceMcp.coder.json(value)
-                case .persistedAgentToolResourceWebSearch(let value): try OpenAI.PersistedAgentToolResourceWebSearch.coder.json(value)
-                case .persistedAgentToolResourceComputerUse(let value): try OpenAI.PersistedAgentToolResourceComputerUse.coder.json(value)
-                case .persistedAgentToolResourceAutomations(let value): try OpenAI.PersistedAgentToolResourceAutomations.coder.json(value)
-                case .persistedAgentToolResourceMemory(let value): try OpenAI.PersistedAgentToolResourceMemory.coder.json(value)
-                case .persistedAgentToolResourceHistory(let value): try OpenAI.PersistedAgentToolResourceHistory.coder.json(value)
+                case .betaVideoMetadataCallItemParam(let value): try OpenAI.BetaVideoMetadataCallItemParam.coder.json(value)
+                case .betaVideoReadCallItemParam(let value): try OpenAI.BetaVideoReadCallItemParam.coder.json(value)
+                case .betaVideoMetadataCallOutputItemParam(let value): try OpenAI.BetaVideoMetadataCallOutputItemParam.coder.json(value)
+                case .betaVideoReadCallOutputItemParam(let value): try OpenAI.BetaVideoReadCallOutputItemParam.coder.json(value)
                 case .other(let value): value
                 }
             }

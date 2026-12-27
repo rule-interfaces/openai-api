@@ -2,7 +2,7 @@ import OpenAI_Contracts_1
 import OpenAI_Contracts_5
 public import OpenAI_Types
 public import OpenAI_Types_2
-public import OpenAI_Types_4
+public import OpenAI_Types_3
 
 extension OpenAI.Path.Organization {
     public struct Project: Sendable {

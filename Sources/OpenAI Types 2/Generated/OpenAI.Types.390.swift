@@ -4,28 +4,19 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TextFormatResourceJsonSchema: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.TextFormatResourceJsonSchema.TypeValue
-        public var schema: JSON
+    public struct VideoMetadataParam: Hashable, Sendable, JSON.Coded {
+        public var width: Int64
+        public var height: Int64
+        public var durationSeconds: Double
+        public var hasAudio: Bool
+        public var sourceFps: Double?
 
-        public init(schema: JSON) {
-            self.schema = schema
-            self.type = .jsonSchema
+        public init(width: Int64, height: Int64, durationSeconds: Double, hasAudio: Bool, sourceFps: Double? = nil) {
+            self.width = width
+            self.height = height
+            self.durationSeconds = durationSeconds
+            self.hasAudio = hasAudio
+            self.sourceFps = sourceFps
         }
-
-        private init(type: OpenAI.TextFormatResourceJsonSchema.TypeValue, schema: JSON) {
-            self.type = type
-            self.schema = schema
-        }
-    }
-}
-
-extension OpenAI.TextFormatResourceJsonSchema.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.TextFormatResourceJsonSchema {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jsonSchema = "json_schema"
     }
 }

@@ -4,40 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TranscriptTextSegmentEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.TranscriptTextSegmentEvent.TypeValue
+    public struct Program: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.Program.TypeValue
         public var id: String
-        public var start: Double
-        public var end: Double
-        public var text: String
-        public var speaker: String
+        public var callId: String
+        public var code: String
+        public var fingerprint: String
 
-        public init(id: String, start: Double, end: Double, text: String, speaker: String) {
+        public init(id: String, callId: String, code: String, fingerprint: String) {
             self.id = id
-            self.start = start
-            self.end = end
-            self.text = text
-            self.speaker = speaker
-            self.type = .transcriptTextSegment
+            self.callId = callId
+            self.code = code
+            self.fingerprint = fingerprint
+            self.type = .program
         }
 
-        private init(type: OpenAI.TranscriptTextSegmentEvent.TypeValue, id: String, start: Double, end: Double, text: String, speaker: String) {
+        private init(type: OpenAI.Program.TypeValue, id: String, callId: String, code: String, fingerprint: String) {
             self.type = type
             self.id = id
-            self.start = start
-            self.end = end
-            self.text = text
-            self.speaker = speaker
+            self.callId = callId
+            self.code = code
+            self.fingerprint = fingerprint
         }
     }
 }
 
-extension OpenAI.TranscriptTextSegmentEvent.TypeValue {
+extension OpenAI.Program.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.TranscriptTextSegmentEvent {
+extension OpenAI.Program {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case transcriptTextSegment = "transcript.text.segment"
+        case program
     }
 }

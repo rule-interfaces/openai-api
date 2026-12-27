@@ -4,37 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseErrorEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseErrorEvent.TypeValue
-        public var message: String
+    public struct ResponseShellCallCommandAddedStreamingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue
         public var sequenceNumber: Int64
-        public var code: String?
-        public var param: String?
+        public var outputIndex: Int64
+        public var commandIndex: Int64
+        public var command: String
 
-        public init(message: String, sequenceNumber: Int64, code: String? = nil, param: String? = nil) {
-            self.message = message
+        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String) {
             self.sequenceNumber = sequenceNumber
-            self.code = code
-            self.param = param
-            self.type = .error
+            self.outputIndex = outputIndex
+            self.commandIndex = commandIndex
+            self.command = command
+            self.type = .responseShellCallCommandAdded
         }
 
-        private init(type: OpenAI.ResponseErrorEvent.TypeValue, message: String, sequenceNumber: Int64, code: String?, param: String?) {
+        private init(type: OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String) {
             self.type = type
-            self.message = message
             self.sequenceNumber = sequenceNumber
-            self.code = code
-            self.param = param
+            self.outputIndex = outputIndex
+            self.commandIndex = commandIndex
+            self.command = command
         }
     }
 }
 
-extension OpenAI.ResponseErrorEvent.TypeValue {
+extension OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseErrorEvent {
+extension OpenAI.ResponseShellCallCommandAddedStreamingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case error
+        case responseShellCallCommandAdded = "response.shell_call_command.added"
     }
 }

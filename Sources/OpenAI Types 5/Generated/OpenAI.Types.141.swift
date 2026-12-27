@@ -1,53 +1,90 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AssistantMessageItem: Hashable, Sendable, JSON.Coded {
+    public struct SendSubagentInputCallItemResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SendSubagentInputCallItemResource.TypeValue
         public var id: String
-        public let object: OpenAI.AssistantMessageItem.Object
-        public var createdAt: Int64
-        public var threadId: String
-        public let type: OpenAI.AssistantMessageItem.TypeValue
-        public var content: [OpenAI.ResponseOutputText]
+        public var turnId: String
+        public var status: OpenAI.SendSubagentInputCallItemResource.Status
+        public var senderAgentId: String
+        public var recipientAgentId: String
+        public var content: [OpenAI.AgentContentResource]
 
-        public init(id: String, createdAt: Int64, threadId: String, content: [OpenAI.ResponseOutputText]) {
+        public init(id: String, turnId: String, status: OpenAI.SendSubagentInputCallItemResource.Status, senderAgentId: String, recipientAgentId: String, content: [OpenAI.AgentContentResource]) {
             self.id = id
-            self.createdAt = createdAt
-            self.threadId = threadId
+            self.turnId = turnId
+            self.status = status
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
             self.content = content
-            self.object = .chatkitThreadItem
-            self.type = .chatkitAssistantMessage
+            self.type = .sendSubagentInputCall
         }
 
-        private init(id: String, object: OpenAI.AssistantMessageItem.Object, createdAt: Int64, threadId: String, type: OpenAI.AssistantMessageItem.TypeValue, content: [OpenAI.ResponseOutputText]) {
-            self.id = id
-            self.object = object
-            self.createdAt = createdAt
-            self.threadId = threadId
+        private init(
+            type: OpenAI.SendSubagentInputCallItemResource.TypeValue,
+            id: String,
+            turnId: String,
+            status: OpenAI.SendSubagentInputCallItemResource.Status,
+            senderAgentId: String,
+            recipientAgentId: String,
+            content: [OpenAI.AgentContentResource]
+        ) {
             self.type = type
+            self.id = id
+            self.turnId = turnId
+            self.status = status
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
             self.content = content
         }
     }
 }
 
-extension OpenAI.AssistantMessageItem.Object {
+extension OpenAI.SendSubagentInputCallItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AssistantMessageItem.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI.SendSubagentInputCallItemResource.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "failed": .failed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenAI.AssistantMessageItem {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case chatkitThreadItem = "chatkit.thread_item"
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .failed: "failed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.AssistantMessageItem {
+extension OpenAI.SendSubagentInputCallItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case chatkitAssistantMessage = "chatkit.assistant_message"
+        case sendSubagentInputCall = "send_subagent_input_call"
+    }
+}
+
+extension OpenAI.SendSubagentInputCallItemResource {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case failed
+        case incomplete
+        case other(String)
     }
 }

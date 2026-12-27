@@ -3,28 +3,13 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvalItemContentOutputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.EvalItemContentOutputText.TypeValue
-        public var text: String
+    public struct AuditLogActorUser: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var email: String?
 
-        public init(text: String) {
-            self.text = text
-            self.type = .outputText
+        public init(id: String? = nil, email: String? = nil) {
+            self.id = id
+            self.email = email
         }
-
-        private init(type: OpenAI.EvalItemContentOutputText.TypeValue, text: String) {
-            self.type = type
-            self.text = text
-        }
-    }
-}
-
-extension OpenAI.EvalItemContentOutputText.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.EvalItemContentOutputText {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case outputText = "output_text"
     }
 }

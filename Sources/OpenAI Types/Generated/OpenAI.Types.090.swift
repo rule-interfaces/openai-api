@@ -4,52 +4,50 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolSearchOutputItemParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ToolSearchOutputItemParam.TypeValue
-        public var tools: [OpenAI.ToolSearchOutputTool]
-        public var id: String?
+    public struct ToolSearchOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ToolSearchOutput.TypeValue
+        public var id: String
+        public var execution: OpenAI.ToolSearchOutput.Execution
+        public var tools: [OpenAI.ReplayTool]
+        public var status: OpenAI.ToolSearchOutput.Status
         public var callId: String?
-        public var execution: OpenAI.ToolSearchOutputItemParam.Execution?
-        public var status: OpenAI.ToolSearchOutputItemParam.Status?
+        public var createdBy: String?
 
-        public init(
-            tools: [OpenAI.ToolSearchOutputTool],
-            id: String? = nil,
-            callId: String? = nil,
-            execution: OpenAI.ToolSearchOutputItemParam.Execution? = nil,
-            status: OpenAI.ToolSearchOutputItemParam.Status? = nil
-        ) {
-            self.tools = tools
+        public init(id: String, execution: OpenAI.ToolSearchOutput.Execution, tools: [OpenAI.ReplayTool], status: OpenAI.ToolSearchOutput.Status, callId: String? = nil, createdBy: String? = nil) {
             self.id = id
-            self.callId = callId
             self.execution = execution
+            self.tools = tools
             self.status = status
+            self.callId = callId
+            self.createdBy = createdBy
             self.type = .toolSearchOutput
         }
 
         private init(
-            type: OpenAI.ToolSearchOutputItemParam.TypeValue,
-            tools: [OpenAI.ToolSearchOutputTool],
-            id: String?,
+            type: OpenAI.ToolSearchOutput.TypeValue,
+            id: String,
+            execution: OpenAI.ToolSearchOutput.Execution,
+            tools: [OpenAI.ReplayTool],
+            status: OpenAI.ToolSearchOutput.Status,
             callId: String?,
-            execution: OpenAI.ToolSearchOutputItemParam.Execution?,
-            status: OpenAI.ToolSearchOutputItemParam.Status?
+            createdBy: String?
         ) {
             self.type = type
-            self.tools = tools
             self.id = id
-            self.callId = callId
             self.execution = execution
+            self.tools = tools
             self.status = status
+            self.callId = callId
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.ToolSearchOutputItemParam.TypeValue {
+extension OpenAI.ToolSearchOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ToolSearchOutputItemParam.Execution {
+extension OpenAI.ToolSearchOutput.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -70,7 +68,7 @@ extension OpenAI.ToolSearchOutputItemParam.Execution {
     }
 }
 
-extension OpenAI.ToolSearchOutputItemParam.Status {
+extension OpenAI.ToolSearchOutput.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -93,13 +91,13 @@ extension OpenAI.ToolSearchOutputItemParam.Status {
     }
 }
 
-extension OpenAI.ToolSearchOutputItemParam {
+extension OpenAI.ToolSearchOutput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case toolSearchOutput = "tool_search_output"
     }
 }
 
-extension OpenAI.ToolSearchOutputItemParam {
+extension OpenAI.ToolSearchOutput {
     public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case server
         case client
@@ -107,7 +105,7 @@ extension OpenAI.ToolSearchOutputItemParam {
     }
 }
 
-extension OpenAI.ToolSearchOutputItemParam {
+extension OpenAI.ToolSearchOutput {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

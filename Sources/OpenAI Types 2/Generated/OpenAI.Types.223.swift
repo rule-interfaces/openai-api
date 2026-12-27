@@ -4,40 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SafetyCaseNotice: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.SafetyCaseNotice.TypeValue
+    public struct SessionEventAgentSessionOutcomeCleared: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionOutcomeCleared.TypeValue
+        public var eventId: String
+        public var sessionId: String
+        public var outcomeId: String
+        public var obfuscation: String?
 
-        public init(type: OpenAI.SafetyCaseNotice.TypeValue) {
+        public init(eventId: String, sessionId: String, outcomeId: String, obfuscation: String? = nil) {
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.outcomeId = outcomeId
+            self.obfuscation = obfuscation
+            self.type = .agentSessionOutcomeCleared
+        }
+
+        private init(type: OpenAI.SessionEventAgentSessionOutcomeCleared.TypeValue, eventId: String, sessionId: String, outcomeId: String, obfuscation: String?) {
             self.type = type
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.outcomeId = outcomeId
+            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.SafetyCaseNotice.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "warning": .warning
-            case "deactivation": .deactivation
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .warning: "warning"
-        case .deactivation: "deactivation"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.SessionEventAgentSessionOutcomeCleared.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.SafetyCaseNotice {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case warning
-        case deactivation
-        case other(String)
+extension OpenAI.SessionEventAgentSessionOutcomeCleared {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentSessionOutcomeCleared = "agent.session.outcome.cleared"
     }
 }

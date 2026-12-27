@@ -2,6 +2,7 @@ public import OpenAI_Contracts_2
 import OpenAI_Contracts_5
 public import OpenAI_Types
 public import OpenAI_Types_2
+public import OpenAI_Types_3
 public import OpenAI_Types_4
 
 extension OpenAI.Path.Organization {

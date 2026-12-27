@@ -4,28 +4,47 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VectorStoreExpirationAfter: Hashable, Sendable, JSON.Coded {
-        public let anchor: OpenAI.VectorStoreExpirationAfter.Anchor
-        public var days: Int64
+    public struct NetworkPolicyParam: Hashable, Sendable, JSON.Coded {
+        public var access: OpenAI.NetworkPolicyParam.Access
+        public var allowedDomains: [String]?
+        public var blockedDomains: [String]?
 
-        public init(days: Int64) {
-            self.days = days
-            self.anchor = .lastActiveAt
-        }
-
-        private init(anchor: OpenAI.VectorStoreExpirationAfter.Anchor, days: Int64) {
-            self.anchor = anchor
-            self.days = days
+        public init(access: OpenAI.NetworkPolicyParam.Access, allowedDomains: [String]? = nil, blockedDomains: [String]? = nil) {
+            self.access = access
+            self.allowedDomains = allowedDomains
+            self.blockedDomains = blockedDomains
         }
     }
 }
 
-extension OpenAI.VectorStoreExpirationAfter.Anchor {
-    public var description: String { rawValue }
+extension OpenAI.NetworkPolicyParam.Access {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            case "restricted": .restricted
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .restricted: "restricted"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenAI.VectorStoreExpirationAfter {
-    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case lastActiveAt = "last_active_at"
+extension OpenAI.NetworkPolicyParam {
+    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case restricted
+        case other(String)
     }
 }

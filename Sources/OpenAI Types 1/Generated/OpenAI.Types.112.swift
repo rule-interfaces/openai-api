@@ -3,35 +3,27 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaToolChoiceAllowed: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaToolChoiceAllowed.TypeValue
-        public var mode: OpenAI.BetaToolChoiceAllowed.Mode
-        public var tools: [JSON]
+    public struct BetaToolChoiceTypes: Hashable, Sendable, JSON.Coded {
+        public var type: OpenAI.BetaToolChoiceTypes.TypeValue
 
-        public init(mode: OpenAI.BetaToolChoiceAllowed.Mode, tools: [JSON]) {
-            self.mode = mode
-            self.tools = tools
-            self.type = .allowedTools
-        }
-
-        private init(type: OpenAI.BetaToolChoiceAllowed.TypeValue, mode: OpenAI.BetaToolChoiceAllowed.Mode, tools: [JSON]) {
+        public init(type: OpenAI.BetaToolChoiceTypes.TypeValue) {
             self.type = type
-            self.mode = mode
-            self.tools = tools
         }
     }
 }
 
-extension OpenAI.BetaToolChoiceAllowed.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaToolChoiceAllowed.Mode {
+extension OpenAI.BetaToolChoiceTypes.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
-            case "required": .required
+            case "file_search": .fileSearch
+            case "web_search_preview": .webSearchPreview
+            case "computer": .computer
+            case "computer_use_preview": .computerUsePreview
+            case "computer_use": .computerUse
+            case "web_search_preview_2025_03_11": .webSearchPreview20250311
+            case "image_generation": .imageGeneration
+            case "code_interpreter": .codeInterpreter
             default: .other(rawValue)
             }
     }
@@ -40,23 +32,29 @@ extension OpenAI.BetaToolChoiceAllowed.Mode {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
-        case .required: "required"
+        case .fileSearch: "file_search"
+        case .webSearchPreview: "web_search_preview"
+        case .computer: "computer"
+        case .computerUsePreview: "computer_use_preview"
+        case .computerUse: "computer_use"
+        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
+        case .imageGeneration: "image_generation"
+        case .codeInterpreter: "code_interpreter"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaToolChoiceAllowed {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allowedTools = "allowed_tools"
-    }
-}
-
-extension OpenAI.BetaToolChoiceAllowed {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case required
+extension OpenAI.BetaToolChoiceTypes {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case fileSearch
+        case webSearchPreview
+        case computer
+        case computerUsePreview
+        case computerUse
+        case webSearchPreview20250311
+        case imageGeneration
+        case codeInterpreter
         case other(String)
     }
 }

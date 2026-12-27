@@ -1,46 +1,51 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 public import OpenAI_Types_3
-public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveHostedShellToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveHostedShellToolInputParam.TypeValue
-        public var environment: OpenAI.LiveHostedShellToolInputParam.Environment?
+    public struct SessionMessageParamUser: Hashable, Sendable, JSON.Coded {
+        public let role: OpenAI.SessionMessageParamUser.Role
+        @Absent(OpenAI.SessionMessageParamUser.TypeValue.message)
+        public let type: OpenAI.SessionMessageParamUser.TypeValue
+        public var content: OpenAI.SessionMessageParamUser.Content
 
-        public init(environment: OpenAI.LiveHostedShellToolInputParam.Environment? = nil) {
-            self.environment = environment
-            self.type = .shell
+        public init(content: OpenAI.SessionMessageParamUser.Content) {
+            self.content = content
+            self.role = .user
+            self.type = .message
         }
 
-        private init(type: OpenAI.LiveHostedShellToolInputParam.TypeValue, environment: OpenAI.LiveHostedShellToolInputParam.Environment?) {
+        private init(role: OpenAI.SessionMessageParamUser.Role, type: OpenAI.SessionMessageParamUser.TypeValue, content: OpenAI.SessionMessageParamUser.Content) {
+            self.role = role
             self.type = type
-            self.environment = environment
+            self.content = content
         }
     }
 }
 
-extension OpenAI.LiveHostedShellToolInputParam.TypeValue {
+extension OpenAI.SessionMessageParamUser.Role {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveHostedShellToolInputParam.Environment {
+extension OpenAI.SessionMessageParamUser.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.SessionMessageParamUser.Content {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("container_reference") { return .liveContainerReferenceParam(try OpenAI.LiveContainerReferenceParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("container_auto") { return .liveHostedShellContainerAutoParam(try OpenAI.LiveHostedShellContainerAutoParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("local") { return .liveLocalEnvironmentParam(try OpenAI.LiveLocalEnvironmentParam.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.InputContentParam.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .liveHostedShellContainerAutoParam(let value): try OpenAI.LiveHostedShellContainerAutoParam.coder.json(value)
-                case .liveContainerReferenceParam(let value): try OpenAI.LiveContainerReferenceParam.coder.json(value)
-                case .liveLocalEnvironmentParam(let value): try OpenAI.LiveLocalEnvironmentParam.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenAI.InputContentParam.coder).json(value)
                 case .other(let value): value
                 }
             }
@@ -48,17 +53,22 @@ extension OpenAI.LiveHostedShellToolInputParam.Environment {
     }
 }
 
-extension OpenAI.LiveHostedShellToolInputParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shell
+extension OpenAI.SessionMessageParamUser {
+    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case user
     }
 }
 
-extension OpenAI.LiveHostedShellToolInputParam {
-    public enum Environment: Hashable, Sendable, JSON.Coded {
-        indirect case liveHostedShellContainerAutoParam(OpenAI.LiveHostedShellContainerAutoParam)
-        indirect case liveContainerReferenceParam(OpenAI.LiveContainerReferenceParam)
-        indirect case liveLocalEnvironmentParam(OpenAI.LiveLocalEnvironmentParam)
+extension OpenAI.SessionMessageParamUser {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case message
+    }
+}
+
+extension OpenAI.SessionMessageParamUser {
+    public enum Content: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenAI.InputContentParam])
         case other(JSON)
     }
 }

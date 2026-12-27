@@ -3,25 +3,13 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaPersistentReasoning: Hashable, Sendable, JSON.Coded {
-        public let deadline: OpenAI.BetaPersistentReasoning.Deadline
+    public struct BetaCachedUsageDetails: Hashable, Sendable, JSON.Coded {
+        public var cachedTextTokens: Int64
+        public var cachedImageTokens: Int64
 
-        public init() {
-            self.deadline = ._24H
+        public init(cachedTextTokens: Int64, cachedImageTokens: Int64) {
+            self.cachedTextTokens = cachedTextTokens
+            self.cachedImageTokens = cachedImageTokens
         }
-
-        private init(deadline: OpenAI.BetaPersistentReasoning.Deadline) {
-            self.deadline = deadline
-        }
-    }
-}
-
-extension OpenAI.BetaPersistentReasoning.Deadline {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaPersistentReasoning {
-    public enum Deadline: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case _24H = "24h"
     }
 }

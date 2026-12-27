@@ -4,40 +4,59 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheOptionsResource: Hashable, Sendable, JSON.Coded {
-        public var ttl: OpenAI.PromptCacheOptionsResource.Ttl
+    public struct SessionEventAgentSessionTurnReasoningSummaryTextDelta: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta.TypeValue
+        public var eventId: String
+        public var sessionId: String
+        public var itemId: String
+        public var outputIndex: Int64
+        public var summaryIndex: Int64
+        public var delta: String
+        public var turnId: String?
+        public var obfuscation: String?
 
-        public init(ttl: OpenAI.PromptCacheOptionsResource.Ttl) {
-            self.ttl = ttl
+        public init(eventId: String, sessionId: String, itemId: String, outputIndex: Int64, summaryIndex: Int64, delta: String, turnId: String? = nil, obfuscation: String? = nil) {
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.summaryIndex = summaryIndex
+            self.delta = delta
+            self.turnId = turnId
+            self.obfuscation = obfuscation
+            self.type = .agentSessionTurnReasoningSummaryTextDelta
+        }
+
+        private init(
+            type: OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta.TypeValue,
+            eventId: String,
+            sessionId: String,
+            itemId: String,
+            outputIndex: Int64,
+            summaryIndex: Int64,
+            delta: String,
+            turnId: String?,
+            obfuscation: String?
+        ) {
+            self.type = type
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.summaryIndex = summaryIndex
+            self.delta = delta
+            self.turnId = turnId
+            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.PromptCacheOptionsResource.Ttl {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "30m": ._30M
-            case "12h": ._12H
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case ._30M: "30m"
-        case ._12H: "12h"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheOptionsResource {
-    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _30M
-        case _12H
-        case other(String)
+extension OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentSessionTurnReasoningSummaryTextDelta = "agent.session.turn.reasoning_summary_text.delta"
     }
 }

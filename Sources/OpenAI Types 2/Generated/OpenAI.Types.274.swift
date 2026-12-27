@@ -1,34 +1,34 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchActionOpenPage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.WebSearchActionOpenPage.TypeValue
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct LiveSIPTrunkAuth: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSIPTrunkAuth.TypeValue
+        public var username: String
+        public var password: String
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.url = url
-            self.type = .openPage
+        public init(username: String, password: String) {
+            self.username = username
+            self.password = password
+            self.type = .digest
         }
 
-        private init(type: OpenAI.WebSearchActionOpenPage.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?) {
+        private init(type: OpenAI.LiveSIPTrunkAuth.TypeValue, username: String, password: String) {
             self.type = type
-            self.url = url
+            self.username = username
+            self.password = password
         }
     }
 }
 
-extension OpenAI.WebSearchActionOpenPage.TypeValue {
+extension OpenAI.LiveSIPTrunkAuth.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.WebSearchActionOpenPage {
+extension OpenAI.LiveSIPTrunkAuth {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openPage = "open_page"
+        case digest
     }
 }

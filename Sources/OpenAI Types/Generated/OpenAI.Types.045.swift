@@ -1,31 +1,37 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum AutomationTargetParam: Hashable, Sendable, JSON.Coded {
-        indirect case automationTargetParamNewSession(OpenAI.AutomationTargetParamNewSession)
-        indirect case automationTargetParamExistingSession(OpenAI.AutomationTargetParamExistingSession)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct HistoryStoreSessionList: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.HistoryStoreSessionList.Object
+        public var data: [OpenAI.SessionResource]
+        public var hasMore: Bool
+        public var next: String?
+
+        public init(data: [OpenAI.SessionResource], hasMore: Bool, next: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.next = next
+            self.object = .page
+        }
+
+        private init(object: OpenAI.HistoryStoreSessionList.Object, data: [OpenAI.SessionResource], hasMore: Bool, next: String?) {
+            self.object = object
+            self.data = data
+            self.hasMore = hasMore
+            self.next = next
+        }
     }
 }
 
-extension OpenAI.AutomationTargetParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("new_session") { return .automationTargetParamNewSession(try OpenAI.AutomationTargetParamNewSession.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("existing_session") {
-                    return .automationTargetParamExistingSession(try OpenAI.AutomationTargetParamExistingSession.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .automationTargetParamNewSession(let value): try OpenAI.AutomationTargetParamNewSession.coder.json(value)
-                case .automationTargetParamExistingSession(let value): try OpenAI.AutomationTargetParamExistingSession.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.HistoryStoreSessionList.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.HistoryStoreSessionList {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case page
     }
 }

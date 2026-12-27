@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UsageVectorStoresResult: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.UsageVectorStoresResult.Object
-        public var usageBytes: Int64
-        public var projectId: String?
+    public struct VectorStoreSearchResultContentObject: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.VectorStoreSearchResultContentObject.TypeValue
+        public var text: String
 
-        public init(usageBytes: Int64, projectId: String? = nil) {
-            self.usageBytes = usageBytes
-            self.projectId = projectId
-            self.object = .organizationUsageVectorStoresResult
+        public init(text: String) {
+            self.text = text
+            self.type = .text
         }
 
-        private init(object: OpenAI.UsageVectorStoresResult.Object, usageBytes: Int64, projectId: String?) {
-            self.object = object
-            self.usageBytes = usageBytes
-            self.projectId = projectId
+        private init(type: OpenAI.VectorStoreSearchResultContentObject.TypeValue, text: String) {
+            self.type = type
+            self.text = text
         }
     }
 }
 
-extension OpenAI.UsageVectorStoresResult.Object {
+extension OpenAI.VectorStoreSearchResultContentObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UsageVectorStoresResult {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case organizationUsageVectorStoresResult = "organization.usage.vector_stores.result"
+extension OpenAI.VectorStoreSearchResultContentObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case text
     }
 }

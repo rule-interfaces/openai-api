@@ -2,34 +2,27 @@ public import JSON
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum BetaApplyPatchOperationParam: Hashable, Sendable, JSON.Coded {
-        indirect case betaApplyPatchCreateFileOperationParam(OpenAI.BetaApplyPatchCreateFileOperationParam)
-        indirect case betaApplyPatchDeleteFileOperationParam(OpenAI.BetaApplyPatchDeleteFileOperationParam)
-        indirect case betaApplyPatchUpdateFileOperationParam(OpenAI.BetaApplyPatchUpdateFileOperationParam)
+    public enum FunctionShellCallOutputOutcomeParam: Hashable, Sendable, JSON.Coded {
+        indirect case functionShellCallOutputTimeoutOutcomeParam(OpenAI.FunctionShellCallOutputTimeoutOutcomeParam)
+        indirect case functionShellCallOutputExitOutcomeParam(OpenAI.FunctionShellCallOutputExitOutcomeParam)
         case other(JSON)
     }
 }
 
-extension OpenAI.BetaApplyPatchOperationParam {
+extension OpenAI.FunctionShellCallOutputOutcomeParam {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("create_file") {
-                    return .betaApplyPatchCreateFileOperationParam(try OpenAI.BetaApplyPatchCreateFileOperationParam.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("update_file") {
-                    return .betaApplyPatchUpdateFileOperationParam(try OpenAI.BetaApplyPatchUpdateFileOperationParam.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("delete_file") {
-                    return .betaApplyPatchDeleteFileOperationParam(try OpenAI.BetaApplyPatchDeleteFileOperationParam.coder.parse(json: json))
+                if json.isObject && json["type"] == .string("exit") { return .functionShellCallOutputExitOutcomeParam(try OpenAI.FunctionShellCallOutputExitOutcomeParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("timeout") {
+                    return .functionShellCallOutputTimeoutOutcomeParam(try OpenAI.FunctionShellCallOutputTimeoutOutcomeParam.coder.parse(json: json))
                 }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .betaApplyPatchCreateFileOperationParam(let value): try OpenAI.BetaApplyPatchCreateFileOperationParam.coder.json(value)
-                case .betaApplyPatchDeleteFileOperationParam(let value): try OpenAI.BetaApplyPatchDeleteFileOperationParam.coder.json(value)
-                case .betaApplyPatchUpdateFileOperationParam(let value): try OpenAI.BetaApplyPatchUpdateFileOperationParam.coder.json(value)
+                case .functionShellCallOutputTimeoutOutcomeParam(let value): try OpenAI.FunctionShellCallOutputTimeoutOutcomeParam.coder.json(value)
+                case .functionShellCallOutputExitOutcomeParam(let value): try OpenAI.FunctionShellCallOutputExitOutcomeParam.coder.json(value)
                 case .other(let value): value
                 }
             }

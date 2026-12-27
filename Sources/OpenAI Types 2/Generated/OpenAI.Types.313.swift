@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionRequiredActionResourceEnvironmentConnection: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue
-        public var environmentId: String
+    public struct PersistedAgentToolResourceToolSearch: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolResourceToolSearch.TypeValue
 
-        public init(environmentId: String) {
-            self.environmentId = environmentId
-            self.type = .environmentConnection
+        public init() {
+            self.type = .toolSearch
         }
 
-        private init(type: OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue, environmentId: String) {
+        private init(type: OpenAI.PersistedAgentToolResourceToolSearch.TypeValue) {
             self.type = type
-            self.environmentId = environmentId
         }
     }
 }
 
-extension OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue {
+extension OpenAI.PersistedAgentToolResourceToolSearch.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionRequiredActionResourceEnvironmentConnection {
+extension OpenAI.PersistedAgentToolResourceToolSearch {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case environmentConnection = "environment_connection"
+        case toolSearch = "tool_search"
     }
 }

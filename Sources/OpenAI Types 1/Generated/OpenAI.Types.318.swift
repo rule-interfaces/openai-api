@@ -6,31 +6,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaWebSearchActionFind: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaWebSearchActionFind.TypeValue
-        public var pattern: String
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+    public struct BetaComputerScreenshotImage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaComputerScreenshotImage.TypeValue
+        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var fileId: String?
 
-        public init(pattern: String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
-            self.pattern = pattern
-            self.url = url
-            self.type = .findInPage
+        public init(imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil, fileId: String? = nil) {
+            self.imageUrl = imageUrl
+            self.fileId = fileId
+            self.type = .computerScreenshot
         }
 
-        private init(type: OpenAI.BetaWebSearchActionFind.TypeValue, pattern: String, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>?) {
+        private init(type: OpenAI.BetaComputerScreenshotImage.TypeValue, imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?, fileId: String?) {
             self.type = type
-            self.pattern = pattern
-            self.url = url
+            self.imageUrl = imageUrl
+            self.fileId = fileId
         }
     }
 }
 
-extension OpenAI.BetaWebSearchActionFind.TypeValue {
+extension OpenAI.BetaComputerScreenshotImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaWebSearchActionFind {
+extension OpenAI.BetaComputerScreenshotImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case findInPage = "find_in_page"
+        case computerScreenshot = "computer_screenshot"
     }
 }

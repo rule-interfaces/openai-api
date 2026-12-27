@@ -1,33 +1,31 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum BetaFunctionShellCallOutputOutcomeParam: Hashable, Sendable, JSON.Coded {
-        indirect case betaFunctionShellCallOutputTimeoutOutcomeParam(OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam)
-        indirect case betaFunctionShellCallOutputExitOutcomeParam(OpenAI.BetaFunctionShellCallOutputExitOutcomeParam)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FileAnnotation: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.FileAnnotation.TypeValue
+        public var source: OpenAI.FileAnnotationSource
+
+        public init(source: OpenAI.FileAnnotationSource) {
+            self.source = source
+            self.type = .file
+        }
+
+        private init(type: OpenAI.FileAnnotation.TypeValue, source: OpenAI.FileAnnotationSource) {
+            self.type = type
+            self.source = source
+        }
     }
 }
 
-extension OpenAI.BetaFunctionShellCallOutputOutcomeParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("exit") {
-                    return .betaFunctionShellCallOutputExitOutcomeParam(try OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("timeout") {
-                    return .betaFunctionShellCallOutputTimeoutOutcomeParam(try OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaFunctionShellCallOutputTimeoutOutcomeParam(let value): try OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.coder.json(value)
-                case .betaFunctionShellCallOutputExitOutcomeParam(let value): try OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.FileAnnotation.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.FileAnnotation {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case file
     }
 }

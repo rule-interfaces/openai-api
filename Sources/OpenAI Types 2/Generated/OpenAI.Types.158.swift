@@ -4,34 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseImageGenCallGeneratingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue
-        public var outputIndex: Int64
+    public struct ResponseMCPCallFailedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseMCPCallFailedEvent.TypeValue
         public var itemId: String
+        public var outputIndex: Int64
         public var sequenceNumber: Int64
 
-        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
-            self.outputIndex = outputIndex
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.itemId = itemId
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseImageGenerationCallGenerating
+            self.type = .responseMcpCallFailed
         }
 
-        private init(type: OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseMCPCallFailedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.type = type
-            self.outputIndex = outputIndex
             self.itemId = itemId
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue {
+extension OpenAI.ResponseMCPCallFailedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseImageGenCallGeneratingEvent {
+extension OpenAI.ResponseMCPCallFailedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseImageGenerationCallGenerating = "response.image_generation_call.generating"
+        case responseMcpCallFailed = "response.mcp_call.failed"
     }
 }

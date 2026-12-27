@@ -4,37 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpTransportResourceStdio: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.McpTransportResourceStdio.TypeValue
-        public var command: String
-        public var args: [String]
-        public var cwd: String
-        public var envVars: [String]
+    public struct McpOauthTokenEndpointAuthResourceClientSecretPost: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue
 
-        public init(command: String, args: [String], cwd: String, envVars: [String]) {
-            self.command = command
-            self.args = args
-            self.cwd = cwd
-            self.envVars = envVars
-            self.type = .stdio
+        public init() {
+            self.type = .clientSecretPost
         }
 
-        private init(type: OpenAI.McpTransportResourceStdio.TypeValue, command: String, args: [String], cwd: String, envVars: [String]) {
+        private init(type: OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue) {
             self.type = type
-            self.command = command
-            self.args = args
-            self.cwd = cwd
-            self.envVars = envVars
         }
     }
 }
 
-extension OpenAI.McpTransportResourceStdio.TypeValue {
+extension OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.McpTransportResourceStdio {
+extension OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stdio
+        case clientSecretPost = "client_secret_post"
     }
 }

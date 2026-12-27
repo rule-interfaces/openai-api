@@ -3,55 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaSvgReasoningParam: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenAI.BetaSvgReasoningParam.Effort?
+    public struct BetaTextContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaTextContent.TypeValue
+        public var text: String
 
-        public init(effort: OpenAI.BetaSvgReasoningParam.Effort? = nil) {
-            self.effort = effort
+        public init(text: String) {
+            self.text = text
+            self.type = .text
+        }
+
+        private init(type: OpenAI.BetaTextContent.TypeValue, text: String) {
+            self.type = type
+            self.text = text
         }
     }
 }
 
-extension OpenAI.BetaSvgReasoningParam.Effort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "minimal": .minimal
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .minimal: "minimal"
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.BetaTextContent.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.BetaSvgReasoningParam {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case minimal
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case other(String)
+extension OpenAI.BetaTextContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case text
     }
 }

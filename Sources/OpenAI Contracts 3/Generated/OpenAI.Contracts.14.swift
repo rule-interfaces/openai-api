@@ -172,10 +172,10 @@ extension OpenAIContracts3.FineTuning.Jobs.Request.Create.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString && [.string("gpt-4.1-mini-2025-04-14"), .string("babbage-002"), .string("davinci-002"), .string("gpt-3.5-turbo"), .string("gpt-4o-mini")].contains(json) {
                     return .choice(try OpenAIContracts3.FineTuning.Jobs.Request.Create.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

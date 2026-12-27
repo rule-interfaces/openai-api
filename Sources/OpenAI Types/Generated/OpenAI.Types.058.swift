@@ -1,35 +1,35 @@
 public import JSON
 public import OpenAI_Types_1
-public import OpenAI_Types_4
+public import OpenAI_Types_2
 public import OpenAI_Types_5
 
 extension OpenAI {
-    public enum CreateVaultCredentialAuthParam: Hashable, Sendable, JSON.Coded {
-        indirect case createVaultCredentialAuthParamMcpOauth(OpenAI.CreateVaultCredentialAuthParamMcpOauth)
-        indirect case createVaultCredentialAuthParamStaticBearer(OpenAI.CreateVaultCredentialAuthParamStaticBearer)
-        indirect case createVaultCredentialAuthParamEnvironmentVariable(OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable)
+    public enum RotateVaultCredentialAuthParam: Hashable, Sendable, JSON.Coded {
+        indirect case rotateVaultCredentialAuthParamMcpOauth(OpenAI.RotateVaultCredentialAuthParamMcpOauth)
+        indirect case rotateVaultCredentialAuthParamStaticBearer(OpenAI.RotateVaultCredentialAuthParamStaticBearer)
+        indirect case rotateVaultCredentialAuthParamEnvironmentVariable(OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable)
         case other(JSON)
     }
 }
 
-extension OpenAI.CreateVaultCredentialAuthParam {
+extension OpenAI.RotateVaultCredentialAuthParam {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("environment_variable") {
-                    return .createVaultCredentialAuthParamEnvironmentVariable(try OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("mcp_oauth") { return .createVaultCredentialAuthParamMcpOauth(try OpenAI.CreateVaultCredentialAuthParamMcpOauth.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("static_bearer") {
-                    return .createVaultCredentialAuthParamStaticBearer(try OpenAI.CreateVaultCredentialAuthParamStaticBearer.coder.parse(json: json))
+                    return .rotateVaultCredentialAuthParamStaticBearer(try OpenAI.RotateVaultCredentialAuthParamStaticBearer.coder.parse(json: json))
                 }
+                if json.isObject && json["type"] == .string("environment_variable") {
+                    return .rotateVaultCredentialAuthParamEnvironmentVariable(try OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("mcp_oauth") { return .rotateVaultCredentialAuthParamMcpOauth(try OpenAI.RotateVaultCredentialAuthParamMcpOauth.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .createVaultCredentialAuthParamMcpOauth(let value): try OpenAI.CreateVaultCredentialAuthParamMcpOauth.coder.json(value)
-                case .createVaultCredentialAuthParamStaticBearer(let value): try OpenAI.CreateVaultCredentialAuthParamStaticBearer.coder.json(value)
-                case .createVaultCredentialAuthParamEnvironmentVariable(let value): try OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable.coder.json(value)
+                case .rotateVaultCredentialAuthParamMcpOauth(let value): try OpenAI.RotateVaultCredentialAuthParamMcpOauth.coder.json(value)
+                case .rotateVaultCredentialAuthParamStaticBearer(let value): try OpenAI.RotateVaultCredentialAuthParamStaticBearer.coder.json(value)
+                case .rotateVaultCredentialAuthParamEnvironmentVariable(let value): try OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.coder.json(value)
                 case .other(let value): value
                 }
             }

@@ -4,31 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchActionResourceFindInPage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.WebSearchActionResourceFindInPage.TypeValue
-        public var url: String?
-        public var pattern: String?
+    public struct McpTransportConfigParamStdio: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpTransportConfigParamStdio.TypeValue
+        public var command: String
+        public var cwd: String
+        public var args: [String]?
+        public var env: [String: String]?
+        public var envVars: [String]?
 
-        public init(url: String? = nil, pattern: String? = nil) {
-            self.url = url
-            self.pattern = pattern
-            self.type = .findInPage
+        public init(command: String, cwd: String, args: [String]? = nil, env: [String: String]? = nil, envVars: [String]? = nil) {
+            self.command = command
+            self.cwd = cwd
+            self.args = args
+            self.env = env
+            self.envVars = envVars
+            self.type = .stdio
         }
 
-        private init(type: OpenAI.WebSearchActionResourceFindInPage.TypeValue, url: String?, pattern: String?) {
+        private init(type: OpenAI.McpTransportConfigParamStdio.TypeValue, command: String, cwd: String, args: [String]?, env: [String: String]?, envVars: [String]?) {
             self.type = type
-            self.url = url
-            self.pattern = pattern
+            self.command = command
+            self.cwd = cwd
+            self.args = args
+            self.env = env
+            self.envVars = envVars
         }
     }
 }
 
-extension OpenAI.WebSearchActionResourceFindInPage.TypeValue {
+extension OpenAI.McpTransportConfigParamStdio.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.WebSearchActionResourceFindInPage {
+extension OpenAI.McpTransportConfigParamStdio {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case findInPage = "find_in_page"
+        case stdio
     }
 }

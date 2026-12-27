@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RotateVaultCredentialAuthParamStaticBearer: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue
-        public var token: String
+    public struct ProgramToolCallCallerParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ProgramToolCallCallerParam.TypeValue
+        public var callerId: String
 
-        public init(token: String) {
-            self.token = token
-            self.type = .staticBearer
+        public init(callerId: String) {
+            self.callerId = callerId
+            self.type = .program
         }
 
-        private init(type: OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue, token: String) {
+        private init(type: OpenAI.ProgramToolCallCallerParam.TypeValue, callerId: String) {
             self.type = type
-            self.token = token
+            self.callerId = callerId
         }
     }
 }
 
-extension OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue {
+extension OpenAI.ProgramToolCallCallerParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RotateVaultCredentialAuthParamStaticBearer {
+extension OpenAI.ProgramToolCallCallerParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case staticBearer = "static_bearer"
+        case program
     }
 }

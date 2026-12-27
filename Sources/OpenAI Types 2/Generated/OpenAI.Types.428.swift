@@ -4,25 +4,15 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveContainerNetworkPolicyDisabledParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue
+    public struct LiveLocalSkillParam: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var description: String
+        public var path: String
 
-        public init() {
-            self.type = .disabled
+        public init(name: String, description: String, path: String) {
+            self.name = name
+            self.description = description
+            self.path = path
         }
-
-        private init(type: OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue) {
-            self.type = type
-        }
-    }
-}
-
-extension OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.LiveContainerNetworkPolicyDisabledParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case disabled
     }
 }

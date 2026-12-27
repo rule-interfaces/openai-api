@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionOutputTextParamOutputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionOutputTextParamOutputText.TypeValue
-        public var text: String
+    public struct McpOauthTokenEndpointAuthResourceNone: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue
 
-        public init(text: String) {
-            self.text = text
-            self.type = .outputText
+        public init() {
+            self.type = .none
         }
 
-        private init(type: OpenAI.SessionOutputTextParamOutputText.TypeValue, text: String) {
+        private init(type: OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue) {
             self.type = type
-            self.text = text
         }
     }
 }
 
-extension OpenAI.SessionOutputTextParamOutputText.TypeValue {
+extension OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionOutputTextParamOutputText {
+extension OpenAI.McpOauthTokenEndpointAuthResourceNone {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case outputText = "output_text"
+        case none
     }
 }

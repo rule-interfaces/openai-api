@@ -3,25 +3,45 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaDirectToolCallCaller: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaDirectToolCallCaller.TypeValue
+    public struct BetaImageGenToolCallModerationDetails: Hashable, Sendable, JSON.Coded {
+        public var moderationStage: OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage
+        public var categories: [String]
 
-        public init() {
-            self.type = .direct
-        }
-
-        private init(type: OpenAI.BetaDirectToolCallCaller.TypeValue) {
-            self.type = type
+        public init(moderationStage: OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage, categories: [String]) {
+            self.moderationStage = moderationStage
+            self.categories = categories
         }
     }
 }
 
-extension OpenAI.BetaDirectToolCallCaller.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "input": .input
+            case "output": .output
+            case "unknown": .unknown
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .input: "input"
+        case .output: "output"
+        case .unknown: "unknown"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenAI.BetaDirectToolCallCaller {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case direct
+extension OpenAI.BetaImageGenToolCallModerationDetails {
+    public enum ModerationStage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case input
+        case output
+        case unknown
+        case other(String)
     }
 }

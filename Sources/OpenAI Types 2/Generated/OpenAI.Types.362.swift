@@ -1,28 +1,33 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveSpecificProgrammaticToolCallingParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveSpecificProgrammaticToolCallingParam.TypeValue
+    public struct LiveInitialInputTextContentPartParam: Hashable, Sendable, JSON.Coded {
+        @Absent(OpenAI.LiveInitialInputTextContentPartParam.TypeValue.inputText)
+        public let type: OpenAI.LiveInitialInputTextContentPartParam.TypeValue
+        public var text: String
 
-        public init() {
-            self.type = .programmaticToolCalling
+        public init(text: String) {
+            self.text = text
+            self.type = .inputText
         }
 
-        private init(type: OpenAI.LiveSpecificProgrammaticToolCallingParam.TypeValue) {
+        private init(type: OpenAI.LiveInitialInputTextContentPartParam.TypeValue, text: String) {
             self.type = type
+            self.text = text
         }
     }
 }
 
-extension OpenAI.LiveSpecificProgrammaticToolCallingParam.TypeValue {
+extension OpenAI.LiveInitialInputTextContentPartParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveSpecificProgrammaticToolCallingParam {
+extension OpenAI.LiveInitialInputTextContentPartParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case programmaticToolCalling = "programmatic_tool_calling"
+        case inputText = "input_text"
     }
 }

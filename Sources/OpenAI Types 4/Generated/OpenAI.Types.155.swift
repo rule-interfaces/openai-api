@@ -5,78 +5,77 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoReadCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaVideoReadCallOutput.TypeValue
+    public struct BetaCustomToolCallResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaCustomToolCallResource.TypeValue
         public var id: String
         public var callId: String
-        public var execution: OpenAI.BetaVideoReadCallOutput.Execution
-        public var status: OpenAI.BetaVideoReadCallOutput.Status
+        public var name: String
+        public var input: String
+        public var status: OpenAI.BetaCustomToolCallResource.Status
         public var agent: OpenAI.BetaAgentTag?
-        public var output: OpenAI.BetaVideoReadCallOutput.Output?
+        public var caller: OpenAI.BetaToolCallCaller?
+        public var namespace: String?
+        public var async: Bool?
+        public var createdBy: String?
 
         public init(
             id: String,
             callId: String,
-            execution: OpenAI.BetaVideoReadCallOutput.Execution,
-            status: OpenAI.BetaVideoReadCallOutput.Status,
+            name: String,
+            input: String,
+            status: OpenAI.BetaCustomToolCallResource.Status,
             agent: OpenAI.BetaAgentTag? = nil,
-            output: OpenAI.BetaVideoReadCallOutput.Output? = nil
+            caller: OpenAI.BetaToolCallCaller? = nil,
+            namespace: String? = nil,
+            async: Bool? = nil,
+            createdBy: String? = nil
         ) {
             self.id = id
             self.callId = callId
-            self.execution = execution
+            self.name = name
+            self.input = input
             self.status = status
             self.agent = agent
-            self.output = output
-            self.type = .videoReadCallOutput
+            self.caller = caller
+            self.namespace = namespace
+            self.async = async
+            self.createdBy = createdBy
+            self.type = .customToolCall
         }
 
         private init(
-            type: OpenAI.BetaVideoReadCallOutput.TypeValue,
+            type: OpenAI.BetaCustomToolCallResource.TypeValue,
             id: String,
             callId: String,
-            execution: OpenAI.BetaVideoReadCallOutput.Execution,
-            status: OpenAI.BetaVideoReadCallOutput.Status,
+            name: String,
+            input: String,
+            status: OpenAI.BetaCustomToolCallResource.Status,
             agent: OpenAI.BetaAgentTag?,
-            output: OpenAI.BetaVideoReadCallOutput.Output?
+            caller: OpenAI.BetaToolCallCaller?,
+            namespace: String?,
+            async: Bool?,
+            createdBy: String?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
-            self.execution = execution
+            self.name = name
+            self.input = input
             self.status = status
             self.agent = agent
-            self.output = output
+            self.caller = caller
+            self.namespace = namespace
+            self.async = async
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutput.TypeValue {
+extension OpenAI.BetaCustomToolCallResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaVideoReadCallOutput.Execution {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "client": .client
-            case "server": .server
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .client: "client"
-        case .server: "server"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaVideoReadCallOutput.Status {
+extension OpenAI.BetaCustomToolCallResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -99,52 +98,17 @@ extension OpenAI.BetaVideoReadCallOutput.Status {
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutput.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .betaVideoMedia(try OpenAI.BetaVideoMedia.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaVideoMedia(let value): try OpenAI.BetaVideoMedia.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaVideoReadCallOutput {
+extension OpenAI.BetaCustomToolCallResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoReadCallOutput = "video_read_call_output"
+        case customToolCall = "custom_tool_call"
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutput {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaVideoReadCallOutput {
+extension OpenAI.BetaCustomToolCallResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
         case other(String)
-    }
-}
-
-extension OpenAI.BetaVideoReadCallOutput {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case betaVideoMedia(OpenAI.BetaVideoMedia)
-        indirect case text(String)
-        case other(JSON)
     }
 }

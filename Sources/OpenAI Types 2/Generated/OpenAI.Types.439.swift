@@ -1,34 +1,31 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UrlAnnotationSource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.UrlAnnotationSource.TypeValue
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+    public struct McpTransportResourceHttp: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpTransportResourceHttp.TypeValue
+        public var serverUrl: String
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
-            self.url = url
-            self.type = .url
+        public init(serverUrl: String) {
+            self.serverUrl = serverUrl
+            self.type = .http
         }
 
-        private init(type: OpenAI.UrlAnnotationSource.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+        private init(type: OpenAI.McpTransportResourceHttp.TypeValue, serverUrl: String) {
             self.type = type
-            self.url = url
+            self.serverUrl = serverUrl
         }
     }
 }
 
-extension OpenAI.UrlAnnotationSource.TypeValue {
+extension OpenAI.McpTransportResourceHttp.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UrlAnnotationSource {
+extension OpenAI.McpTransportResourceHttp {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case url
+        case http
     }
 }

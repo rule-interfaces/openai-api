@@ -4,34 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseImageGenCallInProgressEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseImageGenCallInProgressEvent.TypeValue
+    public struct ResponseMCPCallInProgressEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseMCPCallInProgressEvent.TypeValue
+        public var sequenceNumber: Int64
         public var outputIndex: Int64
         public var itemId: String
-        public var sequenceNumber: Int64
 
-        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
+            self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.itemId = itemId
-            self.sequenceNumber = sequenceNumber
-            self.type = .responseImageGenerationCallInProgress
+            self.type = .responseMcpCallInProgress
         }
 
-        private init(type: OpenAI.ResponseImageGenCallInProgressEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseMCPCallInProgressEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
             self.type = type
+            self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.itemId = itemId
-            self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseImageGenCallInProgressEvent.TypeValue {
+extension OpenAI.ResponseMCPCallInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseImageGenCallInProgressEvent {
+extension OpenAI.ResponseMCPCallInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseImageGenerationCallInProgress = "response.image_generation_call.in_progress"
+        case responseMcpCallInProgress = "response.mcp_call.in_progress"
     }
 }

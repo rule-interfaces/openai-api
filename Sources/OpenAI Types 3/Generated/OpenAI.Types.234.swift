@@ -4,53 +4,57 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentToolConfigParamWebSearch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AgentToolConfigParamWebSearch.TypeValue
-        public var mode: OpenAI.AgentToolConfigParamWebSearch.Mode?
-        public var contextSize: OpenAI.AgentToolConfigParamWebSearch.ContextSize?
-        public var allowedDomains: [String]?
-        public var location: OpenAI.WebSearchLocationParam?
+    public struct BetaVideoMetadataCallOutputItemParam: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public let type: OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue
+        public var output: OpenAI.BetaVideoMetadataCallOutputItemParam.Output
+        public var agent: OpenAI.BetaAgentTagParam?
+        public var id: String?
+        public var execution: OpenAI.BetaVideoMetadataCallOutputItemParam.Execution?
 
         public init(
-            mode: OpenAI.AgentToolConfigParamWebSearch.Mode? = nil,
-            contextSize: OpenAI.AgentToolConfigParamWebSearch.ContextSize? = nil,
-            allowedDomains: [String]? = nil,
-            location: OpenAI.WebSearchLocationParam? = nil
+            callId: String,
+            output: OpenAI.BetaVideoMetadataCallOutputItemParam.Output,
+            agent: OpenAI.BetaAgentTagParam? = nil,
+            id: String? = nil,
+            execution: OpenAI.BetaVideoMetadataCallOutputItemParam.Execution? = nil
         ) {
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
-            self.type = .webSearch
+            self.callId = callId
+            self.output = output
+            self.agent = agent
+            self.id = id
+            self.execution = execution
+            self.type = .videoMetadataCallOutput
         }
 
         private init(
-            type: OpenAI.AgentToolConfigParamWebSearch.TypeValue,
-            mode: OpenAI.AgentToolConfigParamWebSearch.Mode?,
-            contextSize: OpenAI.AgentToolConfigParamWebSearch.ContextSize?,
-            allowedDomains: [String]?,
-            location: OpenAI.WebSearchLocationParam?
+            callId: String,
+            type: OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue,
+            output: OpenAI.BetaVideoMetadataCallOutputItemParam.Output,
+            agent: OpenAI.BetaAgentTagParam?,
+            id: String?,
+            execution: OpenAI.BetaVideoMetadataCallOutputItemParam.Execution?
         ) {
+            self.callId = callId
             self.type = type
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
+            self.output = output
+            self.agent = agent
+            self.id = id
+            self.execution = execution
         }
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch.TypeValue {
+extension OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch.Mode {
+extension OpenAI.BetaVideoMetadataCallOutputItemParam.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "disabled": .disabled
-            case "cached": .cached
-            case "live": .live
+            case "client": .client
+            case "server": .server
             default: .other(rawValue)
             }
     }
@@ -59,57 +63,52 @@ extension OpenAI.AgentToolConfigParamWebSearch.Mode {
 
     public var description: String {
         switch self {
-        case .disabled: "disabled"
-        case .cached: "cached"
-        case .live: "live"
+        case .client: "client"
+        case .server: "server"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch.ContextSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            default: .other(rawValue)
+extension OpenAI.BetaVideoMetadataCallOutputItemParam.Output {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenAI.has(json, ["width", "height", "duration_seconds", "has_audio"]) {
+                    return .betaVideoMetadataParam(try OpenAI.BetaVideoMetadataParam.coder.parse(json: json))
+                }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaVideoMetadataParam(let value): try OpenAI.BetaVideoMetadataParam.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch {
+extension OpenAI.BetaVideoMetadataCallOutputItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearch = "web_search"
+        case videoMetadataCallOutput = "video_metadata_call_output"
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case disabled
-        case cached
-        case live
+extension OpenAI.BetaVideoMetadataCallOutputItemParam {
+    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case client
+        case server
         case other(String)
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch {
-    public enum ContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case other(String)
+extension OpenAI.BetaVideoMetadataCallOutputItemParam {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case betaVideoMetadataParam(OpenAI.BetaVideoMetadataParam)
+        indirect case text(String)
+        case other(JSON)
     }
 }

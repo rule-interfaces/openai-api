@@ -94,7 +94,6 @@ extension OpenAI.BetaModelIdsResponses {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try OpenAI.BetaModelIdsShared.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("o1-pro"),
@@ -133,6 +132,7 @@ extension OpenAI.BetaModelIdsResponses {
                 {
                     return .choice(try OpenAI.BetaModelIdsResponses.Choice.coder.parse(json: json))
                 }
+                if true { return .any(try OpenAI.BetaModelIdsShared.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

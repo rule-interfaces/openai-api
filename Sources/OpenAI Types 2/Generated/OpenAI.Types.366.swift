@@ -1,33 +1,16 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveInitialInputTextContentPartParam: Hashable, Sendable, JSON.Coded {
-        @Absent(OpenAI.LiveInitialInputTextContentPartParam.TypeValue.inputText)
-        public let type: OpenAI.LiveInitialInputTextContentPartParam.TypeValue
-        public var text: String
+    public struct OrganizationCostAmountModel: Hashable, Sendable, JSON.Coded {
+        public var value: Double
+        public var currency: String
 
-        public init(text: String) {
-            self.text = text
-            self.type = .inputText
+        public init(value: Double, currency: String) {
+            self.value = value
+            self.currency = currency
         }
-
-        private init(type: OpenAI.LiveInitialInputTextContentPartParam.TypeValue, text: String) {
-            self.type = type
-            self.text = text
-        }
-    }
-}
-
-extension OpenAI.LiveInitialInputTextContentPartParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.LiveInitialInputTextContentPartParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
     }
 }

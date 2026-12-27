@@ -5,14 +5,14 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ThreadListResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ThreadListResource.Object
-        public var data: [OpenAI.ThreadResource]
+    public struct EnvironmentTemplateListResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.EnvironmentTemplateListResource.Object
+        public var data: [OpenAI.EnvironmentTemplateResource]
         public var hasMore: Bool
         public var firstId: String?
         public var lastId: String?
 
-        public init(data: [OpenAI.ThreadResource], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+        public init(data: [OpenAI.EnvironmentTemplateResource], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
             self.data = data
             self.hasMore = hasMore
             self.firstId = firstId
@@ -20,7 +20,7 @@ extension OpenAI {
             self.object = .list
         }
 
-        private init(object: OpenAI.ThreadListResource.Object, data: [OpenAI.ThreadResource], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.EnvironmentTemplateListResource.Object, data: [OpenAI.EnvironmentTemplateResource], hasMore: Bool, firstId: String?, lastId: String?) {
             self.object = object
             self.data = data
             self.hasMore = hasMore
@@ -30,11 +30,11 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ThreadListResource.Object {
+extension OpenAI.EnvironmentTemplateListResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ThreadListResource {
+extension OpenAI.EnvironmentTemplateListResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case list
     }

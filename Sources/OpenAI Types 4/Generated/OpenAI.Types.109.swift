@@ -1,66 +1,66 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionShellCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.FunctionShellCallOutput.TypeValue
+    public struct FunctionShellCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.FunctionShellCall.TypeValue
         public var id: String
         public var callId: String
-        public var status: OpenAI.FunctionShellCallOutput.Status
-        public var output: [OpenAI.FunctionShellCallOutputContent]
+        public var action: OpenAI.FunctionShellAction
+        public var status: OpenAI.FunctionShellCall.Status
         public var caller: OpenAI.ToolCallCaller?
-        public var maxOutputLength: Int64?
+        public var environment: OpenAI.FunctionShellCall.Environment?
         public var createdBy: String?
 
         public init(
             id: String,
             callId: String,
-            status: OpenAI.FunctionShellCallOutput.Status,
-            output: [OpenAI.FunctionShellCallOutputContent],
+            action: OpenAI.FunctionShellAction,
+            status: OpenAI.FunctionShellCall.Status,
             caller: OpenAI.ToolCallCaller? = nil,
-            maxOutputLength: Int64? = nil,
+            environment: OpenAI.FunctionShellCall.Environment? = nil,
             createdBy: String? = nil
         ) {
             self.id = id
             self.callId = callId
+            self.action = action
             self.status = status
-            self.output = output
             self.caller = caller
-            self.maxOutputLength = maxOutputLength
+            self.environment = environment
             self.createdBy = createdBy
-            self.type = .shellCallOutput
+            self.type = .shellCall
         }
 
         private init(
-            type: OpenAI.FunctionShellCallOutput.TypeValue,
+            type: OpenAI.FunctionShellCall.TypeValue,
             id: String,
             callId: String,
-            status: OpenAI.FunctionShellCallOutput.Status,
-            output: [OpenAI.FunctionShellCallOutputContent],
+            action: OpenAI.FunctionShellAction,
+            status: OpenAI.FunctionShellCall.Status,
             caller: OpenAI.ToolCallCaller?,
-            maxOutputLength: Int64?,
+            environment: OpenAI.FunctionShellCall.Environment?,
             createdBy: String?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
+            self.action = action
             self.status = status
-            self.output = output
             self.caller = caller
-            self.maxOutputLength = maxOutputLength
+            self.environment = environment
             self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.FunctionShellCallOutput.TypeValue {
+extension OpenAI.FunctionShellCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.FunctionShellCallOutput.Status {
+extension OpenAI.FunctionShellCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,17 +83,44 @@ extension OpenAI.FunctionShellCallOutput.Status {
     }
 }
 
-extension OpenAI.FunctionShellCallOutput {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shellCallOutput = "shell_call_output"
+extension OpenAI.FunctionShellCall.Environment {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("container_reference") { return .containerReferenceResource(try OpenAI.ContainerReferenceResource.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("local") { return .localEnvironmentResource(try OpenAI.LocalEnvironmentResource.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .localEnvironmentResource(let value): try OpenAI.LocalEnvironmentResource.coder.json(value)
+                case .containerReferenceResource(let value): try OpenAI.ContainerReferenceResource.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.FunctionShellCallOutput {
+extension OpenAI.FunctionShellCall {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case shellCall = "shell_call"
+    }
+}
+
+extension OpenAI.FunctionShellCall {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
         case incomplete
         case other(String)
+    }
+}
+
+extension OpenAI.FunctionShellCall {
+    public enum Environment: Hashable, Sendable, JSON.Coded {
+        indirect case localEnvironmentResource(OpenAI.LocalEnvironmentResource)
+        indirect case containerReferenceResource(OpenAI.ContainerReferenceResource)
+        case other(JSON)
     }
 }

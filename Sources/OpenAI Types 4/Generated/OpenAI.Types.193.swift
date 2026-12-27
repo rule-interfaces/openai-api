@@ -1,65 +1,41 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
+public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEnvironmentStateResource: Hashable, Sendable, JSON.Coded {
+    public struct ComputerUseApprovalRequestResultItemResource: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var type: String
-        public var status: OpenAI.SessionEnvironmentStateResource.Status
-        public var error: OpenAI.SessionEnvironmentErrorResource?
+        public let type: OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue
+        public var turnId: String
+        public var requestId: String
+        public var response: OpenAI.ComputerUseApprovalResponseKindResource
 
-        public init(id: String, type: String, status: OpenAI.SessionEnvironmentStateResource.Status, error: OpenAI.SessionEnvironmentErrorResource? = nil) {
+        public init(id: String, turnId: String, requestId: String, response: OpenAI.ComputerUseApprovalResponseKindResource) {
+            self.id = id
+            self.turnId = turnId
+            self.requestId = requestId
+            self.response = response
+            self.type = .computerUseApprovalRequestResult
+        }
+
+        private init(id: String, type: OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue, turnId: String, requestId: String, response: OpenAI.ComputerUseApprovalResponseKindResource) {
             self.id = id
             self.type = type
-            self.status = status
-            self.error = error
+            self.turnId = turnId
+            self.requestId = requestId
+            self.response = response
         }
     }
 }
 
-extension OpenAI.SessionEnvironmentStateResource.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "pending": .pending
-            case "ready": .ready
-            case "connected": .connected
-            case "disconnected": .disconnected
-            case "suspended": .suspended
-            case "expired": .expired
-            case "failed": .failed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .pending: "pending"
-        case .ready: "ready"
-        case .connected: "connected"
-        case .disconnected: "disconnected"
-        case .suspended: "suspended"
-        case .expired: "expired"
-        case .failed: "failed"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEnvironmentStateResource {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case ready
-        case connected
-        case disconnected
-        case suspended
-        case expired
-        case failed
-        case other(String)
+extension OpenAI.ComputerUseApprovalRequestResultItemResource {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case computerUseApprovalRequestResult = "computer_use_approval_request_result"
     }
 }

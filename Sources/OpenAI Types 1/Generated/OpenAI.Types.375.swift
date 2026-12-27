@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentToolResourceComputerUse: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AgentToolResourceComputerUse.TypeValue
-        public var includeScreenshots: Bool
+    public struct AgentToolResourceHistory: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AgentToolResourceHistory.TypeValue
+        public var storeId: String?
 
-        public init(includeScreenshots: Bool) {
-            self.includeScreenshots = includeScreenshots
-            self.type = .computerUse
+        public init(storeId: String? = nil) {
+            self.storeId = storeId
+            self.type = .history
         }
 
-        private init(type: OpenAI.AgentToolResourceComputerUse.TypeValue, includeScreenshots: Bool) {
+        private init(type: OpenAI.AgentToolResourceHistory.TypeValue, storeId: String?) {
             self.type = type
-            self.includeScreenshots = includeScreenshots
+            self.storeId = storeId
         }
     }
 }
 
-extension OpenAI.AgentToolResourceComputerUse.TypeValue {
+extension OpenAI.AgentToolResourceHistory.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AgentToolResourceComputerUse {
+extension OpenAI.AgentToolResourceHistory {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUse = "computer_use"
+        case history
     }
 }

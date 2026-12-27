@@ -4,43 +4,29 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpeechAudioDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SpeechAudioDoneEvent.TypeValue
-        public var usage: OpenAI.SpeechAudioDoneEvent.Usage
+    public struct TranscriptionSegment: Hashable, Sendable, JSON.Coded {
+        public var id: Int64
+        public var seek: Int64
+        public var start: Double
+        public var end: Double
+        public var text: String
+        public var tokens: [Int64]
+        public var temperature: Double
+        public var avgLogprob: Double
+        public var compressionRatio: Double
+        public var noSpeechProb: Double
 
-        public init(usage: OpenAI.SpeechAudioDoneEvent.Usage) {
-            self.usage = usage
-            self.type = .speechAudioDone
-        }
-
-        private init(type: OpenAI.SpeechAudioDoneEvent.TypeValue, usage: OpenAI.SpeechAudioDoneEvent.Usage) {
-            self.type = type
-            self.usage = usage
-        }
-    }
-}
-
-extension OpenAI.SpeechAudioDoneEvent.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.SpeechAudioDoneEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case speechAudioDone = "speech.audio.done"
-    }
-}
-
-extension OpenAI.SpeechAudioDoneEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Usage: Hashable, Sendable, JSON.Coded {
-        public var inputTokens: Int64
-        public var outputTokens: Int64
-        public var totalTokens: Int64
-
-        public init(inputTokens: Int64, outputTokens: Int64, totalTokens: Int64) {
-            self.inputTokens = inputTokens
-            self.outputTokens = outputTokens
-            self.totalTokens = totalTokens
+        public init(id: Int64, seek: Int64, start: Double, end: Double, text: String, tokens: [Int64], temperature: Double, avgLogprob: Double, compressionRatio: Double, noSpeechProb: Double) {
+            self.id = id
+            self.seek = seek
+            self.start = start
+            self.end = end
+            self.text = text
+            self.tokens = tokens
+            self.temperature = temperature
+            self.avgLogprob = avgLogprob
+            self.compressionRatio = compressionRatio
+            self.noSpeechProb = noSpeechProb
         }
     }
 }

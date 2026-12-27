@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveComputerToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveComputerToolInputParam.TypeValue
+    public struct LiveSpecificFileSearchParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSpecificFileSearchParam.TypeValue
 
         public init() {
-            self.type = .computer
+            self.type = .fileSearch
         }
 
-        private init(type: OpenAI.LiveComputerToolInputParam.TypeValue) {
+        private init(type: OpenAI.LiveSpecificFileSearchParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.LiveComputerToolInputParam.TypeValue {
+extension OpenAI.LiveSpecificFileSearchParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveComputerToolInputParam {
+extension OpenAI.LiveSpecificFileSearchParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computer
+        case fileSearch = "file_search"
     }
 }

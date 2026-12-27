@@ -4,28 +4,19 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolResourceHistory: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolResourceHistory.TypeValue
-        public var storeId: String?
+    public struct VideoMetadata: Hashable, Sendable, JSON.Coded {
+        public var width: Int64
+        public var height: Int64
+        public var durationSeconds: Double
+        public var hasAudio: Bool
+        public var sourceFps: Double?
 
-        public init(storeId: String? = nil) {
-            self.storeId = storeId
-            self.type = .history
+        public init(width: Int64, height: Int64, durationSeconds: Double, hasAudio: Bool, sourceFps: Double? = nil) {
+            self.width = width
+            self.height = height
+            self.durationSeconds = durationSeconds
+            self.hasAudio = hasAudio
+            self.sourceFps = sourceFps
         }
-
-        private init(type: OpenAI.PersistedAgentToolResourceHistory.TypeValue, storeId: String?) {
-            self.type = type
-            self.storeId = storeId
-        }
-    }
-}
-
-extension OpenAI.PersistedAgentToolResourceHistory.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.PersistedAgentToolResourceHistory {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case history
     }
 }

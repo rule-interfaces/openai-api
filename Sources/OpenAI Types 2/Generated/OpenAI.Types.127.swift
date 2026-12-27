@@ -4,42 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseConversation: Hashable, Sendable, JSON.Coded {
-        public var id: String
-
-        public init(id: String) {
-            self.id = id
-        }
-    }
-}
-
-extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseAudioDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseAudioDeltaEvent.TypeValue
+    public struct ResponseCodeInterpreterCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseCodeInterpreterCallCompletedEvent.TypeValue
+        public var outputIndex: Int64
+        public var itemId: String
         public var sequenceNumber: Int64
-        public var delta: String
 
-        public init(sequenceNumber: Int64, delta: String) {
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.delta = delta
-            self.type = .responseAudioDelta
+            self.type = .responseCodeInterpreterCallCompleted
         }
 
-        private init(type: OpenAI.ResponseAudioDeltaEvent.TypeValue, sequenceNumber: Int64, delta: String) {
+        private init(type: OpenAI.ResponseCodeInterpreterCallCompletedEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.type = type
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.delta = delta
         }
     }
 }
 
-extension OpenAI.ResponseAudioDeltaEvent.TypeValue {
+extension OpenAI.ResponseCodeInterpreterCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseAudioDeltaEvent {
+extension OpenAI.ResponseCodeInterpreterCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseAudioDelta = "response.audio.delta"
+        case responseCodeInterpreterCallCompleted = "response.code_interpreter_call.completed"
     }
 }

@@ -33,8 +33,8 @@ extension OpenAI.BetaPersonalityEnum {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString && [.string("friendly"), .string("pragmatic")].contains(json) { return .choice(try OpenAI.BetaPersonalityEnum.Choice.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

@@ -5,37 +5,34 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectSpendAlertListResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ProjectSpendAlertListResource.Object
-        public var data: [OpenAI.ProjectSpendAlert]
+    public struct HealthAlertRulePageResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.HealthAlertRulePageResource.Object
+        public var data: [OpenAI.HealthAlertRuleResource]
         public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+        public var next: String?
 
-        public init(data: [OpenAI.ProjectSpendAlert], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+        public init(data: [OpenAI.HealthAlertRuleResource], hasMore: Bool, next: String? = nil) {
             self.data = data
             self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
+            self.next = next
+            self.object = .page
         }
 
-        private init(object: OpenAI.ProjectSpendAlertListResource.Object, data: [OpenAI.ProjectSpendAlert], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.HealthAlertRulePageResource.Object, data: [OpenAI.HealthAlertRuleResource], hasMore: Bool, next: String?) {
             self.object = object
             self.data = data
             self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
+            self.next = next
         }
     }
 }
 
-extension OpenAI.ProjectSpendAlertListResource.Object {
+extension OpenAI.HealthAlertRulePageResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProjectSpendAlertListResource {
+extension OpenAI.HealthAlertRulePageResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case page
     }
 }

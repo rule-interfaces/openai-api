@@ -4,16 +4,18 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateSessionReasoningParam: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenAI.UpdateSessionReasoningParam.Effort?
+    public struct ReasoningResource: Hashable, Sendable, JSON.Coded {
+        public var effort: OpenAI.ReasoningResource.Effort?
+        public var summary: OpenAI.ReasoningResource.Summary?
 
-        public init(effort: OpenAI.UpdateSessionReasoningParam.Effort? = nil) {
+        public init(effort: OpenAI.ReasoningResource.Effort? = nil, summary: OpenAI.ReasoningResource.Summary? = nil) {
             self.effort = effort
+            self.summary = summary
         }
     }
 }
 
-extension OpenAI.UpdateSessionReasoningParam.Effort {
+extension OpenAI.ReasoningResource.Effort {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -46,7 +48,30 @@ extension OpenAI.UpdateSessionReasoningParam.Effort {
     }
 }
 
-extension OpenAI.UpdateSessionReasoningParam {
+extension OpenAI.ReasoningResource.Summary {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "concise": .concise
+            case "detailed": .detailed
+            case "auto": .auto
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .concise: "concise"
+        case .detailed: "detailed"
+        case .auto: "auto"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.ReasoningResource {
     public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case none
         case minimal
@@ -56,6 +81,15 @@ extension OpenAI.UpdateSessionReasoningParam {
         case xhigh
         case max
         case persistent
+        case other(String)
+    }
+}
+
+extension OpenAI.ReasoningResource {
+    public enum Summary: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case concise
+        case detailed
+        case auto
         case other(String)
     }
 }

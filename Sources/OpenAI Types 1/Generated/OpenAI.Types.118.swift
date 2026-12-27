@@ -3,25 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaSpecificApplyPatchParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaSpecificApplyPatchParam.TypeValue
+    public struct BetaSpecificFunctionShellParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaSpecificFunctionShellParam.TypeValue
 
         public init() {
-            self.type = .applyPatch
+            self.type = .shell
         }
 
-        private init(type: OpenAI.BetaSpecificApplyPatchParam.TypeValue) {
+        private init(type: OpenAI.BetaSpecificFunctionShellParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.BetaSpecificApplyPatchParam.TypeValue {
+extension OpenAI.BetaSpecificFunctionShellParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaSpecificApplyPatchParam {
+extension OpenAI.BetaSpecificFunctionShellParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatch = "apply_patch"
+        case shell
     }
 }

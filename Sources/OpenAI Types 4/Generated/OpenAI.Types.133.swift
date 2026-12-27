@@ -1,96 +1,35 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolConfigParamMcp: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolConfigParamMcp.TypeValue
-        public var serverLabel: String
-        public var transport: OpenAI.PersistedMcpTransportConfigParam
-        public var credentialId: String?
-        public var requestMetadata: JSON?
-        public var allowedTools: [String]?
-        public var required: Bool?
-        public var connectionOrigin: OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin?
+    public struct SessionInputParamAgentSessionInputMcpApprovalRequestResult: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue
+        public var requestId: String
+        public var response: OpenAI.McpApprovalResponseParamMcpToolCall
 
-        public init(
-            serverLabel: String,
-            transport: OpenAI.PersistedMcpTransportConfigParam,
-            credentialId: String? = nil,
-            requestMetadata: JSON? = nil,
-            allowedTools: [String]? = nil,
-            required: Bool? = nil,
-            connectionOrigin: OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin? = nil
-        ) {
-            self.serverLabel = serverLabel
-            self.transport = transport
-            self.credentialId = credentialId
-            self.requestMetadata = requestMetadata
-            self.allowedTools = allowedTools
-            self.required = required
-            self.connectionOrigin = connectionOrigin
-            self.type = .mcp
+        public init(requestId: String, response: OpenAI.McpApprovalResponseParamMcpToolCall) {
+            self.requestId = requestId
+            self.response = response
+            self.type = .agentSessionInputMcpApprovalRequestResult
         }
 
-        private init(
-            type: OpenAI.PersistedAgentToolConfigParamMcp.TypeValue,
-            serverLabel: String,
-            transport: OpenAI.PersistedMcpTransportConfigParam,
-            credentialId: String?,
-            requestMetadata: JSON?,
-            allowedTools: [String]?,
-            required: Bool?,
-            connectionOrigin: OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin?
-        ) {
+        private init(type: OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue, requestId: String, response: OpenAI.McpApprovalResponseParamMcpToolCall) {
             self.type = type
-            self.serverLabel = serverLabel
-            self.transport = transport
-            self.credentialId = credentialId
-            self.requestMetadata = requestMetadata
-            self.allowedTools = allowedTools
-            self.required = required
-            self.connectionOrigin = connectionOrigin
+            self.requestId = requestId
+            self.response = response
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamMcp.TypeValue {
+extension OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "service": .service
-            case "environment": .environment
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .service: "service"
-        case .environment: "environment"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.PersistedAgentToolConfigParamMcp {
+extension OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcp
-    }
-}
-
-extension OpenAI.PersistedAgentToolConfigParamMcp {
-    public enum ConnectionOrigin: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case service
-        case environment
-        case other(String)
+        case agentSessionInputMcpApprovalRequestResult = "agent.session.input.mcp_approval_request_result"
     }
 }

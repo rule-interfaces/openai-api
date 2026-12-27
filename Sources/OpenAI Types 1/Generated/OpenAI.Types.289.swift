@@ -3,42 +3,67 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionCallItemResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.FunctionCallItemResource.TypeValue
+    public struct CommandExecutionItemResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CommandExecutionItemResource.TypeValue
         public var id: String
         public var turnId: String
-        public var callId: String
-        public var name: String
-        public var arguments: JSON
-        public var status: OpenAI.FunctionCallItemResource.Status
+        public var command: String
+        public var status: OpenAI.CommandExecutionItemResource.Status
+        public var cwd: String?
+        public var output: String?
+        public var exitCode: Int64?
+        public var durationMs: Int64?
 
-        public init(id: String, turnId: String, callId: String, name: String, arguments: JSON, status: OpenAI.FunctionCallItemResource.Status) {
+        public init(
+            id: String,
+            turnId: String,
+            command: String,
+            status: OpenAI.CommandExecutionItemResource.Status,
+            cwd: String? = nil,
+            output: String? = nil,
+            exitCode: Int64? = nil,
+            durationMs: Int64? = nil
+        ) {
             self.id = id
             self.turnId = turnId
-            self.callId = callId
-            self.name = name
-            self.arguments = arguments
+            self.command = command
             self.status = status
-            self.type = .functionCall
+            self.cwd = cwd
+            self.output = output
+            self.exitCode = exitCode
+            self.durationMs = durationMs
+            self.type = .commandExecution
         }
 
-        private init(type: OpenAI.FunctionCallItemResource.TypeValue, id: String, turnId: String, callId: String, name: String, arguments: JSON, status: OpenAI.FunctionCallItemResource.Status) {
+        private init(
+            type: OpenAI.CommandExecutionItemResource.TypeValue,
+            id: String,
+            turnId: String,
+            command: String,
+            status: OpenAI.CommandExecutionItemResource.Status,
+            cwd: String?,
+            output: String?,
+            exitCode: Int64?,
+            durationMs: Int64?
+        ) {
             self.type = type
             self.id = id
             self.turnId = turnId
-            self.callId = callId
-            self.name = name
-            self.arguments = arguments
+            self.command = command
             self.status = status
+            self.cwd = cwd
+            self.output = output
+            self.exitCode = exitCode
+            self.durationMs = durationMs
         }
     }
 }
 
-extension OpenAI.FunctionCallItemResource.TypeValue {
+extension OpenAI.CommandExecutionItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.FunctionCallItemResource.Status {
+extension OpenAI.CommandExecutionItemResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -63,13 +88,13 @@ extension OpenAI.FunctionCallItemResource.Status {
     }
 }
 
-extension OpenAI.FunctionCallItemResource {
+extension OpenAI.CommandExecutionItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case functionCall = "function_call"
+        case commandExecution = "command_execution"
     }
 }
 
-extension OpenAI.FunctionCallItemResource {
+extension OpenAI.CommandExecutionItemResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

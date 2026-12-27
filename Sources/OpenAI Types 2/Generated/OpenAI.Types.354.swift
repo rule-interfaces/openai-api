@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveFunctionToolChoiceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveFunctionToolChoiceParam.TypeValue
-        public var name: String
+    public struct LiveSpecificWebSearchPreviewParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSpecificWebSearchPreviewParam.TypeValue
 
-        public init(name: String) {
-            self.name = name
-            self.type = .function
+        public init() {
+            self.type = .webSearchPreview
         }
 
-        private init(type: OpenAI.LiveFunctionToolChoiceParam.TypeValue, name: String) {
+        private init(type: OpenAI.LiveSpecificWebSearchPreviewParam.TypeValue) {
             self.type = type
-            self.name = name
         }
     }
 }
 
-extension OpenAI.LiveFunctionToolChoiceParam.TypeValue {
+extension OpenAI.LiveSpecificWebSearchPreviewParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveFunctionToolChoiceParam {
+extension OpenAI.LiveSpecificWebSearchPreviewParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case function
+        case webSearchPreview = "web_search_preview"
     }
 }

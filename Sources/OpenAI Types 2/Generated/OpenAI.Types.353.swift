@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveApplyPatchToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveApplyPatchToolInputParam.TypeValue
+    public struct LiveSpecificWebSearchParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSpecificWebSearchParam.TypeValue
 
         public init() {
-            self.type = .applyPatch
+            self.type = .webSearch
         }
 
-        private init(type: OpenAI.LiveApplyPatchToolInputParam.TypeValue) {
+        private init(type: OpenAI.LiveSpecificWebSearchParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.LiveApplyPatchToolInputParam.TypeValue {
+extension OpenAI.LiveSpecificWebSearchParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveApplyPatchToolInputParam {
+extension OpenAI.LiveSpecificWebSearchParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatch = "apply_patch"
+        case webSearch = "web_search"
     }
 }

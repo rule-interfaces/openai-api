@@ -1,58 +1,34 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum SpendLimitEnforcementStatus: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case choice(OpenAI.SpendLimitEnforcementStatus.Choice)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UsageVectorStoresResult: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.UsageVectorStoresResult.Object
+        public var usageBytes: Int64
+        public var projectId: String?
 
-extension OpenAI.SpendLimitEnforcementStatus.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "inactive": .inactive
-            case "enforcing": .enforcing
-            default: .other(rawValue)
-            }
-    }
+        public init(usageBytes: Int64, projectId: String? = nil) {
+            self.usageBytes = usageBytes
+            self.projectId = projectId
+            self.object = .organizationUsageVectorStoresResult
+        }
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inactive: "inactive"
-        case .enforcing: "enforcing"
-        case .other(let value): value
+        private init(object: OpenAI.UsageVectorStoresResult.Object, usageBytes: Int64, projectId: String?) {
+            self.object = object
+            self.usageBytes = usageBytes
+            self.projectId = projectId
         }
     }
 }
 
-extension OpenAI.SpendLimitEnforcementStatus {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isString && [.string("inactive"), .string("enforcing")].contains(json) { return .choice(try OpenAI.SpendLimitEnforcementStatus.Choice.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .choice(let value): try OpenAI.SpendLimitEnforcementStatus.Choice.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension OpenAI.UsageVectorStoresResult.Object {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.SpendLimitEnforcementStatus {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inactive
-        case enforcing
-        case other(String)
+extension OpenAI.UsageVectorStoresResult {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case organizationUsageVectorStoresResult = "organization.usage.vector_stores.result"
     }
 }

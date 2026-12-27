@@ -1,152 +1,76 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 public import OpenAI_Types_3
+public import OpenAI_Types_4
+public import OpenAI_Types_5
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseConfigurationUpdateItemParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseConfigurationUpdateItemParam.TypeValue
-        public var agent: OpenAI.BetaAgentTagParam?
-        public var id: String?
-        public var reasoning: OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning?
-        public var text: OpenAI.BetaResponseConfigurationUpdateItemParam.Text?
-        public var tools: OpenAI.BetaConfigurationToolUpdate?
-
-        public init(
-            agent: OpenAI.BetaAgentTagParam? = nil,
-            id: String? = nil,
-            reasoning: OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning? = nil,
-            text: OpenAI.BetaResponseConfigurationUpdateItemParam.Text? = nil,
-            tools: OpenAI.BetaConfigurationToolUpdate? = nil
-        ) {
-            self.agent = agent
-            self.id = id
-            self.reasoning = reasoning
-            self.text = text
-            self.tools = tools
-            self.type = .configurationUpdate
-        }
-
-        private init(
-            type: OpenAI.BetaResponseConfigurationUpdateItemParam.TypeValue,
-            agent: OpenAI.BetaAgentTagParam?,
-            id: String?,
-            reasoning: OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning?,
-            text: OpenAI.BetaResponseConfigurationUpdateItemParam.Text?,
-            tools: OpenAI.BetaConfigurationToolUpdate?
-        ) {
-            self.type = type
-            self.agent = agent
-            self.id = id
-            self.reasoning = reasoning
-            self.text = text
-            self.tools = tools
-        }
-    }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning.Effort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "minimal": .minimal
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .minimal: "minimal"
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case minimal
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam.Text.Format {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("json_schema") { return .betaTextResponseFormatJsonSchema(try OpenAI.BetaTextResponseFormatJsonSchema.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("text") { return .betaResponseFormatText(try OpenAI.BetaResponseFormatText.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaResponseFormatText(let value): try OpenAI.BetaResponseFormatText.coder.json(value)
-                case .betaTextResponseFormatJsonSchema(let value): try OpenAI.BetaTextResponseFormatJsonSchema.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam.Text {
-    public enum Format: Hashable, Sendable, JSON.Coded {
-        indirect case betaResponseFormatText(OpenAI.BetaResponseFormatText)
-        indirect case betaTextResponseFormatJsonSchema(OpenAI.BetaTextResponseFormatJsonSchema)
+    public enum ToolSearchOutputTool: Hashable, Sendable, JSON.Coded {
+        indirect case functionTool(OpenAI.FunctionTool)
+        indirect case fileSearchTool(OpenAI.FileSearchTool)
+        indirect case computerTool(OpenAI.ComputerTool)
+        indirect case computerUsePreviewTool(OpenAI.ComputerUsePreviewTool)
+        indirect case webSearchTool(OpenAI.WebSearchTool)
+        indirect case mcpTool(OpenAI.MCPTool)
+        indirect case codeInterpreterTool(OpenAI.CodeInterpreterTool)
+        indirect case programmaticToolCallingParam(OpenAI.ProgrammaticToolCallingParam)
+        indirect case imageGenTool(OpenAI.ImageGenTool)
+        indirect case functionShellToolParam(OpenAI.FunctionShellToolParam)
+        indirect case customToolParam(OpenAI.CustomToolParam)
+        indirect case toolSearchOutputNamespaceToolParam(OpenAI.ToolSearchOutputNamespaceToolParam)
+        indirect case toolSearchToolParam(OpenAI.ToolSearchToolParam)
+        indirect case webSearchPreviewTool(OpenAI.WebSearchPreviewTool)
+        indirect case applyPatchToolParam(OpenAI.ApplyPatchToolParam)
         case other(JSON)
     }
 }
 
-extension OpenAI.BetaResponseConfigurationUpdateItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case configurationUpdate = "configuration_update"
-    }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Reasoning: Hashable, Sendable, JSON.Coded {
-        public var experimental: OpenAI.BetaExperimentalReasoningParam?
-        public var effort: OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning.Effort?
-
-        public init(experimental: OpenAI.BetaExperimentalReasoningParam? = nil, effort: OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning.Effort? = nil) {
-            self.experimental = experimental
-            self.effort = effort
-        }
-    }
-}
-
-extension OpenAI.BetaResponseConfigurationUpdateItemParam {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Text: Hashable, Sendable, JSON.Coded {
-        public var format: OpenAI.BetaResponseConfigurationUpdateItemParam.Text.Format
-
-        public init(format: OpenAI.BetaResponseConfigurationUpdateItemParam.Text.Format) {
-            self.format = format
-        }
+extension OpenAI.ToolSearchOutputTool {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("computer_use_preview") { return .computerUsePreviewTool(try OpenAI.ComputerUsePreviewTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("namespace") { return .toolSearchOutputNamespaceToolParam(try OpenAI.ToolSearchOutputNamespaceToolParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("function") { return .functionTool(try OpenAI.FunctionTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("file_search") { return .fileSearchTool(try OpenAI.FileSearchTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mcp") { return .mcpTool(try OpenAI.MCPTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("code_interpreter") { return .codeInterpreterTool(try OpenAI.CodeInterpreterTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("custom") { return .customToolParam(try OpenAI.CustomToolParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("computer") { return .computerTool(try OpenAI.ComputerTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("programmatic_tool_calling") { return .programmaticToolCallingParam(try OpenAI.ProgrammaticToolCallingParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("image_generation") { return .imageGenTool(try OpenAI.ImageGenTool.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("shell") { return .functionShellToolParam(try OpenAI.FunctionShellToolParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("tool_search") { return .toolSearchToolParam(try OpenAI.ToolSearchToolParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("apply_patch") { return .applyPatchToolParam(try OpenAI.ApplyPatchToolParam.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["type"]) {
+                    do throws(JSON.Error) {
+                        return .webSearchTool(try OpenAI.WebSearchTool.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .webSearchPreviewTool(try OpenAI.WebSearchPreviewTool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .functionTool(let value): try OpenAI.FunctionTool.coder.json(value)
+                case .fileSearchTool(let value): try OpenAI.FileSearchTool.coder.json(value)
+                case .computerTool(let value): try OpenAI.ComputerTool.coder.json(value)
+                case .computerUsePreviewTool(let value): try OpenAI.ComputerUsePreviewTool.coder.json(value)
+                case .webSearchTool(let value): try OpenAI.WebSearchTool.coder.json(value)
+                case .mcpTool(let value): try OpenAI.MCPTool.coder.json(value)
+                case .codeInterpreterTool(let value): try OpenAI.CodeInterpreterTool.coder.json(value)
+                case .programmaticToolCallingParam(let value): try OpenAI.ProgrammaticToolCallingParam.coder.json(value)
+                case .imageGenTool(let value): try OpenAI.ImageGenTool.coder.json(value)
+                case .functionShellToolParam(let value): try OpenAI.FunctionShellToolParam.coder.json(value)
+                case .customToolParam(let value): try OpenAI.CustomToolParam.coder.json(value)
+                case .toolSearchOutputNamespaceToolParam(let value): try OpenAI.ToolSearchOutputNamespaceToolParam.coder.json(value)
+                case .toolSearchToolParam(let value): try OpenAI.ToolSearchToolParam.coder.json(value)
+                case .webSearchPreviewTool(let value): try OpenAI.WebSearchPreviewTool.coder.json(value)
+                case .applyPatchToolParam(let value): try OpenAI.ApplyPatchToolParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

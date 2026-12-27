@@ -1,99 +1,41 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionStreamResponseDelta: Hashable, Sendable, JSON.Coded {
-        public var audio: OpenAI.ChatCompletionStreamResponseDelta.Audio?
-        public var content: String?
-        public var functionCall: OpenAI.ChatCompletionStreamResponseDelta.FunctionCall?
-        public var toolCalls: [OpenAI.ChatCompletionMessageToolCallChunk]?
-        public var role: OpenAI.ChatCompletionStreamResponseDelta.Role?
-        public var refusal: String?
+    public struct MCPListTools: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MCPListTools.TypeValue
+        public var id: String
+        public var serverLabel: String
+        public var tools: [OpenAI.MCPListToolsTool]
+        public var error: String?
 
-        public init(
-            audio: OpenAI.ChatCompletionStreamResponseDelta.Audio? = nil,
-            content: String? = nil,
-            functionCall: OpenAI.ChatCompletionStreamResponseDelta.FunctionCall? = nil,
-            toolCalls: [OpenAI.ChatCompletionMessageToolCallChunk]? = nil,
-            role: OpenAI.ChatCompletionStreamResponseDelta.Role? = nil,
-            refusal: String? = nil
-        ) {
-            self.audio = audio
-            self.content = content
-            self.functionCall = functionCall
-            self.toolCalls = toolCalls
-            self.role = role
-            self.refusal = refusal
-        }
-    }
-}
-
-extension OpenAI.ChatCompletionStreamResponseDelta.Role {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "developer": .developer
-            case "system": .system
-            case "user": .user
-            case "assistant": .assistant
-            case "tool": .tool
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .developer: "developer"
-        case .system: "system"
-        case .user: "user"
-        case .assistant: "assistant"
-        case .tool: "tool"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.ChatCompletionStreamResponseDelta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Audio: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var expiresAt: Int64?
-        public var data: String?
-        public var transcript: String?
-
-        public init(id: String? = nil, expiresAt: Int64? = nil, data: String? = nil, transcript: String? = nil) {
+        public init(id: String, serverLabel: String, tools: [OpenAI.MCPListToolsTool], error: String? = nil) {
             self.id = id
-            self.expiresAt = expiresAt
-            self.data = data
-            self.transcript = transcript
+            self.serverLabel = serverLabel
+            self.tools = tools
+            self.error = error
+            self.type = .mcpListTools
+        }
+
+        private init(type: OpenAI.MCPListTools.TypeValue, id: String, serverLabel: String, tools: [OpenAI.MCPListToolsTool], error: String?) {
+            self.type = type
+            self.id = id
+            self.serverLabel = serverLabel
+            self.tools = tools
+            self.error = error
         }
     }
 }
 
-extension OpenAI.ChatCompletionStreamResponseDelta {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionCall: Hashable, Sendable, JSON.Coded {
-        public var arguments: String?
-        public var name: String?
-
-        public init(arguments: String? = nil, name: String? = nil) {
-            self.arguments = arguments
-            self.name = name
-        }
-    }
+extension OpenAI.MCPListTools.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionStreamResponseDelta {
-    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case developer
-        case system
-        case user
-        case assistant
-        case tool
-        case other(String)
+extension OpenAI.MCPListTools {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcpListTools = "mcp_list_tools"
     }
 }

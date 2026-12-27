@@ -3,25 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutomationInvocationSourceResourceManual: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AutomationInvocationSourceResourceManual.TypeValue
+    public struct HostedTemplateSkillResourceSkillReference: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.HostedTemplateSkillResourceSkillReference.TypeValue
+        public var skillId: String
+        public var version: String?
 
-        public init() {
-            self.type = .manual
+        public init(skillId: String, version: String? = nil) {
+            self.skillId = skillId
+            self.version = version
+            self.type = .skillReference
         }
 
-        private init(type: OpenAI.AutomationInvocationSourceResourceManual.TypeValue) {
+        private init(type: OpenAI.HostedTemplateSkillResourceSkillReference.TypeValue, skillId: String, version: String?) {
             self.type = type
+            self.skillId = skillId
+            self.version = version
         }
     }
 }
 
-extension OpenAI.AutomationInvocationSourceResourceManual.TypeValue {
+extension OpenAI.HostedTemplateSkillResourceSkillReference.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AutomationInvocationSourceResourceManual {
+extension OpenAI.HostedTemplateSkillResourceSkillReference {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case manual
+        case skillReference = "skill_reference"
     }
 }

@@ -4,26 +4,29 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NetworkPolicyParam: Hashable, Sendable, JSON.Coded {
-        public var access: OpenAI.NetworkPolicyParam.Access
-        public var allowedDomains: [String]?
-        public var blockedDomains: [String]?
+    public struct ReasoningParam: Hashable, Sendable, JSON.Coded {
+        public var effort: OpenAI.ReasoningParam.Effort?
+        public var summary: OpenAI.ReasoningParam.Summary?
 
-        public init(access: OpenAI.NetworkPolicyParam.Access, allowedDomains: [String]? = nil, blockedDomains: [String]? = nil) {
-            self.access = access
-            self.allowedDomains = allowedDomains
-            self.blockedDomains = blockedDomains
+        public init(effort: OpenAI.ReasoningParam.Effort? = nil, summary: OpenAI.ReasoningParam.Summary? = nil) {
+            self.effort = effort
+            self.summary = summary
         }
     }
 }
 
-extension OpenAI.NetworkPolicyParam.Access {
+extension OpenAI.ReasoningParam.Effort {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "enabled": .enabled
-            case "disabled": .disabled
-            case "restricted": .restricted
+            case "none": .none
+            case "minimal": .minimal
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "xhigh": .xhigh
+            case "max": .max
+            case "persistent": .persistent
             default: .other(rawValue)
             }
     }
@@ -32,19 +35,61 @@ extension OpenAI.NetworkPolicyParam.Access {
 
     public var description: String {
         switch self {
-        case .enabled: "enabled"
-        case .disabled: "disabled"
-        case .restricted: "restricted"
+        case .none: "none"
+        case .minimal: "minimal"
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .xhigh: "xhigh"
+        case .max: "max"
+        case .persistent: "persistent"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.NetworkPolicyParam {
-    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enabled
-        case disabled
-        case restricted
+extension OpenAI.ReasoningParam.Summary {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "concise": .concise
+            case "detailed": .detailed
+            case "auto": .auto
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .concise: "concise"
+        case .detailed: "detailed"
+        case .auto: "auto"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.ReasoningParam {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case minimal
+        case low
+        case medium
+        case high
+        case xhigh
+        case max
+        case persistent
+        case other(String)
+    }
+}
+
+extension OpenAI.ReasoningParam {
+    public enum Summary: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case concise
+        case detailed
+        case auto
         case other(String)
     }
 }

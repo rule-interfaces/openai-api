@@ -1,29 +1,47 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum HostedSkillResource: Hashable, Sendable, JSON.Coded {
-        indirect case hostedSkillResourceSkillReference(OpenAI.HostedSkillResourceSkillReference)
-        indirect case hostedSkillResourceInline(OpenAI.HostedSkillResourceInline)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BetaRankingOptions: Hashable, Sendable, JSON.Coded {
+        public var ranker: OpenAI.BetaRankingOptions.Ranker?
+        public var scoreThreshold: Double?
+        public var hybridSearch: OpenAI.BetaHybridSearchOptions?
+
+        public init(ranker: OpenAI.BetaRankingOptions.Ranker? = nil, scoreThreshold: Double? = nil, hybridSearch: OpenAI.BetaHybridSearchOptions? = nil) {
+            self.ranker = ranker
+            self.scoreThreshold = scoreThreshold
+            self.hybridSearch = hybridSearch
+        }
     }
 }
 
-extension OpenAI.HostedSkillResource {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("skill_reference") { return .hostedSkillResourceSkillReference(try OpenAI.HostedSkillResourceSkillReference.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("inline") { return .hostedSkillResourceInline(try OpenAI.HostedSkillResourceInline.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .hostedSkillResourceSkillReference(let value): try OpenAI.HostedSkillResourceSkillReference.coder.json(value)
-                case .hostedSkillResourceInline(let value): try OpenAI.HostedSkillResourceInline.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.BetaRankingOptions.Ranker {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "default-2024-11-15": .default2024MinusOne1minusOne5
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .default2024MinusOne1minusOne5: "default-2024-11-15"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.BetaRankingOptions {
+    public enum Ranker: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case default2024MinusOne1minusOne5
+        case other(String)
     }
 }

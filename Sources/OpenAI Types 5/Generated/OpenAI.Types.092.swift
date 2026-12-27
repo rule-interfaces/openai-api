@@ -5,51 +5,47 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionTurnCompleted: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionTurnCompleted.TypeValue
+    public struct SessionEventAgentSessionEnvironmentPending: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionEnvironmentPending.TypeValue
         public var eventId: String
         public var sessionId: String
-        public var turnId: String
-        public var turn: OpenAI.TurnResource
-        public var usage: OpenAI.TokenUsageResource?
+        public var environment: OpenAI.SessionEnvironmentStateResource
+        public var turnId: String?
         public var obfuscation: String?
 
-        public init(eventId: String, sessionId: String, turnId: String, turn: OpenAI.TurnResource, usage: OpenAI.TokenUsageResource? = nil, obfuscation: String? = nil) {
+        public init(eventId: String, sessionId: String, environment: OpenAI.SessionEnvironmentStateResource, turnId: String? = nil, obfuscation: String? = nil) {
             self.eventId = eventId
             self.sessionId = sessionId
+            self.environment = environment
             self.turnId = turnId
-            self.turn = turn
-            self.usage = usage
             self.obfuscation = obfuscation
-            self.type = .agentSessionTurnCompleted
+            self.type = .agentSessionEnvironmentPending
         }
 
         private init(
-            type: OpenAI.SessionEventAgentSessionTurnCompleted.TypeValue,
+            type: OpenAI.SessionEventAgentSessionEnvironmentPending.TypeValue,
             eventId: String,
             sessionId: String,
-            turnId: String,
-            turn: OpenAI.TurnResource,
-            usage: OpenAI.TokenUsageResource?,
+            environment: OpenAI.SessionEnvironmentStateResource,
+            turnId: String?,
             obfuscation: String?
         ) {
             self.type = type
             self.eventId = eventId
             self.sessionId = sessionId
+            self.environment = environment
             self.turnId = turnId
-            self.turn = turn
-            self.usage = usage
             self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnCompleted.TypeValue {
+extension OpenAI.SessionEventAgentSessionEnvironmentPending.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnCompleted {
+extension OpenAI.SessionEventAgentSessionEnvironmentPending {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionTurnCompleted = "agent.session.turn.completed"
+        case agentSessionEnvironmentPending = "agent.session.environment.pending"
     }
 }

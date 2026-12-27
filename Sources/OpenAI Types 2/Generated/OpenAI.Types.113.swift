@@ -4,21 +4,27 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResolvedImageOptions: Hashable, Sendable, JSON.Coded {
-        public var contextCompression: OpenAI.ResolvedImageOptions.ContextCompression
+    public struct ToolChoiceTypes: Hashable, Sendable, JSON.Coded {
+        public var type: OpenAI.ToolChoiceTypes.TypeValue
 
-        public init(contextCompression: OpenAI.ResolvedImageOptions.ContextCompression) {
-            self.contextCompression = contextCompression
+        public init(type: OpenAI.ToolChoiceTypes.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenAI.ResolvedImageOptions.ContextCompression {
+extension OpenAI.ToolChoiceTypes.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "enabled": .enabled
-            case "disabled": .disabled
+            case "file_search": .fileSearch
+            case "web_search_preview": .webSearchPreview
+            case "computer": .computer
+            case "computer_use_preview": .computerUsePreview
+            case "computer_use": .computerUse
+            case "web_search_preview_2025_03_11": .webSearchPreview20250311
+            case "image_generation": .imageGeneration
+            case "code_interpreter": .codeInterpreter
             default: .other(rawValue)
             }
     }
@@ -27,17 +33,29 @@ extension OpenAI.ResolvedImageOptions.ContextCompression {
 
     public var description: String {
         switch self {
-        case .enabled: "enabled"
-        case .disabled: "disabled"
+        case .fileSearch: "file_search"
+        case .webSearchPreview: "web_search_preview"
+        case .computer: "computer"
+        case .computerUsePreview: "computer_use_preview"
+        case .computerUse: "computer_use"
+        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
+        case .imageGeneration: "image_generation"
+        case .codeInterpreter: "code_interpreter"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ResolvedImageOptions {
-    public enum ContextCompression: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enabled
-        case disabled
+extension OpenAI.ToolChoiceTypes {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case fileSearch
+        case webSearchPreview
+        case computer
+        case computerUsePreview
+        case computerUse
+        case webSearchPreview20250311
+        case imageGeneration
+        case codeInterpreter
         case other(String)
     }
 }

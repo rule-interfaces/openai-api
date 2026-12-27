@@ -4,43 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SkillResource: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let object: OpenAI.SkillResource.Object
-        public var name: String
-        public var description: String
-        public var createdAt: Int64
-        public var defaultVersion: String
-        public var latestVersion: String
+    public struct SessionBudgetControlParams: Hashable, Sendable, JSON.Coded {
+        public var limit: Int64?
 
-        public init(id: String, name: String, description: String, createdAt: Int64, defaultVersion: String, latestVersion: String) {
-            self.id = id
-            self.name = name
-            self.description = description
-            self.createdAt = createdAt
-            self.defaultVersion = defaultVersion
-            self.latestVersion = latestVersion
-            self.object = .skill
-        }
-
-        private init(id: String, object: OpenAI.SkillResource.Object, name: String, description: String, createdAt: Int64, defaultVersion: String, latestVersion: String) {
-            self.id = id
-            self.object = object
-            self.name = name
-            self.description = description
-            self.createdAt = createdAt
-            self.defaultVersion = defaultVersion
-            self.latestVersion = latestVersion
+        public init(limit: Int64? = nil) {
+            self.limit = limit
         }
     }
 }
 
-extension OpenAI.SkillResource.Object {
-    public var description: String { rawValue }
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PromptCacheOptionsParam2: Hashable, Sendable, JSON.Coded {
+        public var ttl: OpenAI.PromptCacheOptionsParam2.Ttl?
+
+        public init(ttl: OpenAI.PromptCacheOptionsParam2.Ttl? = nil) {
+            self.ttl = ttl
+        }
+    }
 }
 
-extension OpenAI.SkillResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skill
+extension OpenAI.PromptCacheOptionsParam2.Ttl {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "30m": ._30M
+            case "12h": ._12H
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case ._30M: "30m"
+        case ._12H: "12h"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.PromptCacheOptionsParam2 {
+    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _30M
+        case _12H
+        case other(String)
     }
 }

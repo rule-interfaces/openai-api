@@ -4,35 +4,32 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolChoiceAllowed: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ToolChoiceAllowed.TypeValue
-        public var mode: OpenAI.ToolChoiceAllowed.Mode
-        public var tools: [JSON]
+    public struct PromptCacheBreakpointConfig: Hashable, Sendable, JSON.Coded {
+        public let mode: OpenAI.PromptCacheBreakpointConfig.Mode
+        public var ttl: OpenAI.PromptCacheBreakpointConfig.Ttl?
 
-        public init(mode: OpenAI.ToolChoiceAllowed.Mode, tools: [JSON]) {
-            self.mode = mode
-            self.tools = tools
-            self.type = .allowedTools
+        public init(ttl: OpenAI.PromptCacheBreakpointConfig.Ttl? = nil) {
+            self.ttl = ttl
+            self.mode = .explicit
         }
 
-        private init(type: OpenAI.ToolChoiceAllowed.TypeValue, mode: OpenAI.ToolChoiceAllowed.Mode, tools: [JSON]) {
-            self.type = type
+        private init(mode: OpenAI.PromptCacheBreakpointConfig.Mode, ttl: OpenAI.PromptCacheBreakpointConfig.Ttl?) {
             self.mode = mode
-            self.tools = tools
+            self.ttl = ttl
         }
     }
 }
 
-extension OpenAI.ToolChoiceAllowed.TypeValue {
+extension OpenAI.PromptCacheBreakpointConfig.Mode {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ToolChoiceAllowed.Mode {
+extension OpenAI.PromptCacheBreakpointConfig.Ttl {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
-            case "required": .required
+            case "30m": ._30M
+            case "12h": ._12H
             default: .other(rawValue)
             }
     }
@@ -41,23 +38,23 @@ extension OpenAI.ToolChoiceAllowed.Mode {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
-        case .required: "required"
+        case ._30M: "30m"
+        case ._12H: "12h"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ToolChoiceAllowed {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allowedTools = "allowed_tools"
+extension OpenAI.PromptCacheBreakpointConfig {
+    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case explicit
     }
 }
 
-extension OpenAI.ToolChoiceAllowed {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case required
+extension OpenAI.PromptCacheBreakpointConfig {
+    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _30M
+        case _12H
         case other(String)
     }
 }

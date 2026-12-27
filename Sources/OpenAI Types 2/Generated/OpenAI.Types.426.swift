@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NamespaceToolRefParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.NamespaceToolRefParam.TypeValue
-        public var name: String
+    public struct LiveHostedShellNetworkPolicyAllowlistParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue
+        public var allowedDomains: [String]
 
-        public init(name: String) {
-            self.name = name
-            self.type = .namespace
+        public init(allowedDomains: [String]) {
+            self.allowedDomains = allowedDomains
+            self.type = .allowlist
         }
 
-        private init(type: OpenAI.NamespaceToolRefParam.TypeValue, name: String) {
+        private init(type: OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue, allowedDomains: [String]) {
             self.type = type
-            self.name = name
+            self.allowedDomains = allowedDomains
         }
     }
 }
 
-extension OpenAI.NamespaceToolRefParam.TypeValue {
+extension OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.NamespaceToolRefParam {
+extension OpenAI.LiveHostedShellNetworkPolicyAllowlistParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case namespace
+        case allowlist
     }
 }

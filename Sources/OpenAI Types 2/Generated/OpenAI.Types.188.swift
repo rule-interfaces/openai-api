@@ -4,55 +4,53 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SvgReasoningParam: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenAI.SvgReasoningParam.Effort?
+    public struct OrganizationCertificate: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.OrganizationCertificate.Object
+        public var id: String
+        public var createdAt: Int64
+        public var certificateDetails: OpenAI.OrganizationCertificate.CertificateDetails
+        public var active: Bool
+        public var name: String?
 
-        public init(effort: OpenAI.SvgReasoningParam.Effort? = nil) {
-            self.effort = effort
+        public init(id: String, createdAt: Int64, certificateDetails: OpenAI.OrganizationCertificate.CertificateDetails, active: Bool, name: String? = nil) {
+            self.id = id
+            self.createdAt = createdAt
+            self.certificateDetails = certificateDetails
+            self.active = active
+            self.name = name
+            self.object = .organizationCertificate
+        }
+
+        private init(object: OpenAI.OrganizationCertificate.Object, id: String, createdAt: Int64, certificateDetails: OpenAI.OrganizationCertificate.CertificateDetails, active: Bool, name: String?) {
+            self.object = object
+            self.id = id
+            self.createdAt = createdAt
+            self.certificateDetails = certificateDetails
+            self.active = active
+            self.name = name
         }
     }
 }
 
-extension OpenAI.SvgReasoningParam.Effort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "none": .none
-            case "minimal": .minimal
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            default: .other(rawValue)
-            }
-    }
+extension OpenAI.OrganizationCertificate.Object {
+    public var description: String { rawValue }
+}
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .none: "none"
-        case .minimal: "minimal"
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .other(let value): value
-        }
+extension OpenAI.OrganizationCertificate {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case organizationCertificate = "organization.certificate"
     }
 }
 
-extension OpenAI.SvgReasoningParam {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case minimal
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case other(String)
+extension OpenAI.OrganizationCertificate {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CertificateDetails: Hashable, Sendable, JSON.Coded {
+        public var validAt: Int64?
+        public var expiresAt: Int64?
+
+        public init(validAt: Int64? = nil, expiresAt: Int64? = nil) {
+            self.validAt = validAt
+            self.expiresAt = expiresAt
+        }
     }
 }

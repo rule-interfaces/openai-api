@@ -1,43 +1,73 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaInlineSkillSourceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaInlineSkillSourceParam.TypeValue
-        public let mediaType: OpenAI.BetaInlineSkillSourceParam.MediaType
-        public var data: String
+    public struct BetaWebSearchImageResult: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaWebSearchImageResult.TypeValue
+        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var sourceWebsiteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var thumbnailUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var caption: String?
+        public var imageWidth: Int64?
+        public var imageHeight: Int64?
+        public var thumbnailWidth: Int64?
+        public var thumbnailHeight: Int64?
 
-        public init(data: String) {
-            self.data = data
-            self.type = .base64
-            self.mediaType = .applicationZip
+        public init(
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            sourceWebsiteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            thumbnailUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            caption: String? = nil,
+            imageWidth: Int64? = nil,
+            imageHeight: Int64? = nil,
+            thumbnailWidth: Int64? = nil,
+            thumbnailHeight: Int64? = nil
+        ) {
+            self.imageUrl = imageUrl
+            self.sourceWebsiteUrl = sourceWebsiteUrl
+            self.thumbnailUrl = thumbnailUrl
+            self.caption = caption
+            self.imageWidth = imageWidth
+            self.imageHeight = imageHeight
+            self.thumbnailWidth = thumbnailWidth
+            self.thumbnailHeight = thumbnailHeight
+            self.type = .imageResult
         }
 
-        private init(type: OpenAI.BetaInlineSkillSourceParam.TypeValue, mediaType: OpenAI.BetaInlineSkillSourceParam.MediaType, data: String) {
+        private init(
+            type: OpenAI.BetaWebSearchImageResult.TypeValue,
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            sourceWebsiteUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            thumbnailUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
+            caption: String?,
+            imageWidth: Int64?,
+            imageHeight: Int64?,
+            thumbnailWidth: Int64?,
+            thumbnailHeight: Int64?
+        ) {
             self.type = type
-            self.mediaType = mediaType
-            self.data = data
+            self.imageUrl = imageUrl
+            self.sourceWebsiteUrl = sourceWebsiteUrl
+            self.thumbnailUrl = thumbnailUrl
+            self.caption = caption
+            self.imageWidth = imageWidth
+            self.imageHeight = imageHeight
+            self.thumbnailWidth = thumbnailWidth
+            self.thumbnailHeight = thumbnailHeight
         }
     }
 }
 
-extension OpenAI.BetaInlineSkillSourceParam.TypeValue {
+extension OpenAI.BetaWebSearchImageResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaInlineSkillSourceParam.MediaType {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaInlineSkillSourceParam {
+extension OpenAI.BetaWebSearchImageResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case base64
-    }
-}
-
-extension OpenAI.BetaInlineSkillSourceParam {
-    public enum MediaType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applicationZip = "application/zip"
+        case imageResult = "image_result"
     }
 }

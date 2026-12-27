@@ -4,28 +4,44 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UploadedJwksVerification: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.UploadedJwksVerification.TypeValue
-        public var jwks: JSON
+    public struct RunToolCallObject: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: OpenAI.RunToolCallObject.TypeValue
+        public var function: OpenAI.RunToolCallObject.Function
 
-        public init(jwks: JSON) {
-            self.jwks = jwks
-            self.type = .uploadedJwks
+        public init(id: String, function: OpenAI.RunToolCallObject.Function) {
+            self.id = id
+            self.function = function
+            self.type = .function
         }
 
-        private init(type: OpenAI.UploadedJwksVerification.TypeValue, jwks: JSON) {
+        private init(id: String, type: OpenAI.RunToolCallObject.TypeValue, function: OpenAI.RunToolCallObject.Function) {
+            self.id = id
             self.type = type
-            self.jwks = jwks
+            self.function = function
         }
     }
 }
 
-extension OpenAI.UploadedJwksVerification.TypeValue {
+extension OpenAI.RunToolCallObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UploadedJwksVerification {
+extension OpenAI.RunToolCallObject {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case uploadedJwks = "uploaded_jwks"
+        case function
+    }
+}
+
+extension OpenAI.RunToolCallObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Function: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var arguments: String
+
+        public init(name: String, arguments: String) {
+            self.name = name
+            self.arguments = arguments
+        }
     }
 }

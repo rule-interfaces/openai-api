@@ -1,54 +1,43 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_5
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EvalItem: Hashable, Sendable, JSON.Coded {
-        public var role: OpenAI.EvalItem.Role
-        public var content: OpenAI.EvalItemContent
-        public var type: String?
+    public struct EvalGraderLabelModel: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.EvalGraderLabelModel.TypeValue
+        public var name: String
+        public var model: String
+        public var input: [OpenAI.EvalItem]
+        public var labels: [String]
+        public var passingLabels: [String]
 
-        public init(role: OpenAI.EvalItem.Role, content: OpenAI.EvalItemContent, type: String? = nil) {
-            self.role = role
-            self.content = content
+        public init(name: String, model: String, input: [OpenAI.EvalItem], labels: [String], passingLabels: [String]) {
+            self.name = name
+            self.model = model
+            self.input = input
+            self.labels = labels
+            self.passingLabels = passingLabels
+            self.type = .labelModel
+        }
+
+        private init(type: OpenAI.EvalGraderLabelModel.TypeValue, name: String, model: String, input: [OpenAI.EvalItem], labels: [String], passingLabels: [String]) {
             self.type = type
+            self.name = name
+            self.model = model
+            self.input = input
+            self.labels = labels
+            self.passingLabels = passingLabels
         }
     }
 }
 
-extension OpenAI.EvalItem.Role {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "user": .user
-            case "assistant": .assistant
-            case "system": .system
-            case "developer": .developer
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .user: "user"
-        case .assistant: "assistant"
-        case .system: "system"
-        case .developer: "developer"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.EvalGraderLabelModel.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.EvalItem {
-    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case user
-        case assistant
-        case system
-        case developer
-        case other(String)
+extension OpenAI.EvalGraderLabelModel {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case labelModel = "label_model"
     }
 }

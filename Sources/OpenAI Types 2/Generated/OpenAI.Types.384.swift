@@ -4,15 +4,13 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEnvironmentErrorResource: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var code: String
-        public var message: String
+    public struct SetupCommandResource: Hashable, Sendable, JSON.Coded {
+        public var command: String
+        public var cwd: String?
 
-        public init(type: String, code: String, message: String) {
-            self.type = type
-            self.code = code
-            self.message = message
+        public init(command: String, cwd: String? = nil) {
+            self.command = command
+            self.cwd = cwd
         }
     }
 }

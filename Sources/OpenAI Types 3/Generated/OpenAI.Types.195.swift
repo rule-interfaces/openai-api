@@ -1,32 +1,37 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LocalEnvironmentParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LocalEnvironmentParam.TypeValue
-        public var skills: [OpenAI.LocalSkillParam]?
+    public struct BetaClockCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaClockCall.TypeValue
+        public var id: String
+        public var callId: String
+        public var agent: OpenAI.BetaAgentTag?
 
-        public init(skills: [OpenAI.LocalSkillParam]? = nil) {
-            self.skills = skills
-            self.type = .local
+        public init(id: String, callId: String, agent: OpenAI.BetaAgentTag? = nil) {
+            self.id = id
+            self.callId = callId
+            self.agent = agent
+            self.type = .clockCall
         }
 
-        private init(type: OpenAI.LocalEnvironmentParam.TypeValue, skills: [OpenAI.LocalSkillParam]?) {
+        private init(type: OpenAI.BetaClockCall.TypeValue, id: String, callId: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.skills = skills
+            self.id = id
+            self.callId = callId
+            self.agent = agent
         }
     }
 }
 
-extension OpenAI.LocalEnvironmentParam.TypeValue {
+extension OpenAI.BetaClockCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LocalEnvironmentParam {
+extension OpenAI.BetaClockCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case local
+        case clockCall = "clock_call"
     }
 }

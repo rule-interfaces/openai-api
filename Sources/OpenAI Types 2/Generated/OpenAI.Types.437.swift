@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject: Hashable, Sendable, JSON.Coded {
-        public var index: Int64
-        public let type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.TypeValue
-        public var logs: String?
+    public struct SessionInputTextParamInputText: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionInputTextParamInputText.TypeValue
+        public var text: String
 
-        public init(index: Int64, logs: String? = nil) {
-            self.index = index
-            self.logs = logs
-            self.type = .logs
+        public init(text: String) {
+            self.text = text
+            self.type = .inputText
         }
 
-        private init(index: Int64, type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.TypeValue, logs: String?) {
-            self.index = index
+        private init(type: OpenAI.SessionInputTextParamInputText.TypeValue, text: String) {
             self.type = type
-            self.logs = logs
+            self.text = text
         }
     }
 }
 
-extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.TypeValue {
+extension OpenAI.SessionInputTextParamInputText.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject {
+extension OpenAI.SessionInputTextParamInputText {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case logs
+        case inputText = "input_text"
     }
 }

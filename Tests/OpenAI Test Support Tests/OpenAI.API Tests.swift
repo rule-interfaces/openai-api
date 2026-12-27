@@ -36,6 +36,19 @@ extension `OpenAI.API Tests` {
     }
 
     @Test
+    func `a file's expiry is sent as bracketed form fields`() throws {
+        let create = OpenAI.API.Files.Request.Create(
+            file: .init(name: "a.jsonl", content: []),
+            purpose: .batch,
+            expiresAfter: .init(seconds: 3_600)
+        )
+        let body = Self.content(try OpenAI.API.router.request(for: .files(.create(create))))
+
+        #expect(body.contains(#"name="expires_after[anchor]""#))
+        #expect(body.contains(#"name="expires_after[seconds]""#))
+    }
+
+    @Test
     func `create is printed as POST /v1/chat/completions with the request as JSON`() throws {
         let call = OpenAI.API.Call.chat(.completions(.create(Self.request)))
         let printed = try OpenAI.API.router.request(for: call)
@@ -93,7 +106,7 @@ extension `OpenAI.API Tests` {
                 ),
                 .chatCompletionRequestUserMessage(.init(content: .text("Hello!"))),
             ],
-            model: .text("gpt-6.2-astra")
+            model: .choice(.gpt62Astra)
         )
         #expect(try OpenAI.API.Chat.Completions.Request.Create.coder.parse(Reference.Default.request) == expected)
     }

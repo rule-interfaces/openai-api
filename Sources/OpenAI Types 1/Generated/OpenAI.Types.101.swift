@@ -1,34 +1,19 @@
 public import JSON
-public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseVideoReadTool: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseVideoReadTool.TypeValue
-        public var execution: OpenAI.BetaResponseVideoReadTool.Execution
-
-        public init(execution: OpenAI.BetaResponseVideoReadTool.Execution) {
-            self.execution = execution
-            self.type = .videoRead
-        }
-
-        private init(type: OpenAI.BetaResponseVideoReadTool.TypeValue, execution: OpenAI.BetaResponseVideoReadTool.Execution) {
-            self.type = type
-            self.execution = execution
-        }
+    public enum BetaReasoningModeEnum: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case choice(OpenAI.BetaReasoningModeEnum.Choice)
+        case other(JSON)
     }
 }
 
-extension OpenAI.BetaResponseVideoReadTool.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaResponseVideoReadTool.Execution {
+extension OpenAI.BetaReasoningModeEnum.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client": .client
-            case "server": .server
+            case "standard": .standard
+            case "pro": .pro
             default: .other(rawValue)
             }
     }
@@ -37,23 +22,36 @@ extension OpenAI.BetaResponseVideoReadTool.Execution {
 
     public var description: String {
         switch self {
-        case .client: "client"
-        case .server: "server"
+        case .standard: "standard"
+        case .pro: "pro"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaResponseVideoReadTool {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoRead = "video_read"
+extension OpenAI.BetaReasoningModeEnum {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("standard"), .string("pro")].contains(json) { return .choice(try OpenAI.BetaReasoningModeEnum.Choice.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .choice(let value): try OpenAI.BetaReasoningModeEnum.Choice.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.BetaResponseVideoReadTool {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
+extension OpenAI.BetaReasoningModeEnum {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case standard
+        case pro
         case other(String)
     }
 }

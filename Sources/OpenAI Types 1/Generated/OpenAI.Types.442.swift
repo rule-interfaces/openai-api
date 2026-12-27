@@ -3,31 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomToolRefParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.CustomToolRefParam.TypeValue
-        public var name: String
-        public var namespace: String?
+    public struct AutomationEnvironmentResourceNone: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AutomationEnvironmentResourceNone.TypeValue
 
-        public init(name: String, namespace: String? = nil) {
-            self.name = name
-            self.namespace = namespace
-            self.type = .custom
+        public init() {
+            self.type = .none
         }
 
-        private init(type: OpenAI.CustomToolRefParam.TypeValue, name: String, namespace: String?) {
+        private init(type: OpenAI.AutomationEnvironmentResourceNone.TypeValue) {
             self.type = type
-            self.name = name
-            self.namespace = namespace
         }
     }
 }
 
-extension OpenAI.CustomToolRefParam.TypeValue {
+extension OpenAI.AutomationEnvironmentResourceNone.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.CustomToolRefParam {
+extension OpenAI.AutomationEnvironmentResourceNone {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case custom
+        case none
     }
 }

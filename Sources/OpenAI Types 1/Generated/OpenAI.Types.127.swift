@@ -3,17 +3,6 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseConversation: Hashable, Sendable, JSON.Coded {
-        public var id: String
-
-        public init(id: String) {
-            self.id = id
-        }
-    }
-}
-
-extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
     public struct AccessProgramsBody: Hashable, Sendable, JSON.Coded {
         public var cyber: OpenAI.AccessProgramsBody.Cyber
 

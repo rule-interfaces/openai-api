@@ -4,40 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ModerationConfigParam: Hashable, Sendable, JSON.Coded {
-        public var mode: OpenAI.ModerationConfigParam.Mode
+    public struct ModerationErrorBody: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ModerationErrorBody.TypeValue
+        public var code: String
+        public var message: String
 
-        public init(mode: OpenAI.ModerationConfigParam.Mode) {
-            self.mode = mode
+        public init(code: String, message: String) {
+            self.code = code
+            self.message = message
+            self.type = .error
+        }
+
+        private init(type: OpenAI.ModerationErrorBody.TypeValue, code: String, message: String) {
+            self.type = type
+            self.code = code
+            self.message = message
         }
     }
 }
 
-extension OpenAI.ModerationConfigParam.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "score": .score
-            case "block": .block
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .score: "score"
-        case .block: "block"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.ModerationErrorBody.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.ModerationConfigParam {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case score
-        case block
-        case other(String)
+extension OpenAI.ModerationErrorBody {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case error
     }
 }

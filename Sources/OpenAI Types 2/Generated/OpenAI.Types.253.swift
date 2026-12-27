@@ -4,28 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RotateVaultCredentialAuthParamEnvironmentVariable: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue
-        public var secretValue: String
+    public struct TextResponseFormatJsonSchema: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.TextResponseFormatJsonSchema.TypeValue
+        public var name: String
+        public var schema: JSON
+        public var description: String?
+        public var strict: Bool?
 
-        public init(secretValue: String) {
-            self.secretValue = secretValue
-            self.type = .environmentVariable
+        public init(name: String, schema: JSON, description: String? = nil, strict: Bool? = nil) {
+            self.name = name
+            self.schema = schema
+            self.description = description
+            self.strict = strict
+            self.type = .jsonSchema
         }
 
-        private init(type: OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue, secretValue: String) {
+        private init(type: OpenAI.TextResponseFormatJsonSchema.TypeValue, name: String, schema: JSON, description: String?, strict: Bool?) {
             self.type = type
-            self.secretValue = secretValue
+            self.name = name
+            self.schema = schema
+            self.description = description
+            self.strict = strict
         }
     }
 }
 
-extension OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue {
+extension OpenAI.TextResponseFormatJsonSchema.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable {
+extension OpenAI.TextResponseFormatJsonSchema {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case environmentVariable = "environment_variable"
+        case jsonSchema = "json_schema"
     }
 }

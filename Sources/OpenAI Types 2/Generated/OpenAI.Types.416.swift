@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedMcpTransportResourceHttp: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedMcpTransportResourceHttp.TypeValue
-        public var serverUrl: String
-        public var headers: [String: String]
+    public struct VaultCredentialNetworkingResourceLimited: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue
+        public var allowedHosts: [String]
 
-        public init(serverUrl: String, headers: [String: String]) {
-            self.serverUrl = serverUrl
-            self.headers = headers
-            self.type = .http
+        public init(allowedHosts: [String]) {
+            self.allowedHosts = allowedHosts
+            self.type = .limited
         }
 
-        private init(type: OpenAI.PersistedMcpTransportResourceHttp.TypeValue, serverUrl: String, headers: [String: String]) {
+        private init(type: OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue, allowedHosts: [String]) {
             self.type = type
-            self.serverUrl = serverUrl
-            self.headers = headers
+            self.allowedHosts = allowedHosts
         }
     }
 }
 
-extension OpenAI.PersistedMcpTransportResourceHttp.TypeValue {
+extension OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedMcpTransportResourceHttp {
+extension OpenAI.VaultCredentialNetworkingResourceLimited {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case http
+        case limited
     }
 }

@@ -5,76 +5,47 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomToolCallOutputResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.CustomToolCallOutputResource.TypeValue
-        public var id: String
-        public var callId: String
-        public var output: OpenAI.CustomToolCallOutputResource.Output
-        public var status: OpenAI.CustomToolCallOutputResource.Status
-        public var caller: OpenAI.ToolCallCallerParam?
-        public var createdBy: String?
+    public struct BetaInputMessage: Hashable, Sendable, JSON.Coded {
+        public var role: OpenAI.BetaInputMessage.Role
+        public var content: [OpenAI.BetaInputContent]
+        public var agent: OpenAI.BetaAgentTag?
+        public var type: String?
+        public var status: OpenAI.BetaInputMessage.Status?
 
-        public init(
-            id: String,
-            callId: String,
-            output: OpenAI.CustomToolCallOutputResource.Output,
-            status: OpenAI.CustomToolCallOutputResource.Status,
-            caller: OpenAI.ToolCallCallerParam? = nil,
-            createdBy: String? = nil
-        ) {
-            self.id = id
-            self.callId = callId
-            self.output = output
-            self.status = status
-            self.caller = caller
-            self.createdBy = createdBy
-            self.type = .customToolCallOutput
-        }
-
-        private init(
-            type: OpenAI.CustomToolCallOutputResource.TypeValue,
-            id: String,
-            callId: String,
-            output: OpenAI.CustomToolCallOutputResource.Output,
-            status: OpenAI.CustomToolCallOutputResource.Status,
-            caller: OpenAI.ToolCallCallerParam?,
-            createdBy: String?
-        ) {
+        public init(role: OpenAI.BetaInputMessage.Role, content: [OpenAI.BetaInputContent], agent: OpenAI.BetaAgentTag? = nil, type: String? = nil, status: OpenAI.BetaInputMessage.Status? = nil) {
+            self.role = role
+            self.content = content
+            self.agent = agent
             self.type = type
-            self.id = id
-            self.callId = callId
-            self.output = output
             self.status = status
-            self.caller = caller
-            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.CustomToolCallOutputResource.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.CustomToolCallOutputResource.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).json(value)
-                case .other(let value): value
-                }
+extension OpenAI.BetaInputMessage.Role {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "user": .user
+            case "system": .system
+            case "developer": .developer
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .user: "user"
+        case .system: "system"
+        case .developer: "developer"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.CustomToolCallOutputResource.Status {
+extension OpenAI.BetaInputMessage.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -97,21 +68,16 @@ extension OpenAI.CustomToolCallOutputResource.Status {
     }
 }
 
-extension OpenAI.CustomToolCallOutputResource {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCallOutput = "custom_tool_call_output"
+extension OpenAI.BetaInputMessage {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case user
+        case system
+        case developer
+        case other(String)
     }
 }
 
-extension OpenAI.CustomToolCallOutputResource {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([OpenAI.FunctionAndCustomToolCallOutput])
-        case other(JSON)
-    }
-}
-
-extension OpenAI.CustomToolCallOutputResource {
+extension OpenAI.BetaInputMessage {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

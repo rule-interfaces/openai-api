@@ -1,37 +1,32 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_5
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionFailed: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionFailed.TypeValue
-        public var eventId: String
-        public var session: OpenAI.SessionResource
-        public var obfuscation: String?
+    public struct SessionInputParamAgentSessionInputSetOutcome: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionInputParamAgentSessionInputSetOutcome.TypeValue
+        public var outcome: OpenAI.OutcomeParams
 
-        public init(eventId: String, session: OpenAI.SessionResource, obfuscation: String? = nil) {
-            self.eventId = eventId
-            self.session = session
-            self.obfuscation = obfuscation
-            self.type = .agentSessionFailed
+        public init(outcome: OpenAI.OutcomeParams) {
+            self.outcome = outcome
+            self.type = .agentSessionInputSetOutcome
         }
 
-        private init(type: OpenAI.SessionEventAgentSessionFailed.TypeValue, eventId: String, session: OpenAI.SessionResource, obfuscation: String?) {
+        private init(type: OpenAI.SessionInputParamAgentSessionInputSetOutcome.TypeValue, outcome: OpenAI.OutcomeParams) {
             self.type = type
-            self.eventId = eventId
-            self.session = session
-            self.obfuscation = obfuscation
+            self.outcome = outcome
         }
     }
 }
 
-extension OpenAI.SessionEventAgentSessionFailed.TypeValue {
+extension OpenAI.SessionInputParamAgentSessionInputSetOutcome.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionFailed {
+extension OpenAI.SessionInputParamAgentSessionInputSetOutcome {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionFailed = "agent.session.failed"
+        case agentSessionInputSetOutcome = "agent.session.input.set_outcome"
     }
 }

@@ -1,58 +1,87 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
+public import OpenAI_Types_4
+public import OpenAI_Types_5
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct VaultCredentialResource: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let object: OpenAI.VaultCredentialResource.Object
-        public var vaultId: String
-        public var name: String
-        public var auth: OpenAI.VaultCredentialAuthResource
-        public var metadata: [String: String]
-        public var createdAt: Int64
-        public var updatedAt: Int64
-
-        public init(id: String, vaultId: String, name: String, auth: OpenAI.VaultCredentialAuthResource, metadata: [String: String], createdAt: Int64, updatedAt: Int64) {
-            self.id = id
-            self.vaultId = vaultId
-            self.name = name
-            self.auth = auth
-            self.metadata = metadata
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.object = .vaultCredential
-        }
-
-        private init(
-            id: String,
-            object: OpenAI.VaultCredentialResource.Object,
-            vaultId: String,
-            name: String,
-            auth: OpenAI.VaultCredentialAuthResource,
-            metadata: [String: String],
-            createdAt: Int64,
-            updatedAt: Int64
-        ) {
-            self.id = id
-            self.object = object
-            self.vaultId = vaultId
-            self.name = name
-            self.auth = auth
-            self.metadata = metadata
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-        }
+    public enum BetaResponsesAudioInputItem: Hashable, Sendable, JSON.Coded {
+        indirect case betaResponsesAudioUserMessage(OpenAI.BetaResponsesAudioUserMessage)
+        indirect case betaResponsesFunctionCallOutputItemParam(OpenAI.BetaResponsesFunctionCallOutputItemParam)
+        indirect case betaResponsesCustomToolCallOutputItemParam(OpenAI.BetaResponsesCustomToolCallOutputItemParam)
+        indirect case betaInputItem(OpenAI.BetaResponsesAudioInputItem.BetaInputItem)
+        indirect case any(OpenAI.BetaVideoInputItemParam)
+        indirect case betaEasyInputMessage(OpenAI.BetaEasyInputMessage)
+        case other(JSON)
     }
 }
 
-extension OpenAI.VaultCredentialResource.Object {
-    public var description: String { rawValue }
+extension OpenAI.BetaResponsesAudioInputItem.BetaInputItem {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("program") { return .betaProgramItemParam(try OpenAI.BetaProgramItemParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("program_output") { return .betaProgramOutputItemParam(try OpenAI.BetaProgramOutputItemParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("compaction_trigger") { return .betaCompactionTriggerItemParam(try OpenAI.BetaCompactionTriggerItemParam.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["role", "content"]) { return .betaEasyInputMessage(try OpenAI.BetaEasyInputMessage.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["id"]) { return .betaItemReferenceParam(try OpenAI.BetaItemReferenceParam.coder.parse(json: json)) }
+                if json.isObject { return .betaItem(try OpenAI.BetaItem.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaEasyInputMessage(let value): try OpenAI.BetaEasyInputMessage.coder.json(value)
+                case .betaItem(let value): try OpenAI.BetaItem.coder.json(value)
+                case .betaCompactionTriggerItemParam(let value): try OpenAI.BetaCompactionTriggerItemParam.coder.json(value)
+                case .betaItemReferenceParam(let value): try OpenAI.BetaItemReferenceParam.coder.json(value)
+                case .betaProgramItemParam(let value): try OpenAI.BetaProgramItemParam.coder.json(value)
+                case .betaProgramOutputItemParam(let value): try OpenAI.BetaProgramOutputItemParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenAI.VaultCredentialResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case vaultCredential = "vault.credential"
+extension OpenAI.BetaResponsesAudioInputItem {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("custom_tool_call_output") {
+                    return .betaResponsesCustomToolCallOutputItemParam(try OpenAI.BetaResponsesCustomToolCallOutputItemParam.coder.parse(json: json))
+                }
+                if json.isObject && json["role"] == .string("user") { return .betaResponsesAudioUserMessage(try OpenAI.BetaResponsesAudioUserMessage.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("function_call_output") {
+                    return .betaResponsesFunctionCallOutputItemParam(try OpenAI.BetaResponsesFunctionCallOutputItemParam.coder.parse(json: json))
+                }
+                if json.isObject && OpenAI.has(json, ["role", "content"]) { return .betaEasyInputMessage(try OpenAI.BetaEasyInputMessage.coder.parse(json: json)) }
+                if json.isObject { return .betaInputItem(try OpenAI.BetaResponsesAudioInputItem.BetaInputItem.coder.parse(json: json)) }
+                if true { return .any(try OpenAI.BetaVideoInputItemParam.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaResponsesAudioUserMessage(let value): try OpenAI.BetaResponsesAudioUserMessage.coder.json(value)
+                case .betaResponsesFunctionCallOutputItemParam(let value): try OpenAI.BetaResponsesFunctionCallOutputItemParam.coder.json(value)
+                case .betaResponsesCustomToolCallOutputItemParam(let value): try OpenAI.BetaResponsesCustomToolCallOutputItemParam.coder.json(value)
+                case .betaInputItem(let value): try OpenAI.BetaResponsesAudioInputItem.BetaInputItem.coder.json(value)
+                case .any(let value): try OpenAI.BetaVideoInputItemParam.coder.json(value)
+                case .betaEasyInputMessage(let value): try OpenAI.BetaEasyInputMessage.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.BetaResponsesAudioInputItem {
+    public enum BetaInputItem: Hashable, Sendable, JSON.Coded {
+        indirect case betaEasyInputMessage(OpenAI.BetaEasyInputMessage)
+        indirect case betaItem(OpenAI.BetaItem)
+        indirect case betaCompactionTriggerItemParam(OpenAI.BetaCompactionTriggerItemParam)
+        indirect case betaItemReferenceParam(OpenAI.BetaItemReferenceParam)
+        indirect case betaProgramItemParam(OpenAI.BetaProgramItemParam)
+        indirect case betaProgramOutputItemParam(OpenAI.BetaProgramOutputItemParam)
+        case other(JSON)
     }
 }

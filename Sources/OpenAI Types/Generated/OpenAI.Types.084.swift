@@ -4,31 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseFailedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseFailedEvent.TypeValue
+    public struct ResponseOutputItemAddedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseOutputItemAddedEvent.TypeValue
+        public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public var response: OpenAI.Response
+        public var item: OpenAI.OutputItem
 
-        public init(sequenceNumber: Int64, response: OpenAI.Response) {
+        public init(outputIndex: Int64, sequenceNumber: Int64, item: OpenAI.OutputItem) {
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.response = response
-            self.type = .responseFailed
+            self.item = item
+            self.type = .responseOutputItemAdded
         }
 
-        private init(type: OpenAI.ResponseFailedEvent.TypeValue, sequenceNumber: Int64, response: OpenAI.Response) {
+        private init(type: OpenAI.ResponseOutputItemAddedEvent.TypeValue, outputIndex: Int64, sequenceNumber: Int64, item: OpenAI.OutputItem) {
             self.type = type
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.response = response
+            self.item = item
         }
     }
 }
 
-extension OpenAI.ResponseFailedEvent.TypeValue {
+extension OpenAI.ResponseOutputItemAddedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseFailedEvent {
+extension OpenAI.ResponseOutputItemAddedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFailed = "response.failed"
+        case responseOutputItemAdded = "response.output_item.added"
     }
 }

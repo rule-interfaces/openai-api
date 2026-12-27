@@ -1,61 +1,40 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
-public import OpenAI_Types_4
-public import OpenAI_Types_5
 
 extension OpenAI {
-    public enum SessionInputParam: Hashable, Sendable, JSON.Coded {
-        indirect case sessionInputParamAgentSessionInputSetOutcome(OpenAI.SessionInputParamAgentSessionInputSetOutcome)
-        indirect case sessionInputParamAgentSessionInputClearOutcome(OpenAI.SessionInputParamAgentSessionInputClearOutcome)
-        indirect case sessionInputParamAgentSessionInputMcpApprovalRequestResult(OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult)
-        indirect case sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResult)
-        indirect case sessionInputParamAgentSessionInputMessage(OpenAI.SessionInputParamAgentSessionInputMessage)
-        indirect case sessionInputParamAgentSessionInputCancel(OpenAI.SessionInputParamAgentSessionInputCancel)
-        indirect case sessionInputParamAgentSessionInputToolResult(OpenAI.SessionInputParamAgentSessionInputToolResult)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SessionListResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.SessionListResource.Object
+        public var data: [OpenAI.SessionResource]
+        public var hasMore: Bool
+        public var firstId: String?
+        public var lastId: String?
+
+        public init(data: [OpenAI.SessionResource], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
+            self.object = .list
+        }
+
+        private init(object: OpenAI.SessionListResource.Object, data: [OpenAI.SessionResource], hasMore: Bool, firstId: String?, lastId: String?) {
+            self.object = object
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
+        }
     }
 }
 
-extension OpenAI.SessionInputParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("agent.session.input.tool_result") {
-                    return .sessionInputParamAgentSessionInputToolResult(try OpenAI.SessionInputParamAgentSessionInputToolResult.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("agent.session.input.mcp_approval_request_result") {
-                    return .sessionInputParamAgentSessionInputMcpApprovalRequestResult(try OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("agent.session.input.computer_use_approval_request_result") {
-                    return .sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(try OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("agent.session.input.set_outcome") {
-                    return .sessionInputParamAgentSessionInputSetOutcome(try OpenAI.SessionInputParamAgentSessionInputSetOutcome.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("agent.session.input.message") {
-                    return .sessionInputParamAgentSessionInputMessage(try OpenAI.SessionInputParamAgentSessionInputMessage.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("agent.session.input.clear_outcome") {
-                    return .sessionInputParamAgentSessionInputClearOutcome(try OpenAI.SessionInputParamAgentSessionInputClearOutcome.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("agent.session.input.cancel") {
-                    return .sessionInputParamAgentSessionInputCancel(try OpenAI.SessionInputParamAgentSessionInputCancel.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .sessionInputParamAgentSessionInputSetOutcome(let value): try OpenAI.SessionInputParamAgentSessionInputSetOutcome.coder.json(value)
-                case .sessionInputParamAgentSessionInputClearOutcome(let value): try OpenAI.SessionInputParamAgentSessionInputClearOutcome.coder.json(value)
-                case .sessionInputParamAgentSessionInputMcpApprovalRequestResult(let value): try OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.coder.json(value)
-                case .sessionInputParamAgentSessionInputComputerUseApprovalRequestResult(let value): try OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.coder.json(value)
-                case .sessionInputParamAgentSessionInputMessage(let value): try OpenAI.SessionInputParamAgentSessionInputMessage.coder.json(value)
-                case .sessionInputParamAgentSessionInputCancel(let value): try OpenAI.SessionInputParamAgentSessionInputCancel.coder.json(value)
-                case .sessionInputParamAgentSessionInputToolResult(let value): try OpenAI.SessionInputParamAgentSessionInputToolResult.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.SessionListResource.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.SessionListResource {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case list
     }
 }

@@ -5,62 +5,81 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaComputerToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaComputerToolCall.TypeValue
-        public var id: String
-        public var callId: String
-        public var pendingSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]
-        public var status: OpenAI.BetaComputerToolCall.Status
-        public var agent: OpenAI.BetaAgentTag?
-        public var action: OpenAI.BetaComputerAction?
-        public var actions: [OpenAI.BetaComputerAction]?
+    public struct FunctionToolCallOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.FunctionToolCallOutput.TypeValue
+        public var output: OpenAI.FunctionToolCallOutput.Output
+        public var id: String?
+        public var callId: String?
+        public var name: String?
+        public var namespace: String?
+        public var caller: OpenAI.ToolCallCallerParam?
+        public var status: OpenAI.FunctionToolCallOutput.Status?
 
         public init(
-            id: String,
-            callId: String,
-            pendingSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam],
-            status: OpenAI.BetaComputerToolCall.Status,
-            agent: OpenAI.BetaAgentTag? = nil,
-            action: OpenAI.BetaComputerAction? = nil,
-            actions: [OpenAI.BetaComputerAction]? = nil
+            output: OpenAI.FunctionToolCallOutput.Output,
+            id: String? = nil,
+            callId: String? = nil,
+            name: String? = nil,
+            namespace: String? = nil,
+            caller: OpenAI.ToolCallCallerParam? = nil,
+            status: OpenAI.FunctionToolCallOutput.Status? = nil
         ) {
+            self.output = output
             self.id = id
             self.callId = callId
-            self.pendingSafetyChecks = pendingSafetyChecks
+            self.name = name
+            self.namespace = namespace
+            self.caller = caller
             self.status = status
-            self.agent = agent
-            self.action = action
-            self.actions = actions
-            self.type = .computerCall
+            self.type = .functionCallOutput
         }
 
         private init(
-            type: OpenAI.BetaComputerToolCall.TypeValue,
-            id: String,
-            callId: String,
-            pendingSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam],
-            status: OpenAI.BetaComputerToolCall.Status,
-            agent: OpenAI.BetaAgentTag?,
-            action: OpenAI.BetaComputerAction?,
-            actions: [OpenAI.BetaComputerAction]?
+            type: OpenAI.FunctionToolCallOutput.TypeValue,
+            output: OpenAI.FunctionToolCallOutput.Output,
+            id: String?,
+            callId: String?,
+            name: String?,
+            namespace: String?,
+            caller: OpenAI.ToolCallCallerParam?,
+            status: OpenAI.FunctionToolCallOutput.Status?
         ) {
             self.type = type
+            self.output = output
             self.id = id
             self.callId = callId
-            self.pendingSafetyChecks = pendingSafetyChecks
+            self.name = name
+            self.namespace = namespace
+            self.caller = caller
             self.status = status
-            self.agent = agent
-            self.action = action
-            self.actions = actions
         }
     }
 }
 
-extension OpenAI.BetaComputerToolCall.TypeValue {
+extension OpenAI.FunctionToolCallOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaComputerToolCall.Status {
+extension OpenAI.FunctionToolCallOutput.Output {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.FunctionToolCallOutput.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -83,13 +102,21 @@ extension OpenAI.BetaComputerToolCall.Status {
     }
 }
 
-extension OpenAI.BetaComputerToolCall {
+extension OpenAI.FunctionToolCallOutput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerCall = "computer_call"
+        case functionCallOutput = "function_call_output"
     }
 }
 
-extension OpenAI.BetaComputerToolCall {
+extension OpenAI.FunctionToolCallOutput {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenAI.FunctionAndCustomToolCallOutput])
+        case other(JSON)
+    }
+}
+
+extension OpenAI.FunctionToolCallOutput {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

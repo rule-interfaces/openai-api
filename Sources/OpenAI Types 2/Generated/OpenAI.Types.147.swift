@@ -4,79 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseReasoningSummaryPartDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue
+    public struct ResponseRefusalDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseRefusalDoneEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
-        public var summaryIndex: Int64
+        public var contentIndex: Int64
+        public var refusal: String
         public var sequenceNumber: Int64
-        public var part: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part
-        public var status: String?
 
-        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, sequenceNumber: Int64, part: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part, status: String? = nil) {
+        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, refusal: String, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.summaryIndex = summaryIndex
+            self.contentIndex = contentIndex
+            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
-            self.part = part
-            self.status = status
-            self.type = .responseReasoningSummaryPartDone
+            self.type = .responseRefusalDone
         }
 
-        private init(
-            type: OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue,
-            itemId: String,
-            outputIndex: Int64,
-            summaryIndex: Int64,
-            sequenceNumber: Int64,
-            part: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part,
-            status: String?
-        ) {
+        private init(type: OpenAI.ResponseRefusalDoneEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, refusal: String, sequenceNumber: Int64) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.summaryIndex = summaryIndex
+            self.contentIndex = contentIndex
+            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
-            self.part = part
-            self.status = status
         }
     }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue {
+extension OpenAI.ResponseRefusalDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ResponseReasoningSummaryPartDoneEvent.Part {
+extension OpenAI.ResponseRefusalDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case summaryText = "summary_text"
-    }
-}
-
-extension OpenAI.ResponseReasoningSummaryPartDoneEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartDone = "response.reasoning_summary_part.done"
-    }
-}
-
-extension OpenAI.ResponseReasoningSummaryPartDoneEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Part: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue
-        public var text: String
-
-        public init(text: String) {
-            self.text = text
-            self.type = .summaryText
-        }
-
-        private init(type: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue, text: String) {
-            self.type = type
-            self.text = text
-        }
+        case responseRefusalDone = "response.refusal.done"
     }
 }

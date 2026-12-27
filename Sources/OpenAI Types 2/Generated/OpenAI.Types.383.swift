@@ -4,15 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScoreProbabilityResource: Hashable, Sendable, JSON.Coded {
-        public var value: Int64
-        public var label: String
-        public var probability: Double
+    public struct PersistedMcpTransportConfigParamStdio: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedMcpTransportConfigParamStdio.TypeValue
+        public var command: String
+        public var cwd: String
+        public var args: [String]?
+        public var envVars: [String]?
 
-        public init(value: Int64, label: String, probability: Double) {
-            self.value = value
-            self.label = label
-            self.probability = probability
+        public init(command: String, cwd: String, args: [String]? = nil, envVars: [String]? = nil) {
+            self.command = command
+            self.cwd = cwd
+            self.args = args
+            self.envVars = envVars
+            self.type = .stdio
         }
+
+        private init(type: OpenAI.PersistedMcpTransportConfigParamStdio.TypeValue, command: String, cwd: String, args: [String]?, envVars: [String]?) {
+            self.type = type
+            self.command = command
+            self.cwd = cwd
+            self.args = args
+            self.envVars = envVars
+        }
+    }
+}
+
+extension OpenAI.PersistedMcpTransportConfigParamStdio.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.PersistedMcpTransportConfigParamStdio {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case stdio
     }
 }

@@ -4,25 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolConfigParamToolSearch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolConfigParamToolSearch.TypeValue
+    public struct RotateVaultCredentialAuthParamEnvironmentVariable: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue
+        public var secretValue: String
 
-        public init() {
-            self.type = .toolSearch
+        public init(secretValue: String) {
+            self.secretValue = secretValue
+            self.type = .environmentVariable
         }
 
-        private init(type: OpenAI.PersistedAgentToolConfigParamToolSearch.TypeValue) {
+        private init(type: OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue, secretValue: String) {
             self.type = type
+            self.secretValue = secretValue
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamToolSearch.TypeValue {
+extension OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamToolSearch {
+extension OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearch = "tool_search"
+        case environmentVariable = "environment_variable"
     }
 }

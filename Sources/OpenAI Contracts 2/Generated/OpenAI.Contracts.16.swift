@@ -139,10 +139,10 @@ extension OpenAIContracts2.Completions.Request.Create.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString && [.string("gpt-3.5-turbo-instruct"), .string("davinci-002"), .string("babbage-002")].contains(json) {
                     return .choice(try OpenAIContracts2.Completions.Request.Create.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

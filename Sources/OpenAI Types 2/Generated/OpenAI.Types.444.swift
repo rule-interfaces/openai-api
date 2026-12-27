@@ -4,25 +4,41 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpOauthTokenEndpointAuthResourceNone: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue
+    public struct LiveInlineSkillSourceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveInlineSkillSourceParam.TypeValue
+        public let mediaType: OpenAI.LiveInlineSkillSourceParam.MediaType
+        public var data: String
 
-        public init() {
-            self.type = .none
+        public init(data: String) {
+            self.data = data
+            self.type = .base64
+            self.mediaType = .applicationZip
         }
 
-        private init(type: OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue) {
+        private init(type: OpenAI.LiveInlineSkillSourceParam.TypeValue, mediaType: OpenAI.LiveInlineSkillSourceParam.MediaType, data: String) {
             self.type = type
+            self.mediaType = mediaType
+            self.data = data
         }
     }
 }
 
-extension OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue {
+extension OpenAI.LiveInlineSkillSourceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.McpOauthTokenEndpointAuthResourceNone {
+extension OpenAI.LiveInlineSkillSourceParam.MediaType {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.LiveInlineSkillSourceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case none
+        case base64
+    }
+}
+
+extension OpenAI.LiveInlineSkillSourceParam {
+    public enum MediaType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case applicationZip = "application/zip"
     }
 }

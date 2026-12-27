@@ -4,28 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseAudioTranscriptDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue
+    public struct ResponseCompactionCompactingStreamingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue
         public var sequenceNumber: Int64
+        public var outputIndex: Int64
+        public var itemId: String
 
-        public init(sequenceNumber: Int64) {
+        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
             self.sequenceNumber = sequenceNumber
-            self.type = .responseAudioTranscriptDone
+            self.outputIndex = outputIndex
+            self.itemId = itemId
+            self.type = .responseCompactionCompacting
         }
 
-        private init(type: OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
             self.type = type
             self.sequenceNumber = sequenceNumber
+            self.outputIndex = outputIndex
+            self.itemId = itemId
         }
     }
 }
 
-extension OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue {
+extension OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseAudioTranscriptDoneEvent {
+extension OpenAI.ResponseCompactionCompactingStreamingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseAudioTranscriptDone = "response.audio.transcript.done"
+        case responseCompactionCompacting = "response.compaction.compacting"
     }
 }

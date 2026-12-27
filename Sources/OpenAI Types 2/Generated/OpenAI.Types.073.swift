@@ -1,31 +1,34 @@
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ToolChoiceFunctionForm: Hashable, Sendable, Form.Coded {
-        public let type: OpenAI.ToolChoiceFunctionForm.TypeValue
-        public var name: String
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ToolChoiceMCP: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ToolChoiceMCP.TypeValue
+        public var serverLabel: String
+        public var name: String?
 
-        public init(name: String) {
+        public init(serverLabel: String, name: String? = nil) {
+            self.serverLabel = serverLabel
             self.name = name
-            self.type = .function
+            self.type = .mcp
         }
 
-        private init(type: OpenAI.ToolChoiceFunctionForm.TypeValue, name: String) {
+        private init(type: OpenAI.ToolChoiceMCP.TypeValue, serverLabel: String, name: String?) {
             self.type = type
+            self.serverLabel = serverLabel
             self.name = name
         }
     }
 }
 
-extension OpenAI.ToolChoiceFunctionForm.TypeValue {
+extension OpenAI.ToolChoiceMCP.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ToolChoiceFunctionForm {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case function
+extension OpenAI.ToolChoiceMCP {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcp
     }
 }

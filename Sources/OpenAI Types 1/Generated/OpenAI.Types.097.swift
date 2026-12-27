@@ -3,25 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaClockToolParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaClockToolParam.TypeValue
+    public struct BetaProgrammaticToolCallingParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaProgrammaticToolCallingParam.TypeValue
 
         public init() {
-            self.type = .clock
+            self.type = .programmaticToolCalling
         }
 
-        private init(type: OpenAI.BetaClockToolParam.TypeValue) {
+        private init(type: OpenAI.BetaProgrammaticToolCallingParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.BetaClockToolParam.TypeValue {
+extension OpenAI.BetaProgrammaticToolCallingParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaClockToolParam {
+extension OpenAI.BetaProgrammaticToolCallingParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clock
+        case programmaticToolCalling = "programmatic_tool_calling"
     }
 }

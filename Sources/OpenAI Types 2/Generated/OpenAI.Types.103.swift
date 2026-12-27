@@ -4,51 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionBudgetControlParams: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64?
+    public struct ProgrammaticToolCallingParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ProgrammaticToolCallingParam.TypeValue
 
-        public init(limit: Int64? = nil) {
-            self.limit = limit
+        public init() {
+            self.type = .programmaticToolCalling
+        }
+
+        private init(type: OpenAI.ProgrammaticToolCallingParam.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheOptionsParam2: Hashable, Sendable, JSON.Coded {
-        public var ttl: OpenAI.PromptCacheOptionsParam2.Ttl?
-
-        public init(ttl: OpenAI.PromptCacheOptionsParam2.Ttl? = nil) {
-            self.ttl = ttl
-        }
-    }
+extension OpenAI.ProgrammaticToolCallingParam.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheOptionsParam2.Ttl {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "30m": ._30M
-            case "12h": ._12H
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case ._30M: "30m"
-        case ._12H: "12h"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.PromptCacheOptionsParam2 {
-    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _30M
-        case _12H
-        case other(String)
+extension OpenAI.ProgrammaticToolCallingParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case programmaticToolCalling = "programmatic_tool_calling"
     }
 }

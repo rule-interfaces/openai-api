@@ -1,59 +1,46 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum DecisionInputContent: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([OpenAI.DecisionInputContent.List])
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue
+        public var fields: [OpenAI.BrowserAuthenticationFieldResource]
+        public var options: [OpenAI.BrowserAuthenticationOptionResource]
+        public var reason: String?
+        public var credentialOrigin: String?
+
+        public init(fields: [OpenAI.BrowserAuthenticationFieldResource], options: [OpenAI.BrowserAuthenticationOptionResource], reason: String? = nil, credentialOrigin: String? = nil) {
+            self.fields = fields
+            self.options = options
+            self.reason = reason
+            self.credentialOrigin = credentialOrigin
+            self.type = .browserAuthentication
+        }
+
+        private init(
+            type: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue,
+            fields: [OpenAI.BrowserAuthenticationFieldResource],
+            options: [OpenAI.BrowserAuthenticationOptionResource],
+            reason: String?,
+            credentialOrigin: String?
+        ) {
+            self.type = type
+            self.fields = fields
+            self.options = options
+            self.reason = reason
+            self.credentialOrigin = credentialOrigin
+        }
     }
 }
 
-extension OpenAI.DecisionInputContent.List {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("input_text") { return .decisionInputText(try OpenAI.DecisionInputText.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_image") { return .decisionInputImage(try OpenAI.DecisionInputImage.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_json") { return .decisionInputJson(try OpenAI.DecisionInputJson.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .decisionInputText(let value): try OpenAI.DecisionInputText.coder.json(value)
-                case .decisionInputImage(let value): try OpenAI.DecisionInputImage.coder.json(value)
-                case .decisionInputJson(let value): try OpenAI.DecisionInputJson.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.DecisionInputContent {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.DecisionInputContent.List.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.DecisionInputContent.List.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.DecisionInputContent {
-    public enum List: Hashable, Sendable, JSON.Coded {
-        indirect case decisionInputText(OpenAI.DecisionInputText)
-        indirect case decisionInputImage(OpenAI.DecisionInputImage)
-        indirect case decisionInputJson(OpenAI.DecisionInputJson)
-        case other(JSON)
+extension OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case browserAuthentication = "browser_authentication"
     }
 }

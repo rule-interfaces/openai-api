@@ -1,68 +1,28 @@
 public import JSON
-public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionQuestionInputImage: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: String
-        public let type: OpenAI.DecisionQuestionInputImage.TypeValue
-        public var detail: OpenAI.DecisionQuestionInputImage.Detail?
-
-        public init(imageUrl: String, detail: OpenAI.DecisionQuestionInputImage.Detail? = nil) {
-            self.imageUrl = imageUrl
-            self.detail = detail
-            self.type = .inputImage
-        }
-
-        private init(imageUrl: String, type: OpenAI.DecisionQuestionInputImage.TypeValue, detail: OpenAI.DecisionQuestionInputImage.Detail?) {
-            self.imageUrl = imageUrl
-            self.type = type
-            self.detail = detail
-        }
+    public enum ChoiceValueResource: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case flag(Bool)
+        case other(JSON)
     }
 }
 
-extension OpenAI.DecisionQuestionInputImage.Detail {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "high": .high
-            case "auto": .auto
-            case "original": .original
-            default: .other(rawValue)
+extension OpenAI.ChoiceValueResource {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .high: "high"
-        case .auto: "auto"
-        case .original: "original"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.DecisionQuestionInputImage.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.DecisionQuestionInputImage {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case high
-        case auto
-        case original
-        case other(String)
-    }
-}
-
-extension OpenAI.DecisionQuestionInputImage {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
+        )
     }
 }

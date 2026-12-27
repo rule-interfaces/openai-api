@@ -4,58 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageDeltaContentTextAnnotationsFilePathObject: Hashable, Sendable, JSON.Coded {
-        public var index: Int64
-        public let type: OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.TypeValue
-        public var text: String?
-        public var filePath: OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.FilePath?
-        public var startIndex: Int64?
-        public var endIndex: Int64?
+    public struct MessageContentResourceInputImage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MessageContentResourceInputImage.TypeValue
+        public var imageUrl: String
 
-        public init(index: Int64, text: String? = nil, filePath: OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.FilePath? = nil, startIndex: Int64? = nil, endIndex: Int64? = nil) {
-            self.index = index
-            self.text = text
-            self.filePath = filePath
-            self.startIndex = startIndex
-            self.endIndex = endIndex
-            self.type = .filePath
+        public init(imageUrl: String) {
+            self.imageUrl = imageUrl
+            self.type = .inputImage
         }
 
-        private init(
-            index: Int64,
-            type: OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.TypeValue,
-            text: String?,
-            filePath: OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.FilePath?,
-            startIndex: Int64?,
-            endIndex: Int64?
-        ) {
-            self.index = index
+        private init(type: OpenAI.MessageContentResourceInputImage.TypeValue, imageUrl: String) {
             self.type = type
-            self.text = text
-            self.filePath = filePath
-            self.startIndex = startIndex
-            self.endIndex = endIndex
+            self.imageUrl = imageUrl
         }
     }
 }
 
-extension OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.TypeValue {
+extension OpenAI.MessageContentResourceInputImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MessageDeltaContentTextAnnotationsFilePathObject {
+extension OpenAI.MessageContentResourceInputImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case filePath = "file_path"
-    }
-}
-
-extension OpenAI.MessageDeltaContentTextAnnotationsFilePathObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FilePath: Hashable, Sendable, JSON.Coded {
-        public var fileId: String?
-
-        public init(fileId: String? = nil) {
-            self.fileId = fileId
-        }
+        case inputImage = "input_image"
     }
 }

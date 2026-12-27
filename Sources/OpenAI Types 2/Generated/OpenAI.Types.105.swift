@@ -4,29 +4,32 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReasoningParam: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenAI.ReasoningParam.Effort?
-        public var summary: OpenAI.ReasoningParam.Summary?
+    public struct ResponseVideoReadTool: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseVideoReadTool.TypeValue
+        public var execution: OpenAI.ResponseVideoReadTool.Execution
 
-        public init(effort: OpenAI.ReasoningParam.Effort? = nil, summary: OpenAI.ReasoningParam.Summary? = nil) {
-            self.effort = effort
-            self.summary = summary
+        public init(execution: OpenAI.ResponseVideoReadTool.Execution) {
+            self.execution = execution
+            self.type = .videoRead
+        }
+
+        private init(type: OpenAI.ResponseVideoReadTool.TypeValue, execution: OpenAI.ResponseVideoReadTool.Execution) {
+            self.type = type
+            self.execution = execution
         }
     }
 }
 
-extension OpenAI.ReasoningParam.Effort {
+extension OpenAI.ResponseVideoReadTool.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ResponseVideoReadTool.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "none": .none
-            case "minimal": .minimal
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            case "persistent": .persistent
+            case "client": .client
+            case "server": .server
             default: .other(rawValue)
             }
     }
@@ -35,61 +38,23 @@ extension OpenAI.ReasoningParam.Effort {
 
     public var description: String {
         switch self {
-        case .none: "none"
-        case .minimal: "minimal"
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .persistent: "persistent"
+        case .client: "client"
+        case .server: "server"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ReasoningParam.Summary {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "concise": .concise
-            case "detailed": .detailed
-            case "auto": .auto
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .concise: "concise"
-        case .detailed: "detailed"
-        case .auto: "auto"
-        case .other(let value): value
-        }
+extension OpenAI.ResponseVideoReadTool {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case videoRead = "video_read"
     }
 }
 
-extension OpenAI.ReasoningParam {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case none
-        case minimal
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case persistent
-        case other(String)
-    }
-}
-
-extension OpenAI.ReasoningParam {
-    public enum Summary: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case concise
-        case detailed
-        case auto
+extension OpenAI.ResponseVideoReadTool {
+    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case client
+        case server
         case other(String)
     }
 }

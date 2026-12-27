@@ -3,45 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageGenToolCallModerationDetails: Hashable, Sendable, JSON.Coded {
-        public var moderationStage: OpenAI.ImageGenToolCallModerationDetails.ModerationStage
-        public var categories: [String]
+    public struct ApplyPatchUpdateFileOperationParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ApplyPatchUpdateFileOperationParam.TypeValue
+        public var path: String
+        public var diff: String
 
-        public init(moderationStage: OpenAI.ImageGenToolCallModerationDetails.ModerationStage, categories: [String]) {
-            self.moderationStage = moderationStage
-            self.categories = categories
+        public init(path: String, diff: String) {
+            self.path = path
+            self.diff = diff
+            self.type = .updateFile
+        }
+
+        private init(type: OpenAI.ApplyPatchUpdateFileOperationParam.TypeValue, path: String, diff: String) {
+            self.type = type
+            self.path = path
+            self.diff = diff
         }
     }
 }
 
-extension OpenAI.ImageGenToolCallModerationDetails.ModerationStage {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "input": .input
-            case "output": .output
-            case "unknown": .unknown
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .input: "input"
-        case .output: "output"
-        case .unknown: "unknown"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.ApplyPatchUpdateFileOperationParam.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.ImageGenToolCallModerationDetails {
-    public enum ModerationStage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case input
-        case output
-        case unknown
-        case other(String)
+extension OpenAI.ApplyPatchUpdateFileOperationParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case updateFile = "update_file"
     }
 }

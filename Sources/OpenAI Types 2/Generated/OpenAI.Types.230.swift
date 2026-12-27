@@ -4,37 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionOutcomeSet: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionOutcomeSet.TypeValue
-        public var eventId: String
-        public var sessionId: String
-        public var outcomeId: String
-        public var obfuscation: String?
+    public struct SessionInputParamAgentSessionInputClearOutcome: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionInputParamAgentSessionInputClearOutcome.TypeValue
 
-        public init(eventId: String, sessionId: String, outcomeId: String, obfuscation: String? = nil) {
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.outcomeId = outcomeId
-            self.obfuscation = obfuscation
-            self.type = .agentSessionOutcomeSet
+        public init() {
+            self.type = .agentSessionInputClearOutcome
         }
 
-        private init(type: OpenAI.SessionEventAgentSessionOutcomeSet.TypeValue, eventId: String, sessionId: String, outcomeId: String, obfuscation: String?) {
+        private init(type: OpenAI.SessionInputParamAgentSessionInputClearOutcome.TypeValue) {
             self.type = type
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.outcomeId = outcomeId
-            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.SessionEventAgentSessionOutcomeSet.TypeValue {
+extension OpenAI.SessionInputParamAgentSessionInputClearOutcome.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionOutcomeSet {
+extension OpenAI.SessionInputParamAgentSessionInputClearOutcome {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionOutcomeSet = "agent.session.outcome.set"
+        case agentSessionInputClearOutcome = "agent.session.input.clear_outcome"
     }
 }

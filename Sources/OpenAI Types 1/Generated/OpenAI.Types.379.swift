@@ -3,31 +3,41 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentEnvironmentSkillResourceSkillReference: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AgentEnvironmentSkillResourceSkillReference.TypeValue
-        public var skillId: String
-        public var version: String?
+    public struct BetaInlineSkillSourceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaInlineSkillSourceParam.TypeValue
+        public let mediaType: OpenAI.BetaInlineSkillSourceParam.MediaType
+        public var data: String
 
-        public init(skillId: String, version: String? = nil) {
-            self.skillId = skillId
-            self.version = version
-            self.type = .skillReference
+        public init(data: String) {
+            self.data = data
+            self.type = .base64
+            self.mediaType = .applicationZip
         }
 
-        private init(type: OpenAI.AgentEnvironmentSkillResourceSkillReference.TypeValue, skillId: String, version: String?) {
+        private init(type: OpenAI.BetaInlineSkillSourceParam.TypeValue, mediaType: OpenAI.BetaInlineSkillSourceParam.MediaType, data: String) {
             self.type = type
-            self.skillId = skillId
-            self.version = version
+            self.mediaType = mediaType
+            self.data = data
         }
     }
 }
 
-extension OpenAI.AgentEnvironmentSkillResourceSkillReference.TypeValue {
+extension OpenAI.BetaInlineSkillSourceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AgentEnvironmentSkillResourceSkillReference {
+extension OpenAI.BetaInlineSkillSourceParam.MediaType {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaInlineSkillSourceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skillReference = "skill_reference"
+        case base64
+    }
+}
+
+extension OpenAI.BetaInlineSkillSourceParam {
+    public enum MediaType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case applicationZip = "application/zip"
     }
 }

@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaSkillReferenceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaSkillReferenceParam.TypeValue
-        public var skillId: String
-        public var version: String?
+    public struct BetaSummaryTextContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaSummaryTextContent.TypeValue
+        public var text: String
 
-        public init(skillId: String, version: String? = nil) {
-            self.skillId = skillId
-            self.version = version
-            self.type = .skillReference
+        public init(text: String) {
+            self.text = text
+            self.type = .summaryText
         }
 
-        private init(type: OpenAI.BetaSkillReferenceParam.TypeValue, skillId: String, version: String?) {
+        private init(type: OpenAI.BetaSummaryTextContent.TypeValue, text: String) {
             self.type = type
-            self.skillId = skillId
-            self.version = version
+            self.text = text
         }
     }
 }
 
-extension OpenAI.BetaSkillReferenceParam.TypeValue {
+extension OpenAI.BetaSummaryTextContent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaSkillReferenceParam {
+extension OpenAI.BetaSummaryTextContent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skillReference = "skill_reference"
+        case summaryText = "summary_text"
     }
 }

@@ -4,28 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageContentRefusalObject: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MessageContentRefusalObject.TypeValue
-        public var refusal: String
+    public struct PromptCacheOptionsResource: Hashable, Sendable, JSON.Coded {
+        public var ttl: OpenAI.PromptCacheOptionsResource.Ttl
 
-        public init(refusal: String) {
-            self.refusal = refusal
-            self.type = .refusal
-        }
-
-        private init(type: OpenAI.MessageContentRefusalObject.TypeValue, refusal: String) {
-            self.type = type
-            self.refusal = refusal
+        public init(ttl: OpenAI.PromptCacheOptionsResource.Ttl) {
+            self.ttl = ttl
         }
     }
 }
 
-extension OpenAI.MessageContentRefusalObject.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.PromptCacheOptionsResource.Ttl {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "30m": ._30M
+            case "12h": ._12H
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case ._30M: "30m"
+        case ._12H: "12h"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenAI.MessageContentRefusalObject {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case refusal
+extension OpenAI.PromptCacheOptionsResource {
+    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _30M
+        case _12H
+        case other(String)
     }
 }

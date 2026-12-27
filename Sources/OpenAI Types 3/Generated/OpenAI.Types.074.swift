@@ -1,45 +1,35 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaWebSearchTool: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.BetaWebSearchTool.TypeValue
-        public var externalWebAccess: Bool?
-        public var filters: OpenAI.BetaWebSearchTool.Filters?
-        public var userLocation: OpenAI.BetaWebSearchTool.UserLocation?
-        public var searchContextSize: OpenAI.BetaWebSearchTool.SearchContextSize?
-        public var searchContentTypes: [OpenAI.BetaWebSearchTool.SearchContentTypes]?
-        public var imageSettings: OpenAI.BetaWebSearchImageSettingsParam?
+    public struct BetaWebSearchPreviewTool: Hashable, Sendable, JSON.Coded {
+        public var type: OpenAI.BetaWebSearchPreviewTool.TypeValue
+        public var userLocation: OpenAI.BetaApproximateLocation?
+        public var searchContextSize: OpenAI.BetaWebSearchPreviewTool.SearchContextSize?
+        public var searchContentTypes: [OpenAI.BetaWebSearchPreviewTool.SearchContentTypes]?
 
         public init(
-            type: OpenAI.BetaWebSearchTool.TypeValue,
-            externalWebAccess: Bool? = nil,
-            filters: OpenAI.BetaWebSearchTool.Filters? = nil,
-            userLocation: OpenAI.BetaWebSearchTool.UserLocation? = nil,
-            searchContextSize: OpenAI.BetaWebSearchTool.SearchContextSize? = nil,
-            searchContentTypes: [OpenAI.BetaWebSearchTool.SearchContentTypes]? = nil,
-            imageSettings: OpenAI.BetaWebSearchImageSettingsParam? = nil
+            type: OpenAI.BetaWebSearchPreviewTool.TypeValue,
+            userLocation: OpenAI.BetaApproximateLocation? = nil,
+            searchContextSize: OpenAI.BetaWebSearchPreviewTool.SearchContextSize? = nil,
+            searchContentTypes: [OpenAI.BetaWebSearchPreviewTool.SearchContentTypes]? = nil
         ) {
             self.type = type
-            self.externalWebAccess = externalWebAccess
-            self.filters = filters
             self.userLocation = userLocation
             self.searchContextSize = searchContextSize
             self.searchContentTypes = searchContentTypes
-            self.imageSettings = imageSettings
         }
     }
 }
 
-extension OpenAI.BetaWebSearchTool.TypeValue {
+extension OpenAI.BetaWebSearchPreviewTool.TypeValue {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "web_search": .webSearch
-            case "web_search_2025_08_26": .webSearch20250826
+            case "web_search_preview": .webSearchPreview
+            case "web_search_preview_2025_03_11": .webSearchPreview20250311
             default: .other(rawValue)
             }
     }
@@ -48,24 +38,14 @@ extension OpenAI.BetaWebSearchTool.TypeValue {
 
     public var description: String {
         switch self {
-        case .webSearch: "web_search"
-        case .webSearch20250826: "web_search_2025_08_26"
+        case .webSearchPreview: "web_search_preview"
+        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaWebSearchTool.UserLocation.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaWebSearchTool.UserLocation {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case approximate
-    }
-}
-
-extension OpenAI.BetaWebSearchTool.SearchContextSize {
+extension OpenAI.BetaWebSearchPreviewTool.SearchContextSize {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -88,7 +68,7 @@ extension OpenAI.BetaWebSearchTool.SearchContextSize {
     }
 }
 
-extension OpenAI.BetaWebSearchTool.SearchContentTypes {
+extension OpenAI.BetaWebSearchPreviewTool.SearchContentTypes {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -109,54 +89,15 @@ extension OpenAI.BetaWebSearchTool.SearchContentTypes {
     }
 }
 
-extension OpenAI.BetaWebSearchTool {
+extension OpenAI.BetaWebSearchPreviewTool {
     public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case webSearch
-        case webSearch20250826
+        case webSearchPreview
+        case webSearchPreview20250311
         case other(String)
     }
 }
 
-extension OpenAI.BetaWebSearchTool {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Filters: Hashable, Sendable, JSON.Coded {
-        public var allowedDomains: [String]?
-
-        public init(allowedDomains: [String]? = nil) {
-            self.allowedDomains = allowedDomains
-        }
-    }
-}
-
-extension OpenAI.BetaWebSearchTool {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UserLocation: Hashable, Sendable, JSON.Coded {
-        @Absent(OpenAI.BetaWebSearchTool.UserLocation.TypeValue.approximate)
-        public let type: OpenAI.BetaWebSearchTool.UserLocation.TypeValue
-        public var country: String?
-        public var region: String?
-        public var city: String?
-        public var timezone: String?
-
-        public init(country: String? = nil, region: String? = nil, city: String? = nil, timezone: String? = nil) {
-            self.country = country
-            self.region = region
-            self.city = city
-            self.timezone = timezone
-            self.type = .approximate
-        }
-
-        private init(type: OpenAI.BetaWebSearchTool.UserLocation.TypeValue, country: String?, region: String?, city: String?, timezone: String?) {
-            self.type = type
-            self.country = country
-            self.region = region
-            self.city = city
-            self.timezone = timezone
-        }
-    }
-}
-
-extension OpenAI.BetaWebSearchTool {
+extension OpenAI.BetaWebSearchPreviewTool {
     public enum SearchContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case low
         case medium
@@ -165,7 +106,7 @@ extension OpenAI.BetaWebSearchTool {
     }
 }
 
-extension OpenAI.BetaWebSearchTool {
+extension OpenAI.BetaWebSearchPreviewTool {
     public enum SearchContentTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case text
         case image

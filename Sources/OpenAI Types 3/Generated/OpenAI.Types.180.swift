@@ -4,44 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaRankingOptions: Hashable, Sendable, JSON.Coded {
-        public var ranker: OpenAI.BetaRankingOptions.Ranker?
-        public var scoreThreshold: Double?
-        public var hybridSearch: OpenAI.BetaHybridSearchOptions?
+    public struct BetaProgram: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaProgram.TypeValue
+        public var id: String
+        public var callId: String
+        public var code: String
+        public var fingerprint: String
+        public var agent: OpenAI.BetaAgentTag?
 
-        public init(ranker: OpenAI.BetaRankingOptions.Ranker? = nil, scoreThreshold: Double? = nil, hybridSearch: OpenAI.BetaHybridSearchOptions? = nil) {
-            self.ranker = ranker
-            self.scoreThreshold = scoreThreshold
-            self.hybridSearch = hybridSearch
+        public init(id: String, callId: String, code: String, fingerprint: String, agent: OpenAI.BetaAgentTag? = nil) {
+            self.id = id
+            self.callId = callId
+            self.code = code
+            self.fingerprint = fingerprint
+            self.agent = agent
+            self.type = .program
+        }
+
+        private init(type: OpenAI.BetaProgram.TypeValue, id: String, callId: String, code: String, fingerprint: String, agent: OpenAI.BetaAgentTag?) {
+            self.type = type
+            self.id = id
+            self.callId = callId
+            self.code = code
+            self.fingerprint = fingerprint
+            self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaRankingOptions.Ranker {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "default-2024-11-15": .default2024MinusOne1minusOne5
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .default2024MinusOne1minusOne5: "default-2024-11-15"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.BetaProgram.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.BetaRankingOptions {
-    public enum Ranker: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case default2024MinusOne1minusOne5
-        case other(String)
+extension OpenAI.BetaProgram {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case program
     }
 }

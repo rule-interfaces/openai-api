@@ -4,51 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionEnvironmentReset: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue
-        public var eventId: String
+    public struct SessionTurnTraceResource: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let object: OpenAI.SessionTurnTraceResource.Object
         public var sessionId: String
-        public var environmentId: String
-        public var resetCount: Int64
-        public var turnId: String?
-        public var obfuscation: String?
+        public var createdAt: Int64
+        public var otlp: JSON
 
-        public init(eventId: String, sessionId: String, environmentId: String, resetCount: Int64, turnId: String? = nil, obfuscation: String? = nil) {
-            self.eventId = eventId
+        public init(id: String, sessionId: String, createdAt: Int64, otlp: JSON) {
+            self.id = id
             self.sessionId = sessionId
-            self.environmentId = environmentId
-            self.resetCount = resetCount
-            self.turnId = turnId
-            self.obfuscation = obfuscation
-            self.type = .agentSessionEnvironmentReset
+            self.createdAt = createdAt
+            self.otlp = otlp
+            self.object = .agentSessionTrace
         }
 
-        private init(
-            type: OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue,
-            eventId: String,
-            sessionId: String,
-            environmentId: String,
-            resetCount: Int64,
-            turnId: String?,
-            obfuscation: String?
-        ) {
-            self.type = type
-            self.eventId = eventId
+        private init(id: String, object: OpenAI.SessionTurnTraceResource.Object, sessionId: String, createdAt: Int64, otlp: JSON) {
+            self.id = id
+            self.object = object
             self.sessionId = sessionId
-            self.environmentId = environmentId
-            self.resetCount = resetCount
-            self.turnId = turnId
-            self.obfuscation = obfuscation
+            self.createdAt = createdAt
+            self.otlp = otlp
         }
     }
 }
 
-extension OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue {
+extension OpenAI.SessionTurnTraceResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionEnvironmentReset {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionEnvironmentReset = "agent.session.environment.reset"
+extension OpenAI.SessionTurnTraceResource {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentSessionTrace = "agent.session.trace"
     }
 }

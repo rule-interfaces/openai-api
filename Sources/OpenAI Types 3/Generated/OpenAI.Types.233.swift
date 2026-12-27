@@ -4,53 +4,55 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseCallItemResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerUseCallItemResource.TypeValue
+    public struct BetaVideoMetadataCallItemParam: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public let type: OpenAI.BetaVideoMetadataCallItemParam.TypeValue
         public var id: String
-        public var turnId: String
-        public var status: OpenAI.ComputerUseCallItemResource.Status
-        public var title: String?
-        public var output: OpenAI.ComputerScreenshotResource?
+        public var execution: OpenAI.BetaVideoMetadataCallItemParam.Execution
+        public var agent: OpenAI.BetaAgentTagParam?
+        public var videoId: String?
+        public var fileId: String?
 
-        public init(id: String, turnId: String, status: OpenAI.ComputerUseCallItemResource.Status, title: String? = nil, output: OpenAI.ComputerScreenshotResource? = nil) {
+        public init(callId: String, id: String, execution: OpenAI.BetaVideoMetadataCallItemParam.Execution, agent: OpenAI.BetaAgentTagParam? = nil, videoId: String? = nil, fileId: String? = nil) {
+            self.callId = callId
             self.id = id
-            self.turnId = turnId
-            self.status = status
-            self.title = title
-            self.output = output
-            self.type = .computerUseCall
+            self.execution = execution
+            self.agent = agent
+            self.videoId = videoId
+            self.fileId = fileId
+            self.type = .videoMetadataCall
         }
 
         private init(
-            type: OpenAI.ComputerUseCallItemResource.TypeValue,
+            callId: String,
+            type: OpenAI.BetaVideoMetadataCallItemParam.TypeValue,
             id: String,
-            turnId: String,
-            status: OpenAI.ComputerUseCallItemResource.Status,
-            title: String?,
-            output: OpenAI.ComputerScreenshotResource?
+            execution: OpenAI.BetaVideoMetadataCallItemParam.Execution,
+            agent: OpenAI.BetaAgentTagParam?,
+            videoId: String?,
+            fileId: String?
         ) {
+            self.callId = callId
             self.type = type
             self.id = id
-            self.turnId = turnId
-            self.status = status
-            self.title = title
-            self.output = output
+            self.execution = execution
+            self.agent = agent
+            self.videoId = videoId
+            self.fileId = fileId
         }
     }
 }
 
-extension OpenAI.ComputerUseCallItemResource.TypeValue {
+extension OpenAI.BetaVideoMetadataCallItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseCallItemResource.Status {
+extension OpenAI.BetaVideoMetadataCallItemParam.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "failed": .failed
-            case "incomplete": .incomplete
+            case "client": .client
+            case "server": .server
             default: .other(rawValue)
             }
     }
@@ -59,27 +61,23 @@ extension OpenAI.ComputerUseCallItemResource.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .failed: "failed"
-        case .incomplete: "incomplete"
+        case .client: "client"
+        case .server: "server"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ComputerUseCallItemResource {
+extension OpenAI.BetaVideoMetadataCallItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUseCall = "computer_use_call"
+        case videoMetadataCall = "video_metadata_call"
     }
 }
 
-extension OpenAI.ComputerUseCallItemResource {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case failed
-        case incomplete
+extension OpenAI.BetaVideoMetadataCallItemParam {
+    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case client
+        case server
         case other(String)
     }
 }

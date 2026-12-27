@@ -445,7 +445,6 @@ extension OpenAIContracts3.Threads.Runs.Request.CreateRequest.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("gpt-5"),
@@ -490,6 +489,7 @@ extension OpenAIContracts3.Threads.Runs.Request.CreateRequest.Model {
                 {
                     return .choice(try OpenAIContracts3.Threads.Runs.Request.CreateRequest.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -646,10 +646,10 @@ extension OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolChoice {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["type"]) { return .assistantsNamedToolChoice(try OpenAI.AssistantsNamedToolChoice.coder.parse(json: json)) }
                 if json.isString && [.string("none"), .string("auto"), .string("required")].contains(json) {
                     return .choice(try OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolChoice.Choice.coder.parse(json: json))
                 }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .assistantsNamedToolChoice(try OpenAI.AssistantsNamedToolChoice.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -842,7 +842,6 @@ extension OpenAIContracts3.Threads.Runs.Request.CreateThreadId.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("gpt-5"),
@@ -891,6 +890,7 @@ extension OpenAIContracts3.Threads.Runs.Request.CreateThreadId.Model {
                 {
                     return .choice(try OpenAIContracts3.Threads.Runs.Request.CreateThreadId.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -1060,10 +1060,10 @@ extension OpenAIContracts3.Threads.Runs.Request.CreateThreadId.ToolChoice {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["type"]) { return .assistantsNamedToolChoice(try OpenAI.AssistantsNamedToolChoice.coder.parse(json: json)) }
                 if json.isString && [.string("none"), .string("auto"), .string("required")].contains(json) {
                     return .choice(try OpenAIContracts3.Threads.Runs.Request.CreateThreadId.ToolChoice.Choice.coder.parse(json: json))
                 }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .assistantsNamedToolChoice(try OpenAI.AssistantsNamedToolChoice.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

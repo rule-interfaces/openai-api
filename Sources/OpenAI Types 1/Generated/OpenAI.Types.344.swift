@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFilePath: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaFilePath.TypeValue
-        public var fileId: String
-        public var index: Int64
+    public struct FunctionShellCallOutputExitOutcome: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.FunctionShellCallOutputExitOutcome.TypeValue
+        public var exitCode: Int64
 
-        public init(fileId: String, index: Int64) {
-            self.fileId = fileId
-            self.index = index
-            self.type = .filePath
+        public init(exitCode: Int64) {
+            self.exitCode = exitCode
+            self.type = .exit
         }
 
-        private init(type: OpenAI.BetaFilePath.TypeValue, fileId: String, index: Int64) {
+        private init(type: OpenAI.FunctionShellCallOutputExitOutcome.TypeValue, exitCode: Int64) {
             self.type = type
-            self.fileId = fileId
-            self.index = index
+            self.exitCode = exitCode
         }
     }
 }
 
-extension OpenAI.BetaFilePath.TypeValue {
+extension OpenAI.FunctionShellCallOutputExitOutcome.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFilePath {
+extension OpenAI.FunctionShellCallOutputExitOutcome {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case filePath = "file_path"
+        case exit
     }
 }

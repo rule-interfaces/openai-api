@@ -4,40 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPApprovalResponseResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPApprovalResponseResource.TypeValue
+    public struct BetaCurrentTimeReminder: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaCurrentTimeReminder.TypeValue
         public var id: String
-        public var approvalRequestId: String
-        public var approve: Bool
+        public var currentTime: String
         public var agent: OpenAI.BetaAgentTag?
-        public var reason: String?
 
-        public init(id: String, approvalRequestId: String, approve: Bool, agent: OpenAI.BetaAgentTag? = nil, reason: String? = nil) {
+        public init(id: String, currentTime: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.id = id
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
+            self.currentTime = currentTime
             self.agent = agent
-            self.reason = reason
-            self.type = .mcpApprovalResponse
+            self.type = .currentTimeReminder
         }
 
-        private init(type: OpenAI.BetaMCPApprovalResponseResource.TypeValue, id: String, approvalRequestId: String, approve: Bool, agent: OpenAI.BetaAgentTag?, reason: String?) {
+        private init(type: OpenAI.BetaCurrentTimeReminder.TypeValue, id: String, currentTime: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.id = id
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
+            self.currentTime = currentTime
             self.agent = agent
-            self.reason = reason
         }
     }
 }
 
-extension OpenAI.BetaMCPApprovalResponseResource.TypeValue {
+extension OpenAI.BetaCurrentTimeReminder.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMCPApprovalResponseResource {
+extension OpenAI.BetaCurrentTimeReminder {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpApprovalResponse = "mcp_approval_response"
+        case currentTimeReminder = "current_time_reminder"
     }
 }

@@ -4,40 +4,69 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPApprovalRequest: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPApprovalRequest.TypeValue
+    public struct BetaReasoningDeadline: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaReasoningDeadline.TypeValue
         public var id: String
-        public var serverLabel: String
-        public var name: String
-        public var arguments: String
+        public var deadline: String
+        public var reason: OpenAI.BetaReasoningDeadline.Reason
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(id: String, serverLabel: String, name: String, arguments: String, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(id: String, deadline: String, reason: OpenAI.BetaReasoningDeadline.Reason, agent: OpenAI.BetaAgentTag? = nil) {
             self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
+            self.deadline = deadline
+            self.reason = reason
             self.agent = agent
-            self.type = .mcpApprovalRequest
+            self.type = .reasoningDeadline
         }
 
-        private init(type: OpenAI.BetaMCPApprovalRequest.TypeValue, id: String, serverLabel: String, name: String, arguments: String, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaReasoningDeadline.TypeValue, id: String, deadline: String, reason: OpenAI.BetaReasoningDeadline.Reason, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
+            self.deadline = deadline
+            self.reason = reason
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaMCPApprovalRequest.TypeValue {
+extension OpenAI.BetaReasoningDeadline.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMCPApprovalRequest {
+extension OpenAI.BetaReasoningDeadline.Reason {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "activated": .activated
+            case "turn_start": .turnStart
+            case "updated": .updated
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .activated: "activated"
+        case .turnStart: "turn_start"
+        case .updated: "updated"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.BetaReasoningDeadline {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpApprovalRequest = "mcp_approval_request"
+        case reasoningDeadline = "reasoning_deadline"
+    }
+}
+
+extension OpenAI.BetaReasoningDeadline {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case activated
+        case turnStart
+        case updated
+        case other(String)
     }
 }

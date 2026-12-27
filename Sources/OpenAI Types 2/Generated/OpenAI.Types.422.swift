@@ -4,13 +4,13 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoDimensionsParam: Hashable, Sendable, JSON.Coded {
-        public var width: Int64
-        public var height: Int64
+    public struct VideoAudioParam: Hashable, Sendable, JSON.Coded {
+        public var startSeconds: Double
+        public var audioUrl: String
 
-        public init(width: Int64, height: Int64) {
-            self.width = width
-            self.height = height
+        public init(startSeconds: Double, audioUrl: String) {
+            self.startSeconds = startSeconds
+            self.audioUrl = audioUrl
         }
     }
 }

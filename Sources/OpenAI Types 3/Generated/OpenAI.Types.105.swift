@@ -4,40 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseCodeInterpreterCallCodeDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue
+    public struct BetaResponseCodeInterpreterCallInterpretingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseCodeInterpreterCallInterpretingEvent.TypeValue
         public var outputIndex: Int64
         public var itemId: String
-        public var code: String
         public var sequenceNumber: Int64
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(outputIndex: Int64, itemId: String, code: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.outputIndex = outputIndex
             self.itemId = itemId
-            self.code = code
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.type = .responseCodeInterpreterCallCodeDone
+            self.type = .responseCodeInterpreterCallInterpreting
         }
 
-        private init(type: OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue, outputIndex: Int64, itemId: String, code: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseCodeInterpreterCallInterpretingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.outputIndex = outputIndex
             self.itemId = itemId
-            self.code = code
             self.sequenceNumber = sequenceNumber
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue {
+extension OpenAI.BetaResponseCodeInterpreterCallInterpretingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent {
+extension OpenAI.BetaResponseCodeInterpreterCallInterpretingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCodeInterpreterCallCodeDone = "response.code_interpreter_call_code.done"
+        case responseCodeInterpreterCallInterpreting = "response.code_interpreter_call.interpreting"
     }
 }

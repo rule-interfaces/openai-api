@@ -3,34 +3,26 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EnvironmentFileResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.EnvironmentFileResource.Object
-        public var environmentId: String
-        public var path: String
-        public var sizeBytes: Int64
+    public struct EnvironmentPackagesParam: Hashable, Sendable, JSON.Coded {
+        public var python: [String]?
+        public var system: [String]?
+        public var npm: [String]?
 
-        public init(environmentId: String, path: String, sizeBytes: Int64) {
-            self.environmentId = environmentId
-            self.path = path
-            self.sizeBytes = sizeBytes
-            self.object = .agentEnvironmentFile
-        }
-
-        private init(object: OpenAI.EnvironmentFileResource.Object, environmentId: String, path: String, sizeBytes: Int64) {
-            self.object = object
-            self.environmentId = environmentId
-            self.path = path
-            self.sizeBytes = sizeBytes
+        public init(python: [String]? = nil, system: [String]? = nil, npm: [String]? = nil) {
+            self.python = python
+            self.system = system
+            self.npm = npm
         }
     }
 }
 
-extension OpenAI.EnvironmentFileResource.Object {
-    public var description: String { rawValue }
-}
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DesktopParam: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool
 
-extension OpenAI.EnvironmentFileResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentEnvironmentFile = "agent.environment.file"
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
     }
 }

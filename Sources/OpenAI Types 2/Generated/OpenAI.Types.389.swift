@@ -4,25 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TextFormatResourceText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.TextFormatResourceText.TypeValue
+    public struct VaultCredentialNetworkingParamLimited: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.VaultCredentialNetworkingParamLimited.TypeValue
+        public var allowedHosts: [String]
 
-        public init() {
-            self.type = .text
+        public init(allowedHosts: [String]) {
+            self.allowedHosts = allowedHosts
+            self.type = .limited
         }
 
-        private init(type: OpenAI.TextFormatResourceText.TypeValue) {
+        private init(type: OpenAI.VaultCredentialNetworkingParamLimited.TypeValue, allowedHosts: [String]) {
             self.type = type
+            self.allowedHosts = allowedHosts
         }
     }
 }
 
-extension OpenAI.TextFormatResourceText.TypeValue {
+extension OpenAI.VaultCredentialNetworkingParamLimited.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.TextFormatResourceText {
+extension OpenAI.VaultCredentialNetworkingParamLimited {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case limited
     }
 }

@@ -3,31 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeleteVectorStoreFileResponse: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var deleted: Bool
-        public let object: OpenAI.DeleteVectorStoreFileResponse.Object
+    public struct AutoChunkingStrategyRequestParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AutoChunkingStrategyRequestParam.TypeValue
 
-        public init(id: String, deleted: Bool) {
-            self.id = id
-            self.deleted = deleted
-            self.object = .vectorStoreFileDeleted
+        public init() {
+            self.type = .auto
         }
 
-        private init(id: String, deleted: Bool, object: OpenAI.DeleteVectorStoreFileResponse.Object) {
-            self.id = id
-            self.deleted = deleted
-            self.object = object
+        private init(type: OpenAI.AutoChunkingStrategyRequestParam.TypeValue) {
+            self.type = type
         }
     }
 }
 
-extension OpenAI.DeleteVectorStoreFileResponse.Object {
+extension OpenAI.AutoChunkingStrategyRequestParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DeleteVectorStoreFileResponse {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case vectorStoreFileDeleted = "vector_store.file.deleted"
+extension OpenAI.AutoChunkingStrategyRequestParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case auto
     }
 }

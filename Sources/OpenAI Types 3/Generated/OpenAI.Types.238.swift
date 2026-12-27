@@ -1,79 +1,60 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolResourceWebSearch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolResourceWebSearch.TypeValue
-        public var mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode
-        public var contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize
-        public var allowedDomains: [String]?
-        public var location: OpenAI.WebSearchLocationResource?
+    public struct BetaComputerScreenshotContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaComputerScreenshotContent.TypeValue
+        public var detail: OpenAI.BetaComputerScreenshotContent.Detail
+        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var fileId: String?
+        public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointConfig?
 
         public init(
-            mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode,
-            contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize,
-            allowedDomains: [String]? = nil,
-            location: OpenAI.WebSearchLocationResource? = nil
+            detail: OpenAI.BetaComputerScreenshotContent.Detail,
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            fileId: String? = nil,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointConfig? = nil
         ) {
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
-            self.type = .webSearch
+            self.detail = detail
+            self.imageUrl = imageUrl
+            self.fileId = fileId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .computerScreenshot
         }
 
         private init(
-            type: OpenAI.PersistedAgentToolResourceWebSearch.TypeValue,
-            mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode,
-            contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize,
-            allowedDomains: [String]?,
-            location: OpenAI.WebSearchLocationResource?
+            type: OpenAI.BetaComputerScreenshotContent.TypeValue,
+            detail: OpenAI.BetaComputerScreenshotContent.Detail,
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
+            fileId: String?,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointConfig?
         ) {
             self.type = type
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
+            self.detail = detail
+            self.imageUrl = imageUrl
+            self.fileId = fileId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch.TypeValue {
+extension OpenAI.BetaComputerScreenshotContent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "disabled": .disabled
-            case "cached": .cached
-            case "live": .live
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .disabled: "disabled"
-        case .cached: "cached"
-        case .live: "live"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.PersistedAgentToolResourceWebSearch.ContextSize {
+extension OpenAI.BetaComputerScreenshotContent.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "low": .low
-            case "medium": .medium
             case "high": .high
+            case "auto": .auto
+            case "original": .original
             default: .other(rawValue)
             }
     }
@@ -83,33 +64,26 @@ extension OpenAI.PersistedAgentToolResourceWebSearch.ContextSize {
     public var description: String {
         switch self {
         case .low: "low"
-        case .medium: "medium"
         case .high: "high"
+        case .auto: "auto"
+        case .original: "original"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch {
+extension OpenAI.BetaComputerScreenshotContent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearch = "web_search"
+        case computerScreenshot = "computer_screenshot"
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case disabled
-        case cached
-        case live
-        case other(String)
-    }
-}
-
-extension OpenAI.PersistedAgentToolResourceWebSearch {
-    public enum ContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+extension OpenAI.BetaComputerScreenshotContent {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case low
-        case medium
         case high
+        case auto
+        case original
         case other(String)
     }
 }

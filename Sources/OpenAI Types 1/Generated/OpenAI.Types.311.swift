@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaTextContent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaTextContent.TypeValue
-        public var text: String
+    public struct BetaRefusalContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaRefusalContent.TypeValue
+        public var refusal: String
 
-        public init(text: String) {
-            self.text = text
-            self.type = .text
+        public init(refusal: String) {
+            self.refusal = refusal
+            self.type = .refusal
         }
 
-        private init(type: OpenAI.BetaTextContent.TypeValue, text: String) {
+        private init(type: OpenAI.BetaRefusalContent.TypeValue, refusal: String) {
             self.type = type
-            self.text = text
+            self.refusal = refusal
         }
     }
 }
 
-extension OpenAI.BetaTextContent.TypeValue {
+extension OpenAI.BetaRefusalContent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaTextContent {
+extension OpenAI.BetaRefusalContent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        case refusal
     }
 }

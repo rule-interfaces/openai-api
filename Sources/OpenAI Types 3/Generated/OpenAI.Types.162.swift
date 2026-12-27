@@ -5,17 +5,24 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveSIPTrunk: Hashable, Sendable, JSON.Coded {
-        public var providerUrl: String
-        public var auth: OpenAI.LiveSIPTrunkAuth
-        public var callerNumber: String
-        public var audioCodecPreferences: [String]?
+    public struct WebhookParams: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
 
-        public init(providerUrl: String, auth: OpenAI.LiveSIPTrunkAuth, callerNumber: String, audioCodecPreferences: [String]? = nil) {
-            self.providerUrl = providerUrl
-            self.auth = auth
-            self.callerNumber = callerNumber
-            self.audioCodecPreferences = audioCodecPreferences
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
+        }
+    }
+}
+
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AlertRuleNotifications: Hashable, Sendable, JSON.Coded {
+        public var webhook: OpenAI.Webhook
+        public var email: OpenAI.Email
+
+        public init(webhook: OpenAI.Webhook, email: OpenAI.Email) {
+            self.webhook = webhook
+            self.email = email
         }
     }
 }

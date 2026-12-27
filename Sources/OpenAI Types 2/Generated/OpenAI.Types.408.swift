@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageContentResourceInputImage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MessageContentResourceInputImage.TypeValue
-        public var imageUrl: String
+    public struct WebSearchActionResourceOpenPage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.WebSearchActionResourceOpenPage.TypeValue
+        public var url: String?
 
-        public init(imageUrl: String) {
-            self.imageUrl = imageUrl
-            self.type = .inputImage
+        public init(url: String? = nil) {
+            self.url = url
+            self.type = .openPage
         }
 
-        private init(type: OpenAI.MessageContentResourceInputImage.TypeValue, imageUrl: String) {
+        private init(type: OpenAI.WebSearchActionResourceOpenPage.TypeValue, url: String?) {
             self.type = type
-            self.imageUrl = imageUrl
+            self.url = url
         }
     }
 }
 
-extension OpenAI.MessageContentResourceInputImage.TypeValue {
+extension OpenAI.WebSearchActionResourceOpenPage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MessageContentResourceInputImage {
+extension OpenAI.WebSearchActionResourceOpenPage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
+        case openPage = "open_page"
     }
 }

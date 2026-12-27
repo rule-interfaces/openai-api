@@ -1,78 +1,53 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MCPToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MCPToolCall.TypeValue
-        public var id: String
-        public var serverLabel: String
-        public var name: String
-        public var arguments: String
+    public struct ApplyPatchToolCallOutputItemParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue
+        public var callId: String
+        public var status: OpenAI.ApplyPatchToolCallOutputItemParam.Status
+        public var id: String?
+        public var caller: OpenAI.ToolCallCallerParam?
         public var output: String?
-        public var error: OpenAI.MCPToolCallError?
-        public var status: OpenAI.MCPToolCall.Status?
-        public var approvalRequestId: String?
 
-        public init(
-            id: String,
-            serverLabel: String,
-            name: String,
-            arguments: String,
-            output: String? = nil,
-            error: OpenAI.MCPToolCallError? = nil,
-            status: OpenAI.MCPToolCall.Status? = nil,
-            approvalRequestId: String? = nil
-        ) {
-            self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
-            self.output = output
-            self.error = error
+        public init(callId: String, status: OpenAI.ApplyPatchToolCallOutputItemParam.Status, id: String? = nil, caller: OpenAI.ToolCallCallerParam? = nil, output: String? = nil) {
+            self.callId = callId
             self.status = status
-            self.approvalRequestId = approvalRequestId
-            self.type = .mcpCall
+            self.id = id
+            self.caller = caller
+            self.output = output
+            self.type = .applyPatchCallOutput
         }
 
         private init(
-            type: OpenAI.MCPToolCall.TypeValue,
-            id: String,
-            serverLabel: String,
-            name: String,
-            arguments: String,
-            output: String?,
-            error: OpenAI.MCPToolCallError?,
-            status: OpenAI.MCPToolCall.Status?,
-            approvalRequestId: String?
+            type: OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue,
+            callId: String,
+            status: OpenAI.ApplyPatchToolCallOutputItemParam.Status,
+            id: String?,
+            caller: OpenAI.ToolCallCallerParam?,
+            output: String?
         ) {
             self.type = type
-            self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
-            self.output = output
-            self.error = error
+            self.callId = callId
             self.status = status
-            self.approvalRequestId = approvalRequestId
+            self.id = id
+            self.caller = caller
+            self.output = output
         }
     }
 }
 
-extension OpenAI.MCPToolCall.TypeValue {
+extension OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MCPToolCall.Status {
+extension OpenAI.ApplyPatchToolCallOutputItemParam.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
             case "completed": .completed
-            case "incomplete": .incomplete
-            case "calling": .calling
             case "failed": .failed
             default: .other(rawValue)
             }
@@ -82,28 +57,22 @@ extension OpenAI.MCPToolCall.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
         case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .calling: "calling"
         case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.MCPToolCall {
+extension OpenAI.ApplyPatchToolCallOutputItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpCall = "mcp_call"
+        case applyPatchCallOutput = "apply_patch_call_output"
     }
 }
 
-extension OpenAI.MCPToolCall {
+extension OpenAI.ApplyPatchToolCallOutputItemParam {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
         case completed
-        case incomplete
-        case calling
         case failed
         case other(String)
     }

@@ -3,16 +3,16 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AccessProgramsParam2: Hashable, Sendable, JSON.Coded {
-        public var cyber: OpenAI.AccessProgramsParam2.Cyber?
+    public struct AccessProgramsUpdateParam: Hashable, Sendable, JSON.Coded {
+        public var cyber: OpenAI.AccessProgramsUpdateParam.Cyber?
 
-        public init(cyber: OpenAI.AccessProgramsParam2.Cyber? = nil) {
+        public init(cyber: OpenAI.AccessProgramsUpdateParam.Cyber? = nil) {
             self.cyber = cyber
         }
     }
 }
 
-extension OpenAI.AccessProgramsParam2.Cyber {
+extension OpenAI.AccessProgramsUpdateParam.Cyber {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -35,7 +35,7 @@ extension OpenAI.AccessProgramsParam2.Cyber {
     }
 }
 
-extension OpenAI.AccessProgramsParam2 {
+extension OpenAI.AccessProgramsUpdateParam {
     public enum Cyber: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case standard
         case daybreakBlue

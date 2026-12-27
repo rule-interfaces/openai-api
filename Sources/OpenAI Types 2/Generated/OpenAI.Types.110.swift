@@ -4,38 +4,41 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolSearchToolParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ToolSearchToolParam.TypeValue
-        public var execution: OpenAI.ToolSearchToolParam.Execution?
-        public var description: String?
-        public var parameters: JSON?
+    public struct ProgramOutputItemParam: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: OpenAI.ProgramOutputItemParam.TypeValue
+        public var callId: String
+        public var result: String
+        public var status: OpenAI.ProgramOutputItemParam.Status
 
-        public init(execution: OpenAI.ToolSearchToolParam.Execution? = nil, description: String? = nil, parameters: JSON? = nil) {
-            self.execution = execution
-            self.description = description
-            self.parameters = parameters
-            self.type = .toolSearch
+        public init(id: String, callId: String, result: String, status: OpenAI.ProgramOutputItemParam.Status) {
+            self.id = id
+            self.callId = callId
+            self.result = result
+            self.status = status
+            self.type = .programOutput
         }
 
-        private init(type: OpenAI.ToolSearchToolParam.TypeValue, execution: OpenAI.ToolSearchToolParam.Execution?, description: String?, parameters: JSON?) {
+        private init(id: String, type: OpenAI.ProgramOutputItemParam.TypeValue, callId: String, result: String, status: OpenAI.ProgramOutputItemParam.Status) {
+            self.id = id
             self.type = type
-            self.execution = execution
-            self.description = description
-            self.parameters = parameters
+            self.callId = callId
+            self.result = result
+            self.status = status
         }
     }
 }
 
-extension OpenAI.ToolSearchToolParam.TypeValue {
+extension OpenAI.ProgramOutputItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ToolSearchToolParam.Execution {
+extension OpenAI.ProgramOutputItemParam.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "server": .server
-            case "client": .client
+            case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -44,23 +47,23 @@ extension OpenAI.ToolSearchToolParam.Execution {
 
     public var description: String {
         switch self {
-        case .server: "server"
-        case .client: "client"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ToolSearchToolParam {
+extension OpenAI.ProgramOutputItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearch = "tool_search"
+        case programOutput = "program_output"
     }
 }
 
-extension OpenAI.ToolSearchToolParam {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case server
-        case client
+extension OpenAI.ProgramOutputItemParam {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case completed
+        case incomplete
         case other(String)
     }
 }

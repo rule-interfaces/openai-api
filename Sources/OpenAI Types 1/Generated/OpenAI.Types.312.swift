@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaSummaryTextContent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaSummaryTextContent.TypeValue
-        public var text: String
+    public struct BetaEncryptedContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaEncryptedContent.TypeValue
+        public var encryptedContent: String
 
-        public init(text: String) {
-            self.text = text
-            self.type = .summaryText
+        public init(encryptedContent: String) {
+            self.encryptedContent = encryptedContent
+            self.type = .encryptedContent
         }
 
-        private init(type: OpenAI.BetaSummaryTextContent.TypeValue, text: String) {
+        private init(type: OpenAI.BetaEncryptedContent.TypeValue, encryptedContent: String) {
             self.type = type
-            self.text = text
+            self.encryptedContent = encryptedContent
         }
     }
 }
 
-extension OpenAI.BetaSummaryTextContent.TypeValue {
+extension OpenAI.BetaEncryptedContent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaSummaryTextContent {
+extension OpenAI.BetaEncryptedContent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case summaryText = "summary_text"
+        case encryptedContent = "encrypted_content"
     }
 }

@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RawAudioFormatParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RawAudioFormatParam.TypeValue
-        public var sampleRate: Int64
+    public struct PromptCacheComparisonResponseNotFoundDiagnosticsBody: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody.TypeValue
 
-        public init(sampleRate: Int64) {
-            self.sampleRate = sampleRate
-            self.type = .audioPcm
+        public init() {
+            self.type = .comparisonResponseNotFound
         }
 
-        private init(type: OpenAI.RawAudioFormatParam.TypeValue, sampleRate: Int64) {
+        private init(type: OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody.TypeValue) {
             self.type = type
-            self.sampleRate = sampleRate
         }
     }
 }
 
-extension OpenAI.RawAudioFormatParam.TypeValue {
+extension OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RawAudioFormatParam {
+extension OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case audioPcm = "audio/pcm"
+        case comparisonResponseNotFound = "comparison_response_not_found"
     }
 }

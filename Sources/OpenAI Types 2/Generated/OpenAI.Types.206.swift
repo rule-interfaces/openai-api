@@ -4,28 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateWebhookParams: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
+    public struct OciExternalStorageProviderResponse: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.OciExternalStorageProviderResponse.TypeValue
+        public var tenancyOcid: String
+        public var region: String
+        public var bucket: String
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(tenancyOcid: String, region: String, bucket: String) {
+            self.tenancyOcid = tenancyOcid
+            self.region = region
+            self.bucket = bucket
+            self.type = .oci
+        }
+
+        private init(type: OpenAI.OciExternalStorageProviderResponse.TypeValue, tenancyOcid: String, region: String, bucket: String) {
+            self.type = type
+            self.tenancyOcid = tenancyOcid
+            self.region = region
+            self.bucket = bucket
         }
     }
 }
 
-extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateEmailParams: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        public var orgOwners: Bool?
-        public var projectOwners: Bool?
-        public var addresses: [String]?
+extension OpenAI.OciExternalStorageProviderResponse.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(enabled: Bool? = nil, orgOwners: Bool? = nil, projectOwners: Bool? = nil, addresses: [String]? = nil) {
-            self.enabled = enabled
-            self.orgOwners = orgOwners
-            self.projectOwners = projectOwners
-            self.addresses = addresses
-        }
+extension OpenAI.OciExternalStorageProviderResponse {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case oci
     }
 }

@@ -4,40 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseReasoningTextDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseReasoningTextDoneEvent.TypeValue
-        public var itemId: String
+    public struct ResponseImageGenCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseImageGenCallCompletedEvent.TypeValue
         public var outputIndex: Int64
-        public var contentIndex: Int64
-        public var text: String
         public var sequenceNumber: Int64
+        public var itemId: String
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, text: String, sequenceNumber: Int64) {
-            self.itemId = itemId
+        public init(outputIndex: Int64, sequenceNumber: Int64, itemId: String) {
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.text = text
             self.sequenceNumber = sequenceNumber
-            self.type = .responseReasoningTextDone
+            self.itemId = itemId
+            self.type = .responseImageGenerationCallCompleted
         }
 
-        private init(type: OpenAI.ResponseReasoningTextDoneEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, text: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseImageGenCallCompletedEvent.TypeValue, outputIndex: Int64, sequenceNumber: Int64, itemId: String) {
             self.type = type
-            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.text = text
             self.sequenceNumber = sequenceNumber
+            self.itemId = itemId
         }
     }
 }
 
-extension OpenAI.ResponseReasoningTextDoneEvent.TypeValue {
+extension OpenAI.ResponseImageGenCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseReasoningTextDoneEvent {
+extension OpenAI.ResponseImageGenCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningTextDone = "response.reasoning_text.done"
+        case responseImageGenerationCallCompleted = "response.image_generation_call.completed"
     }
 }

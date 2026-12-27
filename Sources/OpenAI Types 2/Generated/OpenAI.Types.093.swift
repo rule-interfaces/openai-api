@@ -4,26 +4,17 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoCharacterResource: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Int64
-        public var id: String?
-        public var name: String?
-
-        public init(createdAt: Int64, id: String? = nil, name: String? = nil) {
-            self.createdAt = createdAt
-            self.id = id
-            self.name = name
-        }
-    }
-}
-
-extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoReferenceInputParam: Hashable, Sendable, JSON.Coded {
+    public struct MemoryStoreResource: Hashable, Sendable, JSON.Coded {
         public var id: String
+        public var createdAt: Int64
+        public var name: String?
+        public var metadata: [String: String]?
 
-        public init(id: String) {
+        public init(id: String, createdAt: Int64, name: String? = nil, metadata: [String: String]? = nil) {
             self.id = id
+            self.createdAt = createdAt
+            self.name = name
+            self.metadata = metadata
         }
     }
 }

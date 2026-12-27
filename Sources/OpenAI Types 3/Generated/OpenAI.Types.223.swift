@@ -1,88 +1,56 @@
-import Coder_Macros
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveInitialUserMessageItemParam: Hashable, Sendable, JSON.Coded {
-        @Absent(OpenAI.LiveInitialUserMessageItemParam.TypeValue.message)
-        public let type: OpenAI.LiveInitialUserMessageItemParam.TypeValue
-        public let role: OpenAI.LiveInitialUserMessageItemParam.Role
-        public var content: [OpenAI.LiveInitialInputTextContentPartParam]
-        public var id: String?
-        public var status: OpenAI.LiveInitialUserMessageItemParam.Status?
-
-        public init(content: [OpenAI.LiveInitialInputTextContentPartParam], id: String? = nil, status: OpenAI.LiveInitialUserMessageItemParam.Status? = nil) {
-            self.content = content
-            self.id = id
-            self.status = status
-            self.type = .message
-            self.role = .user
-        }
-
-        private init(
-            type: OpenAI.LiveInitialUserMessageItemParam.TypeValue,
-            role: OpenAI.LiveInitialUserMessageItemParam.Role,
-            content: [OpenAI.LiveInitialInputTextContentPartParam],
-            id: String?,
-            status: OpenAI.LiveInitialUserMessageItemParam.Status?
-        ) {
-            self.type = type
-            self.role = role
-            self.content = content
-            self.id = id
-            self.status = status
-        }
+    public enum DecisionInputToolOutputContent: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenAI.DecisionInputToolOutputContent.List])
+        case other(JSON)
     }
 }
 
-extension OpenAI.LiveInitialUserMessageItemParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.LiveInitialUserMessageItemParam.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "incomplete": .incomplete
-            case "completed": .completed
-            default: .other(rawValue)
+extension OpenAI.DecisionInputToolOutputContent.List {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("input_text") { return .decisionInputText(try OpenAI.DecisionInputText.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_image") { return .decisionInputImage(try OpenAI.DecisionInputImage.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .decisionInputText(let value): try OpenAI.DecisionInputText.coder.json(value)
+                case .decisionInputImage(let value): try OpenAI.DecisionInputImage.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .incomplete: "incomplete"
-        case .completed: "completed"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.LiveInitialUserMessageItemParam.Role {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.LiveInitialUserMessageItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case message
+extension OpenAI.DecisionInputToolOutputContent {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.DecisionInputToolOutputContent.List.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenAI.DecisionInputToolOutputContent.List.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.LiveInitialUserMessageItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case incomplete
-        case completed
-        case other(String)
-    }
-}
-
-extension OpenAI.LiveInitialUserMessageItemParam {
-    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
+extension OpenAI.DecisionInputToolOutputContent {
+    public enum List: Hashable, Sendable, JSON.Coded {
+        indirect case decisionInputText(OpenAI.DecisionInputText)
+        indirect case decisionInputImage(OpenAI.DecisionInputImage)
+        case other(JSON)
     }
 }

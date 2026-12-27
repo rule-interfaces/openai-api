@@ -1,37 +1,41 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HostedPluginParamInline: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.HostedPluginParamInline.TypeValue
-        public var name: String
-        public var description: String
-        public var source: OpenAI.InlineCapabilitySourceParamBase64
+    public struct MemoryNoteList: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.MemoryNoteList.Object
+        public var data: [OpenAI.MemoryNoteMetadataResource]
+        public var hasMore: Bool
+        public var firstId: String?
+        public var lastId: String?
 
-        public init(name: String, description: String, source: OpenAI.InlineCapabilitySourceParamBase64) {
-            self.name = name
-            self.description = description
-            self.source = source
-            self.type = .inline
+        public init(data: [OpenAI.MemoryNoteMetadataResource], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
+            self.object = .list
         }
 
-        private init(type: OpenAI.HostedPluginParamInline.TypeValue, name: String, description: String, source: OpenAI.InlineCapabilitySourceParamBase64) {
-            self.type = type
-            self.name = name
-            self.description = description
-            self.source = source
+        private init(object: OpenAI.MemoryNoteList.Object, data: [OpenAI.MemoryNoteMetadataResource], hasMore: Bool, firstId: String?, lastId: String?) {
+            self.object = object
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
         }
     }
 }
 
-extension OpenAI.HostedPluginParamInline.TypeValue {
+extension OpenAI.MemoryNoteList.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.HostedPluginParamInline {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inline
+extension OpenAI.MemoryNoteList {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case list
     }
 }

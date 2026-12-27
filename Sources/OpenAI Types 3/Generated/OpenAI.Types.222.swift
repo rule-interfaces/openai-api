@@ -1,88 +1,53 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveInitialDeveloperMessageItemParam: Hashable, Sendable, JSON.Coded {
-        @Absent(OpenAI.LiveInitialDeveloperMessageItemParam.TypeValue.message)
-        public let type: OpenAI.LiveInitialDeveloperMessageItemParam.TypeValue
-        public let role: OpenAI.LiveInitialDeveloperMessageItemParam.Role
-        public var content: [OpenAI.LiveInitialInputTextContentPartParam]
-        public var id: String?
-        public var status: OpenAI.LiveInitialDeveloperMessageItemParam.Status?
+    public struct WidgetMessageItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let object: OpenAI.WidgetMessageItem.Object
+        public var createdAt: Int64
+        public var threadId: String
+        public let type: OpenAI.WidgetMessageItem.TypeValue
+        public var widget: String
 
-        public init(content: [OpenAI.LiveInitialInputTextContentPartParam], id: String? = nil, status: OpenAI.LiveInitialDeveloperMessageItemParam.Status? = nil) {
-            self.content = content
+        public init(id: String, createdAt: Int64, threadId: String, widget: String) {
             self.id = id
-            self.status = status
-            self.type = .message
-            self.role = .developer
+            self.createdAt = createdAt
+            self.threadId = threadId
+            self.widget = widget
+            self.object = .chatkitThreadItem
+            self.type = .chatkitWidget
         }
 
-        private init(
-            type: OpenAI.LiveInitialDeveloperMessageItemParam.TypeValue,
-            role: OpenAI.LiveInitialDeveloperMessageItemParam.Role,
-            content: [OpenAI.LiveInitialInputTextContentPartParam],
-            id: String?,
-            status: OpenAI.LiveInitialDeveloperMessageItemParam.Status?
-        ) {
+        private init(id: String, object: OpenAI.WidgetMessageItem.Object, createdAt: Int64, threadId: String, type: OpenAI.WidgetMessageItem.TypeValue, widget: String) {
+            self.id = id
+            self.object = object
+            self.createdAt = createdAt
+            self.threadId = threadId
             self.type = type
-            self.role = role
-            self.content = content
-            self.id = id
-            self.status = status
+            self.widget = widget
         }
     }
 }
 
-extension OpenAI.LiveInitialDeveloperMessageItemParam.TypeValue {
+extension OpenAI.WidgetMessageItem.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveInitialDeveloperMessageItemParam.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "incomplete": .incomplete
-            case "completed": .completed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .incomplete: "incomplete"
-        case .completed: "completed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.LiveInitialDeveloperMessageItemParam.Role {
+extension OpenAI.WidgetMessageItem.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveInitialDeveloperMessageItemParam {
+extension OpenAI.WidgetMessageItem {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case chatkitThreadItem = "chatkit.thread_item"
+    }
+}
+
+extension OpenAI.WidgetMessageItem {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case message
-    }
-}
-
-extension OpenAI.LiveInitialDeveloperMessageItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case incomplete
-        case completed
-        case other(String)
-    }
-}
-
-extension OpenAI.LiveInitialDeveloperMessageItemParam {
-    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case developer
+        case chatkitWidget = "chatkit.widget"
     }
 }

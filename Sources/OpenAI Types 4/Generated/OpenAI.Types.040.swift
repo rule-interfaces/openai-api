@@ -1,41 +1,38 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
+public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserListResponse: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.UserListResponse.Object
-        public var data: [OpenAI.User]
+    public struct PublicDecisionsUsageResponseResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.PublicDecisionsUsageResponseResource.Object
         public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+        public var data: [OpenAI.DecisionsUsageBucket]
+        public var nextPage: String?
 
-        public init(data: [OpenAI.User], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
+        public init(hasMore: Bool, data: [OpenAI.DecisionsUsageBucket], nextPage: String? = nil) {
             self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
+            self.data = data
+            self.nextPage = nextPage
+            self.object = .page
         }
 
-        private init(object: OpenAI.UserListResponse.Object, data: [OpenAI.User], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.PublicDecisionsUsageResponseResource.Object, hasMore: Bool, data: [OpenAI.DecisionsUsageBucket], nextPage: String?) {
             self.object = object
-            self.data = data
             self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
+            self.data = data
+            self.nextPage = nextPage
         }
     }
 }
 
-extension OpenAI.UserListResponse.Object {
+extension OpenAI.PublicDecisionsUsageResponseResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UserListResponse {
+extension OpenAI.PublicDecisionsUsageResponseResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case page
     }
 }

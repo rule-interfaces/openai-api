@@ -4,37 +4,82 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TextResponseFormatJsonSchema: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.TextResponseFormatJsonSchema.TypeValue
-        public var name: String
-        public var schema: JSON
-        public var description: String?
-        public var strict: Bool?
+    public struct ModerationResultBody: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ModerationResultBody.TypeValue
+        public var model: String
+        public var flagged: Bool
+        public var categories: [String: Bool]
+        public var categoryScores: [String: Double]
+        public var categoryAppliedInputTypes: [String: [OpenAI.ModerationResultBody.CategoryAppliedInputTypes]]
 
-        public init(name: String, schema: JSON, description: String? = nil, strict: Bool? = nil) {
-            self.name = name
-            self.schema = schema
-            self.description = description
-            self.strict = strict
-            self.type = .jsonSchema
+        public init(
+            model: String,
+            flagged: Bool,
+            categories: [String: Bool],
+            categoryScores: [String: Double],
+            categoryAppliedInputTypes: [String: [OpenAI.ModerationResultBody.CategoryAppliedInputTypes]]
+        ) {
+            self.model = model
+            self.flagged = flagged
+            self.categories = categories
+            self.categoryScores = categoryScores
+            self.categoryAppliedInputTypes = categoryAppliedInputTypes
+            self.type = .moderationResult
         }
 
-        private init(type: OpenAI.TextResponseFormatJsonSchema.TypeValue, name: String, schema: JSON, description: String?, strict: Bool?) {
+        private init(
+            type: OpenAI.ModerationResultBody.TypeValue,
+            model: String,
+            flagged: Bool,
+            categories: [String: Bool],
+            categoryScores: [String: Double],
+            categoryAppliedInputTypes: [String: [OpenAI.ModerationResultBody.CategoryAppliedInputTypes]]
+        ) {
             self.type = type
-            self.name = name
-            self.schema = schema
-            self.description = description
-            self.strict = strict
+            self.model = model
+            self.flagged = flagged
+            self.categories = categories
+            self.categoryScores = categoryScores
+            self.categoryAppliedInputTypes = categoryAppliedInputTypes
         }
     }
 }
 
-extension OpenAI.TextResponseFormatJsonSchema.TypeValue {
+extension OpenAI.ModerationResultBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.TextResponseFormatJsonSchema {
+extension OpenAI.ModerationResultBody.CategoryAppliedInputTypes {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "text": .text
+            case "image": .image
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .text: "text"
+        case .image: "image"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.ModerationResultBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case jsonSchema = "json_schema"
+        case moderationResult = "moderation_result"
+    }
+}
+
+extension OpenAI.ModerationResultBody {
+    public enum CategoryAppliedInputTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case text
+        case image
+        case other(String)
     }
 }

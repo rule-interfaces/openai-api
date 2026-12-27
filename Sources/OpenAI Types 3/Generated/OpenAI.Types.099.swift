@@ -4,67 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaModeration: Hashable, Sendable, JSON.Coded {
-        public var input: OpenAI.BetaModeration.Input
-        public var output: OpenAI.BetaModeration.Output
+    public struct BetaResponseAudioTranscriptDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue
+        public var delta: String
+        public var sequenceNumber: Int64
+        public var agent: OpenAI.BetaAgentTag?
 
-        public init(input: OpenAI.BetaModeration.Input, output: OpenAI.BetaModeration.Output) {
-            self.input = input
-            self.output = output
+        public init(delta: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+            self.delta = delta
+            self.sequenceNumber = sequenceNumber
+            self.agent = agent
+            self.type = .responseAudioTranscriptDelta
+        }
+
+        private init(type: OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue, delta: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+            self.type = type
+            self.delta = delta
+            self.sequenceNumber = sequenceNumber
+            self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaModeration.Input {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("moderation_result") { return .betaModerationResultBody(try OpenAI.BetaModerationResultBody.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("error") { return .betaModerationErrorBody(try OpenAI.BetaModerationErrorBody.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaModerationResultBody(let value): try OpenAI.BetaModerationResultBody.coder.json(value)
-                case .betaModerationErrorBody(let value): try OpenAI.BetaModerationErrorBody.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.BetaModeration.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("moderation_result") { return .betaModerationResultBody(try OpenAI.BetaModerationResultBody.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("error") { return .betaModerationErrorBody(try OpenAI.BetaModerationErrorBody.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaModerationResultBody(let value): try OpenAI.BetaModerationResultBody.coder.json(value)
-                case .betaModerationErrorBody(let value): try OpenAI.BetaModerationErrorBody.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaModeration {
-    public enum Input: Hashable, Sendable, JSON.Coded {
-        indirect case betaModerationResultBody(OpenAI.BetaModerationResultBody)
-        indirect case betaModerationErrorBody(OpenAI.BetaModerationErrorBody)
-        case other(JSON)
-    }
-}
-
-extension OpenAI.BetaModeration {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case betaModerationResultBody(OpenAI.BetaModerationResultBody)
-        indirect case betaModerationErrorBody(OpenAI.BetaModerationErrorBody)
-        case other(JSON)
+extension OpenAI.BetaResponseAudioTranscriptDeltaEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseAudioTranscriptDelta = "response.audio.transcript.delta"
     }
 }

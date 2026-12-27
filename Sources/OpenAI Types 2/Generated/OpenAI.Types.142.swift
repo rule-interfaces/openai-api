@@ -4,37 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseFunctionCallArgumentsDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue
+    public struct ResponseReasoningSummaryTextDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
+        public var summaryIndex: Int64
+        public var delta: String
         public var sequenceNumber: Int64
-        public var arguments: String
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, arguments: String) {
+        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, delta: String, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
+            self.summaryIndex = summaryIndex
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
-            self.arguments = arguments
-            self.type = .responseFunctionCallArgumentsDone
+            self.type = .responseReasoningSummaryTextDelta
         }
 
-        private init(type: OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64, arguments: String) {
+        private init(type: OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue, itemId: String, outputIndex: Int64, summaryIndex: Int64, delta: String, sequenceNumber: Int64) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
+            self.summaryIndex = summaryIndex
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
-            self.arguments = arguments
         }
     }
 }
 
-extension OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue {
+extension OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseFunctionCallArgumentsDoneEvent {
+extension OpenAI.ResponseReasoningSummaryTextDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFunctionCallArgumentsDone = "response.function_call_arguments.done"
+        case responseReasoningSummaryTextDelta = "response.reasoning_summary_text.delta"
     }
 }

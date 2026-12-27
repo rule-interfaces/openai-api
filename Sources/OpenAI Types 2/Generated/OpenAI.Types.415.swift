@@ -4,40 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpTransportConfigParamStdio: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.McpTransportConfigParamStdio.TypeValue
-        public var command: String
-        public var cwd: String
-        public var args: [String]?
-        public var env: [String: String]?
-        public var envVars: [String]?
+    public struct VaultCredentialNetworkingResourceUnrestricted: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.VaultCredentialNetworkingResourceUnrestricted.TypeValue
 
-        public init(command: String, cwd: String, args: [String]? = nil, env: [String: String]? = nil, envVars: [String]? = nil) {
-            self.command = command
-            self.cwd = cwd
-            self.args = args
-            self.env = env
-            self.envVars = envVars
-            self.type = .stdio
+        public init() {
+            self.type = .unrestricted
         }
 
-        private init(type: OpenAI.McpTransportConfigParamStdio.TypeValue, command: String, cwd: String, args: [String]?, env: [String: String]?, envVars: [String]?) {
+        private init(type: OpenAI.VaultCredentialNetworkingResourceUnrestricted.TypeValue) {
             self.type = type
-            self.command = command
-            self.cwd = cwd
-            self.args = args
-            self.env = env
-            self.envVars = envVars
         }
     }
 }
 
-extension OpenAI.McpTransportConfigParamStdio.TypeValue {
+extension OpenAI.VaultCredentialNetworkingResourceUnrestricted.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.McpTransportConfigParamStdio {
+extension OpenAI.VaultCredentialNetworkingResourceUnrestricted {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stdio
+        case unrestricted
     }
 }

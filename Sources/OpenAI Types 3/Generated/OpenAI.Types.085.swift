@@ -1,54 +1,69 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaProgramOutputItemParam: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: OpenAI.BetaProgramOutputItemParam.TypeValue
-        public var callId: String
-        public var result: String
-        public var status: OpenAI.BetaProgramOutputItemParam.Status
-        public var agent: OpenAI.BetaAgentTagParam?
+    public struct BetaInputFileContentParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaInputFileContentParam.TypeValue
+        public var fileId: String?
+        public var filename: String?
+        public var fileData: String?
+        public var fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var detail: OpenAI.BetaInputFileContentParam.Detail?
+        public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
 
-        public init(id: String, callId: String, result: String, status: OpenAI.BetaProgramOutputItemParam.Status, agent: OpenAI.BetaAgentTagParam? = nil) {
-            self.id = id
-            self.callId = callId
-            self.result = result
-            self.status = status
-            self.agent = agent
-            self.type = .programOutput
+        public init(
+            fileId: String? = nil,
+            filename: String? = nil,
+            fileData: String? = nil,
+            fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            detail: OpenAI.BetaInputFileContentParam.Detail? = nil,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil
+        ) {
+            self.fileId = fileId
+            self.filename = filename
+            self.fileData = fileData
+            self.fileUrl = fileUrl
+            self.detail = detail
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputFile
         }
 
         private init(
-            id: String,
-            type: OpenAI.BetaProgramOutputItemParam.TypeValue,
-            callId: String,
-            result: String,
-            status: OpenAI.BetaProgramOutputItemParam.Status,
-            agent: OpenAI.BetaAgentTagParam?
+            type: OpenAI.BetaInputFileContentParam.TypeValue,
+            fileId: String?,
+            filename: String?,
+            fileData: String?,
+            fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
+            detail: OpenAI.BetaInputFileContentParam.Detail?,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
         ) {
-            self.id = id
             self.type = type
-            self.callId = callId
-            self.result = result
-            self.status = status
-            self.agent = agent
+            self.fileId = fileId
+            self.filename = filename
+            self.fileData = fileData
+            self.fileUrl = fileUrl
+            self.detail = detail
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.BetaProgramOutputItemParam.TypeValue {
+extension OpenAI.BetaInputFileContentParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaProgramOutputItemParam.Status {
+extension OpenAI.BetaInputFileContentParam.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "completed": .completed
-            case "incomplete": .incomplete
+            case "auto": .auto
+            case "low": .low
+            case "high": .high
             default: .other(rawValue)
             }
     }
@@ -57,23 +72,25 @@ extension OpenAI.BetaProgramOutputItemParam.Status {
 
     public var description: String {
         switch self {
-        case .completed: "completed"
-        case .incomplete: "incomplete"
+        case .auto: "auto"
+        case .low: "low"
+        case .high: "high"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaProgramOutputItemParam {
+extension OpenAI.BetaInputFileContentParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case programOutput = "program_output"
+        case inputFile = "input_file"
     }
 }
 
-extension OpenAI.BetaProgramOutputItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case completed
-        case incomplete
+extension OpenAI.BetaInputFileContentParam {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case low
+        case high
         case other(String)
     }
 }

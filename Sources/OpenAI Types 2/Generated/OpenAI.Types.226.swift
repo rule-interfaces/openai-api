@@ -4,45 +4,59 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NetworkPolicyResource: Hashable, Sendable, JSON.Coded {
-        public var access: OpenAI.NetworkPolicyResource.Access
-        public var allowedDomains: [String]
+    public struct SessionEventAgentSessionTurnOutputTextDelta: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue
+        public var eventId: String
+        public var sessionId: String
+        public var itemId: String
+        public var outputIndex: Int64
+        public var contentIndex: Int64
+        public var delta: String
+        public var turnId: String?
+        public var obfuscation: String?
 
-        public init(access: OpenAI.NetworkPolicyResource.Access, allowedDomains: [String]) {
-            self.access = access
-            self.allowedDomains = allowedDomains
+        public init(eventId: String, sessionId: String, itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, turnId: String? = nil, obfuscation: String? = nil) {
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.contentIndex = contentIndex
+            self.delta = delta
+            self.turnId = turnId
+            self.obfuscation = obfuscation
+            self.type = .agentSessionTurnOutputTextDelta
+        }
+
+        private init(
+            type: OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue,
+            eventId: String,
+            sessionId: String,
+            itemId: String,
+            outputIndex: Int64,
+            contentIndex: Int64,
+            delta: String,
+            turnId: String?,
+            obfuscation: String?
+        ) {
+            self.type = type
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.contentIndex = contentIndex
+            self.delta = delta
+            self.turnId = turnId
+            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.NetworkPolicyResource.Access {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "enabled": .enabled
-            case "disabled": .disabled
-            case "restricted": .restricted
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .enabled: "enabled"
-        case .disabled: "disabled"
-        case .restricted: "restricted"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.NetworkPolicyResource {
-    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case enabled
-        case disabled
-        case restricted
-        case other(String)
+extension OpenAI.SessionEventAgentSessionTurnOutputTextDelta {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentSessionTurnOutputTextDelta = "agent.session.turn.output_text.delta"
     }
 }

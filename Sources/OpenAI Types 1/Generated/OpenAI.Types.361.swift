@@ -3,56 +3,66 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionInputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.DecisionInputText.TypeValue
-        public var text: String
-        public var promptCacheBreakpoint: OpenAI.DecisionInputText.PromptCacheBreakpoint?
+    public struct DecisionQuestionInputImage: Hashable, Sendable, JSON.Coded {
+        public var imageUrl: String
+        public let type: OpenAI.DecisionQuestionInputImage.TypeValue
+        public var detail: OpenAI.DecisionQuestionInputImage.Detail?
 
-        public init(text: String, promptCacheBreakpoint: OpenAI.DecisionInputText.PromptCacheBreakpoint? = nil) {
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputText
+        public init(imageUrl: String, detail: OpenAI.DecisionQuestionInputImage.Detail? = nil) {
+            self.imageUrl = imageUrl
+            self.detail = detail
+            self.type = .inputImage
         }
 
-        private init(type: OpenAI.DecisionInputText.TypeValue, text: String, promptCacheBreakpoint: OpenAI.DecisionInputText.PromptCacheBreakpoint?) {
+        private init(imageUrl: String, type: OpenAI.DecisionQuestionInputImage.TypeValue, detail: OpenAI.DecisionQuestionInputImage.Detail?) {
+            self.imageUrl = imageUrl
             self.type = type
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.detail = detail
         }
     }
 }
 
-extension OpenAI.DecisionInputText.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI.DecisionQuestionInputImage.Detail {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "high": .high
+            case "auto": .auto
+            case "original": .original
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenAI.DecisionInputText.PromptCacheBreakpoint.Mode {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension OpenAI.DecisionInputText.PromptCacheBreakpoint {
-    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case explicit
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .high: "high"
+        case .auto: "auto"
+        case .original: "original"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.DecisionInputText {
+extension OpenAI.DecisionQuestionInputImage.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.DecisionQuestionInputImage {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case high
+        case auto
+        case original
+        case other(String)
+    }
+}
+
+extension OpenAI.DecisionQuestionInputImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
-    }
-}
-
-extension OpenAI.DecisionInputText {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheBreakpoint: Hashable, Sendable, JSON.Coded {
-        public let mode: OpenAI.DecisionInputText.PromptCacheBreakpoint.Mode
-
-        public init() {
-            self.mode = .explicit
-        }
-
-        private init(mode: OpenAI.DecisionInputText.PromptCacheBreakpoint.Mode) {
-            self.mode = mode
-        }
+        case inputImage = "input_image"
     }
 }

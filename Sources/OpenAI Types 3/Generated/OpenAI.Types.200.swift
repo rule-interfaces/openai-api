@@ -4,55 +4,55 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoMetadataCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaVideoMetadataCall.TypeValue
-        public var id: String
+    public struct BetaMultiAgentCallItemParam: Hashable, Sendable, JSON.Coded {
         public var callId: String
-        public var execution: OpenAI.BetaVideoMetadataCall.Execution
-        public var agent: OpenAI.BetaAgentTag?
-        public var fileId: String?
-        public var videoId: String?
+        public let type: OpenAI.BetaMultiAgentCallItemParam.TypeValue
+        public var action: OpenAI.BetaMultiAgentCallItemParam.Action
+        public var arguments: String
+        public var agent: OpenAI.BetaAgentTagParam?
+        public var id: String?
 
-        public init(id: String, callId: String, execution: OpenAI.BetaVideoMetadataCall.Execution, agent: OpenAI.BetaAgentTag? = nil, fileId: String? = nil, videoId: String? = nil) {
-            self.id = id
+        public init(callId: String, action: OpenAI.BetaMultiAgentCallItemParam.Action, arguments: String, agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
             self.callId = callId
-            self.execution = execution
+            self.action = action
+            self.arguments = arguments
             self.agent = agent
-            self.fileId = fileId
-            self.videoId = videoId
-            self.type = .videoMetadataCall
+            self.id = id
+            self.type = .multiAgentCall
         }
 
         private init(
-            type: OpenAI.BetaVideoMetadataCall.TypeValue,
-            id: String,
             callId: String,
-            execution: OpenAI.BetaVideoMetadataCall.Execution,
-            agent: OpenAI.BetaAgentTag?,
-            fileId: String?,
-            videoId: String?
+            type: OpenAI.BetaMultiAgentCallItemParam.TypeValue,
+            action: OpenAI.BetaMultiAgentCallItemParam.Action,
+            arguments: String,
+            agent: OpenAI.BetaAgentTagParam?,
+            id: String?
         ) {
-            self.type = type
-            self.id = id
             self.callId = callId
-            self.execution = execution
+            self.type = type
+            self.action = action
+            self.arguments = arguments
             self.agent = agent
-            self.fileId = fileId
-            self.videoId = videoId
+            self.id = id
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCall.TypeValue {
+extension OpenAI.BetaMultiAgentCallItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaVideoMetadataCall.Execution {
+extension OpenAI.BetaMultiAgentCallItemParam.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client": .client
-            case "server": .server
+            case "spawn_agent": .spawnAgent
+            case "interrupt_agent": .interruptAgent
+            case "list_agents": .listAgents
+            case "send_message": .sendMessage
+            case "followup_task": .followupTask
+            case "wait_agent": .waitAgent
             default: .other(rawValue)
             }
     }
@@ -61,23 +61,31 @@ extension OpenAI.BetaVideoMetadataCall.Execution {
 
     public var description: String {
         switch self {
-        case .client: "client"
-        case .server: "server"
+        case .spawnAgent: "spawn_agent"
+        case .interruptAgent: "interrupt_agent"
+        case .listAgents: "list_agents"
+        case .sendMessage: "send_message"
+        case .followupTask: "followup_task"
+        case .waitAgent: "wait_agent"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCall {
+extension OpenAI.BetaMultiAgentCallItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCall = "video_metadata_call"
+        case multiAgentCall = "multi_agent_call"
     }
 }
 
-extension OpenAI.BetaVideoMetadataCall {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
+extension OpenAI.BetaMultiAgentCallItemParam {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case spawnAgent
+        case interruptAgent
+        case listAgents
+        case sendMessage
+        case followupTask
+        case waitAgent
         case other(String)
     }
 }

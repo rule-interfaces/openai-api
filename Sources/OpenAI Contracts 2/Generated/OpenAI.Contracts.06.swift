@@ -131,10 +131,10 @@ extension OpenAIContracts2.Audio.Speech.Request.Create.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString && [.string("tts-1"), .string("tts-1-hd"), .string("gpt-4o-mini-tts"), .string("gpt-4o-mini-tts-2025-12-15")].contains(json) {
                     return .choice(try OpenAIContracts2.Audio.Speech.Request.Create.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -185,10 +185,10 @@ extension OpenAIContracts2.Audio.Speech.Request.Create.Voice.`Any` {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try OpenAI.VoiceIdsShared.coder.parse(json: json)) }
                 if json.isString && [.string("fable"), .string("onyx"), .string("nova")].contains(json) {
                     return .choice(try OpenAIContracts2.Audio.Speech.Request.Create.Voice.`Any`.Choice.coder.parse(json: json))
                 }
+                if true { return .any(try OpenAI.VoiceIdsShared.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

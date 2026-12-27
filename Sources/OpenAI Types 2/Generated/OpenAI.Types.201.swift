@@ -4,51 +4,23 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RateLimitUtilizationMeasurement: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RateLimitUtilizationMeasurement.TypeValue
-        public var value: Double
-        public var threshold: Double
-        public var metric: OpenAI.RateLimitUtilizationMeasurement.Metric
-        public var rateLimitScope: String
-        public var consecutiveMinutes: Int64
+    public struct PublicProjectAccessPrograms: Hashable, Sendable, JSON.Coded {
+        public var cyber: OpenAI.PublicProjectAccessPrograms.Cyber
 
-        public init(value: Double, threshold: Double, metric: OpenAI.RateLimitUtilizationMeasurement.Metric, rateLimitScope: String, consecutiveMinutes: Int64) {
-            self.value = value
-            self.threshold = threshold
-            self.metric = metric
-            self.rateLimitScope = rateLimitScope
-            self.consecutiveMinutes = consecutiveMinutes
-            self.type = .rateLimitUtilization
-        }
-
-        private init(
-            type: OpenAI.RateLimitUtilizationMeasurement.TypeValue,
-            value: Double,
-            threshold: Double,
-            metric: OpenAI.RateLimitUtilizationMeasurement.Metric,
-            rateLimitScope: String,
-            consecutiveMinutes: Int64
-        ) {
-            self.type = type
-            self.value = value
-            self.threshold = threshold
-            self.metric = metric
-            self.rateLimitScope = rateLimitScope
-            self.consecutiveMinutes = consecutiveMinutes
+        public init(cyber: OpenAI.PublicProjectAccessPrograms.Cyber) {
+            self.cyber = cyber
         }
     }
 }
 
-extension OpenAI.RateLimitUtilizationMeasurement.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.RateLimitUtilizationMeasurement.Metric {
+extension OpenAI.PublicProjectAccessPrograms.Cyber {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "rpm": .rpm
-            case "tpm": .tpm
+            case "standard": .standard
+            case "daybreak_blue": .daybreakBlue
+            case "daybreak_red": .daybreakRed
+            case "organization_managed": .organizationManaged
             default: .other(rawValue)
             }
     }
@@ -57,23 +29,21 @@ extension OpenAI.RateLimitUtilizationMeasurement.Metric {
 
     public var description: String {
         switch self {
-        case .rpm: "rpm"
-        case .tpm: "tpm"
+        case .standard: "standard"
+        case .daybreakBlue: "daybreak_blue"
+        case .daybreakRed: "daybreak_red"
+        case .organizationManaged: "organization_managed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.RateLimitUtilizationMeasurement {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case rateLimitUtilization = "rate_limit_utilization"
-    }
-}
-
-extension OpenAI.RateLimitUtilizationMeasurement {
-    public enum Metric: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case rpm
-        case tpm
+extension OpenAI.PublicProjectAccessPrograms {
+    public enum Cyber: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case standard
+        case daybreakBlue
+        case daybreakRed
+        case organizationManaged
         case other(String)
     }
 }

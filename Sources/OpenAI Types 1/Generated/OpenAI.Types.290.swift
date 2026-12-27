@@ -3,67 +3,46 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CommandExecutionItemResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.CommandExecutionItemResource.TypeValue
+    public struct CloseSubagentCallItemResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CloseSubagentCallItemResource.TypeValue
         public var id: String
         public var turnId: String
-        public var command: String
-        public var status: OpenAI.CommandExecutionItemResource.Status
-        public var cwd: String?
-        public var output: String?
-        public var exitCode: Int64?
-        public var durationMs: Int64?
+        public var status: OpenAI.CloseSubagentCallItemResource.Status
+        public var senderAgentId: String
+        public var recipientAgentId: String
 
-        public init(
-            id: String,
-            turnId: String,
-            command: String,
-            status: OpenAI.CommandExecutionItemResource.Status,
-            cwd: String? = nil,
-            output: String? = nil,
-            exitCode: Int64? = nil,
-            durationMs: Int64? = nil
-        ) {
+        public init(id: String, turnId: String, status: OpenAI.CloseSubagentCallItemResource.Status, senderAgentId: String, recipientAgentId: String) {
             self.id = id
             self.turnId = turnId
-            self.command = command
             self.status = status
-            self.cwd = cwd
-            self.output = output
-            self.exitCode = exitCode
-            self.durationMs = durationMs
-            self.type = .commandExecution
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
+            self.type = .closeSubagentCall
         }
 
         private init(
-            type: OpenAI.CommandExecutionItemResource.TypeValue,
+            type: OpenAI.CloseSubagentCallItemResource.TypeValue,
             id: String,
             turnId: String,
-            command: String,
-            status: OpenAI.CommandExecutionItemResource.Status,
-            cwd: String?,
-            output: String?,
-            exitCode: Int64?,
-            durationMs: Int64?
+            status: OpenAI.CloseSubagentCallItemResource.Status,
+            senderAgentId: String,
+            recipientAgentId: String
         ) {
             self.type = type
             self.id = id
             self.turnId = turnId
-            self.command = command
             self.status = status
-            self.cwd = cwd
-            self.output = output
-            self.exitCode = exitCode
-            self.durationMs = durationMs
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
         }
     }
 }
 
-extension OpenAI.CommandExecutionItemResource.TypeValue {
+extension OpenAI.CloseSubagentCallItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.CommandExecutionItemResource.Status {
+extension OpenAI.CloseSubagentCallItemResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -88,13 +67,13 @@ extension OpenAI.CommandExecutionItemResource.Status {
     }
 }
 
-extension OpenAI.CommandExecutionItemResource {
+extension OpenAI.CloseSubagentCallItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case commandExecution = "command_execution"
+        case closeSubagentCall = "close_subagent_call"
     }
 }
 
-extension OpenAI.CommandExecutionItemResource {
+extension OpenAI.CloseSubagentCallItemResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

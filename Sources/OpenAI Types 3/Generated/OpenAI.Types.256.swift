@@ -1,54 +1,49 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionRequestMessageContentPartFile: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue
-        public var file: OpenAI.ChatCompletionRequestMessageContentPartFile.File
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
+    public struct AuditLogActorApiKey: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var type: OpenAI.AuditLogActorApiKey.TypeValue?
+        public var user: OpenAI.AuditLogActorUser?
+        public var serviceAccount: OpenAI.AuditLogActorServiceAccount?
 
-        public init(file: OpenAI.ChatCompletionRequestMessageContentPartFile.File, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.file = file
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .file
-        }
-
-        private init(
-            type: OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue,
-            file: OpenAI.ChatCompletionRequestMessageContentPartFile.File,
-            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
-        ) {
+        public init(id: String? = nil, type: OpenAI.AuditLogActorApiKey.TypeValue? = nil, user: OpenAI.AuditLogActorUser? = nil, serviceAccount: OpenAI.AuditLogActorServiceAccount? = nil) {
+            self.id = id
             self.type = type
-            self.file = file
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.user = user
+            self.serviceAccount = serviceAccount
         }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI.AuditLogActorApiKey.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "user": .user
+            case "service_account": .serviceAccount
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartFile {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case file
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .user: "user"
+        case .serviceAccount: "service_account"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartFile {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct File: Hashable, Sendable, JSON.Coded {
-        public var filename: String?
-        public var fileData: String?
-        public var fileId: String?
-
-        public init(filename: String? = nil, fileData: String? = nil, fileId: String? = nil) {
-            self.filename = filename
-            self.fileData = fileData
-            self.fileId = fileId
-        }
+extension OpenAI.AuditLogActorApiKey {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case user
+        case serviceAccount
+        case other(String)
     }
 }

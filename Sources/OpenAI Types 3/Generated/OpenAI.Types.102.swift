@@ -4,34 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseAudioTranscriptDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue
-        public var delta: String
+    public struct BetaResponseCodeInterpreterCallCodeDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue
+        public var outputIndex: Int64
+        public var itemId: String
+        public var code: String
         public var sequenceNumber: Int64
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(delta: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
-            self.delta = delta
+        public init(outputIndex: Int64, itemId: String, code: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+            self.outputIndex = outputIndex
+            self.itemId = itemId
+            self.code = code
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.type = .responseAudioTranscriptDelta
+            self.type = .responseCodeInterpreterCallCodeDone
         }
 
-        private init(type: OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue, delta: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue, outputIndex: Int64, itemId: String, code: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.delta = delta
+            self.outputIndex = outputIndex
+            self.itemId = itemId
+            self.code = code
             self.sequenceNumber = sequenceNumber
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue {
+extension OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseAudioTranscriptDeltaEvent {
+extension OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseAudioTranscriptDelta = "response.audio.transcript.delta"
+        case responseCodeInterpreterCallCodeDone = "response.code_interpreter_call_code.done"
     }
 }

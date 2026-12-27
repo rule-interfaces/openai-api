@@ -5,37 +5,28 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InviteListResponse: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.InviteListResponse.Object
-        public var data: [OpenAI.Invite]
-        public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+    public struct OrganizationProjectCertificateActivationResponse: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.OrganizationProjectCertificateActivationResponse.Object
+        public var data: [OpenAI.OrganizationProjectCertificate]
 
-        public init(data: [OpenAI.Invite], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+        public init(data: [OpenAI.OrganizationProjectCertificate]) {
             self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
+            self.object = .organizationProjectCertificateActivation
         }
 
-        private init(object: OpenAI.InviteListResponse.Object, data: [OpenAI.Invite], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.OrganizationProjectCertificateActivationResponse.Object, data: [OpenAI.OrganizationProjectCertificate]) {
             self.object = object
             self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
         }
     }
 }
 
-extension OpenAI.InviteListResponse.Object {
+extension OpenAI.OrganizationProjectCertificateActivationResponse.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InviteListResponse {
+extension OpenAI.OrganizationProjectCertificateActivationResponse {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case organizationProjectCertificateActivation = "organization.project.certificate.activation"
     }
 }

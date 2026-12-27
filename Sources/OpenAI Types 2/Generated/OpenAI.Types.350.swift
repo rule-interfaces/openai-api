@@ -4,25 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveToolSearchToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveToolSearchToolInputParam.TypeValue
+    public struct LiveFunctionToolChoiceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveFunctionToolChoiceParam.TypeValue
+        public var name: String
 
-        public init() {
-            self.type = .toolSearch
+        public init(name: String) {
+            self.name = name
+            self.type = .function
         }
 
-        private init(type: OpenAI.LiveToolSearchToolInputParam.TypeValue) {
+        private init(type: OpenAI.LiveFunctionToolChoiceParam.TypeValue, name: String) {
             self.type = type
+            self.name = name
         }
     }
 }
 
-extension OpenAI.LiveToolSearchToolInputParam.TypeValue {
+extension OpenAI.LiveFunctionToolChoiceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveToolSearchToolInputParam {
+extension OpenAI.LiveFunctionToolChoiceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearch = "tool_search"
+        case function
     }
 }

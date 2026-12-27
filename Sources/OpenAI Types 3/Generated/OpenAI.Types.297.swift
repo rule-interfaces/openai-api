@@ -1,46 +1,53 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseApprovalRequestKindResourceBrowserAuthentication: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue
-        public var fields: [OpenAI.BrowserAuthenticationFieldResource]
-        public var options: [OpenAI.BrowserAuthenticationOptionResource]
-        public var reason: String?
-        public var credentialOrigin: String?
+    public struct HostedVideoReferenceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.HostedVideoReferenceParam.TypeValue
+        public let execution: OpenAI.HostedVideoReferenceParam.Execution
+        public var fileId: String
+        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
-        public init(fields: [OpenAI.BrowserAuthenticationFieldResource], options: [OpenAI.BrowserAuthenticationOptionResource], reason: String? = nil, credentialOrigin: String? = nil) {
-            self.fields = fields
-            self.options = options
-            self.reason = reason
-            self.credentialOrigin = credentialOrigin
-            self.type = .browserAuthentication
+        public init(fileId: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.fileId = fileId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputVideoReference
+            self.execution = .server
         }
 
         private init(
-            type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue,
-            fields: [OpenAI.BrowserAuthenticationFieldResource],
-            options: [OpenAI.BrowserAuthenticationOptionResource],
-            reason: String?,
-            credentialOrigin: String?
+            type: OpenAI.HostedVideoReferenceParam.TypeValue,
+            execution: OpenAI.HostedVideoReferenceParam.Execution,
+            fileId: String,
+            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
         ) {
             self.type = type
-            self.fields = fields
-            self.options = options
-            self.reason = reason
-            self.credentialOrigin = credentialOrigin
+            self.execution = execution
+            self.fileId = fileId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue {
+extension OpenAI.HostedVideoReferenceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication {
+extension OpenAI.HostedVideoReferenceParam.Execution {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.HostedVideoReferenceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case browserAuthentication = "browser_authentication"
+        case inputVideoReference = "input_video_reference"
+    }
+}
+
+extension OpenAI.HostedVideoReferenceParam {
+    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case server
     }
 }

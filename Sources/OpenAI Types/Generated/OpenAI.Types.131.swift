@@ -1,34 +1,57 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_5
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponsesAudioUserMessage: Hashable, Sendable, JSON.Coded {
-        public let role: OpenAI.ResponsesAudioUserMessage.Role
-        public var content: [OpenAI.ResponsesUserInputContent]
-        public var type: String?
+    public struct BetaAdditionalToolsItemParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaAdditionalToolsItemParam.TypeValue
+        public let role: OpenAI.BetaAdditionalToolsItemParam.Role
+        public var tools: [OpenAI.BetaReplayTool]
+        public var agent: OpenAI.BetaAgentTagParam?
+        public var id: String?
 
-        public init(content: [OpenAI.ResponsesUserInputContent], type: String? = nil) {
-            self.content = content
-            self.type = type
-            self.role = .user
+        public init(tools: [OpenAI.BetaReplayTool], agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
+            self.tools = tools
+            self.agent = agent
+            self.id = id
+            self.type = .additionalTools
+            self.role = .developer
         }
 
-        private init(role: OpenAI.ResponsesAudioUserMessage.Role, content: [OpenAI.ResponsesUserInputContent], type: String?) {
-            self.role = role
-            self.content = content
+        private init(
+            type: OpenAI.BetaAdditionalToolsItemParam.TypeValue,
+            role: OpenAI.BetaAdditionalToolsItemParam.Role,
+            tools: [OpenAI.BetaReplayTool],
+            agent: OpenAI.BetaAgentTagParam?,
+            id: String?
+        ) {
             self.type = type
+            self.role = role
+            self.tools = tools
+            self.agent = agent
+            self.id = id
         }
     }
 }
 
-extension OpenAI.ResponsesAudioUserMessage.Role {
+extension OpenAI.BetaAdditionalToolsItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponsesAudioUserMessage {
+extension OpenAI.BetaAdditionalToolsItemParam.Role {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaAdditionalToolsItemParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case additionalTools = "additional_tools"
+    }
+}
+
+extension OpenAI.BetaAdditionalToolsItemParam {
     public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case user
+        case developer
     }
 }

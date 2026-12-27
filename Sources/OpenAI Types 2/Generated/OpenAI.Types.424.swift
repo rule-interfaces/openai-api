@@ -4,13 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoFrameParam: Hashable, Sendable, JSON.Coded {
-        public var timestampSeconds: Double
-        public var imageUrl: String
+    public struct McpToolRefParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpToolRefParam.TypeValue
+        public var serverLabel: String
+        public var name: String?
 
-        public init(timestampSeconds: Double, imageUrl: String) {
-            self.timestampSeconds = timestampSeconds
-            self.imageUrl = imageUrl
+        public init(serverLabel: String, name: String? = nil) {
+            self.serverLabel = serverLabel
+            self.name = name
+            self.type = .mcp
         }
+
+        private init(type: OpenAI.McpToolRefParam.TypeValue, serverLabel: String, name: String?) {
+            self.type = type
+            self.serverLabel = serverLabel
+            self.name = name
+        }
+    }
+}
+
+extension OpenAI.McpToolRefParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.McpToolRefParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcp
     }
 }

@@ -4,34 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseCompactionCompactingStreamingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue
-        public var sequenceNumber: Int64
-        public var outputIndex: Int64
+    public struct ResponseFunctionCallArgumentsDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue
         public var itemId: String
+        public var outputIndex: Int64
+        public var sequenceNumber: Int64
+        public var arguments: String
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
-            self.sequenceNumber = sequenceNumber
-            self.outputIndex = outputIndex
+        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, arguments: String) {
             self.itemId = itemId
-            self.type = .responseCompactionCompacting
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.arguments = arguments
+            self.type = .responseFunctionCallArgumentsDone
         }
 
-        private init(type: OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
+        private init(type: OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64, arguments: String) {
             self.type = type
-            self.sequenceNumber = sequenceNumber
-            self.outputIndex = outputIndex
             self.itemId = itemId
+            self.outputIndex = outputIndex
+            self.sequenceNumber = sequenceNumber
+            self.arguments = arguments
         }
     }
 }
 
-extension OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue {
+extension OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseCompactionCompactingStreamingEvent {
+extension OpenAI.ResponseFunctionCallArgumentsDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCompactionCompacting = "response.compaction.compacting"
+        case responseFunctionCallArgumentsDone = "response.function_call_arguments.done"
     }
 }

@@ -4,37 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionRequiredActionResourceFunctionCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionRequiredActionResourceFunctionCall.TypeValue
-        public var turnId: String
-        public var callId: String
+    public struct PersistedAgentToolResourceFunction: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolResourceFunction.TypeValue
         public var name: String
-        public var arguments: JSON
+        public var description: String
+        public var parameters: JSON
+        public var deferLoading: Bool
+        public var async: Bool?
 
-        public init(turnId: String, callId: String, name: String, arguments: JSON) {
-            self.turnId = turnId
-            self.callId = callId
+        public init(name: String, description: String, parameters: JSON, deferLoading: Bool, async: Bool? = nil) {
             self.name = name
-            self.arguments = arguments
-            self.type = .functionCall
+            self.description = description
+            self.parameters = parameters
+            self.deferLoading = deferLoading
+            self.async = async
+            self.type = .function
         }
 
-        private init(type: OpenAI.SessionRequiredActionResourceFunctionCall.TypeValue, turnId: String, callId: String, name: String, arguments: JSON) {
+        private init(type: OpenAI.PersistedAgentToolResourceFunction.TypeValue, name: String, description: String, parameters: JSON, deferLoading: Bool, async: Bool?) {
             self.type = type
-            self.turnId = turnId
-            self.callId = callId
             self.name = name
-            self.arguments = arguments
+            self.description = description
+            self.parameters = parameters
+            self.deferLoading = deferLoading
+            self.async = async
         }
     }
 }
 
-extension OpenAI.SessionRequiredActionResourceFunctionCall.TypeValue {
+extension OpenAI.PersistedAgentToolResourceFunction.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionRequiredActionResourceFunctionCall {
+extension OpenAI.PersistedAgentToolResourceFunction {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case functionCall = "function_call"
+        case function
     }
 }

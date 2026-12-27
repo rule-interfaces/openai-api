@@ -4,13 +4,22 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScoreLevelParam: Hashable, Sendable, JSON.Coded {
-        public var label: String
-        public var description: String?
+    public struct InputTokensDetailsResource2: Hashable, Sendable, JSON.Coded {
+        public var cachedTokens: Int64
 
-        public init(label: String, description: String? = nil) {
-            self.label = label
-            self.description = description
+        public init(cachedTokens: Int64) {
+            self.cachedTokens = cachedTokens
+        }
+    }
+}
+
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OutputTokensDetailsResource2: Hashable, Sendable, JSON.Coded {
+        public var reasoningTokens: Int64
+
+        public init(reasoningTokens: Int64) {
+            self.reasoningTokens = reasoningTokens
         }
     }
 }

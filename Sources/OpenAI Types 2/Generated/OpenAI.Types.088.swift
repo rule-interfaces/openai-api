@@ -4,34 +4,43 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UploadPart: Hashable, Sendable, JSON.Coded {
+    public struct SkillVersionResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.SkillVersionResource.Object
         public var id: String
+        public var skillId: String
+        public var version: String
         public var createdAt: Int64
-        public var uploadId: String
-        public let object: OpenAI.UploadPart.Object
+        public var name: String
+        public var description: String
 
-        public init(id: String, createdAt: Int64, uploadId: String) {
+        public init(id: String, skillId: String, version: String, createdAt: Int64, name: String, description: String) {
             self.id = id
+            self.skillId = skillId
+            self.version = version
             self.createdAt = createdAt
-            self.uploadId = uploadId
-            self.object = .uploadPart
+            self.name = name
+            self.description = description
+            self.object = .skillVersion
         }
 
-        private init(id: String, createdAt: Int64, uploadId: String, object: OpenAI.UploadPart.Object) {
-            self.id = id
-            self.createdAt = createdAt
-            self.uploadId = uploadId
+        private init(object: OpenAI.SkillVersionResource.Object, id: String, skillId: String, version: String, createdAt: Int64, name: String, description: String) {
             self.object = object
+            self.id = id
+            self.skillId = skillId
+            self.version = version
+            self.createdAt = createdAt
+            self.name = name
+            self.description = description
         }
     }
 }
 
-extension OpenAI.UploadPart.Object {
+extension OpenAI.SkillVersionResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UploadPart {
+extension OpenAI.SkillVersionResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case uploadPart = "upload.part"
+        case skillVersion = "skill.version"
     }
 }

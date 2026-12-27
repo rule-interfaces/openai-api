@@ -52,8 +52,8 @@ extension OpenAI.BetaToolChoiceParam {
                 }
                 if json.isObject && json["type"] == .string("apply_patch") { return .betaSpecificApplyPatchParam(try OpenAI.BetaSpecificApplyPatchParam.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("shell") { return .betaSpecificFunctionShellParam(try OpenAI.BetaSpecificFunctionShellParam.coder.parse(json: json)) }
-                if json.isObject && OpenAI.has(json, ["type"]) { return .betaToolChoiceTypes(try OpenAI.BetaToolChoiceTypes.coder.parse(json: json)) }
                 if json.isString && [.string("none"), .string("auto"), .string("required")].contains(json) { return .choice(try OpenAI.BetaToolChoiceParam.Choice.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .betaToolChoiceTypes(try OpenAI.BetaToolChoiceTypes.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

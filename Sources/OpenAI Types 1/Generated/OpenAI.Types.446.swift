@@ -3,34 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutomationEnvironmentResourceSelfHosted: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AutomationEnvironmentResourceSelfHosted.TypeValue
-        public var workspaceDirectory: String
-        public var capabilityDirectories: [String]
-        public var environmentId: String?
+    public struct BetaNamespaceToolRefParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaNamespaceToolRefParam.TypeValue
+        public var name: String
 
-        public init(workspaceDirectory: String, capabilityDirectories: [String], environmentId: String? = nil) {
-            self.workspaceDirectory = workspaceDirectory
-            self.capabilityDirectories = capabilityDirectories
-            self.environmentId = environmentId
-            self.type = .selfHosted
+        public init(name: String) {
+            self.name = name
+            self.type = .namespace
         }
 
-        private init(type: OpenAI.AutomationEnvironmentResourceSelfHosted.TypeValue, workspaceDirectory: String, capabilityDirectories: [String], environmentId: String?) {
+        private init(type: OpenAI.BetaNamespaceToolRefParam.TypeValue, name: String) {
             self.type = type
-            self.workspaceDirectory = workspaceDirectory
-            self.capabilityDirectories = capabilityDirectories
-            self.environmentId = environmentId
+            self.name = name
         }
     }
 }
 
-extension OpenAI.AutomationEnvironmentResourceSelfHosted.TypeValue {
+extension OpenAI.BetaNamespaceToolRefParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AutomationEnvironmentResourceSelfHosted {
+extension OpenAI.BetaNamespaceToolRefParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case selfHosted = "self_hosted"
+        case namespace
     }
 }

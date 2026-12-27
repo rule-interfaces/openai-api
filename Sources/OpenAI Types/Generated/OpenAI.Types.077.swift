@@ -4,34 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseQueuedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseQueuedEvent.TypeValue
-        public var response: OpenAI.BetaResponse
+    public struct ResponseCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseCompletedEvent.TypeValue
+        public var response: OpenAI.Response
         public var sequenceNumber: Int64
-        public var agent: OpenAI.BetaAgentTag?
 
-        public init(response: OpenAI.BetaResponse, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(response: OpenAI.Response, sequenceNumber: Int64) {
             self.response = response
             self.sequenceNumber = sequenceNumber
-            self.agent = agent
-            self.type = .responseQueued
+            self.type = .responseCompleted
         }
 
-        private init(type: OpenAI.BetaResponseQueuedEvent.TypeValue, response: OpenAI.BetaResponse, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.ResponseCompletedEvent.TypeValue, response: OpenAI.Response, sequenceNumber: Int64) {
             self.type = type
             self.response = response
             self.sequenceNumber = sequenceNumber
-            self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseQueuedEvent.TypeValue {
+extension OpenAI.ResponseCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseQueuedEvent {
+extension OpenAI.ResponseCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseQueued = "response.queued"
+        case responseCompleted = "response.completed"
     }
 }

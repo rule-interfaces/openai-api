@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveSpecificImageGenParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveSpecificImageGenParam.TypeValue
+    public struct LiveSpecificFunctionShellParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSpecificFunctionShellParam.TypeValue
 
         public init() {
-            self.type = .imageGeneration
+            self.type = .shell
         }
 
-        private init(type: OpenAI.LiveSpecificImageGenParam.TypeValue) {
+        private init(type: OpenAI.LiveSpecificFunctionShellParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.LiveSpecificImageGenParam.TypeValue {
+extension OpenAI.LiveSpecificFunctionShellParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveSpecificImageGenParam {
+extension OpenAI.LiveSpecificFunctionShellParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageGeneration = "image_generation"
+        case shell
     }
 }

@@ -5,10 +5,10 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolReferenceEntryParam: Hashable, Sendable, JSON.Coded {
-        public var reference: OpenAI.ConfigurationToolRef
+    public struct BetaToolReferenceEntryParam: Hashable, Sendable, JSON.Coded {
+        public var reference: OpenAI.BetaConfigurationToolRef
 
-        public init(reference: OpenAI.ConfigurationToolRef) {
+        public init(reference: OpenAI.BetaConfigurationToolRef) {
             self.reference = reference
         }
     }

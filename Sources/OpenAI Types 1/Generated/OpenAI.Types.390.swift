@@ -3,34 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMoveParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMoveParam.TypeValue
-        public var x: Int64
-        public var y: Int64
-        public var keys: [String]?
+    public struct BetaTypeParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaTypeParam.TypeValue
+        public var text: String
 
-        public init(x: Int64, y: Int64, keys: [String]? = nil) {
-            self.x = x
-            self.y = y
-            self.keys = keys
-            self.type = .move
+        public init(text: String) {
+            self.text = text
+            self.type = .type
         }
 
-        private init(type: OpenAI.BetaMoveParam.TypeValue, x: Int64, y: Int64, keys: [String]?) {
+        private init(type: OpenAI.BetaTypeParam.TypeValue, text: String) {
             self.type = type
-            self.x = x
-            self.y = y
-            self.keys = keys
+            self.text = text
         }
     }
 }
 
-extension OpenAI.BetaMoveParam.TypeValue {
+extension OpenAI.BetaTypeParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMoveParam {
+extension OpenAI.BetaTypeParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case move
+        case type
     }
 }

@@ -4,42 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDetailsToolCallsFileSearchRankingOptionsObject: Hashable, Sendable, JSON.Coded {
-        public var ranker: OpenAI.RunStepDetailsToolCallsFileSearchRankingOptionsObject.Ranker
-        public var scoreThreshold: Double
+    public struct MessageDeltaContentRefusalObject: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public let type: OpenAI.MessageDeltaContentRefusalObject.TypeValue
+        public var refusal: String?
 
-        public init(ranker: OpenAI.RunStepDetailsToolCallsFileSearchRankingOptionsObject.Ranker, scoreThreshold: Double) {
-            self.ranker = ranker
-            self.scoreThreshold = scoreThreshold
+        public init(index: Int64, refusal: String? = nil) {
+            self.index = index
+            self.refusal = refusal
+            self.type = .refusal
+        }
+
+        private init(index: Int64, type: OpenAI.MessageDeltaContentRefusalObject.TypeValue, refusal: String?) {
+            self.index = index
+            self.type = type
+            self.refusal = refusal
         }
     }
 }
 
-extension OpenAI.RunStepDetailsToolCallsFileSearchRankingOptionsObject.Ranker {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "default_2024_08_21": .default20240821
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .default20240821: "default_2024_08_21"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.MessageDeltaContentRefusalObject.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDetailsToolCallsFileSearchRankingOptionsObject {
-    public enum Ranker: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case default20240821
-        case other(String)
+extension OpenAI.MessageDeltaContentRefusalObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case refusal
     }
 }

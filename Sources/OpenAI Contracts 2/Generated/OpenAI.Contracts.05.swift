@@ -298,7 +298,6 @@ extension OpenAIContracts2.Assistants.Request.Create.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("gpt-5"),
@@ -347,6 +346,7 @@ extension OpenAIContracts2.Assistants.Request.Create.Model {
                 {
                     return .choice(try OpenAIContracts2.Assistants.Request.Create.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -754,7 +754,6 @@ extension OpenAIContracts2.Assistants.Request.Update.Model {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("gpt-5"),
@@ -803,6 +802,7 @@ extension OpenAIContracts2.Assistants.Request.Update.Model {
                 {
                     return .choice(try OpenAIContracts2.Assistants.Request.Update.Model.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

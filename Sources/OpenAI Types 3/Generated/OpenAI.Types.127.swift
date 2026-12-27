@@ -4,51 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseRefusalDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseRefusalDoneEvent.TypeValue
-        public var itemId: String
+    public struct BetaResponseWebSearchCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseWebSearchCallCompletedEvent.TypeValue
         public var outputIndex: Int64
-        public var contentIndex: Int64
-        public var refusal: String
+        public var itemId: String
         public var sequenceNumber: Int64
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, refusal: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
-            self.itemId = itemId
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.refusal = refusal
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.type = .responseRefusalDone
+            self.type = .responseWebSearchCallCompleted
         }
 
-        private init(
-            type: OpenAI.BetaResponseRefusalDoneEvent.TypeValue,
-            itemId: String,
-            outputIndex: Int64,
-            contentIndex: Int64,
-            refusal: String,
-            sequenceNumber: Int64,
-            agent: OpenAI.BetaAgentTag?
-        ) {
+        private init(type: OpenAI.BetaResponseWebSearchCallCompletedEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.refusal = refusal
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseRefusalDoneEvent.TypeValue {
+extension OpenAI.BetaResponseWebSearchCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseRefusalDoneEvent {
+extension OpenAI.BetaResponseWebSearchCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseRefusalDone = "response.refusal.done"
+        case responseWebSearchCallCompleted = "response.web_search_call.completed"
     }
 }

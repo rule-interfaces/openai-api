@@ -1,87 +1,68 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheMissDiagnosticsBody: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PromptCacheMissDiagnosticsBody.TypeValue
-        public var reason: OpenAI.PromptCacheMissDiagnosticsBody.Reason
-        public var cacheMissedTokens: Int64
-        public var comparisonReusableTokens: Int64?
+    public struct WebSearchActionSearch: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.WebSearchActionSearch.TypeValue
+        public var query: String?
+        public var queries: [String]?
+        public var sources: [OpenAI.WebSearchActionSearch.Sources]?
 
-        public init(reason: OpenAI.PromptCacheMissDiagnosticsBody.Reason, cacheMissedTokens: Int64, comparisonReusableTokens: Int64? = nil) {
-            self.reason = reason
-            self.cacheMissedTokens = cacheMissedTokens
-            self.comparisonReusableTokens = comparisonReusableTokens
-            self.type = .cacheMiss
+        public init(query: String? = nil, queries: [String]? = nil, sources: [OpenAI.WebSearchActionSearch.Sources]? = nil) {
+            self.query = query
+            self.queries = queries
+            self.sources = sources
+            self.type = .search
         }
 
-        private init(type: OpenAI.PromptCacheMissDiagnosticsBody.TypeValue, reason: OpenAI.PromptCacheMissDiagnosticsBody.Reason, cacheMissedTokens: Int64, comparisonReusableTokens: Int64?) {
+        private init(type: OpenAI.WebSearchActionSearch.TypeValue, query: String?, queries: [String]?, sources: [OpenAI.WebSearchActionSearch.Sources]?) {
             self.type = type
-            self.reason = reason
-            self.cacheMissedTokens = cacheMissedTokens
-            self.comparisonReusableTokens = comparisonReusableTokens
+            self.query = query
+            self.queries = queries
+            self.sources = sources
         }
     }
 }
 
-extension OpenAI.PromptCacheMissDiagnosticsBody.TypeValue {
+extension OpenAI.WebSearchActionSearch.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheMissDiagnosticsBody.Reason {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "model_changed": .modelChanged
-            case "prompt_cache_key_changed": .promptCacheKeyChanged
-            case "tools_changed": .toolsChanged
-            case "text_format_changed": .textFormatChanged
-            case "reasoning_effort_changed": .reasoningEffortChanged
-            case "verbosity_changed": .verbosityChanged
-            case "context_compacted": .contextCompacted
-            case "input_changed": .inputChanged
-            case "service_tier_changed": .serviceTierChanged
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .modelChanged: "model_changed"
-        case .promptCacheKeyChanged: "prompt_cache_key_changed"
-        case .toolsChanged: "tools_changed"
-        case .textFormatChanged: "text_format_changed"
-        case .reasoningEffortChanged: "reasoning_effort_changed"
-        case .verbosityChanged: "verbosity_changed"
-        case .contextCompacted: "context_compacted"
-        case .inputChanged: "input_changed"
-        case .serviceTierChanged: "service_tier_changed"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.WebSearchActionSearch.Sources.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheMissDiagnosticsBody {
+extension OpenAI.WebSearchActionSearch.Sources {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case cacheMiss = "cache_miss"
+        case url
     }
 }
 
-extension OpenAI.PromptCacheMissDiagnosticsBody {
-    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case modelChanged
-        case promptCacheKeyChanged
-        case toolsChanged
-        case textFormatChanged
-        case reasoningEffortChanged
-        case verbosityChanged
-        case contextCompacted
-        case inputChanged
-        case serviceTierChanged
-        case other(String)
+extension OpenAI.WebSearchActionSearch {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case search
+    }
+}
+
+extension OpenAI.WebSearchActionSearch {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Sources: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.WebSearchActionSearch.Sources.TypeValue
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+            self.url = url
+            self.type = .url
+        }
+
+        private init(type: OpenAI.WebSearchActionSearch.Sources.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+            self.type = type
+            self.url = url
+        }
     }
 }

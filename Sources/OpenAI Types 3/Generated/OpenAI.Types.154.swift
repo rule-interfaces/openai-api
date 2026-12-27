@@ -4,58 +4,63 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerCallOutputItemParam: Hashable, Sendable, JSON.Coded {
+    public struct ComputerToolCallOutputResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ComputerToolCallOutputResource.TypeValue
+        public var id: String
         public var callId: String
-        public let type: OpenAI.ComputerCallOutputItemParam.TypeValue
         public var output: OpenAI.ComputerScreenshotImage
-        public var id: String?
+        public var status: OpenAI.ComputerToolCallOutputResource.Status
         public var acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]?
-        public var status: OpenAI.ComputerCallOutputItemParam.Status?
+        public var createdBy: String?
 
         public init(
+            id: String,
             callId: String,
             output: OpenAI.ComputerScreenshotImage,
-            id: String? = nil,
+            status: OpenAI.ComputerToolCallOutputResource.Status,
             acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]? = nil,
-            status: OpenAI.ComputerCallOutputItemParam.Status? = nil
+            createdBy: String? = nil
         ) {
+            self.id = id
             self.callId = callId
             self.output = output
-            self.id = id
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
             self.status = status
+            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.createdBy = createdBy
             self.type = .computerCallOutput
         }
 
         private init(
+            type: OpenAI.ComputerToolCallOutputResource.TypeValue,
+            id: String,
             callId: String,
-            type: OpenAI.ComputerCallOutputItemParam.TypeValue,
             output: OpenAI.ComputerScreenshotImage,
-            id: String?,
+            status: OpenAI.ComputerToolCallOutputResource.Status,
             acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]?,
-            status: OpenAI.ComputerCallOutputItemParam.Status?
+            createdBy: String?
         ) {
-            self.callId = callId
             self.type = type
-            self.output = output
             self.id = id
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.callId = callId
+            self.output = output
             self.status = status
+            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.ComputerCallOutputItemParam.TypeValue {
+extension OpenAI.ComputerToolCallOutputResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerCallOutputItemParam.Status {
+extension OpenAI.ComputerToolCallOutputResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -64,25 +69,25 @@ extension OpenAI.ComputerCallOutputItemParam.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ComputerCallOutputItemParam {
+extension OpenAI.ComputerToolCallOutputResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case computerCallOutput = "computer_call_output"
     }
 }
 
-extension OpenAI.ComputerCallOutputItemParam {
+extension OpenAI.ComputerToolCallOutputResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
         case completed
         case incomplete
+        case failed
         case other(String)
     }
 }

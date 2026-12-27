@@ -1,42 +1,16 @@
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct PromptCacheBreakpointConfigForm: Hashable, Sendable, Form.Coded {
-        public let mode: OpenAI.PromptCacheBreakpointConfigForm.Mode
-        public var ttl: OpenAI.PromptCacheBreakpointConfigForm.Ttl?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct StaticChunkingStrategy: Hashable, Sendable, JSON.Coded {
+        public var maxChunkSizeTokens: Int64
+        public var chunkOverlapTokens: Int64
 
-        public init(ttl: OpenAI.PromptCacheBreakpointConfigForm.Ttl? = nil) {
-            self.ttl = ttl
-            self.mode = .explicit
+        public init(maxChunkSizeTokens: Int64, chunkOverlapTokens: Int64) {
+            self.maxChunkSizeTokens = maxChunkSizeTokens
+            self.chunkOverlapTokens = chunkOverlapTokens
         }
-
-        private init(mode: OpenAI.PromptCacheBreakpointConfigForm.Mode, ttl: OpenAI.PromptCacheBreakpointConfigForm.Ttl?) {
-            self.mode = mode
-            self.ttl = ttl
-        }
-    }
-}
-
-extension OpenAI.PromptCacheBreakpointConfigForm.Mode {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.PromptCacheBreakpointConfigForm.Ttl {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.PromptCacheBreakpointConfigForm {
-    public enum Mode: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case explicit
-    }
-}
-
-extension OpenAI.PromptCacheBreakpointConfigForm {
-    public enum Ttl: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case _30M = "30m"
-        case _12H = "12h"
     }
 }

@@ -11,7 +11,6 @@ public import JSON_Macros
 public import OpenAI_Types
 public import OpenAI_Types_2
 public import OpenAI_Types_4
-public import OpenAI_Types_5
 
 extension OpenAIContracts1.Organization.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

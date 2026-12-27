@@ -1,75 +1,90 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
+public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDeltaObject: Hashable, Sendable, JSON.Coded {
+    public struct FunctionCallOutputItemResource: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let object: OpenAI.RunStepDeltaObject.Object
-        public var delta: OpenAI.RunStepDeltaObject.Delta
+        public var turnId: String
+        public let type: OpenAI.FunctionCallOutputItemResource.TypeValue
+        public var callId: String
+        public var status: OpenAI.FunctionCallOutputItemResource.Status
+        public var output: OpenAI.FunctionCallOutputResource?
+        public var error: String?
 
-        public init(id: String, delta: OpenAI.RunStepDeltaObject.Delta) {
+        public init(id: String, turnId: String, callId: String, status: OpenAI.FunctionCallOutputItemResource.Status, output: OpenAI.FunctionCallOutputResource? = nil, error: String? = nil) {
             self.id = id
-            self.delta = delta
-            self.object = .threadRunStepDelta
+            self.turnId = turnId
+            self.callId = callId
+            self.status = status
+            self.output = output
+            self.error = error
+            self.type = .functionCallOutput
         }
 
-        private init(id: String, object: OpenAI.RunStepDeltaObject.Object, delta: OpenAI.RunStepDeltaObject.Delta) {
+        private init(
+            id: String,
+            turnId: String,
+            type: OpenAI.FunctionCallOutputItemResource.TypeValue,
+            callId: String,
+            status: OpenAI.FunctionCallOutputItemResource.Status,
+            output: OpenAI.FunctionCallOutputResource?,
+            error: String?
+        ) {
             self.id = id
-            self.object = object
-            self.delta = delta
+            self.turnId = turnId
+            self.type = type
+            self.callId = callId
+            self.status = status
+            self.output = output
+            self.error = error
         }
     }
 }
 
-extension OpenAI.RunStepDeltaObject.Object {
+extension OpenAI.FunctionCallOutputItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDeltaObject.Delta.StepDetails {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("message_creation") {
-                    return .runStepDeltaStepDetailsMessageCreationObject(try OpenAI.RunStepDeltaStepDetailsMessageCreationObject.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("tool_calls") { return .runStepDeltaStepDetailsToolCallsObject(try OpenAI.RunStepDeltaStepDetailsToolCallsObject.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .runStepDeltaStepDetailsMessageCreationObject(let value): try OpenAI.RunStepDeltaStepDetailsMessageCreationObject.coder.json(value)
-                case .runStepDeltaStepDetailsToolCallsObject(let value): try OpenAI.RunStepDeltaStepDetailsToolCallsObject.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.FunctionCallOutputItemResource.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "failed": .failed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
             }
-        )
     }
-}
 
-extension OpenAI.RunStepDeltaObject.Delta {
-    public enum StepDetails: Hashable, Sendable, JSON.Coded {
-        indirect case runStepDeltaStepDetailsMessageCreationObject(OpenAI.RunStepDeltaStepDetailsMessageCreationObject)
-        indirect case runStepDeltaStepDetailsToolCallsObject(OpenAI.RunStepDeltaStepDetailsToolCallsObject)
-        case other(JSON)
-    }
-}
+    public var rawValue: String { description }
 
-extension OpenAI.RunStepDeltaObject {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case threadRunStepDelta = "thread.run.step.delta"
-    }
-}
-
-extension OpenAI.RunStepDeltaObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Delta: Hashable, Sendable, JSON.Coded {
-        public var stepDetails: OpenAI.RunStepDeltaObject.Delta.StepDetails?
-
-        public init(stepDetails: OpenAI.RunStepDeltaObject.Delta.StepDetails? = nil) {
-            self.stepDetails = stepDetails
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .failed: "failed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
         }
+    }
+}
+
+extension OpenAI.FunctionCallOutputItemResource {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case functionCallOutput = "function_call_output"
+    }
+}
+
+extension OpenAI.FunctionCallOutputItemResource {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case failed
+        case incomplete
+        case other(String)
     }
 }

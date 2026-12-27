@@ -4,40 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseReasoningSummaryTextDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue
-        public var itemId: String
+    public struct ResponseWebSearchCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue
         public var outputIndex: Int64
-        public var summaryIndex: Int64
-        public var delta: String
+        public var itemId: String
         public var sequenceNumber: Int64
 
-        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, delta: String, sequenceNumber: Int64) {
-            self.itemId = itemId
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.outputIndex = outputIndex
-            self.summaryIndex = summaryIndex
-            self.delta = delta
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.type = .responseReasoningSummaryTextDelta
+            self.type = .responseWebSearchCallCompleted
         }
 
-        private init(type: OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue, itemId: String, outputIndex: Int64, summaryIndex: Int64, delta: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.type = type
-            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.summaryIndex = summaryIndex
-            self.delta = delta
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue {
+extension OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseReasoningSummaryTextDeltaEvent {
+extension OpenAI.ResponseWebSearchCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryTextDelta = "response.reasoning_summary_text.delta"
+        case responseWebSearchCallCompleted = "response.web_search_call.completed"
     }
 }

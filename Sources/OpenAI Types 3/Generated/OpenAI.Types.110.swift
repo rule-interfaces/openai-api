@@ -4,40 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseErrorEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseErrorEvent.TypeValue
-        public var message: String
+    public struct BetaResponseFileSearchCallSearchingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseFileSearchCallSearchingEvent.TypeValue
+        public var outputIndex: Int64
+        public var itemId: String
         public var sequenceNumber: Int64
         public var agent: OpenAI.BetaAgentTag?
-        public var code: String?
-        public var param: String?
 
-        public init(message: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil, code: String? = nil, param: String? = nil) {
-            self.message = message
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.code = code
-            self.param = param
-            self.type = .error
+            self.type = .responseFileSearchCallSearching
         }
 
-        private init(type: OpenAI.BetaResponseErrorEvent.TypeValue, message: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?, code: String?, param: String?) {
+        private init(type: OpenAI.BetaResponseFileSearchCallSearchingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.message = message
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.code = code
-            self.param = param
         }
     }
 }
 
-extension OpenAI.BetaResponseErrorEvent.TypeValue {
+extension OpenAI.BetaResponseFileSearchCallSearchingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseErrorEvent {
+extension OpenAI.BetaResponseFileSearchCallSearchingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case error
+        case responseFileSearchCallSearching = "response.file_search_call.searching"
     }
 }

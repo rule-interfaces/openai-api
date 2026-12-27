@@ -1,55 +1,125 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 public import OpenAI_Types_3
-public import OpenAI_Types_4
-public import OpenAI_Types_5
 
 extension OpenAI {
-    public enum ThreadItem: Hashable, Sendable, JSON.Coded {
-        indirect case userMessageItem(OpenAI.UserMessageItem)
-        indirect case assistantMessageItem(OpenAI.AssistantMessageItem)
-        indirect case widgetMessageItem(OpenAI.WidgetMessageItem)
-        indirect case clientToolCallItem(OpenAI.ClientToolCallItem)
-        indirect case taskItem(OpenAI.TaskItem)
-        indirect case taskGroupItem(OpenAI.TaskGroupItem)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AutomationResourcePeriodic: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AutomationResourcePeriodic.TypeValue
+        public var id: String
+        public let object: OpenAI.AutomationResourcePeriodic.Object
+        public var createdAt: Int64
+        public var name: String
+        public var target: OpenAI.AutomationTargetResource
+        public var metadata: [String: String]
+        public var createdBy: OpenAI.AutomationCreatedByResource
+        public var expression: String
+        public var timezone: String
+        public var status: OpenAI.AutomationResourcePeriodic.Status
+        public var pauseReason: String?
+
+        public init(
+            id: String,
+            createdAt: Int64,
+            name: String,
+            target: OpenAI.AutomationTargetResource,
+            metadata: [String: String],
+            createdBy: OpenAI.AutomationCreatedByResource,
+            expression: String,
+            timezone: String,
+            status: OpenAI.AutomationResourcePeriodic.Status,
+            pauseReason: String? = nil
+        ) {
+            self.id = id
+            self.createdAt = createdAt
+            self.name = name
+            self.target = target
+            self.metadata = metadata
+            self.createdBy = createdBy
+            self.expression = expression
+            self.timezone = timezone
+            self.status = status
+            self.pauseReason = pauseReason
+            self.type = .periodic
+            self.object = .agentAutomation
+        }
+
+        private init(
+            type: OpenAI.AutomationResourcePeriodic.TypeValue,
+            id: String,
+            object: OpenAI.AutomationResourcePeriodic.Object,
+            createdAt: Int64,
+            name: String,
+            target: OpenAI.AutomationTargetResource,
+            metadata: [String: String],
+            createdBy: OpenAI.AutomationCreatedByResource,
+            expression: String,
+            timezone: String,
+            status: OpenAI.AutomationResourcePeriodic.Status,
+            pauseReason: String?
+        ) {
+            self.type = type
+            self.id = id
+            self.object = object
+            self.createdAt = createdAt
+            self.name = name
+            self.target = target
+            self.metadata = metadata
+            self.createdBy = createdBy
+            self.expression = expression
+            self.timezone = timezone
+            self.status = status
+            self.pauseReason = pauseReason
+        }
     }
 }
 
-extension OpenAI.ThreadItem {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["object"] == .string("chatkit.thread_item") && json["type"] == .string("chatkit.client_tool_call") {
-                    return .clientToolCallItem(try OpenAI.ClientToolCallItem.coder.parse(json: json))
-                }
-                if json.isObject && json["object"] == .string("chatkit.thread_item") && json["type"] == .string("chatkit.user_message") {
-                    return .userMessageItem(try OpenAI.UserMessageItem.coder.parse(json: json))
-                }
-                if json.isObject && json["object"] == .string("chatkit.thread_item") && json["type"] == .string("chatkit.assistant_message") {
-                    return .assistantMessageItem(try OpenAI.AssistantMessageItem.coder.parse(json: json))
-                }
-                if json.isObject && json["object"] == .string("chatkit.thread_item") && json["type"] == .string("chatkit.widget") {
-                    return .widgetMessageItem(try OpenAI.WidgetMessageItem.coder.parse(json: json))
-                }
-                if json.isObject && json["object"] == .string("chatkit.thread_item") && json["type"] == .string("chatkit.task") { return .taskItem(try OpenAI.TaskItem.coder.parse(json: json)) }
-                if json.isObject && json["object"] == .string("chatkit.thread_item") && json["type"] == .string("chatkit.task_group") {
-                    return .taskGroupItem(try OpenAI.TaskGroupItem.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .userMessageItem(let value): try OpenAI.UserMessageItem.coder.json(value)
-                case .assistantMessageItem(let value): try OpenAI.AssistantMessageItem.coder.json(value)
-                case .widgetMessageItem(let value): try OpenAI.WidgetMessageItem.coder.json(value)
-                case .clientToolCallItem(let value): try OpenAI.ClientToolCallItem.coder.json(value)
-                case .taskItem(let value): try OpenAI.TaskItem.coder.json(value)
-                case .taskGroupItem(let value): try OpenAI.TaskGroupItem.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.AutomationResourcePeriodic.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.AutomationResourcePeriodic.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.AutomationResourcePeriodic.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "active": .active
+            case "paused": .paused
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .active: "active"
+        case .paused: "paused"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.AutomationResourcePeriodic {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case periodic
+    }
+}
+
+extension OpenAI.AutomationResourcePeriodic {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentAutomation = "agent.automation"
+    }
+}
+
+extension OpenAI.AutomationResourcePeriodic {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case active
+        case paused
+        case other(String)
     }
 }

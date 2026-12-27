@@ -4,37 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedMcpTransportResourceStdio: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedMcpTransportResourceStdio.TypeValue
-        public var command: String
-        public var args: [String]
-        public var cwd: String
-        public var envVars: [String]
+    public struct RotateMcpOauthTokenEndpointAuthParamClientSecretBasic: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue
+        public var clientSecret: String?
 
-        public init(command: String, args: [String], cwd: String, envVars: [String]) {
-            self.command = command
-            self.args = args
-            self.cwd = cwd
-            self.envVars = envVars
-            self.type = .stdio
+        public init(clientSecret: String? = nil) {
+            self.clientSecret = clientSecret
+            self.type = .clientSecretBasic
         }
 
-        private init(type: OpenAI.PersistedMcpTransportResourceStdio.TypeValue, command: String, args: [String], cwd: String, envVars: [String]) {
+        private init(type: OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue, clientSecret: String?) {
             self.type = type
-            self.command = command
-            self.args = args
-            self.cwd = cwd
-            self.envVars = envVars
+            self.clientSecret = clientSecret
         }
     }
 }
 
-extension OpenAI.PersistedMcpTransportResourceStdio.TypeValue {
+extension OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedMcpTransportResourceStdio {
+extension OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stdio
+        case clientSecretBasic = "client_secret_basic"
     }
 }

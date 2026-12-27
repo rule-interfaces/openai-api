@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseMCPCallCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseMCPCallCompletedEvent.TypeValue
+    public struct BetaResponseMCPListToolsCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
@@ -16,10 +16,10 @@ extension OpenAI {
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.type = .responseMcpCallCompleted
+            self.type = .responseMcpListToolsCompleted
         }
 
-        private init(type: OpenAI.BetaResponseMCPCallCompletedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
@@ -29,12 +29,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.BetaResponseMCPCallCompletedEvent.TypeValue {
+extension OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseMCPCallCompletedEvent {
+extension OpenAI.BetaResponseMCPListToolsCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpCallCompleted = "response.mcp_call.completed"
+        case responseMcpListToolsCompleted = "response.mcp_list_tools.completed"
     }
 }

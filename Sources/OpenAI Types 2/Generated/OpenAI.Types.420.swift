@@ -4,28 +4,17 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RotateMcpOauthTokenEndpointAuthParamClientSecretBasic: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue
-        public var clientSecret: String?
+    public struct VideoCropParam: Hashable, Sendable, JSON.Coded {
+        public var width: Int64
+        public var height: Int64
+        public var x: Int64
+        public var y: Int64
 
-        public init(clientSecret: String? = nil) {
-            self.clientSecret = clientSecret
-            self.type = .clientSecretBasic
+        public init(width: Int64, height: Int64, x: Int64, y: Int64) {
+            self.width = width
+            self.height = height
+            self.x = x
+            self.y = y
         }
-
-        private init(type: OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue, clientSecret: String?) {
-            self.type = type
-            self.clientSecret = clientSecret
-        }
-    }
-}
-
-extension OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clientSecretBasic = "client_secret_basic"
     }
 }

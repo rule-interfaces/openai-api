@@ -1,49 +1,37 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TextResource: Hashable, Sendable, JSON.Coded {
-        public var format: OpenAI.TextFormatResource
-        public var verbosity: OpenAI.TextResource.Verbosity
+    public struct RotateVaultCredentialAuthParamMcpOauth: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.RotateVaultCredentialAuthParamMcpOauth.TypeValue
+        public var accessToken: String?
+        public var expiresAt: String?
+        public var refresh: OpenAI.RotateMcpOauthRefreshParam?
 
-        public init(format: OpenAI.TextFormatResource, verbosity: OpenAI.TextResource.Verbosity) {
-            self.format = format
-            self.verbosity = verbosity
+        public init(accessToken: String? = nil, expiresAt: String? = nil, refresh: OpenAI.RotateMcpOauthRefreshParam? = nil) {
+            self.accessToken = accessToken
+            self.expiresAt = expiresAt
+            self.refresh = refresh
+            self.type = .mcpOauth
+        }
+
+        private init(type: OpenAI.RotateVaultCredentialAuthParamMcpOauth.TypeValue, accessToken: String?, expiresAt: String?, refresh: OpenAI.RotateMcpOauthRefreshParam?) {
+            self.type = type
+            self.accessToken = accessToken
+            self.expiresAt = expiresAt
+            self.refresh = refresh
         }
     }
 }
 
-extension OpenAI.TextResource.Verbosity {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.RotateVaultCredentialAuthParamMcpOauth.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.TextResource {
-    public enum Verbosity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case other(String)
+extension OpenAI.RotateVaultCredentialAuthParamMcpOauth {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcpOauth = "mcp_oauth"
     }
 }

@@ -5,34 +5,31 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionRequiredActionResourceComputerUseApprovalRequest: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest.TypeValue
-        public var turnId: String
-        public var requestId: String
-        public var request: OpenAI.ComputerUseApprovalRequestKindResource
+    public struct VaultCredentialAuthResourceEnvironmentVariable: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.VaultCredentialAuthResourceEnvironmentVariable.TypeValue
+        public var secretName: String
+        public var networking: OpenAI.VaultCredentialNetworkingResource
 
-        public init(turnId: String, requestId: String, request: OpenAI.ComputerUseApprovalRequestKindResource) {
-            self.turnId = turnId
-            self.requestId = requestId
-            self.request = request
-            self.type = .computerUseApprovalRequest
+        public init(secretName: String, networking: OpenAI.VaultCredentialNetworkingResource) {
+            self.secretName = secretName
+            self.networking = networking
+            self.type = .environmentVariable
         }
 
-        private init(type: OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest.TypeValue, turnId: String, requestId: String, request: OpenAI.ComputerUseApprovalRequestKindResource) {
+        private init(type: OpenAI.VaultCredentialAuthResourceEnvironmentVariable.TypeValue, secretName: String, networking: OpenAI.VaultCredentialNetworkingResource) {
             self.type = type
-            self.turnId = turnId
-            self.requestId = requestId
-            self.request = request
+            self.secretName = secretName
+            self.networking = networking
         }
     }
 }
 
-extension OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest.TypeValue {
+extension OpenAI.VaultCredentialAuthResourceEnvironmentVariable.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest {
+extension OpenAI.VaultCredentialAuthResourceEnvironmentVariable {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUseApprovalRequest = "computer_use_approval_request"
+        case environmentVariable = "environment_variable"
     }
 }

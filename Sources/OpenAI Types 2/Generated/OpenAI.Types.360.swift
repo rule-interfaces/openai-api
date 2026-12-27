@@ -4,25 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveSpecificComputerParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveSpecificComputerParam.TypeValue
+    public struct LiveSpecificCustomToolParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSpecificCustomToolParam.TypeValue
+        public var name: String
 
-        public init() {
-            self.type = .computer
+        public init(name: String) {
+            self.name = name
+            self.type = .custom
         }
 
-        private init(type: OpenAI.LiveSpecificComputerParam.TypeValue) {
+        private init(type: OpenAI.LiveSpecificCustomToolParam.TypeValue, name: String) {
             self.type = type
+            self.name = name
         }
     }
 }
 
-extension OpenAI.LiveSpecificComputerParam.TypeValue {
+extension OpenAI.LiveSpecificCustomToolParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveSpecificComputerParam {
+extension OpenAI.LiveSpecificCustomToolParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computer
+        case custom
     }
 }

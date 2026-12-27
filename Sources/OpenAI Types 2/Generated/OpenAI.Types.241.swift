@@ -4,26 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MultiAgentConfigResource: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool
-        public var maxConcurrentSubagents: Int64?
+    public struct PersistedAgentToolConfigParamMemory: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolConfigParamMemory.TypeValue
+        public var storeId: String?
+        public var instructions: String?
 
-        public init(enabled: Bool, maxConcurrentSubagents: Int64? = nil) {
-            self.enabled = enabled
-            self.maxConcurrentSubagents = maxConcurrentSubagents
+        public init(storeId: String? = nil, instructions: String? = nil) {
+            self.storeId = storeId
+            self.instructions = instructions
+            self.type = .memory
+        }
+
+        private init(type: OpenAI.PersistedAgentToolConfigParamMemory.TypeValue, storeId: String?, instructions: String?) {
+            self.type = type
+            self.storeId = storeId
+            self.instructions = instructions
         }
     }
 }
 
-extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionBudgetControlResource: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64?
-        public var consumed: Int64?
+extension OpenAI.PersistedAgentToolConfigParamMemory.TypeValue {
+    public var description: String { rawValue }
+}
 
-        public init(limit: Int64? = nil, consumed: Int64? = nil) {
-            self.limit = limit
-            self.consumed = consumed
-        }
+extension OpenAI.PersistedAgentToolConfigParamMemory {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case memory
     }
 }

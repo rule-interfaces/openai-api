@@ -4,46 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFunctionShellCallOutputContent: Hashable, Sendable, JSON.Coded {
-        public var stdout: String
-        public var stderr: String
-        public var outcome: OpenAI.BetaFunctionShellCallOutputContent.Outcome
-        public var createdBy: String?
+    public struct ImageGenToolUsage: Hashable, Sendable, JSON.Coded {
+        public var inputTokens: Int64
+        public var totalTokens: Int64
+        public var outputTokens: Int64
+        public var inputTokensDetails: OpenAI.ImageGenInputUsageDetails
+        public var outputTokensDetails: OpenAI.ImageGenOutputTokensDetails?
+        public var cachedTokens: Int64?
+        public var cachedTokensDetails: OpenAI.CachedUsageDetails?
 
-        public init(stdout: String, stderr: String, outcome: OpenAI.BetaFunctionShellCallOutputContent.Outcome, createdBy: String? = nil) {
-            self.stdout = stdout
-            self.stderr = stderr
-            self.outcome = outcome
-            self.createdBy = createdBy
+        public init(
+            inputTokens: Int64,
+            totalTokens: Int64,
+            outputTokens: Int64,
+            inputTokensDetails: OpenAI.ImageGenInputUsageDetails,
+            outputTokensDetails: OpenAI.ImageGenOutputTokensDetails? = nil,
+            cachedTokens: Int64? = nil,
+            cachedTokensDetails: OpenAI.CachedUsageDetails? = nil
+        ) {
+            self.inputTokens = inputTokens
+            self.totalTokens = totalTokens
+            self.outputTokens = outputTokens
+            self.inputTokensDetails = inputTokensDetails
+            self.outputTokensDetails = outputTokensDetails
+            self.cachedTokens = cachedTokens
+            self.cachedTokensDetails = cachedTokensDetails
         }
-    }
-}
-
-extension OpenAI.BetaFunctionShellCallOutputContent.Outcome {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("exit") { return .betaFunctionShellCallOutputExitOutcome(try OpenAI.BetaFunctionShellCallOutputExitOutcome.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("timeout") {
-                    return .betaFunctionShellCallOutputTimeoutOutcome(try OpenAI.BetaFunctionShellCallOutputTimeoutOutcome.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaFunctionShellCallOutputTimeoutOutcome(let value): try OpenAI.BetaFunctionShellCallOutputTimeoutOutcome.coder.json(value)
-                case .betaFunctionShellCallOutputExitOutcome(let value): try OpenAI.BetaFunctionShellCallOutputExitOutcome.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaFunctionShellCallOutputContent {
-    public enum Outcome: Hashable, Sendable, JSON.Coded {
-        indirect case betaFunctionShellCallOutputTimeoutOutcome(OpenAI.BetaFunctionShellCallOutputTimeoutOutcome)
-        indirect case betaFunctionShellCallOutputExitOutcome(OpenAI.BetaFunctionShellCallOutputExitOutcome)
-        case other(JSON)
     }
 }

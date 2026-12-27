@@ -1,62 +1,37 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutomationTargetParamNewSession: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AutomationTargetParamNewSession.TypeValue
-        public var environment: OpenAI.EnvironmentParam
-        public var input: [OpenAI.InputMessageParam]
-        public var agent: OpenAI.SessionAgentConfigParam?
-        public var agentId: String?
-        public var vaultIds: [String]?
-        public var metadata: [String: String]?
+    public struct SessionEventAgentSessionCreated: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionCreated.TypeValue
+        public var eventId: String
+        public var session: OpenAI.SessionResource
+        public var obfuscation: String?
 
-        public init(
-            environment: OpenAI.EnvironmentParam,
-            input: [OpenAI.InputMessageParam],
-            agent: OpenAI.SessionAgentConfigParam? = nil,
-            agentId: String? = nil,
-            vaultIds: [String]? = nil,
-            metadata: [String: String]? = nil
-        ) {
-            self.environment = environment
-            self.input = input
-            self.agent = agent
-            self.agentId = agentId
-            self.vaultIds = vaultIds
-            self.metadata = metadata
-            self.type = .newSession
+        public init(eventId: String, session: OpenAI.SessionResource, obfuscation: String? = nil) {
+            self.eventId = eventId
+            self.session = session
+            self.obfuscation = obfuscation
+            self.type = .agentSessionCreated
         }
 
-        private init(
-            type: OpenAI.AutomationTargetParamNewSession.TypeValue,
-            environment: OpenAI.EnvironmentParam,
-            input: [OpenAI.InputMessageParam],
-            agent: OpenAI.SessionAgentConfigParam?,
-            agentId: String?,
-            vaultIds: [String]?,
-            metadata: [String: String]?
-        ) {
+        private init(type: OpenAI.SessionEventAgentSessionCreated.TypeValue, eventId: String, session: OpenAI.SessionResource, obfuscation: String?) {
             self.type = type
-            self.environment = environment
-            self.input = input
-            self.agent = agent
-            self.agentId = agentId
-            self.vaultIds = vaultIds
-            self.metadata = metadata
+            self.eventId = eventId
+            self.session = session
+            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.AutomationTargetParamNewSession.TypeValue {
+extension OpenAI.SessionEventAgentSessionCreated.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AutomationTargetParamNewSession {
+extension OpenAI.SessionEventAgentSessionCreated {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case newSession = "new_session"
+        case agentSessionCreated = "agent.session.created"
     }
 }

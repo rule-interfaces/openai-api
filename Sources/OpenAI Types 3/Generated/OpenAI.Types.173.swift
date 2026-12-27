@@ -1,37 +1,29 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct HostedSkillParamInline: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.HostedSkillParamInline.TypeValue
-        public var name: String
-        public var description: String
-        public var source: OpenAI.InlineCapabilitySourceParamBase64
-
-        public init(name: String, description: String, source: OpenAI.InlineCapabilitySourceParamBase64) {
-            self.name = name
-            self.description = description
-            self.source = source
-            self.type = .inline
-        }
-
-        private init(type: OpenAI.HostedSkillParamInline.TypeValue, name: String, description: String, source: OpenAI.InlineCapabilitySourceParamBase64) {
-            self.type = type
-            self.name = name
-            self.description = description
-            self.source = source
-        }
+    public enum HostedEnvironmentFileResource: Hashable, Sendable, JSON.Coded {
+        indirect case hostedEnvironmentFileResourceFileId(OpenAI.HostedEnvironmentFileResourceFileId)
+        indirect case hostedEnvironmentFileResourceInline(OpenAI.HostedEnvironmentFileResourceInline)
+        case other(JSON)
     }
 }
 
-extension OpenAI.HostedSkillParamInline.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.HostedSkillParamInline {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inline
+extension OpenAI.HostedEnvironmentFileResource {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("file_id") { return .hostedEnvironmentFileResourceFileId(try OpenAI.HostedEnvironmentFileResourceFileId.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("inline") { return .hostedEnvironmentFileResourceInline(try OpenAI.HostedEnvironmentFileResourceInline.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .hostedEnvironmentFileResourceFileId(let value): try OpenAI.HostedEnvironmentFileResourceFileId.coder.json(value)
+                case .hostedEnvironmentFileResourceInline(let value): try OpenAI.HostedEnvironmentFileResourceInline.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

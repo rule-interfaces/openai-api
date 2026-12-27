@@ -4,63 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SynthIDProvenanceResult: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SynthIDProvenanceResult.TypeValue
-        public var outcome: OpenAI.SynthIDProvenanceResult.Outcome
-        public var model: String?
-        public var generatedAt: String?
+    public struct SessionEventAgentSessionEnvironmentReset: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue
+        public var eventId: String
+        public var sessionId: String
+        public var environmentId: String
+        public var resetCount: Int64
+        public var turnId: String?
+        public var obfuscation: String?
 
-        public init(outcome: OpenAI.SynthIDProvenanceResult.Outcome, model: String? = nil, generatedAt: String? = nil) {
-            self.outcome = outcome
-            self.model = model
-            self.generatedAt = generatedAt
-            self.type = .synthid
+        public init(eventId: String, sessionId: String, environmentId: String, resetCount: Int64, turnId: String? = nil, obfuscation: String? = nil) {
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.environmentId = environmentId
+            self.resetCount = resetCount
+            self.turnId = turnId
+            self.obfuscation = obfuscation
+            self.type = .agentSessionEnvironmentReset
         }
 
-        private init(type: OpenAI.SynthIDProvenanceResult.TypeValue, outcome: OpenAI.SynthIDProvenanceResult.Outcome, model: String?, generatedAt: String?) {
+        private init(
+            type: OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue,
+            eventId: String,
+            sessionId: String,
+            environmentId: String,
+            resetCount: Int64,
+            turnId: String?,
+            obfuscation: String?
+        ) {
             self.type = type
-            self.outcome = outcome
-            self.model = model
-            self.generatedAt = generatedAt
+            self.eventId = eventId
+            self.sessionId = sessionId
+            self.environmentId = environmentId
+            self.resetCount = resetCount
+            self.turnId = turnId
+            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.SynthIDProvenanceResult.TypeValue {
+extension OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SynthIDProvenanceResult.Outcome {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "detected": .detected
-            case "not_detected": .notDetected
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .detected: "detected"
-        case .notDetected: "not_detected"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.SynthIDProvenanceResult {
+extension OpenAI.SessionEventAgentSessionEnvironmentReset {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case synthid
-    }
-}
-
-extension OpenAI.SynthIDProvenanceResult {
-    public enum Outcome: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case detected
-        case notDetected
-        case other(String)
+        case agentSessionEnvironmentReset = "agent.session.environment.reset"
     }
 }

@@ -1,35 +1,30 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct InputTextContentParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.InputTextContentParam.TypeValue
-        public var text: String
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
-
-        public init(text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputText
-        }
-
-        private init(type: OpenAI.InputTextContentParam.TypeValue, text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?) {
-            self.type = type
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-        }
+    public enum InputAudioFormat: Hashable, Sendable, JSON.Coded {
+        indirect case encodedAudioFormatParam(OpenAI.EncodedAudioFormatParam)
+        indirect case rawAudioFormatParam(OpenAI.RawAudioFormatParam)
+        case other(JSON)
     }
 }
 
-extension OpenAI.InputTextContentParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.InputTextContentParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
+extension OpenAI.InputAudioFormat {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("audio/pcm") { return .rawAudioFormatParam(try OpenAI.RawAudioFormatParam.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .encodedAudioFormatParam(try OpenAI.EncodedAudioFormatParam.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .encodedAudioFormatParam(let value): try OpenAI.EncodedAudioFormatParam.coder.json(value)
+                case .rawAudioFormatParam(let value): try OpenAI.RawAudioFormatParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

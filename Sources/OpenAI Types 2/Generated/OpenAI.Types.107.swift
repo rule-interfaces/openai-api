@@ -1,49 +1,43 @@
-public import Form
+public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public indirect enum VaultStatusFilterParamIndexedForm: Hashable, Sendable, Form.Coded {
-        case choice(OpenAI.VaultStatusFilterParamIndexedForm.Choice)
-        case list([OpenAI.VaultStatusFilterParamIndexedForm.List])
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ResolvedImageOptions: Hashable, Sendable, JSON.Coded {
+        public var contextCompression: OpenAI.ResolvedImageOptions.ContextCompression
+
+        public init(contextCompression: OpenAI.ResolvedImageOptions.ContextCompression) {
+            self.contextCompression = contextCompression
+        }
     }
 }
 
-extension OpenAI.VaultStatusFilterParamIndexedForm.Choice {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.VaultStatusFilterParamIndexedForm.List {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.VaultStatusFilterParamIndexedForm {
-    public static var fields: OpenAI.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = OpenAI.read(OpenAI.VaultStatusFilterParamIndexedForm.Choice.fields, node) { return .choice(value) }
-                if let value = OpenAI.read(Form.Array(OpenAI.VaultStatusFilterParamIndexedForm.List.fields), node) { return .list(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .choice(let value): try OpenAI.VaultStatusFilterParamIndexedForm.Choice.fields.serialize(value, into: &node)
-                case .list(let value): try Form.Array(OpenAI.VaultStatusFilterParamIndexedForm.List.fields).serialize(value, into: &node)
-                }
+extension OpenAI.ResolvedImageOptions.ContextCompression {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.VaultStatusFilterParamIndexedForm {
-    public enum Choice: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case active
-        case archived
-    }
-}
-
-extension OpenAI.VaultStatusFilterParamIndexedForm {
-    public enum List: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case active
-        case archived
+extension OpenAI.ResolvedImageOptions {
+    public enum ContextCompression: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case other(String)
     }
 }

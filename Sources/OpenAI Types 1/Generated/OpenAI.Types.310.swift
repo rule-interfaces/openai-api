@@ -3,15 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaLocalSkillParam: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var description: String
-        public var path: String
+    public struct BetaReasoningTextContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaReasoningTextContent.TypeValue
+        public var text: String
 
-        public init(name: String, description: String, path: String) {
-            self.name = name
-            self.description = description
-            self.path = path
+        public init(text: String) {
+            self.text = text
+            self.type = .reasoningText
         }
+
+        private init(type: OpenAI.BetaReasoningTextContent.TypeValue, text: String) {
+            self.type = type
+            self.text = text
+        }
+    }
+}
+
+extension OpenAI.BetaReasoningTextContent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaReasoningTextContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case reasoningText = "reasoning_text"
     }
 }

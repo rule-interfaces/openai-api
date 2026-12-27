@@ -4,34 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OciExternalStorageProviderResponse: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.OciExternalStorageProviderResponse.TypeValue
-        public var tenancyOcid: String
-        public var region: String
-        public var bucket: String
+    public struct MessageContentRefusalObject: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MessageContentRefusalObject.TypeValue
+        public var refusal: String
 
-        public init(tenancyOcid: String, region: String, bucket: String) {
-            self.tenancyOcid = tenancyOcid
-            self.region = region
-            self.bucket = bucket
-            self.type = .oci
+        public init(refusal: String) {
+            self.refusal = refusal
+            self.type = .refusal
         }
 
-        private init(type: OpenAI.OciExternalStorageProviderResponse.TypeValue, tenancyOcid: String, region: String, bucket: String) {
+        private init(type: OpenAI.MessageContentRefusalObject.TypeValue, refusal: String) {
             self.type = type
-            self.tenancyOcid = tenancyOcid
-            self.region = region
-            self.bucket = bucket
+            self.refusal = refusal
         }
     }
 }
 
-extension OpenAI.OciExternalStorageProviderResponse.TypeValue {
+extension OpenAI.MessageContentRefusalObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.OciExternalStorageProviderResponse {
+extension OpenAI.MessageContentRefusalObject {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case oci
+        case refusal
     }
 }

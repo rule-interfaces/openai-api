@@ -4,34 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseMCPCallInProgressEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseMCPCallInProgressEvent.TypeValue
-        public var sequenceNumber: Int64
-        public var outputIndex: Int64
-        public var itemId: String
+    public struct SpeechAudioDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SpeechAudioDeltaEvent.TypeValue
+        public var audio: String
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
-            self.sequenceNumber = sequenceNumber
-            self.outputIndex = outputIndex
-            self.itemId = itemId
-            self.type = .responseMcpCallInProgress
+        public init(audio: String) {
+            self.audio = audio
+            self.type = .speechAudioDelta
         }
 
-        private init(type: OpenAI.ResponseMCPCallInProgressEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
+        private init(type: OpenAI.SpeechAudioDeltaEvent.TypeValue, audio: String) {
             self.type = type
-            self.sequenceNumber = sequenceNumber
-            self.outputIndex = outputIndex
-            self.itemId = itemId
+            self.audio = audio
         }
     }
 }
 
-extension OpenAI.ResponseMCPCallInProgressEvent.TypeValue {
+extension OpenAI.SpeechAudioDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseMCPCallInProgressEvent {
+extension OpenAI.SpeechAudioDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpCallInProgress = "response.mcp_call.in_progress"
+        case speechAudioDelta = "speech.audio.delta"
     }
 }

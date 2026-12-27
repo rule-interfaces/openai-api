@@ -3,31 +3,34 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FilePath: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.FilePath.TypeValue
-        public var fileId: String
-        public var index: Int64
+    public struct DoubleClickAction: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.DoubleClickAction.TypeValue
+        public var x: Int64
+        public var y: Int64
+        public var keys: [String]?
 
-        public init(fileId: String, index: Int64) {
-            self.fileId = fileId
-            self.index = index
-            self.type = .filePath
+        public init(x: Int64, y: Int64, keys: [String]? = nil) {
+            self.x = x
+            self.y = y
+            self.keys = keys
+            self.type = .doubleClick
         }
 
-        private init(type: OpenAI.FilePath.TypeValue, fileId: String, index: Int64) {
+        private init(type: OpenAI.DoubleClickAction.TypeValue, x: Int64, y: Int64, keys: [String]?) {
             self.type = type
-            self.fileId = fileId
-            self.index = index
+            self.x = x
+            self.y = y
+            self.keys = keys
         }
     }
 }
 
-extension OpenAI.FilePath.TypeValue {
+extension OpenAI.DoubleClickAction.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.FilePath {
+extension OpenAI.DoubleClickAction {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case filePath = "file_path"
+        case doubleClick = "double_click"
     }
 }

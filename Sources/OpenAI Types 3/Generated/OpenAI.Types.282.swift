@@ -1,18 +1,33 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoMediaParam: Hashable, Sendable, JSON.Coded {
-        public var frames: [OpenAI.BetaVideoFrameParam]?
-        public var audio: OpenAI.BetaVideoAudioParam?
-        public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
+    public enum BetaFunctionShellCallOutputOutcomeParam: Hashable, Sendable, JSON.Coded {
+        indirect case betaFunctionShellCallOutputTimeoutOutcomeParam(OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam)
+        indirect case betaFunctionShellCallOutputExitOutcomeParam(OpenAI.BetaFunctionShellCallOutputExitOutcomeParam)
+        case other(JSON)
+    }
+}
 
-        public init(frames: [OpenAI.BetaVideoFrameParam]? = nil, audio: OpenAI.BetaVideoAudioParam? = nil, promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil) {
-            self.frames = frames
-            self.audio = audio
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-        }
+extension OpenAI.BetaFunctionShellCallOutputOutcomeParam {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("exit") {
+                    return .betaFunctionShellCallOutputExitOutcomeParam(try OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("timeout") {
+                    return .betaFunctionShellCallOutputTimeoutOutcomeParam(try OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaFunctionShellCallOutputTimeoutOutcomeParam(let value): try OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.coder.json(value)
+                case .betaFunctionShellCallOutputExitOutcomeParam(let value): try OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

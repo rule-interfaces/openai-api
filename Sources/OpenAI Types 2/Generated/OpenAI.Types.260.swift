@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProgramToolCallCallerParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ProgramToolCallCallerParam.TypeValue
-        public var callerId: String
+    public struct PromptCacheUnavailableDiagnosticsBody: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue
 
-        public init(callerId: String) {
-            self.callerId = callerId
-            self.type = .program
+        public init() {
+            self.type = .unavailable
         }
 
-        private init(type: OpenAI.ProgramToolCallCallerParam.TypeValue, callerId: String) {
+        private init(type: OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue) {
             self.type = type
-            self.callerId = callerId
         }
     }
 }
 
-extension OpenAI.ProgramToolCallCallerParam.TypeValue {
+extension OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProgramToolCallCallerParam {
+extension OpenAI.PromptCacheUnavailableDiagnosticsBody {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case program
+        case unavailable
     }
 }

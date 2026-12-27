@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct KeyPressAction: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.KeyPressAction.TypeValue
-        public var keys: [String]
+    public struct TypeParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.TypeParam.TypeValue
+        public var text: String
 
-        public init(keys: [String]) {
-            self.keys = keys
-            self.type = .keypress
+        public init(text: String) {
+            self.text = text
+            self.type = .type
         }
 
-        private init(type: OpenAI.KeyPressAction.TypeValue, keys: [String]) {
+        private init(type: OpenAI.TypeParam.TypeValue, text: String) {
             self.type = type
-            self.keys = keys
+            self.text = text
         }
     }
 }
 
-extension OpenAI.KeyPressAction.TypeValue {
+extension OpenAI.TypeParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.KeyPressAction {
+extension OpenAI.TypeParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case keypress
+        case type
     }
 }

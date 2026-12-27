@@ -4,39 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDeltaStepDetailsMessageCreationObject: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RunStepDeltaStepDetailsMessageCreationObject.TypeValue
-        public var messageCreation: OpenAI.RunStepDeltaStepDetailsMessageCreationObject.MessageCreation?
+    public struct UserMessageInputText: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.UserMessageInputText.TypeValue
+        public var text: String
 
-        public init(messageCreation: OpenAI.RunStepDeltaStepDetailsMessageCreationObject.MessageCreation? = nil) {
-            self.messageCreation = messageCreation
-            self.type = .messageCreation
+        public init(text: String) {
+            self.text = text
+            self.type = .inputText
         }
 
-        private init(type: OpenAI.RunStepDeltaStepDetailsMessageCreationObject.TypeValue, messageCreation: OpenAI.RunStepDeltaStepDetailsMessageCreationObject.MessageCreation?) {
+        private init(type: OpenAI.UserMessageInputText.TypeValue, text: String) {
             self.type = type
-            self.messageCreation = messageCreation
+            self.text = text
         }
     }
 }
 
-extension OpenAI.RunStepDeltaStepDetailsMessageCreationObject.TypeValue {
+extension OpenAI.UserMessageInputText.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDeltaStepDetailsMessageCreationObject {
+extension OpenAI.UserMessageInputText {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case messageCreation = "message_creation"
-    }
-}
-
-extension OpenAI.RunStepDeltaStepDetailsMessageCreationObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageCreation: Hashable, Sendable, JSON.Coded {
-        public var messageId: String?
-
-        public init(messageId: String? = nil) {
-            self.messageId = messageId
-        }
+        case inputText = "input_text"
     }
 }

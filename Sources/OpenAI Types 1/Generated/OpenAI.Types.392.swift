@@ -3,40 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaScrollParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaScrollParam.TypeValue
-        public var x: Int64
-        public var y: Int64
-        public var scrollX: Int64
-        public var scrollY: Int64
-        public var keys: [String]?
+    public struct BetaMCPProtocolError: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaMCPProtocolError.TypeValue
+        public var code: Int64
+        public var message: String
 
-        public init(x: Int64, y: Int64, scrollX: Int64, scrollY: Int64, keys: [String]? = nil) {
-            self.x = x
-            self.y = y
-            self.scrollX = scrollX
-            self.scrollY = scrollY
-            self.keys = keys
-            self.type = .scroll
+        public init(code: Int64, message: String) {
+            self.code = code
+            self.message = message
+            self.type = .mcpProtocolError
         }
 
-        private init(type: OpenAI.BetaScrollParam.TypeValue, x: Int64, y: Int64, scrollX: Int64, scrollY: Int64, keys: [String]?) {
+        private init(type: OpenAI.BetaMCPProtocolError.TypeValue, code: Int64, message: String) {
             self.type = type
-            self.x = x
-            self.y = y
-            self.scrollX = scrollX
-            self.scrollY = scrollY
-            self.keys = keys
+            self.code = code
+            self.message = message
         }
     }
 }
 
-extension OpenAI.BetaScrollParam.TypeValue {
+extension OpenAI.BetaMCPProtocolError.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaScrollParam {
+extension OpenAI.BetaMCPProtocolError {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case scroll
+        case mcpProtocolError = "mcp_protocol_error"
     }
 }

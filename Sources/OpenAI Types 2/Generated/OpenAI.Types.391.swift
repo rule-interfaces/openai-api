@@ -4,25 +4,13 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VaultCredentialNetworkingParamUnrestricted: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.VaultCredentialNetworkingParamUnrestricted.TypeValue
+    public struct VideoDimensions: Hashable, Sendable, JSON.Coded {
+        public var width: Int64
+        public var height: Int64
 
-        public init() {
-            self.type = .unrestricted
+        public init(width: Int64, height: Int64) {
+            self.width = width
+            self.height = height
         }
-
-        private init(type: OpenAI.VaultCredentialNetworkingParamUnrestricted.TypeValue) {
-            self.type = type
-        }
-    }
-}
-
-extension OpenAI.VaultCredentialNetworkingParamUnrestricted.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.VaultCredentialNetworkingParamUnrestricted {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case unrestricted
     }
 }

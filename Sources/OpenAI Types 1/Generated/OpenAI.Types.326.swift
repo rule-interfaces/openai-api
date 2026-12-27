@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaContainerReferenceResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaContainerReferenceResource.TypeValue
-        public var containerId: String
+    public struct BetaApplyPatchUpdateFileOperation: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaApplyPatchUpdateFileOperation.TypeValue
+        public var path: String
+        public var diff: String
 
-        public init(containerId: String) {
-            self.containerId = containerId
-            self.type = .containerReference
+        public init(path: String, diff: String) {
+            self.path = path
+            self.diff = diff
+            self.type = .updateFile
         }
 
-        private init(type: OpenAI.BetaContainerReferenceResource.TypeValue, containerId: String) {
+        private init(type: OpenAI.BetaApplyPatchUpdateFileOperation.TypeValue, path: String, diff: String) {
             self.type = type
-            self.containerId = containerId
+            self.path = path
+            self.diff = diff
         }
     }
 }
 
-extension OpenAI.BetaContainerReferenceResource.TypeValue {
+extension OpenAI.BetaApplyPatchUpdateFileOperation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaContainerReferenceResource {
+extension OpenAI.BetaApplyPatchUpdateFileOperation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerReference = "container_reference"
+        case updateFile = "update_file"
     }
 }

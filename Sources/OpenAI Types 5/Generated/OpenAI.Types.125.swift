@@ -1,88 +1,72 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
 public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFunctionToolCallOutputResource: Hashable, Sendable, JSON.Coded {
+    public struct CustomToolCallOutputResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CustomToolCallOutputResource.TypeValue
         public var id: String
-        public let type: OpenAI.BetaFunctionToolCallOutputResource.TypeValue
-        public var output: OpenAI.BetaFunctionToolCallOutputResource.Output
-        public var status: OpenAI.BetaFunctionToolCallOutputResource.Status
-        public var agent: OpenAI.BetaAgentTag?
-        public var callId: String?
-        public var name: String?
-        public var namespace: String?
-        public var caller: OpenAI.BetaToolCallCallerParam?
+        public var callId: String
+        public var output: OpenAI.CustomToolCallOutputResource.Output
+        public var status: OpenAI.CustomToolCallOutputResource.Status
+        public var caller: OpenAI.ToolCallCallerParam?
         public var createdBy: String?
 
         public init(
             id: String,
-            output: OpenAI.BetaFunctionToolCallOutputResource.Output,
-            status: OpenAI.BetaFunctionToolCallOutputResource.Status,
-            agent: OpenAI.BetaAgentTag? = nil,
-            callId: String? = nil,
-            name: String? = nil,
-            namespace: String? = nil,
-            caller: OpenAI.BetaToolCallCallerParam? = nil,
+            callId: String,
+            output: OpenAI.CustomToolCallOutputResource.Output,
+            status: OpenAI.CustomToolCallOutputResource.Status,
+            caller: OpenAI.ToolCallCallerParam? = nil,
             createdBy: String? = nil
         ) {
             self.id = id
+            self.callId = callId
             self.output = output
             self.status = status
-            self.agent = agent
-            self.callId = callId
-            self.name = name
-            self.namespace = namespace
             self.caller = caller
             self.createdBy = createdBy
-            self.type = .functionCallOutput
+            self.type = .customToolCallOutput
         }
 
         private init(
+            type: OpenAI.CustomToolCallOutputResource.TypeValue,
             id: String,
-            type: OpenAI.BetaFunctionToolCallOutputResource.TypeValue,
-            output: OpenAI.BetaFunctionToolCallOutputResource.Output,
-            status: OpenAI.BetaFunctionToolCallOutputResource.Status,
-            agent: OpenAI.BetaAgentTag?,
-            callId: String?,
-            name: String?,
-            namespace: String?,
-            caller: OpenAI.BetaToolCallCallerParam?,
+            callId: String,
+            output: OpenAI.CustomToolCallOutputResource.Output,
+            status: OpenAI.CustomToolCallOutputResource.Status,
+            caller: OpenAI.ToolCallCallerParam?,
             createdBy: String?
         ) {
-            self.id = id
             self.type = type
+            self.id = id
+            self.callId = callId
             self.output = output
             self.status = status
-            self.agent = agent
-            self.callId = callId
-            self.name = name
-            self.namespace = namespace
             self.caller = caller
             self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaFunctionToolCallOutputResource.TypeValue {
+extension OpenAI.CustomToolCallOutputResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFunctionToolCallOutputResource.Output {
+extension OpenAI.CustomToolCallOutputResource.Output {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.BetaFunctionAndCustomToolCallOutput.coder).parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
                 case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.BetaFunctionAndCustomToolCallOutput.coder).json(value)
+                case .list(let value): try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).json(value)
                 case .other(let value): value
                 }
             }
@@ -90,7 +74,7 @@ extension OpenAI.BetaFunctionToolCallOutputResource.Output {
     }
 }
 
-extension OpenAI.BetaFunctionToolCallOutputResource.Status {
+extension OpenAI.CustomToolCallOutputResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -113,21 +97,21 @@ extension OpenAI.BetaFunctionToolCallOutputResource.Status {
     }
 }
 
-extension OpenAI.BetaFunctionToolCallOutputResource {
+extension OpenAI.CustomToolCallOutputResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case functionCallOutput = "function_call_output"
+        case customToolCallOutput = "custom_tool_call_output"
     }
 }
 
-extension OpenAI.BetaFunctionToolCallOutputResource {
+extension OpenAI.CustomToolCallOutputResource {
     public enum Output: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
-        indirect case list([OpenAI.BetaFunctionAndCustomToolCallOutput])
+        indirect case list([OpenAI.FunctionAndCustomToolCallOutput])
         case other(JSON)
     }
 }
 
-extension OpenAI.BetaFunctionToolCallOutputResource {
+extension OpenAI.CustomToolCallOutputResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

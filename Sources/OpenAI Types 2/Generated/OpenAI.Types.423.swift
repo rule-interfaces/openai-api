@@ -4,17 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoCropParam: Hashable, Sendable, JSON.Coded {
-        public var width: Int64
-        public var height: Int64
-        public var x: Int64
-        public var y: Int64
+    public struct NamespaceToolRefParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.NamespaceToolRefParam.TypeValue
+        public var name: String
 
-        public init(width: Int64, height: Int64, x: Int64, y: Int64) {
-            self.width = width
-            self.height = height
-            self.x = x
-            self.y = y
+        public init(name: String) {
+            self.name = name
+            self.type = .namespace
         }
+
+        private init(type: OpenAI.NamespaceToolRefParam.TypeValue, name: String) {
+            self.type = type
+            self.name = name
+        }
+    }
+}
+
+extension OpenAI.NamespaceToolRefParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.NamespaceToolRefParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case namespace
     }
 }

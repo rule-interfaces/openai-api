@@ -1,21 +1,31 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MisalignmentErrorDetailsResource: Hashable, Sendable, JSON.Coded {
-        public var reviewTarget: String?
-        public var errorType: OpenAI.MisalignmentErrorType?
-        public var detailedExplanation: String?
-        public var steer: OpenAI.MisalignmentSteer?
+    public struct ChatCompletionAllowedToolsChoice: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ChatCompletionAllowedToolsChoice.TypeValue
+        public var allowedTools: OpenAI.ChatCompletionAllowedTools
 
-        public init(reviewTarget: String? = nil, errorType: OpenAI.MisalignmentErrorType? = nil, detailedExplanation: String? = nil, steer: OpenAI.MisalignmentSteer? = nil) {
-            self.reviewTarget = reviewTarget
-            self.errorType = errorType
-            self.detailedExplanation = detailedExplanation
-            self.steer = steer
+        public init(allowedTools: OpenAI.ChatCompletionAllowedTools) {
+            self.allowedTools = allowedTools
+            self.type = .allowedTools
         }
+
+        private init(type: OpenAI.ChatCompletionAllowedToolsChoice.TypeValue, allowedTools: OpenAI.ChatCompletionAllowedTools) {
+            self.type = type
+            self.allowedTools = allowedTools
+        }
+    }
+}
+
+extension OpenAI.ChatCompletionAllowedToolsChoice.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ChatCompletionAllowedToolsChoice {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case allowedTools = "allowed_tools"
     }
 }

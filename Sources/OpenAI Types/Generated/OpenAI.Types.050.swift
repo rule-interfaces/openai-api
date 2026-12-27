@@ -1,40 +1,33 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_5
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionListResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.SessionListResource.Object
-        public var data: [OpenAI.SessionResource]
-        public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
-
-        public init(data: [OpenAI.SessionResource], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
-        }
-
-        private init(object: OpenAI.SessionListResource.Object, data: [OpenAI.SessionResource], hasMore: Bool, firstId: String?, lastId: String?) {
-            self.object = object
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-        }
+    public enum EnvironmentParam: Hashable, Sendable, JSON.Coded {
+        indirect case environmentParamNone(OpenAI.EnvironmentParamNone)
+        indirect case environmentParamOpenaiHosted(OpenAI.EnvironmentParamOpenaiHosted)
+        indirect case environmentParamSelfHosted(OpenAI.EnvironmentParamSelfHosted)
+        case other(JSON)
     }
 }
 
-extension OpenAI.SessionListResource.Object {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.SessionListResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+extension OpenAI.EnvironmentParam {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("self_hosted") { return .environmentParamSelfHosted(try OpenAI.EnvironmentParamSelfHosted.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("none") { return .environmentParamNone(try OpenAI.EnvironmentParamNone.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("openai_hosted") { return .environmentParamOpenaiHosted(try OpenAI.EnvironmentParamOpenaiHosted.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .environmentParamNone(let value): try OpenAI.EnvironmentParamNone.coder.json(value)
+                case .environmentParamOpenaiHosted(let value): try OpenAI.EnvironmentParamOpenaiHosted.coder.json(value)
+                case .environmentParamSelfHosted(let value): try OpenAI.EnvironmentParamSelfHosted.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

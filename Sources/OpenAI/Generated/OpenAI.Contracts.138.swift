@@ -15,13 +15,13 @@ extension OpenAI.Path.Realtime {
 }
 
 extension OpenAI.Path.Realtime.Calls {
-    public func create(sdp: String, session: OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session? = nil) async throws(OpenAI.Failure) -> [Byte] {
+    public func create(sdp: String, session: OpenAI.Encoded<OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session>? = nil) async throws(OpenAI.Failure) -> [Byte] {
         try await self.contract.realtime.calls.create(OpenAIContracts3.Realtime.Calls.Request.Create(sdp: sdp, session: session)).body
     }
 
     public func createReply(
         sdp: String,
-        session: OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session? = nil
+        session: OpenAI.Encoded<OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session>? = nil
     ) async throws(OpenAI.Failure) -> HTTP.Reply.Message<OpenAIContracts3.Realtime.Calls.Reply.CreateHeaders, [Byte]> {
         try await self.contract.realtime.calls.create(OpenAIContracts3.Realtime.Calls.Request.Create(sdp: sdp, session: session))
     }

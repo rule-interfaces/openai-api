@@ -50,7 +50,6 @@ extension OpenAI.VoiceIdsShared {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isString
                     && [
                         .string("alloy"),
@@ -67,6 +66,7 @@ extension OpenAI.VoiceIdsShared {
                 {
                     return .choice(try OpenAI.VoiceIdsShared.Choice.coder.parse(json: json))
                 }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

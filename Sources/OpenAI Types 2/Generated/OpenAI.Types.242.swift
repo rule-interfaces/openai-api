@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionExpirationResource: Hashable, Sendable, JSON.Coded {
-        public let anchor: OpenAI.SessionExpirationResource.Anchor
-        public var minutes: Int64
+    public struct PersistedAgentToolConfigParamHistory: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolConfigParamHistory.TypeValue
+        public var storeId: String?
 
-        public init(minutes: Int64) {
-            self.minutes = minutes
-            self.anchor = .lastActiveAt
+        public init(storeId: String? = nil) {
+            self.storeId = storeId
+            self.type = .history
         }
 
-        private init(anchor: OpenAI.SessionExpirationResource.Anchor, minutes: Int64) {
-            self.anchor = anchor
-            self.minutes = minutes
+        private init(type: OpenAI.PersistedAgentToolConfigParamHistory.TypeValue, storeId: String?) {
+            self.type = type
+            self.storeId = storeId
         }
     }
 }
 
-extension OpenAI.SessionExpirationResource.Anchor {
+extension OpenAI.PersistedAgentToolConfigParamHistory.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionExpirationResource {
-    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case lastActiveAt = "last_active_at"
+extension OpenAI.PersistedAgentToolConfigParamHistory {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case history
     }
 }

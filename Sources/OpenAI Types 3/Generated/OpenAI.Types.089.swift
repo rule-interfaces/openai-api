@@ -1,29 +1,35 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum BetaInputAudioFormat: Hashable, Sendable, JSON.Coded {
-        indirect case betaEncodedAudioFormatParam(OpenAI.BetaEncodedAudioFormatParam)
-        indirect case betaRawAudioFormatParam(OpenAI.BetaRawAudioFormatParam)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InputTextContentParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.InputTextContentParam.TypeValue
+        public var text: String
+        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
+
+        public init(text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.text = text
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputText
+        }
+
+        private init(type: OpenAI.InputTextContentParam.TypeValue, text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?) {
+            self.type = type
+            self.text = text
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+        }
     }
 }
 
-extension OpenAI.BetaInputAudioFormat {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("audio/pcm") { return .betaRawAudioFormatParam(try OpenAI.BetaRawAudioFormatParam.coder.parse(json: json)) }
-                if json.isObject && OpenAI.has(json, ["type"]) { return .betaEncodedAudioFormatParam(try OpenAI.BetaEncodedAudioFormatParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaEncodedAudioFormatParam(let value): try OpenAI.BetaEncodedAudioFormatParam.coder.json(value)
-                case .betaRawAudioFormatParam(let value): try OpenAI.BetaRawAudioFormatParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.InputTextContentParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.InputTextContentParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case inputText = "input_text"
     }
 }

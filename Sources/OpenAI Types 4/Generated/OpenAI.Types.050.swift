@@ -184,8 +184,8 @@ extension OpenAI.RealtimeSessionCreateResponse.MaxOutputTokens {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
                 if json.isString && [.string("inf")].contains(json) { return .inf(try String.coder.parse(json: json)) }
+                if json.isNumber { return .integer(try Int64.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

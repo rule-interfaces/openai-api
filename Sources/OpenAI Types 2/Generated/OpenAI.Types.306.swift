@@ -4,17 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionErrorResource: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var message: String
-        public var code: String?
-        public var param: String?
+    public struct SessionFunctionParamFunctionCallOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionFunctionParamFunctionCallOutput.TypeValue
+        public var callId: String
+        public var output: String
 
-        public init(type: String, message: String, code: String? = nil, param: String? = nil) {
-            self.type = type
-            self.message = message
-            self.code = code
-            self.param = param
+        public init(callId: String, output: String) {
+            self.callId = callId
+            self.output = output
+            self.type = .functionCallOutput
         }
+
+        private init(type: OpenAI.SessionFunctionParamFunctionCallOutput.TypeValue, callId: String, output: String) {
+            self.type = type
+            self.callId = callId
+            self.output = output
+        }
+    }
+}
+
+extension OpenAI.SessionFunctionParamFunctionCallOutput.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.SessionFunctionParamFunctionCallOutput {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case functionCallOutput = "function_call_output"
     }
 }

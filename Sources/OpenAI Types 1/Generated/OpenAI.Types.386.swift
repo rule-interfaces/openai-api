@@ -3,45 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaImageGenToolCallModerationDetails: Hashable, Sendable, JSON.Coded {
-        public var moderationStage: OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage
-        public var categories: [String]
+    public struct BetaKeyPressAction: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaKeyPressAction.TypeValue
+        public var keys: [String]
 
-        public init(moderationStage: OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage, categories: [String]) {
-            self.moderationStage = moderationStage
-            self.categories = categories
+        public init(keys: [String]) {
+            self.keys = keys
+            self.type = .keypress
+        }
+
+        private init(type: OpenAI.BetaKeyPressAction.TypeValue, keys: [String]) {
+            self.type = type
+            self.keys = keys
         }
     }
 }
 
-extension OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "input": .input
-            case "output": .output
-            case "unknown": .unknown
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .input: "input"
-        case .output: "output"
-        case .unknown: "unknown"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.BetaKeyPressAction.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.BetaImageGenToolCallModerationDetails {
-    public enum ModerationStage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case input
-        case output
-        case unknown
-        case other(String)
+extension OpenAI.BetaKeyPressAction {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case keypress
     }
 }

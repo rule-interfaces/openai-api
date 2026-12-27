@@ -4,79 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue
+    public struct BetaResponseReasoningSummaryTextDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var summaryIndex: Int64
+        public var text: String
         public var sequenceNumber: Int64
-        public var part: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, sequenceNumber: Int64, part: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, text: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.summaryIndex = summaryIndex
+            self.text = text
             self.sequenceNumber = sequenceNumber
-            self.part = part
             self.agent = agent
-            self.type = .responseReasoningSummaryPartAdded
+            self.type = .responseReasoningSummaryTextDone
         }
 
         private init(
-            type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue,
+            type: OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue,
             itemId: String,
             outputIndex: Int64,
             summaryIndex: Int64,
+            text: String,
             sequenceNumber: Int64,
-            part: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part,
             agent: OpenAI.BetaAgentTag?
         ) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.summaryIndex = summaryIndex
+            self.text = text
             self.sequenceNumber = sequenceNumber
-            self.part = part
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue {
+extension OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part {
+extension OpenAI.BetaResponseReasoningSummaryTextDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case summaryText = "summary_text"
-    }
-}
-
-extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
-    }
-}
-
-extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Part: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue
-        public var text: String
-
-        public init(text: String) {
-            self.text = text
-            self.type = .summaryText
-        }
-
-        private init(type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue, text: String) {
-            self.type = type
-            self.text = text
-        }
+        case responseReasoningSummaryTextDone = "response.reasoning_summary_text.done"
     }
 }

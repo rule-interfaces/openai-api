@@ -4,43 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SkillVersionResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.SkillVersionResource.Object
-        public var id: String
-        public var skillId: String
-        public var version: String
-        public var createdAt: Int64
-        public var name: String
-        public var description: String
+    public struct SessionExpirationParam: Hashable, Sendable, JSON.Coded {
+        public let anchor: OpenAI.SessionExpirationParam.Anchor
+        public var minutes: Int64
 
-        public init(id: String, skillId: String, version: String, createdAt: Int64, name: String, description: String) {
-            self.id = id
-            self.skillId = skillId
-            self.version = version
-            self.createdAt = createdAt
-            self.name = name
-            self.description = description
-            self.object = .skillVersion
+        public init(minutes: Int64) {
+            self.minutes = minutes
+            self.anchor = .lastActiveAt
         }
 
-        private init(object: OpenAI.SkillVersionResource.Object, id: String, skillId: String, version: String, createdAt: Int64, name: String, description: String) {
-            self.object = object
-            self.id = id
-            self.skillId = skillId
-            self.version = version
-            self.createdAt = createdAt
-            self.name = name
-            self.description = description
+        private init(anchor: OpenAI.SessionExpirationParam.Anchor, minutes: Int64) {
+            self.anchor = anchor
+            self.minutes = minutes
         }
     }
 }
 
-extension OpenAI.SkillVersionResource.Object {
+extension OpenAI.SessionExpirationParam.Anchor {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SkillVersionResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skillVersion = "skill.version"
+extension OpenAI.SessionExpirationParam {
+    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case lastActiveAt = "last_active_at"
     }
 }

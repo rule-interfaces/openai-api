@@ -4,37 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheHitRateMeasurement: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PromptCacheHitRateMeasurement.TypeValue
-        public var value: Double
-        public var threshold: Double
-        public var inputTokenCount: Int64
-        public var cachedInputTokenCount: Int64
+    public struct UpdateWebhookParams: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
 
-        public init(value: Double, threshold: Double, inputTokenCount: Int64, cachedInputTokenCount: Int64) {
-            self.value = value
-            self.threshold = threshold
-            self.inputTokenCount = inputTokenCount
-            self.cachedInputTokenCount = cachedInputTokenCount
-            self.type = .promptCacheHitRate
-        }
-
-        private init(type: OpenAI.PromptCacheHitRateMeasurement.TypeValue, value: Double, threshold: Double, inputTokenCount: Int64, cachedInputTokenCount: Int64) {
-            self.type = type
-            self.value = value
-            self.threshold = threshold
-            self.inputTokenCount = inputTokenCount
-            self.cachedInputTokenCount = cachedInputTokenCount
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
         }
     }
 }
 
-extension OpenAI.PromptCacheHitRateMeasurement.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct UpdateEmailParams: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var orgOwners: Bool?
+        public var projectOwners: Bool?
+        public var addresses: [String]?
 
-extension OpenAI.PromptCacheHitRateMeasurement {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case promptCacheHitRate = "prompt_cache_hit_rate"
+        public init(enabled: Bool? = nil, orgOwners: Bool? = nil, projectOwners: Bool? = nil, addresses: [String]? = nil) {
+            self.enabled = enabled
+            self.orgOwners = orgOwners
+            self.projectOwners = projectOwners
+            self.addresses = addresses
+        }
     }
 }

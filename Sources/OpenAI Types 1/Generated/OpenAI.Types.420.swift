@@ -3,28 +3,45 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputContentParamInputImage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.InputContentParamInputImage.TypeValue
-        public var imageUrl: String
+    public struct ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.TypeValue
+        public let action: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action
+        public var selectedOption: String?
 
-        public init(imageUrl: String) {
-            self.imageUrl = imageUrl
-            self.type = .inputImage
+        public init(selectedOption: String? = nil) {
+            self.selectedOption = selectedOption
+            self.type = .browserAuthentication
+            self.action = .submit
         }
 
-        private init(type: OpenAI.InputContentParamInputImage.TypeValue, imageUrl: String) {
+        private init(
+            type: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.TypeValue,
+            action: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action,
+            selectedOption: String?
+        ) {
             self.type = type
-            self.imageUrl = imageUrl
+            self.action = action
+            self.selectedOption = selectedOption
         }
     }
 }
 
-extension OpenAI.InputContentParamInputImage.TypeValue {
+extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InputContentParamInputImage {
+extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
+        case browserAuthentication = "browser_authentication"
+    }
+}
+
+extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case submit
     }
 }

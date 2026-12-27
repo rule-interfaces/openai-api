@@ -1,44 +1,66 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_4
+public import OpenAI_Types_2
+public import OpenAI_Types_3
 
 extension OpenAI {
-    public enum DecisionInputMessage: Hashable, Sendable, JSON.Coded {
-        indirect case decisionInputUserMessage(OpenAI.DecisionInputUserMessage)
-        indirect case decisionInputDeveloperMessage(OpenAI.DecisionInputDeveloperMessage)
-        indirect case decisionInputSystemMessage(OpenAI.DecisionInputSystemMessage)
-        indirect case decisionInputAssistantMessage(OpenAI.DecisionInputAssistantMessage)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct QuestionParamScore: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.QuestionParamScore.TypeValue
+        public var instructions: OpenAI.QuestionParamScore.Instructions
+        public var levels: [OpenAI.ScoreLevelParam]
+        public var name: String?
+
+        public init(instructions: OpenAI.QuestionParamScore.Instructions, levels: [OpenAI.ScoreLevelParam], name: String? = nil) {
+            self.instructions = instructions
+            self.levels = levels
+            self.name = name
+            self.type = .score
+        }
+
+        private init(type: OpenAI.QuestionParamScore.TypeValue, instructions: OpenAI.QuestionParamScore.Instructions, levels: [OpenAI.ScoreLevelParam], name: String?) {
+            self.type = type
+            self.instructions = instructions
+            self.levels = levels
+            self.name = name
+        }
     }
 }
 
-extension OpenAI.DecisionInputMessage {
+extension OpenAI.QuestionParamScore.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.QuestionParamScore.Instructions {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["role"] == .string("user") && json["type"] == .string("message") {
-                    return .decisionInputUserMessage(try OpenAI.DecisionInputUserMessage.coder.parse(json: json))
-                }
-                if json.isObject && json["role"] == .string("developer") && json["type"] == .string("message") {
-                    return .decisionInputDeveloperMessage(try OpenAI.DecisionInputDeveloperMessage.coder.parse(json: json))
-                }
-                if json.isObject && json["role"] == .string("system") && json["type"] == .string("message") {
-                    return .decisionInputSystemMessage(try OpenAI.DecisionInputSystemMessage.coder.parse(json: json))
-                }
-                if json.isObject && json["role"] == .string("assistant") && json["type"] == .string("message") {
-                    return .decisionInputAssistantMessage(try OpenAI.DecisionInputAssistantMessage.coder.parse(json: json))
-                }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.DecisionQuestionInputPart.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .decisionInputUserMessage(let value): try OpenAI.DecisionInputUserMessage.coder.json(value)
-                case .decisionInputDeveloperMessage(let value): try OpenAI.DecisionInputDeveloperMessage.coder.json(value)
-                case .decisionInputSystemMessage(let value): try OpenAI.DecisionInputSystemMessage.coder.json(value)
-                case .decisionInputAssistantMessage(let value): try OpenAI.DecisionInputAssistantMessage.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenAI.DecisionQuestionInputPart.coder).json(value)
                 case .other(let value): value
                 }
             }
         )
+    }
+}
+
+extension OpenAI.QuestionParamScore {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case score
+    }
+}
+
+extension OpenAI.QuestionParamScore {
+    public enum Instructions: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case list([OpenAI.DecisionQuestionInputPart])
+        case other(JSON)
     }
 }

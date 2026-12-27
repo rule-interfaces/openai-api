@@ -1937,6 +1937,31 @@
       "integer": "integer",
       "string(inf)": "inf"
     },
+    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model": {
+      "string": "text",
+      "string(enum)": "choice"
+    },
+    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model.Choice": {
+      "gpt-4o-mini-realtime-preview": "gpt4OMiniRealtimePreview",
+      "gpt-4o-mini-realtime-preview-2024-12-17": "gpt4OMiniRealtimePreview2024MinusOne2minusOne7",
+      "gpt-4o-realtime-preview": "gpt4ORealtimePreview",
+      "gpt-4o-realtime-preview-2024-10-01": "gpt4ORealtimePreview2024MinusOne001",
+      "gpt-4o-realtime-preview-2024-12-17": "gpt4ORealtimePreview2024MinusOne2minusOne7",
+      "gpt-4o-realtime-preview-2025-06-03": "gpt4ORealtimePreview20250603",
+      "gpt-audio-1.5": "gptAudiominusOne5",
+      "gpt-audio-mini": "gptAudioMini",
+      "gpt-audio-mini-2025-10-06": "gptAudioMini2025MinusOne006",
+      "gpt-audio-mini-2025-12-15": "gptAudioMini2025MinusOne2minusOne5",
+      "gpt-realtime": "gptRealtime",
+      "gpt-realtime-1.5": "gptRealtimeminusOne5",
+      "gpt-realtime-2": "gptRealtime2",
+      "gpt-realtime-2.1": "gptRealtime21",
+      "gpt-realtime-2.1-mini": "gptRealtime21Mini",
+      "gpt-realtime-2025-08-28": "gptRealtime20250828",
+      "gpt-realtime-mini": "gptRealtimeMini",
+      "gpt-realtime-mini-2025-10-06": "gptRealtimeMini2025MinusOne006",
+      "gpt-realtime-mini-2025-12-15": "gptRealtimeMini2025MinusOne2minusOne5"
+    },
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.OutputModalities": {
       "audio": "audio",
       "text": "text"
@@ -3003,13 +3028,6 @@
       "gpt-realtime-whisper": "gptRealtimeWhisper",
       "gpt-transcribe": "gptTranscribe",
       "whisper-1": "whisperminusOne"
-    },
-    "OpenAI.AudioTranscriptionForm.Delay": {
-      "high": "high",
-      "low": "low",
-      "medium": "medium",
-      "minimal": "minimal",
-      "xhigh": "xhigh"
     },
     "OpenAI.AudioTranscriptionResponse.Model": {
       "string": "text",
@@ -8384,14 +8402,6 @@
     "OpenAI.InputFileContent.TypeValue": {
       "input_file": "inputFile"
     },
-    "OpenAI.InputFileContentForm.Detail": {
-      "auto": "auto",
-      "high": "high",
-      "low": "low"
-    },
-    "OpenAI.InputFileContentForm.TypeValue": {
-      "input_file": "inputFile"
-    },
     "OpenAI.InputFileContentParam.Detail": {
       "auto": "auto",
       "high": "high",
@@ -8407,15 +8417,6 @@
       "original": "original"
     },
     "OpenAI.InputImageContent.TypeValue": {
-      "input_image": "inputImage"
-    },
-    "OpenAI.InputImageContentForm.Detail": {
-      "auto": "auto",
-      "high": "high",
-      "low": "low",
-      "original": "original"
-    },
-    "OpenAI.InputImageContentForm.TypeValue": {
       "input_image": "inputImage"
     },
     "OpenAI.InputImageContentParamAutoParam.Detail": {
@@ -8476,9 +8477,6 @@
       "string": "text"
     },
     "OpenAI.InputTextContent.TypeValue": {
-      "input_text": "inputText"
-    },
-    "OpenAI.InputTextContentForm.TypeValue": {
       "input_text": "inputText"
     },
     "OpenAI.InputTextContentParam.TypeValue": {
@@ -9241,35 +9239,6 @@
     },
     "OpenAI.MCPToolExecutionError.TypeValue": {
       "mcp_tool_execution_error": "mcpToolExecutionError"
-    },
-    "OpenAI.MCPToolForm.AllowedCallers": {
-      "direct": "direct",
-      "programmatic": "programmatic"
-    },
-    "OpenAI.MCPToolForm.AllowedTools": {
-      "MCPToolFilter": "mcpToolFilter",
-      "string[]": "list"
-    },
-    "OpenAI.MCPToolForm.ConnectorId": {
-      "connector_dropbox": "connectorDropbox",
-      "connector_gmail": "connectorGmail",
-      "connector_googlecalendar": "connectorGooglecalendar",
-      "connector_googledrive": "connectorGoogledrive",
-      "connector_microsoftteams": "connectorMicrosoftteams",
-      "connector_outlookcalendar": "connectorOutlookcalendar",
-      "connector_outlookemail": "connectorOutlookemail",
-      "connector_sharepoint": "connectorSharepoint"
-    },
-    "OpenAI.MCPToolForm.RequireApproval": {
-      "object": "mcpToolApprovalFilter",
-      "string(enum)": "choice"
-    },
-    "OpenAI.MCPToolForm.RequireApproval.Choice": {
-      "always": "always",
-      "never": "never"
-    },
-    "OpenAI.MCPToolForm.TypeValue": {
-      "mcp": "mcp"
     },
     "OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue": {
       "mcp_tool_call": "mcpToolCall"
@@ -10347,13 +10316,6 @@
       "12h": "_12H",
       "30m": "_30M"
     },
-    "OpenAI.PromptCacheBreakpointConfigForm.Mode": {
-      "explicit": "explicit"
-    },
-    "OpenAI.PromptCacheBreakpointConfigForm.Ttl": {
-      "12h": "_12H",
-      "30m": "_30M"
-    },
     "OpenAI.PromptCacheBreakpointParam.Mode": {
       "explicit": "explicit"
     },
@@ -10527,23 +10489,11 @@
       "object(type=audio/pcma)": "pcmaAudioFormat",
       "object(type=audio/pcmu)": "pcmuAudioFormat"
     },
-    "OpenAI.RealtimeAudioFormatsForm": {
-      "object(type=audio/pcm)": "pcmAudioFormat",
-      "object(type=audio/pcma)": "pcmaAudioFormat",
-      "object(type=audio/pcmu)": "pcmuAudioFormat"
-    },
     "OpenAI.RealtimeCreateClientSecretResponse.Session": {
       "RealtimeSessionCreateResponseGA": "realtimeSession",
       "RealtimeTranscriptionSessionCreateResponseGA": "realtimeTranscriptionSessionCreateResponseGa"
     },
     "OpenAI.RealtimeReasoning.Effort": {
-      "high": "high",
-      "low": "low",
-      "medium": "medium",
-      "minimal": "minimal",
-      "xhigh": "xhigh"
-    },
-    "OpenAI.RealtimeReasoningForm.Effort": {
       "high": "high",
       "low": "low",
       "medium": "medium",
@@ -10775,17 +10725,6 @@
       "disabled": "disabled"
     },
     "OpenAI.RealtimeTruncation.RetentionRatioTruncation.TypeValue": {
-      "retention_ratio": "retentionRatio"
-    },
-    "OpenAI.RealtimeTruncationForm": {
-      "object(type=retention_ratio)": "retentionRatioTruncation",
-      "string(enum)": "choice"
-    },
-    "OpenAI.RealtimeTruncationForm.Choice": {
-      "auto": "auto",
-      "disabled": "disabled"
-    },
-    "OpenAI.RealtimeTruncationForm.RetentionRatioTruncation.TypeValue": {
       "retention_ratio": "retentionRatio"
     },
     "OpenAI.Reasoning.Context": {
@@ -12331,13 +12270,7 @@
     "OpenAI.ToolChoiceFunction.TypeValue": {
       "function": "function"
     },
-    "OpenAI.ToolChoiceFunctionForm.TypeValue": {
-      "function": "function"
-    },
     "OpenAI.ToolChoiceMCP.TypeValue": {
-      "mcp": "mcp"
-    },
-    "OpenAI.ToolChoiceMCPForm.TypeValue": {
       "mcp": "mcp"
     },
     "OpenAI.ToolChoiceParam": {
@@ -12921,10 +12854,6 @@
       "audio.voice.deleted": "audioVoiceDeleted"
     },
     "OpenAI.VoiceIdsOrCustomVoice": {
-      "VoiceIdsShared": "any",
-      "object": "object"
-    },
-    "OpenAI.VoiceIdsOrCustomVoiceForm": {
       "VoiceIdsShared": "any",
       "object": "object"
     },
@@ -13609,6 +13538,8 @@
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.ServerVad.TypeValue",
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Output",
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.MaxOutputTokens",
+    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model",
+    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model.Choice",
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.OutputModalities",
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Prompt",
     "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Prompt.Variables",
@@ -13924,7 +13855,6 @@
     "OpenAI.AudioTranscription.Delay",
     "OpenAI.AudioTranscription.Model",
     "OpenAI.AudioTranscription.Model.Choice",
-    "OpenAI.AudioTranscriptionForm.Delay",
     "OpenAI.AudioTranscriptionResponse.Model",
     "OpenAI.AudioTranscriptionResponse.Model.Choice",
     "OpenAI.AuditLog.ApiKeyCreated",
@@ -15180,14 +15110,10 @@
     "OpenAI.InputContentResourceInputText.TypeValue",
     "OpenAI.InputFileContent.Detail",
     "OpenAI.InputFileContent.TypeValue",
-    "OpenAI.InputFileContentForm.Detail",
-    "OpenAI.InputFileContentForm.TypeValue",
     "OpenAI.InputFileContentParam.Detail",
     "OpenAI.InputFileContentParam.TypeValue",
     "OpenAI.InputImageContent.Detail",
     "OpenAI.InputImageContent.TypeValue",
-    "OpenAI.InputImageContentForm.Detail",
-    "OpenAI.InputImageContentForm.TypeValue",
     "OpenAI.InputImageContentParamAutoParam.Detail",
     "OpenAI.InputImageContentParamAutoParam.TypeValue",
     "OpenAI.InputMessage.Role",
@@ -15200,7 +15126,6 @@
     "OpenAI.InputMessageResource2.Role",
     "OpenAI.InputMessageResource2.TypeValue",
     "OpenAI.InputTextContent.TypeValue",
-    "OpenAI.InputTextContentForm.TypeValue",
     "OpenAI.InputTextContentParam.TypeValue",
     "OpenAI.InputVideoReference.Execution",
     "OpenAI.InputVideoReference.TypeValue",
@@ -15355,13 +15280,6 @@
     "OpenAI.MCPToolCall.Status",
     "OpenAI.MCPToolCall.TypeValue",
     "OpenAI.MCPToolExecutionError.TypeValue",
-    "OpenAI.MCPToolForm.AllowedCallers",
-    "OpenAI.MCPToolForm.AllowedTools",
-    "OpenAI.MCPToolForm.ConnectorId",
-    "OpenAI.MCPToolForm.RequireApproval",
-    "OpenAI.MCPToolForm.RequireApproval.Choice",
-    "OpenAI.MCPToolForm.RequireApproval.McpToolApprovalFilter",
-    "OpenAI.MCPToolForm.TypeValue",
     "OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue",
     "OpenAI.McpApprovalResponseParamMcpToolCall.Decision",
     "OpenAI.McpApprovalResponseParamMcpToolCall.TypeValue",
@@ -15605,8 +15523,6 @@
     "OpenAI.ProjectUserDeleteResponse.Object",
     "OpenAI.PromptCacheBreakpointConfig.Mode",
     "OpenAI.PromptCacheBreakpointConfig.Ttl",
-    "OpenAI.PromptCacheBreakpointConfigForm.Mode",
-    "OpenAI.PromptCacheBreakpointConfigForm.Ttl",
     "OpenAI.PromptCacheBreakpointParam.Mode",
     "OpenAI.PromptCacheBreakpointParam.Ttl",
     "OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody.TypeValue",
@@ -15651,12 +15567,8 @@
     "OpenAI.RealtimeAudioFormats.PcmAudioFormat",
     "OpenAI.RealtimeAudioFormats.PcmaAudioFormat",
     "OpenAI.RealtimeAudioFormats.PcmuAudioFormat",
-    "OpenAI.RealtimeAudioFormatsForm.PcmAudioFormat",
-    "OpenAI.RealtimeAudioFormatsForm.PcmaAudioFormat",
-    "OpenAI.RealtimeAudioFormatsForm.PcmuAudioFormat",
     "OpenAI.RealtimeCreateClientSecretResponse.Session",
     "OpenAI.RealtimeReasoning.Effort",
-    "OpenAI.RealtimeReasoningForm.Effort",
     "OpenAI.RealtimeSessionCreateRequestGA.Audio",
     "OpenAI.RealtimeSessionCreateRequestGA.Audio.Input",
     "OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.NoiseReduction",
@@ -15750,10 +15662,6 @@
     "OpenAI.RealtimeTruncation.RetentionRatioTruncation",
     "OpenAI.RealtimeTruncation.RetentionRatioTruncation.TokenLimits",
     "OpenAI.RealtimeTruncation.RetentionRatioTruncation.TypeValue",
-    "OpenAI.RealtimeTruncationForm.Choice",
-    "OpenAI.RealtimeTruncationForm.RetentionRatioTruncation",
-    "OpenAI.RealtimeTruncationForm.RetentionRatioTruncation.TokenLimits",
-    "OpenAI.RealtimeTruncationForm.RetentionRatioTruncation.TypeValue",
     "OpenAI.Reasoning.Context",
     "OpenAI.Reasoning.Effort",
     "OpenAI.Reasoning.GenerateSummary",
@@ -16145,9 +16053,7 @@
     "OpenAI.ToolChoiceAllowed.TypeValue",
     "OpenAI.ToolChoiceCustom.TypeValue",
     "OpenAI.ToolChoiceFunction.TypeValue",
-    "OpenAI.ToolChoiceFunctionForm.TypeValue",
     "OpenAI.ToolChoiceMCP.TypeValue",
-    "OpenAI.ToolChoiceMCPForm.TypeValue",
     "OpenAI.ToolChoiceParam.Choice",
     "OpenAI.ToolChoiceTypes.TypeValue",
     "OpenAI.ToolSearchCall.Execution",
@@ -16294,7 +16200,6 @@
     "OpenAI.VoiceConsentResource.Object",
     "OpenAI.VoiceDeletedResource.Object",
     "OpenAI.VoiceIdsOrCustomVoice.Object",
-    "OpenAI.VoiceIdsOrCustomVoiceForm.Object",
     "OpenAI.VoiceIdsShared.Choice",
     "OpenAI.VoiceResource.Object",
     "OpenAI.VoiceResource.TypeValue",
@@ -16880,7 +16785,6 @@
     "AssistantsNamedToolChoice": "AssistantsNamedToolChoice",
     "Attachment": "Attachment",
     "AudioTranscription": "AudioTranscription",
-    "AudioTranscription (Form)": "AudioTranscriptionForm",
     "AudioTranscriptionResponse": "AudioTranscriptionResponse",
     "AuditLog": "AuditLog",
     "AuditLogActor": "AuditLogActor",
@@ -17765,10 +17669,8 @@
     "InputContentResourceInputImage": "InputContentResourceInputImage",
     "InputContentResourceInputText": "InputContentResourceInputText",
     "InputFileContent": "InputFileContent",
-    "InputFileContent (Form)": "InputFileContentForm",
     "InputFileContentParam": "InputFileContentParam",
     "InputImageContent": "InputImageContent",
-    "InputImageContent (Form)": "InputImageContentForm",
     "InputImageContentParamAutoParam": "InputImageContentParamAutoParam",
     "InputItem": "InputItem",
     "InputMessage": "InputMessage",
@@ -17777,7 +17679,6 @@
     "InputMessageResource-2": "InputMessageResource2",
     "InputParam": "InputParam",
     "InputTextContent": "InputTextContent",
-    "InputTextContent (Form)": "InputTextContentForm",
     "InputTextContentParam": "InputTextContentParam",
     "InputTokensDetailsResource": "InputTokensDetailsResource",
     "InputTokensDetailsResource-2": "InputTokensDetailsResource2",
@@ -17900,12 +17801,10 @@
     "MCPListToolsTool": "MCPListToolsTool",
     "MCPProtocolError": "MCPProtocolError",
     "MCPTool": "MCPTool",
-    "MCPTool (Form)": "MCPToolForm",
     "MCPToolCall": "MCPToolCall",
     "MCPToolCallError": "MCPToolCallError",
     "MCPToolExecutionError": "MCPToolExecutionError",
     "MCPToolFilter": "MCPToolFilter",
-    "MCPToolFilter (Form)": "MCPToolFilterForm",
     "McpApprovalRequestResourceMcpToolCall": "McpApprovalRequestResourceMcpToolCall",
     "McpApprovalResponseParamMcpToolCall": "McpApprovalResponseParamMcpToolCall",
     "McpCallItemResource": "McpCallItemResource",
@@ -18085,7 +17984,6 @@
     "ProjectUserDeleteResponse": "ProjectUserDeleteResponse",
     "ProjectUserListResponse": "ProjectUserListResponse",
     "PromptCacheBreakpointConfig": "PromptCacheBreakpointConfig",
-    "PromptCacheBreakpointConfig (Form)": "PromptCacheBreakpointConfigForm",
     "PromptCacheBreakpointParam": "PromptCacheBreakpointParam",
     "PromptCacheComparisonResponseNotFoundDiagnosticsBody": "PromptCacheComparisonResponseNotFoundDiagnosticsBody",
     "PromptCacheDiagnostics": "PromptCacheDiagnostics",
@@ -18117,12 +18015,9 @@
     "RateLimitUtilizationMeasurement": "RateLimitUtilizationMeasurement",
     "RateLimitsParam": "RateLimitsParam",
     "RealtimeAudioFormats": "RealtimeAudioFormats",
-    "RealtimeAudioFormats (Form)": "RealtimeAudioFormatsForm",
     "RealtimeCreateClientSecretResponse": "RealtimeCreateClientSecretResponse",
     "RealtimeFunctionTool": "RealtimeFunctionTool",
-    "RealtimeFunctionTool (Form)": "RealtimeFunctionToolForm",
     "RealtimeReasoning": "RealtimeReasoning",
-    "RealtimeReasoning (Form)": "RealtimeReasoningForm",
     "RealtimeSessionCreateRequestGA": "RealtimeSessionCreateRequestGA",
     "RealtimeSessionCreateResponse": "RealtimeSessionCreateResponse",
     "RealtimeSessionCreateResponseGA": "RealtimeSessionCreateResponseGA",
@@ -18133,7 +18028,6 @@
     "RealtimeTranslationSession": "RealtimeTranslationSession",
     "RealtimeTranslationSessionCreateRequest": "RealtimeTranslationSessionCreateRequest",
     "RealtimeTruncation": "RealtimeTruncation",
-    "RealtimeTruncation (Form)": "RealtimeTruncationForm",
     "Reasoning": "Reasoning",
     "ReasoningDeadline": "ReasoningDeadline",
     "ReasoningDeadlineItemParam": "ReasoningDeadlineItemParam",
@@ -18431,9 +18325,7 @@
     "ToolChoiceAllowed": "ToolChoiceAllowed",
     "ToolChoiceCustom": "ToolChoiceCustom",
     "ToolChoiceFunction": "ToolChoiceFunction",
-    "ToolChoiceFunction (Form)": "ToolChoiceFunctionForm",
     "ToolChoiceMCP": "ToolChoiceMCP",
-    "ToolChoiceMCP (Form)": "ToolChoiceMCPForm",
     "ToolChoiceParam": "ToolChoiceParam",
     "ToolChoiceTypes": "ToolChoiceTypes",
     "ToolDefinitionEntryParam": "ToolDefinitionEntryParam",
@@ -18554,7 +18446,6 @@
     "VoiceConsentResource": "VoiceConsentResource",
     "VoiceDeletedResource": "VoiceDeletedResource",
     "VoiceIdsOrCustomVoice": "VoiceIdsOrCustomVoice",
-    "VoiceIdsOrCustomVoice (Form)": "VoiceIdsOrCustomVoiceForm",
     "VoiceIdsShared": "VoiceIdsShared",
     "VoiceResource": "VoiceResource",
     "WaitForSubagentsCallItemResource": "WaitForSubagentsCallItemResource",

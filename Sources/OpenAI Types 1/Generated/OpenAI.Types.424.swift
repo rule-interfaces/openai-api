@@ -3,41 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.TypeValue
-        public let action: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.Action
+    public struct InputContentResourceInputImage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.InputContentResourceInputImage.TypeValue
+        public var imageUrl: String
 
-        public init() {
-            self.type = .browserAuthentication
-            self.action = .cancel
+        public init(imageUrl: String) {
+            self.imageUrl = imageUrl
+            self.type = .inputImage
         }
 
-        private init(
-            type: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.TypeValue,
-            action: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.Action
-        ) {
+        private init(type: OpenAI.InputContentResourceInputImage.TypeValue, imageUrl: String) {
             self.type = type
-            self.action = action
+            self.imageUrl = imageUrl
         }
     }
 }
 
-extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.TypeValue {
+extension OpenAI.InputContentResourceInputImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.Action {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource {
+extension OpenAI.InputContentResourceInputImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case browserAuthentication = "browser_authentication"
-    }
-}
-
-extension OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource {
-    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case cancel
+        case inputImage = "input_image"
     }
 }

@@ -1,38 +1,64 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MemoryStoreList: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.MemoryStoreList.Object
-        public var data: [OpenAI.MemoryStoreResource]
-        public var hasMore: Bool
-        public var next: String?
+    public struct WebhookEndpointTestResultResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.WebhookEndpointTestResultResource.Object
+        public var webhookEndpointId: String
+        public var eventType: String
+        public var statusCode: Int64
+        public let success: OpenAI.WebhookEndpointTestResultResource.Success
 
-        public init(data: [OpenAI.MemoryStoreResource], hasMore: Bool, next: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.next = next
-            self.object = .page
+        public init(webhookEndpointId: String, eventType: String, statusCode: Int64) {
+            self.webhookEndpointId = webhookEndpointId
+            self.eventType = eventType
+            self.statusCode = statusCode
+            self.object = .webhookEndpointTest
+            self.success = .`true`
         }
 
-        private init(object: OpenAI.MemoryStoreList.Object, data: [OpenAI.MemoryStoreResource], hasMore: Bool, next: String?) {
+        private init(
+            object: OpenAI.WebhookEndpointTestResultResource.Object,
+            webhookEndpointId: String,
+            eventType: String,
+            statusCode: Int64,
+            success: OpenAI.WebhookEndpointTestResultResource.Success
+        ) {
             self.object = object
-            self.data = data
-            self.hasMore = hasMore
-            self.next = next
+            self.webhookEndpointId = webhookEndpointId
+            self.eventType = eventType
+            self.statusCode = statusCode
+            self.success = success
         }
     }
 }
 
-extension OpenAI.MemoryStoreList.Object {
+extension OpenAI.WebhookEndpointTestResultResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MemoryStoreList {
+extension OpenAI.WebhookEndpointTestResultResource.Success {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
+    }
+}
+
+extension OpenAI.WebhookEndpointTestResultResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case page
+        case webhookEndpointTest = "webhook_endpoint.test"
+    }
+}
+
+extension OpenAI.WebhookEndpointTestResultResource {
+    public enum Success: Hashable, Sendable, JSON.Coded {
+        case `true`
     }
 }

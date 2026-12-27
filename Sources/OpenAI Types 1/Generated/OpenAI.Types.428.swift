@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseApprovalRequestKindResourceBrowserOriginAccess: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue
-        public var origin: String
-        public var reason: String?
+    public struct CreateMcpOauthTokenEndpointAuthParamClientSecretPost: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue
+        public var clientSecret: String
 
-        public init(origin: String, reason: String? = nil) {
-            self.origin = origin
-            self.reason = reason
-            self.type = .browserOriginAccess
+        public init(clientSecret: String) {
+            self.clientSecret = clientSecret
+            self.type = .clientSecretPost
         }
 
-        private init(type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue, origin: String, reason: String?) {
+        private init(type: OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue, clientSecret: String) {
             self.type = type
-            self.origin = origin
-            self.reason = reason
+            self.clientSecret = clientSecret
         }
     }
 }
 
-extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue {
+extension OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess {
+extension OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case browserOriginAccess = "browser_origin_access"
+        case clientSecretPost = "client_secret_post"
     }
 }

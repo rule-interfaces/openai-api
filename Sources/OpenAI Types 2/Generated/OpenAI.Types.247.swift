@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolConfigParamComputerUse: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolConfigParamComputerUse.TypeValue
-        public var includeScreenshots: Bool?
+    public struct PersistentReasoningParam: Hashable, Sendable, JSON.Coded {
+        public let deadline: OpenAI.PersistentReasoningParam.Deadline
 
-        public init(includeScreenshots: Bool? = nil) {
-            self.includeScreenshots = includeScreenshots
-            self.type = .computerUse
+        public init() {
+            self.deadline = ._24H
         }
 
-        private init(type: OpenAI.PersistedAgentToolConfigParamComputerUse.TypeValue, includeScreenshots: Bool?) {
-            self.type = type
-            self.includeScreenshots = includeScreenshots
+        private init(deadline: OpenAI.PersistentReasoningParam.Deadline) {
+            self.deadline = deadline
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamComputerUse.TypeValue {
+extension OpenAI.PersistentReasoningParam.Deadline {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolConfigParamComputerUse {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUse = "computer_use"
+extension OpenAI.PersistentReasoningParam {
+    public enum Deadline: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case _24H = "24h"
     }
 }

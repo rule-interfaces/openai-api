@@ -1,16 +1,28 @@
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct MCPToolFilterForm: Hashable, Sendable, Form.Coded {
-        public var toolNames: [String]?
-        public var readOnly: Bool?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OtherChunkingStrategyResponseParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.OtherChunkingStrategyResponseParam.TypeValue
 
-        public init(toolNames: [String]? = nil, readOnly: Bool? = nil) {
-            self.toolNames = toolNames
-            self.readOnly = readOnly
+        public init() {
+            self.type = .other
         }
+
+        private init(type: OpenAI.OtherChunkingStrategyResponseParam.TypeValue) {
+            self.type = type
+        }
+    }
+}
+
+extension OpenAI.OtherChunkingStrategyResponseParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.OtherChunkingStrategyResponseParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case other
     }
 }

@@ -5,67 +5,73 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaApplyPatchToolCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaApplyPatchToolCallOutput.TypeValue
+    public struct BetaFunctionShellCallOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaFunctionShellCallOutput.TypeValue
         public var id: String
         public var callId: String
-        public var status: OpenAI.BetaApplyPatchToolCallOutput.Status
+        public var status: OpenAI.BetaFunctionShellCallOutput.Status
+        public var output: [OpenAI.BetaFunctionShellCallOutputContent]
         public var agent: OpenAI.BetaAgentTag?
         public var caller: OpenAI.BetaToolCallCaller?
-        public var output: String?
+        public var maxOutputLength: Int64?
         public var createdBy: String?
 
         public init(
             id: String,
             callId: String,
-            status: OpenAI.BetaApplyPatchToolCallOutput.Status,
+            status: OpenAI.BetaFunctionShellCallOutput.Status,
+            output: [OpenAI.BetaFunctionShellCallOutputContent],
             agent: OpenAI.BetaAgentTag? = nil,
             caller: OpenAI.BetaToolCallCaller? = nil,
-            output: String? = nil,
+            maxOutputLength: Int64? = nil,
             createdBy: String? = nil
         ) {
             self.id = id
             self.callId = callId
             self.status = status
+            self.output = output
             self.agent = agent
             self.caller = caller
-            self.output = output
+            self.maxOutputLength = maxOutputLength
             self.createdBy = createdBy
-            self.type = .applyPatchCallOutput
+            self.type = .shellCallOutput
         }
 
         private init(
-            type: OpenAI.BetaApplyPatchToolCallOutput.TypeValue,
+            type: OpenAI.BetaFunctionShellCallOutput.TypeValue,
             id: String,
             callId: String,
-            status: OpenAI.BetaApplyPatchToolCallOutput.Status,
+            status: OpenAI.BetaFunctionShellCallOutput.Status,
+            output: [OpenAI.BetaFunctionShellCallOutputContent],
             agent: OpenAI.BetaAgentTag?,
             caller: OpenAI.BetaToolCallCaller?,
-            output: String?,
+            maxOutputLength: Int64?,
             createdBy: String?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
             self.status = status
+            self.output = output
             self.agent = agent
             self.caller = caller
-            self.output = output
+            self.maxOutputLength = maxOutputLength
             self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput.TypeValue {
+extension OpenAI.BetaFunctionShellCallOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput.Status {
+extension OpenAI.BetaFunctionShellCallOutput.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
+            case "in_progress": .inProgress
             case "completed": .completed
-            case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -74,23 +80,25 @@ extension OpenAI.BetaApplyPatchToolCallOutput.Status {
 
     public var description: String {
         switch self {
+        case .inProgress: "in_progress"
         case .completed: "completed"
-        case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput {
+extension OpenAI.BetaFunctionShellCallOutput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCallOutput = "apply_patch_call_output"
+        case shellCallOutput = "shell_call_output"
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput {
+extension OpenAI.BetaFunctionShellCallOutput {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
         case completed
-        case failed
+        case incomplete
         case other(String)
     }
 }

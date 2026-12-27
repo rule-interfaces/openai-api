@@ -4,19 +4,19 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SvgUsage: Hashable, Sendable, JSON.Coded {
-        public var model: String
-        public var inputTokens: Int64
-        public var outputTokens: Int64
-        public var totalTokens: Int64
-        public var reasoningTokens: Int64
+    public struct ProjectApiKeyOwnerUser: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var email: String
+        public var name: String
+        public var createdAt: Int64
+        public var role: String
 
-        public init(model: String, inputTokens: Int64, outputTokens: Int64, totalTokens: Int64, reasoningTokens: Int64) {
-            self.model = model
-            self.inputTokens = inputTokens
-            self.outputTokens = outputTokens
-            self.totalTokens = totalTokens
-            self.reasoningTokens = reasoningTokens
+        public init(id: String, email: String, name: String, createdAt: Int64, role: String) {
+            self.id = id
+            self.email = email
+            self.name = name
+            self.createdAt = createdAt
+            self.role = role
         }
     }
 }

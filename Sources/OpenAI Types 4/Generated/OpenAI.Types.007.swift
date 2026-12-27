@@ -53,8 +53,8 @@ extension OpenAI.ToolChoiceParam {
                 }
                 if json.isObject && json["type"] == .string("apply_patch") { return .specificApplyPatchParam(try OpenAI.SpecificApplyPatchParam.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("shell") { return .specificFunctionShellParam(try OpenAI.SpecificFunctionShellParam.coder.parse(json: json)) }
-                if json.isObject && OpenAI.has(json, ["type"]) { return .toolChoiceTypes(try OpenAI.ToolChoiceTypes.coder.parse(json: json)) }
                 if json.isString && [.string("none"), .string("auto"), .string("required")].contains(json) { return .choice(try OpenAI.ToolChoiceParam.Choice.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .toolChoiceTypes(try OpenAI.ToolChoiceTypes.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

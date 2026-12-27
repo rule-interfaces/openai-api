@@ -3,15 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaTopLogProb: Hashable, Sendable, JSON.Coded {
-        public var token: String
-        public var logprob: Double
-        public var bytes: [Int64]
+    public struct BetaFunctionShellCallOutputTimeoutOutcomeParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue
 
-        public init(token: String, logprob: Double, bytes: [Int64]) {
-            self.token = token
-            self.logprob = logprob
-            self.bytes = bytes
+        public init() {
+            self.type = .timeout
         }
+
+        private init(type: OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue) {
+            self.type = type
+        }
+    }
+}
+
+extension OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case timeout
     }
 }

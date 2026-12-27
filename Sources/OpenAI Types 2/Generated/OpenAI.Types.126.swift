@@ -4,73 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheOptions: Hashable, Sendable, JSON.Coded {
-        public var ttl: OpenAI.PromptCacheOptions.Ttl
-        public var mode: OpenAI.PromptCacheOptions.Mode
-        public var comparisonResponseId: String?
+    public struct ResponseCodeInterpreterCallCodeDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseCodeInterpreterCallCodeDoneEvent.TypeValue
+        public var outputIndex: Int64
+        public var itemId: String
+        public var code: String
+        public var sequenceNumber: Int64
 
-        public init(ttl: OpenAI.PromptCacheOptions.Ttl, mode: OpenAI.PromptCacheOptions.Mode, comparisonResponseId: String? = nil) {
-            self.ttl = ttl
-            self.mode = mode
-            self.comparisonResponseId = comparisonResponseId
+        public init(outputIndex: Int64, itemId: String, code: String, sequenceNumber: Int64) {
+            self.outputIndex = outputIndex
+            self.itemId = itemId
+            self.code = code
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseCodeInterpreterCallCodeDone
+        }
+
+        private init(type: OpenAI.ResponseCodeInterpreterCallCodeDoneEvent.TypeValue, outputIndex: Int64, itemId: String, code: String, sequenceNumber: Int64) {
+            self.type = type
+            self.outputIndex = outputIndex
+            self.itemId = itemId
+            self.code = code
+            self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.PromptCacheOptions.Ttl {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "30m": ._30M
-            case "12h": ._12H
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case ._30M: "30m"
-        case ._12H: "12h"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.ResponseCodeInterpreterCallCodeDoneEvent.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheOptions.Mode {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "implicit": .implicit
-            case "explicit": .explicit
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .implicit: "implicit"
-        case .explicit: "explicit"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.PromptCacheOptions {
-    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _30M
-        case _12H
-        case other(String)
-    }
-}
-
-extension OpenAI.PromptCacheOptions {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case implicit
-        case explicit
-        case other(String)
+extension OpenAI.ResponseCodeInterpreterCallCodeDoneEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseCodeInterpreterCallCodeDone = "response.code_interpreter_call_code.done"
     }
 }

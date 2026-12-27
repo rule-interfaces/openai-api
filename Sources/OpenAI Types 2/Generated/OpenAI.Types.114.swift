@@ -4,13 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ItemReferenceParam: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var type: String?
+    public struct ToolChoiceCustom: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ToolChoiceCustom.TypeValue
+        public var name: String
 
-        public init(id: String, type: String? = nil) {
-            self.id = id
-            self.type = type
+        public init(name: String) {
+            self.name = name
+            self.type = .custom
         }
+
+        private init(type: OpenAI.ToolChoiceCustom.TypeValue, name: String) {
+            self.type = type
+            self.name = name
+        }
+    }
+}
+
+extension OpenAI.ToolChoiceCustom.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ToolChoiceCustom {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case custom
     }
 }

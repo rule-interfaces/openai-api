@@ -4,59 +4,58 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionTurnOutputTextDone: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionTurnOutputTextDone.TypeValue
-        public var eventId: String
-        public var sessionId: String
-        public var itemId: String
-        public var outputIndex: Int64
-        public var contentIndex: Int64
-        public var text: String
-        public var turnId: String?
-        public var obfuscation: String?
+    public struct UpdateSessionReasoningParam: Hashable, Sendable, JSON.Coded {
+        public var effort: OpenAI.UpdateSessionReasoningParam.Effort?
 
-        public init(eventId: String, sessionId: String, itemId: String, outputIndex: Int64, contentIndex: Int64, text: String, turnId: String? = nil, obfuscation: String? = nil) {
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.text = text
-            self.turnId = turnId
-            self.obfuscation = obfuscation
-            self.type = .agentSessionTurnOutputTextDone
-        }
-
-        private init(
-            type: OpenAI.SessionEventAgentSessionTurnOutputTextDone.TypeValue,
-            eventId: String,
-            sessionId: String,
-            itemId: String,
-            outputIndex: Int64,
-            contentIndex: Int64,
-            text: String,
-            turnId: String?,
-            obfuscation: String?
-        ) {
-            self.type = type
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.text = text
-            self.turnId = turnId
-            self.obfuscation = obfuscation
+        public init(effort: OpenAI.UpdateSessionReasoningParam.Effort? = nil) {
+            self.effort = effort
         }
     }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnOutputTextDone.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.UpdateSessionReasoningParam.Effort {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "minimal": .minimal
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "xhigh": .xhigh
+            case "max": .max
+            case "persistent": .persistent
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .none: "none"
+        case .minimal: "minimal"
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .xhigh: "xhigh"
+        case .max: "max"
+        case .persistent: "persistent"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnOutputTextDone {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionTurnOutputTextDone = "agent.session.turn.output_text.done"
+extension OpenAI.UpdateSessionReasoningParam {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case minimal
+        case low
+        case medium
+        case high
+        case xhigh
+        case max
+        case persistent
+        case other(String)
     }
 }

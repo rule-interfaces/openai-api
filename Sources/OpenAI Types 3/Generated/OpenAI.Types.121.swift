@@ -4,91 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseReasoningSummaryPartDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.TypeValue
+    public struct BetaResponseReasoningTextDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
-        public var summaryIndex: Int64
+        public var contentIndex: Int64
+        public var delta: String
         public var sequenceNumber: Int64
-        public var part: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part
         public var agent: OpenAI.BetaAgentTag?
-        public var status: String?
 
-        public init(
-            itemId: String,
-            outputIndex: Int64,
-            summaryIndex: Int64,
-            sequenceNumber: Int64,
-            part: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part,
-            agent: OpenAI.BetaAgentTag? = nil,
-            status: String? = nil
-        ) {
+        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.summaryIndex = summaryIndex
+            self.contentIndex = contentIndex
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
-            self.part = part
             self.agent = agent
-            self.status = status
-            self.type = .responseReasoningSummaryPartDone
+            self.type = .responseReasoningTextDelta
         }
 
         private init(
-            type: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.TypeValue,
+            type: OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue,
             itemId: String,
             outputIndex: Int64,
-            summaryIndex: Int64,
+            contentIndex: Int64,
+            delta: String,
             sequenceNumber: Int64,
-            part: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part,
-            agent: OpenAI.BetaAgentTag?,
-            status: String?
+            agent: OpenAI.BetaAgentTag?
         ) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.summaryIndex = summaryIndex
+            self.contentIndex = contentIndex
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
-            self.part = part
             self.agent = agent
-            self.status = status
         }
     }
 }
 
-extension OpenAI.BetaResponseReasoningSummaryPartDoneEvent.TypeValue {
+extension OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part {
+extension OpenAI.BetaResponseReasoningTextDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case summaryText = "summary_text"
-    }
-}
-
-extension OpenAI.BetaResponseReasoningSummaryPartDoneEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartDone = "response.reasoning_summary_part.done"
-    }
-}
-
-extension OpenAI.BetaResponseReasoningSummaryPartDoneEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Part: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part.TypeValue
-        public var text: String
-
-        public init(text: String) {
-            self.text = text
-            self.type = .summaryText
-        }
-
-        private init(type: OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part.TypeValue, text: String) {
-            self.type = type
-            self.text = text
-        }
+        case responseReasoningTextDelta = "response.reasoning_text.delta"
     }
 }

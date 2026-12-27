@@ -1,77 +1,88 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
 public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionToolCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.FunctionToolCallOutput.TypeValue
-        public var output: OpenAI.FunctionToolCallOutput.Output
-        public var id: String?
+    public struct BetaFunctionToolCallOutputResource: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let type: OpenAI.BetaFunctionToolCallOutputResource.TypeValue
+        public var output: OpenAI.BetaFunctionToolCallOutputResource.Output
+        public var status: OpenAI.BetaFunctionToolCallOutputResource.Status
+        public var agent: OpenAI.BetaAgentTag?
         public var callId: String?
         public var name: String?
         public var namespace: String?
-        public var caller: OpenAI.ToolCallCallerParam?
-        public var status: OpenAI.FunctionToolCallOutput.Status?
+        public var caller: OpenAI.BetaToolCallCallerParam?
+        public var createdBy: String?
 
         public init(
-            output: OpenAI.FunctionToolCallOutput.Output,
-            id: String? = nil,
+            id: String,
+            output: OpenAI.BetaFunctionToolCallOutputResource.Output,
+            status: OpenAI.BetaFunctionToolCallOutputResource.Status,
+            agent: OpenAI.BetaAgentTag? = nil,
             callId: String? = nil,
             name: String? = nil,
             namespace: String? = nil,
-            caller: OpenAI.ToolCallCallerParam? = nil,
-            status: OpenAI.FunctionToolCallOutput.Status? = nil
+            caller: OpenAI.BetaToolCallCallerParam? = nil,
+            createdBy: String? = nil
         ) {
-            self.output = output
             self.id = id
+            self.output = output
+            self.status = status
+            self.agent = agent
             self.callId = callId
             self.name = name
             self.namespace = namespace
             self.caller = caller
-            self.status = status
+            self.createdBy = createdBy
             self.type = .functionCallOutput
         }
 
         private init(
-            type: OpenAI.FunctionToolCallOutput.TypeValue,
-            output: OpenAI.FunctionToolCallOutput.Output,
-            id: String?,
+            id: String,
+            type: OpenAI.BetaFunctionToolCallOutputResource.TypeValue,
+            output: OpenAI.BetaFunctionToolCallOutputResource.Output,
+            status: OpenAI.BetaFunctionToolCallOutputResource.Status,
+            agent: OpenAI.BetaAgentTag?,
             callId: String?,
             name: String?,
             namespace: String?,
-            caller: OpenAI.ToolCallCallerParam?,
-            status: OpenAI.FunctionToolCallOutput.Status?
+            caller: OpenAI.BetaToolCallCallerParam?,
+            createdBy: String?
         ) {
+            self.id = id
             self.type = type
             self.output = output
-            self.id = id
+            self.status = status
+            self.agent = agent
             self.callId = callId
             self.name = name
             self.namespace = namespace
             self.caller = caller
-            self.status = status
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.FunctionToolCallOutput.TypeValue {
+extension OpenAI.BetaFunctionToolCallOutputResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.FunctionToolCallOutput.Output {
+extension OpenAI.BetaFunctionToolCallOutputResource.Output {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.BetaFunctionAndCustomToolCallOutput.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
                 case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.FunctionAndCustomToolCallOutput.coder).json(value)
+                case .list(let value): try JSON.Array(OpenAI.BetaFunctionAndCustomToolCallOutput.coder).json(value)
                 case .other(let value): value
                 }
             }
@@ -79,7 +90,7 @@ extension OpenAI.FunctionToolCallOutput.Output {
     }
 }
 
-extension OpenAI.FunctionToolCallOutput.Status {
+extension OpenAI.BetaFunctionToolCallOutputResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -102,21 +113,21 @@ extension OpenAI.FunctionToolCallOutput.Status {
     }
 }
 
-extension OpenAI.FunctionToolCallOutput {
+extension OpenAI.BetaFunctionToolCallOutputResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case functionCallOutput = "function_call_output"
     }
 }
 
-extension OpenAI.FunctionToolCallOutput {
+extension OpenAI.BetaFunctionToolCallOutputResource {
     public enum Output: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
-        indirect case list([OpenAI.FunctionAndCustomToolCallOutput])
+        indirect case list([OpenAI.BetaFunctionAndCustomToolCallOutput])
         case other(JSON)
     }
 }
 
-extension OpenAI.FunctionToolCallOutput {
+extension OpenAI.BetaFunctionToolCallOutputResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

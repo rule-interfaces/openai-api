@@ -4,42 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDeltaStepDetailsToolCallsCodeOutputImageObject: Hashable, Sendable, JSON.Coded {
-        public var index: Int64
-        public let type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue
-        public var image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?
+    public struct SessionOutputTextParamOutputText: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionOutputTextParamOutputText.TypeValue
+        public var text: String
 
-        public init(index: Int64, image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image? = nil) {
-            self.index = index
-            self.image = image
-            self.type = .image
+        public init(text: String) {
+            self.text = text
+            self.type = .outputText
         }
 
-        private init(index: Int64, type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue, image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?) {
-            self.index = index
+        private init(type: OpenAI.SessionOutputTextParamOutputText.TypeValue, text: String) {
             self.type = type
-            self.image = image
+            self.text = text
         }
     }
 }
 
-extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue {
+extension OpenAI.SessionOutputTextParamOutputText.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
+extension OpenAI.SessionOutputTextParamOutputText {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case image
-    }
-}
-
-extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Image: Hashable, Sendable, JSON.Coded {
-        public var fileId: String?
-
-        public init(fileId: String? = nil) {
-            self.fileId = fileId
-        }
+        case outputText = "output_text"
     }
 }

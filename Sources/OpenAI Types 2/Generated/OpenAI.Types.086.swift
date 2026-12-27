@@ -4,28 +4,26 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageRequestContentTextObject: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MessageRequestContentTextObject.TypeValue
-        public var text: String
+    public struct VideoCharacterResource: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Int64
+        public var id: String?
+        public var name: String?
 
-        public init(text: String) {
-            self.text = text
-            self.type = .text
-        }
-
-        private init(type: OpenAI.MessageRequestContentTextObject.TypeValue, text: String) {
-            self.type = type
-            self.text = text
+        public init(createdAt: Int64, id: String? = nil, name: String? = nil) {
+            self.createdAt = createdAt
+            self.id = id
+            self.name = name
         }
     }
 }
 
-extension OpenAI.MessageRequestContentTextObject.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoReferenceInputParam: Hashable, Sendable, JSON.Coded {
+        public var id: String
 
-extension OpenAI.MessageRequestContentTextObject {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case text
+        public init(id: String) {
+            self.id = id
+        }
     }
 }

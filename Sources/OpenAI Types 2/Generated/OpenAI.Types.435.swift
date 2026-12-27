@@ -4,40 +4,42 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveDecisionChoiceParam: Hashable, Sendable, JSON.Coded {
-        public var value: OpenAI.LiveDecisionChoiceParam.Value
-        public var description: String?
+    public struct RunStepDeltaStepDetailsToolCallsCodeOutputImageObject: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public let type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue
+        public var image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?
 
-        public init(value: OpenAI.LiveDecisionChoiceParam.Value, description: String? = nil) {
-            self.value = value
-            self.description = description
+        public init(index: Int64, image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image? = nil) {
+            self.index = index
+            self.image = image
+            self.type = .image
+        }
+
+        private init(index: Int64, type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue, image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?) {
+            self.index = index
+            self.type = type
+            self.image = image
         }
     }
 }
 
-extension OpenAI.LiveDecisionChoiceParam.Value {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case image
     }
 }
 
-extension OpenAI.LiveDecisionChoiceParam {
-    public enum Value: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case flag(Bool)
-        case other(JSON)
+extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Image: Hashable, Sendable, JSON.Coded {
+        public var fileId: String?
+
+        public init(fileId: String? = nil) {
+            self.fileId = fileId
+        }
     }
 }

@@ -5,37 +5,40 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseApprovalRequestResultItemResource: Hashable, Sendable, JSON.Coded {
+    public struct AgentMessageItemResource: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue
         public var turnId: String
-        public var requestId: String
-        public var response: OpenAI.ComputerUseApprovalResponseKindResource
+        public let type: OpenAI.AgentMessageItemResource.TypeValue
+        public var senderAgentId: String
+        public var recipientAgentId: String
+        public var content: [OpenAI.AgentContentResource]
 
-        public init(id: String, turnId: String, requestId: String, response: OpenAI.ComputerUseApprovalResponseKindResource) {
+        public init(id: String, turnId: String, senderAgentId: String, recipientAgentId: String, content: [OpenAI.AgentContentResource]) {
             self.id = id
             self.turnId = turnId
-            self.requestId = requestId
-            self.response = response
-            self.type = .computerUseApprovalRequestResult
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
+            self.content = content
+            self.type = .agentMessage
         }
 
-        private init(id: String, type: OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue, turnId: String, requestId: String, response: OpenAI.ComputerUseApprovalResponseKindResource) {
+        private init(id: String, turnId: String, type: OpenAI.AgentMessageItemResource.TypeValue, senderAgentId: String, recipientAgentId: String, content: [OpenAI.AgentContentResource]) {
             self.id = id
-            self.type = type
             self.turnId = turnId
-            self.requestId = requestId
-            self.response = response
+            self.type = type
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
+            self.content = content
         }
     }
 }
 
-extension OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue {
+extension OpenAI.AgentMessageItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseApprovalRequestResultItemResource {
+extension OpenAI.AgentMessageItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUseApprovalRequestResult = "computer_use_approval_request_result"
+        case agentMessage = "agent_message"
     }
 }

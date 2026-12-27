@@ -4,34 +4,15 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaInlineSkillParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaInlineSkillParam.TypeValue
-        public var name: String
-        public var description: String
-        public var source: OpenAI.BetaInlineSkillSourceParam
+    public struct BetaVideoFrameOptions: Hashable, Sendable, JSON.Coded {
+        public var fps: Double
+        public var size: OpenAI.BetaVideoDimensions?
+        public var crop: OpenAI.BetaVideoCrop?
 
-        public init(name: String, description: String, source: OpenAI.BetaInlineSkillSourceParam) {
-            self.name = name
-            self.description = description
-            self.source = source
-            self.type = .inline
+        public init(fps: Double, size: OpenAI.BetaVideoDimensions? = nil, crop: OpenAI.BetaVideoCrop? = nil) {
+            self.fps = fps
+            self.size = size
+            self.crop = crop
         }
-
-        private init(type: OpenAI.BetaInlineSkillParam.TypeValue, name: String, description: String, source: OpenAI.BetaInlineSkillSourceParam) {
-            self.type = type
-            self.name = name
-            self.description = description
-            self.source = source
-        }
-    }
-}
-
-extension OpenAI.BetaInlineSkillParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaInlineSkillParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inline
     }
 }

@@ -1,54 +1,55 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatchToolCallOutputItemParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue
+    public struct ApplyPatchToolCallItemParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ApplyPatchToolCallItemParam.TypeValue
         public var callId: String
-        public var status: OpenAI.ApplyPatchToolCallOutputItemParam.Status
+        public var status: OpenAI.ApplyPatchToolCallItemParam.Status
+        public var operation: OpenAI.ApplyPatchOperationParam
         public var id: String?
         public var caller: OpenAI.ToolCallCallerParam?
-        public var output: String?
 
-        public init(callId: String, status: OpenAI.ApplyPatchToolCallOutputItemParam.Status, id: String? = nil, caller: OpenAI.ToolCallCallerParam? = nil, output: String? = nil) {
+        public init(callId: String, status: OpenAI.ApplyPatchToolCallItemParam.Status, operation: OpenAI.ApplyPatchOperationParam, id: String? = nil, caller: OpenAI.ToolCallCallerParam? = nil) {
             self.callId = callId
             self.status = status
+            self.operation = operation
             self.id = id
             self.caller = caller
-            self.output = output
-            self.type = .applyPatchCallOutput
+            self.type = .applyPatchCall
         }
 
         private init(
-            type: OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue,
+            type: OpenAI.ApplyPatchToolCallItemParam.TypeValue,
             callId: String,
-            status: OpenAI.ApplyPatchToolCallOutputItemParam.Status,
+            status: OpenAI.ApplyPatchToolCallItemParam.Status,
+            operation: OpenAI.ApplyPatchOperationParam,
             id: String?,
-            caller: OpenAI.ToolCallCallerParam?,
-            output: String?
+            caller: OpenAI.ToolCallCallerParam?
         ) {
             self.type = type
             self.callId = callId
             self.status = status
+            self.operation = operation
             self.id = id
             self.caller = caller
-            self.output = output
         }
     }
 }
 
-extension OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue {
+extension OpenAI.ApplyPatchToolCallItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ApplyPatchToolCallOutputItemParam.Status {
+extension OpenAI.ApplyPatchToolCallItemParam.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
+            case "in_progress": .inProgress
             case "completed": .completed
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -57,23 +58,23 @@ extension OpenAI.ApplyPatchToolCallOutputItemParam.Status {
 
     public var description: String {
         switch self {
+        case .inProgress: "in_progress"
         case .completed: "completed"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ApplyPatchToolCallOutputItemParam {
+extension OpenAI.ApplyPatchToolCallItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCallOutput = "apply_patch_call_output"
+        case applyPatchCall = "apply_patch_call"
     }
 }
 
-extension OpenAI.ApplyPatchToolCallOutputItemParam {
+extension OpenAI.ApplyPatchToolCallItemParam {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
         case completed
-        case failed
         case other(String)
     }
 }

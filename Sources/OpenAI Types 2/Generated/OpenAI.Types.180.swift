@@ -4,49 +4,66 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TranscriptTextDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.TranscriptTextDeltaEvent.TypeValue
-        public var delta: String
-        public var logprobs: [OpenAI.TranscriptTextDeltaEvent.Logprobs]?
-        public var segmentId: String?
+    public struct ProgramOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ProgramOutput.TypeValue
+        public var id: String
+        public var callId: String
+        public var result: String
+        public var status: OpenAI.ProgramOutput.Status
 
-        public init(delta: String, logprobs: [OpenAI.TranscriptTextDeltaEvent.Logprobs]? = nil, segmentId: String? = nil) {
-            self.delta = delta
-            self.logprobs = logprobs
-            self.segmentId = segmentId
-            self.type = .transcriptTextDelta
+        public init(id: String, callId: String, result: String, status: OpenAI.ProgramOutput.Status) {
+            self.id = id
+            self.callId = callId
+            self.result = result
+            self.status = status
+            self.type = .programOutput
         }
 
-        private init(type: OpenAI.TranscriptTextDeltaEvent.TypeValue, delta: String, logprobs: [OpenAI.TranscriptTextDeltaEvent.Logprobs]?, segmentId: String?) {
+        private init(type: OpenAI.ProgramOutput.TypeValue, id: String, callId: String, result: String, status: OpenAI.ProgramOutput.Status) {
             self.type = type
-            self.delta = delta
-            self.logprobs = logprobs
-            self.segmentId = segmentId
+            self.id = id
+            self.callId = callId
+            self.result = result
+            self.status = status
         }
     }
 }
 
-extension OpenAI.TranscriptTextDeltaEvent.TypeValue {
+extension OpenAI.ProgramOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.TranscriptTextDeltaEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case transcriptTextDelta = "transcript.text.delta"
+extension OpenAI.ProgramOutput.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "completed": .completed
+            case "incomplete": .incomplete
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.TranscriptTextDeltaEvent {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Logprobs: Hashable, Sendable, JSON.Coded {
-        public var token: String?
-        public var logprob: Double?
-        public var bytes: [Int64]?
+extension OpenAI.ProgramOutput {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case programOutput = "program_output"
+    }
+}
 
-        public init(token: String? = nil, logprob: Double? = nil, bytes: [Int64]? = nil) {
-            self.token = token
-            self.logprob = logprob
-            self.bytes = bytes
-        }
+extension OpenAI.ProgramOutput {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case completed
+        case incomplete
+        case other(String)
     }
 }

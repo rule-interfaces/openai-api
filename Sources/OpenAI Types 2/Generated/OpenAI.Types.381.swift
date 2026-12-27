@@ -4,28 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserMessageQuotedText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.UserMessageQuotedText.TypeValue
-        public var text: String
+    public struct McpApprovalRequestResourceMcpToolCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue
+        public var serverLabel: String
+        public var message: String
+        public var name: String?
+        public var arguments: JSON?
 
-        public init(text: String) {
-            self.text = text
-            self.type = .quotedText
+        public init(serverLabel: String, message: String, name: String? = nil, arguments: JSON? = nil) {
+            self.serverLabel = serverLabel
+            self.message = message
+            self.name = name
+            self.arguments = arguments
+            self.type = .mcpToolCall
         }
 
-        private init(type: OpenAI.UserMessageQuotedText.TypeValue, text: String) {
+        private init(type: OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue, serverLabel: String, message: String, name: String?, arguments: JSON?) {
             self.type = type
-            self.text = text
+            self.serverLabel = serverLabel
+            self.message = message
+            self.name = name
+            self.arguments = arguments
         }
     }
 }
 
-extension OpenAI.UserMessageQuotedText.TypeValue {
+extension OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UserMessageQuotedText {
+extension OpenAI.McpApprovalRequestResourceMcpToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case quotedText = "quoted_text"
+        case mcpToolCall = "mcp_tool_call"
     }
 }

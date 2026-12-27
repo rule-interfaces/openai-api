@@ -4,17 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CSAMModerationResult: Hashable, Sendable, JSON.Coded {
-        public var flagged: Bool
-        public var categories: OpenAI.CSAMCategoryFlags
-        public var categoryScores: OpenAI.CSAMCategoryScores
-        public var categoryAppliedInputTypes: OpenAI.CSAMCategoryAppliedInputTypes
+    public struct DecisionsUsageBucket: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.DecisionsUsageBucket.Object
+        public var startTime: Int64
+        public var endTime: Int64
+        public var results: [OpenAI.DecisionsUsageResult]
 
-        public init(flagged: Bool, categories: OpenAI.CSAMCategoryFlags, categoryScores: OpenAI.CSAMCategoryScores, categoryAppliedInputTypes: OpenAI.CSAMCategoryAppliedInputTypes) {
-            self.flagged = flagged
-            self.categories = categories
-            self.categoryScores = categoryScores
-            self.categoryAppliedInputTypes = categoryAppliedInputTypes
+        public init(startTime: Int64, endTime: Int64, results: [OpenAI.DecisionsUsageResult]) {
+            self.startTime = startTime
+            self.endTime = endTime
+            self.results = results
+            self.object = .bucket
         }
+
+        private init(object: OpenAI.DecisionsUsageBucket.Object, startTime: Int64, endTime: Int64, results: [OpenAI.DecisionsUsageResult]) {
+            self.object = object
+            self.startTime = startTime
+            self.endTime = endTime
+            self.results = results
+        }
+    }
+}
+
+extension OpenAI.DecisionsUsageBucket.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.DecisionsUsageBucket {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case bucket
     }
 }

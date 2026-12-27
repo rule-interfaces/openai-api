@@ -4,55 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseTextDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseTextDoneEvent.TypeValue
-        public var itemId: String
+    public struct BetaResponseWebSearchCallSearchingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseWebSearchCallSearchingEvent.TypeValue
         public var outputIndex: Int64
-        public var contentIndex: Int64
-        public var text: String
+        public var itemId: String
         public var sequenceNumber: Int64
-        public var logprobs: [OpenAI.BetaResponseLogProb]
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, text: String, sequenceNumber: Int64, logprobs: [OpenAI.BetaResponseLogProb], agent: OpenAI.BetaAgentTag? = nil) {
-            self.itemId = itemId
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.text = text
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.logprobs = logprobs
             self.agent = agent
-            self.type = .responseOutputTextDone
+            self.type = .responseWebSearchCallSearching
         }
 
-        private init(
-            type: OpenAI.BetaResponseTextDoneEvent.TypeValue,
-            itemId: String,
-            outputIndex: Int64,
-            contentIndex: Int64,
-            text: String,
-            sequenceNumber: Int64,
-            logprobs: [OpenAI.BetaResponseLogProb],
-            agent: OpenAI.BetaAgentTag?
-        ) {
+        private init(type: OpenAI.BetaResponseWebSearchCallSearchingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.text = text
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.logprobs = logprobs
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseTextDoneEvent.TypeValue {
+extension OpenAI.BetaResponseWebSearchCallSearchingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseTextDoneEvent {
+extension OpenAI.BetaResponseWebSearchCallSearchingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseOutputTextDone = "response.output_text.done"
+        case responseWebSearchCallSearching = "response.web_search_call.searching"
     }
 }

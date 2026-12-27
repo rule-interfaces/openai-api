@@ -4,34 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseFailedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseFailedEvent.TypeValue
+    public struct BetaResponseOutputItemAddedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseOutputItemAddedEvent.TypeValue
+        public var outputIndex: Int64
         public var sequenceNumber: Int64
-        public var response: OpenAI.BetaResponse
+        public var item: OpenAI.BetaOutputItem
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(sequenceNumber: Int64, response: OpenAI.BetaResponse, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(outputIndex: Int64, sequenceNumber: Int64, item: OpenAI.BetaOutputItem, agent: OpenAI.BetaAgentTag? = nil) {
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.response = response
+            self.item = item
             self.agent = agent
-            self.type = .responseFailed
+            self.type = .responseOutputItemAdded
         }
 
-        private init(type: OpenAI.BetaResponseFailedEvent.TypeValue, sequenceNumber: Int64, response: OpenAI.BetaResponse, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseOutputItemAddedEvent.TypeValue, outputIndex: Int64, sequenceNumber: Int64, item: OpenAI.BetaOutputItem, agent: OpenAI.BetaAgentTag?) {
             self.type = type
+            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.response = response
+            self.item = item
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseFailedEvent.TypeValue {
+extension OpenAI.BetaResponseOutputItemAddedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseFailedEvent {
+extension OpenAI.BetaResponseOutputItemAddedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFailed = "response.failed"
+        case responseOutputItemAdded = "response.output_item.added"
     }
 }

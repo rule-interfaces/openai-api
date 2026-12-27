@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveFileSearchToolInputParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveFileSearchToolInputParam.TypeValue
+    public struct LiveNamespaceToolInputParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveNamespaceToolInputParam.TypeValue
 
         public init() {
-            self.type = .fileSearch
+            self.type = .namespace
         }
 
-        private init(type: OpenAI.LiveFileSearchToolInputParam.TypeValue) {
+        private init(type: OpenAI.LiveNamespaceToolInputParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.LiveFileSearchToolInputParam.TypeValue {
+extension OpenAI.LiveNamespaceToolInputParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveFileSearchToolInputParam {
+extension OpenAI.LiveNamespaceToolInputParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case fileSearch = "file_search"
+        case namespace
     }
 }

@@ -4,27 +4,45 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolChoiceTypes: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.ToolChoiceTypes.TypeValue
+    public struct ReasoningInputTransformation: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ReasoningInputTransformation.TypeValue
+        public var id: String
+        public let action: OpenAI.ReasoningInputTransformation.Action
+        public var reason: OpenAI.ReasoningInputTransformation.Reason
 
-        public init(type: OpenAI.ToolChoiceTypes.TypeValue) {
+        public init(id: String, reason: OpenAI.ReasoningInputTransformation.Reason) {
+            self.id = id
+            self.reason = reason
+            self.type = .reasoning
+            self.action = .removed
+        }
+
+        private init(type: OpenAI.ReasoningInputTransformation.TypeValue, id: String, action: OpenAI.ReasoningInputTransformation.Action, reason: OpenAI.ReasoningInputTransformation.Reason) {
             self.type = type
+            self.id = id
+            self.action = action
+            self.reason = reason
         }
     }
 }
 
-extension OpenAI.ToolChoiceTypes.TypeValue {
+extension OpenAI.ReasoningInputTransformation.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ReasoningInputTransformation.Action {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ReasoningInputTransformation.Reason {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "file_search": .fileSearch
-            case "web_search_preview": .webSearchPreview
-            case "computer": .computer
-            case "computer_use_preview": .computerUsePreview
-            case "computer_use": .computerUse
-            case "web_search_preview_2025_03_11": .webSearchPreview20250311
-            case "image_generation": .imageGeneration
-            case "code_interpreter": .codeInterpreter
+            case "organization_mismatch": .organizationMismatch
+            case "end_user_mismatch": .endUserMismatch
+            case "model_mismatch": .modelMismatch
+            case "prefix_mismatch": .prefixMismatch
+            case "turn_boundary": .turnBoundary
             default: .other(rawValue)
             }
     }
@@ -33,29 +51,35 @@ extension OpenAI.ToolChoiceTypes.TypeValue {
 
     public var description: String {
         switch self {
-        case .fileSearch: "file_search"
-        case .webSearchPreview: "web_search_preview"
-        case .computer: "computer"
-        case .computerUsePreview: "computer_use_preview"
-        case .computerUse: "computer_use"
-        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
-        case .imageGeneration: "image_generation"
-        case .codeInterpreter: "code_interpreter"
+        case .organizationMismatch: "organization_mismatch"
+        case .endUserMismatch: "end_user_mismatch"
+        case .modelMismatch: "model_mismatch"
+        case .prefixMismatch: "prefix_mismatch"
+        case .turnBoundary: "turn_boundary"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ToolChoiceTypes {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case fileSearch
-        case webSearchPreview
-        case computer
-        case computerUsePreview
-        case computerUse
-        case webSearchPreview20250311
-        case imageGeneration
-        case codeInterpreter
+extension OpenAI.ReasoningInputTransformation {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case reasoning
+    }
+}
+
+extension OpenAI.ReasoningInputTransformation {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case removed
+    }
+}
+
+extension OpenAI.ReasoningInputTransformation {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case organizationMismatch
+        case endUserMismatch
+        case modelMismatch
+        case prefixMismatch
+        case turnBoundary
         case other(String)
     }
 }

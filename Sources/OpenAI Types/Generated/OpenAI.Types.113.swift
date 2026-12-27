@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionCreated: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionCreated.TypeValue
+    public struct SessionEventAgentSessionExpired: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionExpired.TypeValue
         public var eventId: String
         public var session: OpenAI.SessionResource
         public var obfuscation: String?
@@ -14,10 +14,10 @@ extension OpenAI {
             self.eventId = eventId
             self.session = session
             self.obfuscation = obfuscation
-            self.type = .agentSessionCreated
+            self.type = .agentSessionExpired
         }
 
-        private init(type: OpenAI.SessionEventAgentSessionCreated.TypeValue, eventId: String, session: OpenAI.SessionResource, obfuscation: String?) {
+        private init(type: OpenAI.SessionEventAgentSessionExpired.TypeValue, eventId: String, session: OpenAI.SessionResource, obfuscation: String?) {
             self.type = type
             self.eventId = eventId
             self.session = session
@@ -26,12 +26,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.SessionEventAgentSessionCreated.TypeValue {
+extension OpenAI.SessionEventAgentSessionExpired.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionCreated {
+extension OpenAI.SessionEventAgentSessionExpired {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionCreated = "agent.session.created"
+        case agentSessionExpired = "agent.session.expired"
     }
 }

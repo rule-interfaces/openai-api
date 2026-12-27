@@ -4,17 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMisalignmentErrorDetailsResource: Hashable, Sendable, JSON.Coded {
-        public var reviewTarget: String?
-        public var errorType: OpenAI.BetaMisalignmentErrorType?
-        public var detailedExplanation: String?
-        public var steer: OpenAI.BetaMisalignmentSteer?
+    public struct BetaResponseAudioDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseAudioDeltaEvent.TypeValue
+        public var sequenceNumber: Int64
+        public var delta: String
+        public var agent: OpenAI.BetaAgentTag?
 
-        public init(reviewTarget: String? = nil, errorType: OpenAI.BetaMisalignmentErrorType? = nil, detailedExplanation: String? = nil, steer: OpenAI.BetaMisalignmentSteer? = nil) {
-            self.reviewTarget = reviewTarget
-            self.errorType = errorType
-            self.detailedExplanation = detailedExplanation
-            self.steer = steer
+        public init(sequenceNumber: Int64, delta: String, agent: OpenAI.BetaAgentTag? = nil) {
+            self.sequenceNumber = sequenceNumber
+            self.delta = delta
+            self.agent = agent
+            self.type = .responseAudioDelta
         }
+
+        private init(type: OpenAI.BetaResponseAudioDeltaEvent.TypeValue, sequenceNumber: Int64, delta: String, agent: OpenAI.BetaAgentTag?) {
+            self.type = type
+            self.sequenceNumber = sequenceNumber
+            self.delta = delta
+            self.agent = agent
+        }
+    }
+}
+
+extension OpenAI.BetaResponseAudioDeltaEvent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaResponseAudioDeltaEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseAudioDelta = "response.audio.delta"
     }
 }

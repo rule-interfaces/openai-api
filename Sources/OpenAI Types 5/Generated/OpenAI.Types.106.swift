@@ -1,54 +1,116 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 public import OpenAI_Types_3
 public import OpenAI_Types_4
 
 extension OpenAI {
-    public enum AgentToolConfigParam: Hashable, Sendable, JSON.Coded {
-        indirect case agentToolConfigParamFunction(OpenAI.AgentToolConfigParamFunction)
-        indirect case agentToolConfigParamToolSearch(OpenAI.AgentToolConfigParamToolSearch)
-        indirect case agentToolConfigParamProgrammaticToolCalling(OpenAI.AgentToolConfigParamProgrammaticToolCalling)
-        indirect case agentToolConfigParamMcp(OpenAI.AgentToolConfigParamMcp)
-        indirect case agentToolConfigParamWebSearch(OpenAI.AgentToolConfigParamWebSearch)
-        indirect case agentToolConfigParamComputerUse(OpenAI.AgentToolConfigParamComputerUse)
-        indirect case agentToolConfigParamAutomations(OpenAI.AgentToolConfigParamAutomations)
-        indirect case agentToolConfigParamMemory(OpenAI.AgentToolConfigParamMemory)
-        indirect case agentToolConfigParamHistory(OpenAI.AgentToolConfigParamHistory)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct AgentEnvironmentParamOpenaiHosted: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AgentEnvironmentParamOpenaiHosted.TypeValue
+        public var packages: OpenAI.EnvironmentPackagesParam?
+        public var setupCommands: [OpenAI.SetupCommandParam]?
+        public var network: OpenAI.NetworkPolicyParam?
+        public var desktop: OpenAI.DesktopParam?
+        public var env: [String: String]?
+        public var capabilityDirectories: [String]?
+        public var skills: [OpenAI.HostedSkillParam]?
+        public var plugins: [OpenAI.HostedPluginParamInline]?
+        public var files: [OpenAI.HostedEnvironmentFileParam]?
+        public var containerSize: OpenAI.AgentEnvironmentParamOpenaiHosted.ContainerSize?
+
+        public init(
+            packages: OpenAI.EnvironmentPackagesParam? = nil,
+            setupCommands: [OpenAI.SetupCommandParam]? = nil,
+            network: OpenAI.NetworkPolicyParam? = nil,
+            desktop: OpenAI.DesktopParam? = nil,
+            env: [String: String]? = nil,
+            capabilityDirectories: [String]? = nil,
+            skills: [OpenAI.HostedSkillParam]? = nil,
+            plugins: [OpenAI.HostedPluginParamInline]? = nil,
+            files: [OpenAI.HostedEnvironmentFileParam]? = nil,
+            containerSize: OpenAI.AgentEnvironmentParamOpenaiHosted.ContainerSize? = nil
+        ) {
+            self.packages = packages
+            self.setupCommands = setupCommands
+            self.network = network
+            self.desktop = desktop
+            self.env = env
+            self.capabilityDirectories = capabilityDirectories
+            self.skills = skills
+            self.plugins = plugins
+            self.files = files
+            self.containerSize = containerSize
+            self.type = .openaiHosted
+        }
+
+        private init(
+            type: OpenAI.AgentEnvironmentParamOpenaiHosted.TypeValue,
+            packages: OpenAI.EnvironmentPackagesParam?,
+            setupCommands: [OpenAI.SetupCommandParam]?,
+            network: OpenAI.NetworkPolicyParam?,
+            desktop: OpenAI.DesktopParam?,
+            env: [String: String]?,
+            capabilityDirectories: [String]?,
+            skills: [OpenAI.HostedSkillParam]?,
+            plugins: [OpenAI.HostedPluginParamInline]?,
+            files: [OpenAI.HostedEnvironmentFileParam]?,
+            containerSize: OpenAI.AgentEnvironmentParamOpenaiHosted.ContainerSize?
+        ) {
+            self.type = type
+            self.packages = packages
+            self.setupCommands = setupCommands
+            self.network = network
+            self.desktop = desktop
+            self.env = env
+            self.capabilityDirectories = capabilityDirectories
+            self.skills = skills
+            self.plugins = plugins
+            self.files = files
+            self.containerSize = containerSize
+        }
     }
 }
 
-extension OpenAI.AgentToolConfigParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("function") { return .agentToolConfigParamFunction(try OpenAI.AgentToolConfigParamFunction.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("mcp") { return .agentToolConfigParamMcp(try OpenAI.AgentToolConfigParamMcp.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("tool_search") { return .agentToolConfigParamToolSearch(try OpenAI.AgentToolConfigParamToolSearch.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("programmatic_tool_calling") {
-                    return .agentToolConfigParamProgrammaticToolCalling(try OpenAI.AgentToolConfigParamProgrammaticToolCalling.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("web_search") { return .agentToolConfigParamWebSearch(try OpenAI.AgentToolConfigParamWebSearch.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("computer_use") { return .agentToolConfigParamComputerUse(try OpenAI.AgentToolConfigParamComputerUse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("automations") { return .agentToolConfigParamAutomations(try OpenAI.AgentToolConfigParamAutomations.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("memory") { return .agentToolConfigParamMemory(try OpenAI.AgentToolConfigParamMemory.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("history") { return .agentToolConfigParamHistory(try OpenAI.AgentToolConfigParamHistory.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .agentToolConfigParamFunction(let value): try OpenAI.AgentToolConfigParamFunction.coder.json(value)
-                case .agentToolConfigParamToolSearch(let value): try OpenAI.AgentToolConfigParamToolSearch.coder.json(value)
-                case .agentToolConfigParamProgrammaticToolCalling(let value): try OpenAI.AgentToolConfigParamProgrammaticToolCalling.coder.json(value)
-                case .agentToolConfigParamMcp(let value): try OpenAI.AgentToolConfigParamMcp.coder.json(value)
-                case .agentToolConfigParamWebSearch(let value): try OpenAI.AgentToolConfigParamWebSearch.coder.json(value)
-                case .agentToolConfigParamComputerUse(let value): try OpenAI.AgentToolConfigParamComputerUse.coder.json(value)
-                case .agentToolConfigParamAutomations(let value): try OpenAI.AgentToolConfigParamAutomations.coder.json(value)
-                case .agentToolConfigParamMemory(let value): try OpenAI.AgentToolConfigParamMemory.coder.json(value)
-                case .agentToolConfigParamHistory(let value): try OpenAI.AgentToolConfigParamHistory.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.AgentEnvironmentParamOpenaiHosted.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.AgentEnvironmentParamOpenaiHosted.ContainerSize {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "small": .small
+            case "medium": .medium
+            case "large": .large
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .small: "small"
+        case .medium: "medium"
+        case .large: "large"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.AgentEnvironmentParamOpenaiHosted {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openaiHosted = "openai_hosted"
+    }
+}
+
+extension OpenAI.AgentEnvironmentParamOpenaiHosted {
+    public enum ContainerSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case small
+        case medium
+        case large
+        case other(String)
     }
 }

@@ -1,5 +1,6 @@
 public import OpenAI_Contracts_4
 public import OpenAI_Types
+public import OpenAI_Types_4
 public import OpenAI_Types_5
 
 extension OpenAI.Path.Agents {

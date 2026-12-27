@@ -3,25 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DirectToolCallCaller: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.DirectToolCallCaller.TypeValue
+    public struct ApplyPatchDeleteFileOperationParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ApplyPatchDeleteFileOperationParam.TypeValue
+        public var path: String
 
-        public init() {
-            self.type = .direct
+        public init(path: String) {
+            self.path = path
+            self.type = .deleteFile
         }
 
-        private init(type: OpenAI.DirectToolCallCaller.TypeValue) {
+        private init(type: OpenAI.ApplyPatchDeleteFileOperationParam.TypeValue, path: String) {
             self.type = type
+            self.path = path
         }
     }
 }
 
-extension OpenAI.DirectToolCallCaller.TypeValue {
+extension OpenAI.ApplyPatchDeleteFileOperationParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DirectToolCallCaller {
+extension OpenAI.ApplyPatchDeleteFileOperationParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case direct
+        case deleteFile = "delete_file"
     }
 }

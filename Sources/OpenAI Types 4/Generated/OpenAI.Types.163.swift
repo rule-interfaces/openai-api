@@ -5,62 +5,55 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaApplyPatchToolCallItemParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaApplyPatchToolCallItemParam.TypeValue
+    public struct BetaMultiAgentCallOutputItemParam: Hashable, Sendable, JSON.Coded {
         public var callId: String
-        public var status: OpenAI.BetaApplyPatchToolCallItemParam.Status
-        public var operation: OpenAI.BetaApplyPatchOperationParam
+        public let type: OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue
+        public var action: OpenAI.BetaMultiAgentCallOutputItemParam.Action
+        public var output: [OpenAI.BetaOutputTextContentParam]
         public var agent: OpenAI.BetaAgentTagParam?
         public var id: String?
-        public var caller: OpenAI.BetaToolCallCallerParam?
 
-        public init(
-            callId: String,
-            status: OpenAI.BetaApplyPatchToolCallItemParam.Status,
-            operation: OpenAI.BetaApplyPatchOperationParam,
-            agent: OpenAI.BetaAgentTagParam? = nil,
-            id: String? = nil,
-            caller: OpenAI.BetaToolCallCallerParam? = nil
-        ) {
+        public init(callId: String, action: OpenAI.BetaMultiAgentCallOutputItemParam.Action, output: [OpenAI.BetaOutputTextContentParam], agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
             self.callId = callId
-            self.status = status
-            self.operation = operation
+            self.action = action
+            self.output = output
             self.agent = agent
             self.id = id
-            self.caller = caller
-            self.type = .applyPatchCall
+            self.type = .multiAgentCallOutput
         }
 
         private init(
-            type: OpenAI.BetaApplyPatchToolCallItemParam.TypeValue,
             callId: String,
-            status: OpenAI.BetaApplyPatchToolCallItemParam.Status,
-            operation: OpenAI.BetaApplyPatchOperationParam,
+            type: OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue,
+            action: OpenAI.BetaMultiAgentCallOutputItemParam.Action,
+            output: [OpenAI.BetaOutputTextContentParam],
             agent: OpenAI.BetaAgentTagParam?,
-            id: String?,
-            caller: OpenAI.BetaToolCallCallerParam?
+            id: String?
         ) {
-            self.type = type
             self.callId = callId
-            self.status = status
-            self.operation = operation
+            self.type = type
+            self.action = action
+            self.output = output
             self.agent = agent
             self.id = id
-            self.caller = caller
         }
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallItemParam.TypeValue {
+extension OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaApplyPatchToolCallItemParam.Status {
+extension OpenAI.BetaMultiAgentCallOutputItemParam.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
+            case "spawn_agent": .spawnAgent
+            case "interrupt_agent": .interruptAgent
+            case "list_agents": .listAgents
+            case "send_message": .sendMessage
+            case "followup_task": .followupTask
+            case "wait_agent": .waitAgent
             default: .other(rawValue)
             }
     }
@@ -69,23 +62,31 @@ extension OpenAI.BetaApplyPatchToolCallItemParam.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
+        case .spawnAgent: "spawn_agent"
+        case .interruptAgent: "interrupt_agent"
+        case .listAgents: "list_agents"
+        case .sendMessage: "send_message"
+        case .followupTask: "followup_task"
+        case .waitAgent: "wait_agent"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallItemParam {
+extension OpenAI.BetaMultiAgentCallOutputItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCall = "apply_patch_call"
+        case multiAgentCallOutput = "multi_agent_call_output"
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
+extension OpenAI.BetaMultiAgentCallOutputItemParam {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case spawnAgent
+        case interruptAgent
+        case listAgents
+        case sendMessage
+        case followupTask
+        case waitAgent
         case other(String)
     }
 }

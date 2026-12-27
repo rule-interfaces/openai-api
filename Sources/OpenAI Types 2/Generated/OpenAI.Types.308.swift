@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SummaryTextResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SummaryTextResource.TypeValue
-        public var text: String
+    public struct SessionRequiredActionResourceEnvironmentConnection: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue
+        public var environmentId: String
 
-        public init(text: String) {
-            self.text = text
-            self.type = .summaryText
+        public init(environmentId: String) {
+            self.environmentId = environmentId
+            self.type = .environmentConnection
         }
 
-        private init(type: OpenAI.SummaryTextResource.TypeValue, text: String) {
+        private init(type: OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue, environmentId: String) {
             self.type = type
-            self.text = text
+            self.environmentId = environmentId
         }
     }
 }
 
-extension OpenAI.SummaryTextResource.TypeValue {
+extension OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SummaryTextResource {
+extension OpenAI.SessionRequiredActionResourceEnvironmentConnection {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case summaryText = "summary_text"
+        case environmentConnection = "environment_connection"
     }
 }

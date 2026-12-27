@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FileExpirationAfter: Hashable, Sendable, JSON.Coded {
-        public let anchor: OpenAI.FileExpirationAfter.Anchor
-        public var seconds: Int64
+    public struct DeleteVectorStoreFileResponse: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var deleted: Bool
+        public let object: OpenAI.DeleteVectorStoreFileResponse.Object
 
-        public init(seconds: Int64) {
-            self.seconds = seconds
-            self.anchor = .createdAt
+        public init(id: String, deleted: Bool) {
+            self.id = id
+            self.deleted = deleted
+            self.object = .vectorStoreFileDeleted
         }
 
-        private init(anchor: OpenAI.FileExpirationAfter.Anchor, seconds: Int64) {
-            self.anchor = anchor
-            self.seconds = seconds
+        private init(id: String, deleted: Bool, object: OpenAI.DeleteVectorStoreFileResponse.Object) {
+            self.id = id
+            self.deleted = deleted
+            self.object = object
         }
     }
 }
 
-extension OpenAI.FileExpirationAfter.Anchor {
+extension OpenAI.DeleteVectorStoreFileResponse.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.FileExpirationAfter {
-    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createdAt = "created_at"
+extension OpenAI.DeleteVectorStoreFileResponse {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case vectorStoreFileDeleted = "vector_store.file.deleted"
     }
 }

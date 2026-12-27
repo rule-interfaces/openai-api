@@ -4,43 +4,54 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UsageAudioTranscriptionsResult: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.UsageAudioTranscriptionsResult.Object
-        public var seconds: Int64
-        public var numModelRequests: Int64
-        public var projectId: String?
-        public var userId: String?
-        public var apiKeyId: String?
-        public var model: String?
+    public struct MessageContentTextAnnotationsFilePathObject: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MessageContentTextAnnotationsFilePathObject.TypeValue
+        public var text: String
+        public var filePath: OpenAI.MessageContentTextAnnotationsFilePathObject.FilePath
+        public var startIndex: Int64
+        public var endIndex: Int64
 
-        public init(seconds: Int64, numModelRequests: Int64, projectId: String? = nil, userId: String? = nil, apiKeyId: String? = nil, model: String? = nil) {
-            self.seconds = seconds
-            self.numModelRequests = numModelRequests
-            self.projectId = projectId
-            self.userId = userId
-            self.apiKeyId = apiKeyId
-            self.model = model
-            self.object = .organizationUsageAudioTranscriptionsResult
+        public init(text: String, filePath: OpenAI.MessageContentTextAnnotationsFilePathObject.FilePath, startIndex: Int64, endIndex: Int64) {
+            self.text = text
+            self.filePath = filePath
+            self.startIndex = startIndex
+            self.endIndex = endIndex
+            self.type = .filePath
         }
 
-        private init(object: OpenAI.UsageAudioTranscriptionsResult.Object, seconds: Int64, numModelRequests: Int64, projectId: String?, userId: String?, apiKeyId: String?, model: String?) {
-            self.object = object
-            self.seconds = seconds
-            self.numModelRequests = numModelRequests
-            self.projectId = projectId
-            self.userId = userId
-            self.apiKeyId = apiKeyId
-            self.model = model
+        private init(
+            type: OpenAI.MessageContentTextAnnotationsFilePathObject.TypeValue,
+            text: String,
+            filePath: OpenAI.MessageContentTextAnnotationsFilePathObject.FilePath,
+            startIndex: Int64,
+            endIndex: Int64
+        ) {
+            self.type = type
+            self.text = text
+            self.filePath = filePath
+            self.startIndex = startIndex
+            self.endIndex = endIndex
         }
     }
 }
 
-extension OpenAI.UsageAudioTranscriptionsResult.Object {
+extension OpenAI.MessageContentTextAnnotationsFilePathObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UsageAudioTranscriptionsResult {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case organizationUsageAudioTranscriptionsResult = "organization.usage.audio_transcriptions.result"
+extension OpenAI.MessageContentTextAnnotationsFilePathObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case filePath = "file_path"
+    }
+}
+
+extension OpenAI.MessageContentTextAnnotationsFilePathObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FilePath: Hashable, Sendable, JSON.Coded {
+        public var fileId: String
+
+        public init(fileId: String) {
+            self.fileId = fileId
+        }
     }
 }

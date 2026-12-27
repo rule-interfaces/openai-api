@@ -1,35 +1,34 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_5
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveDecisionsDelegationParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveDecisionsDelegationParam.TypeValue
-        public var decisions: OpenAI.LiveDecisionsSettingsInputParam
+    public struct LiveResponsesDelegationUpdateParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveResponsesDelegationUpdateParam.TypeValue
         public var acknowledgementDelayMs: Int64?
+        public var responses: OpenAI.LiveResponsesDelegationSettingsUpdateInputParam?
 
-        public init(decisions: OpenAI.LiveDecisionsSettingsInputParam, acknowledgementDelayMs: Int64? = nil) {
-            self.decisions = decisions
+        public init(acknowledgementDelayMs: Int64? = nil, responses: OpenAI.LiveResponsesDelegationSettingsUpdateInputParam? = nil) {
             self.acknowledgementDelayMs = acknowledgementDelayMs
-            self.type = .decisions
+            self.responses = responses
+            self.type = .responses
         }
 
-        private init(type: OpenAI.LiveDecisionsDelegationParam.TypeValue, decisions: OpenAI.LiveDecisionsSettingsInputParam, acknowledgementDelayMs: Int64?) {
+        private init(type: OpenAI.LiveResponsesDelegationUpdateParam.TypeValue, acknowledgementDelayMs: Int64?, responses: OpenAI.LiveResponsesDelegationSettingsUpdateInputParam?) {
             self.type = type
-            self.decisions = decisions
             self.acknowledgementDelayMs = acknowledgementDelayMs
+            self.responses = responses
         }
     }
 }
 
-extension OpenAI.LiveDecisionsDelegationParam.TypeValue {
+extension OpenAI.LiveResponsesDelegationUpdateParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveDecisionsDelegationParam {
+extension OpenAI.LiveResponsesDelegationUpdateParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case decisions
+        case responses
     }
 }

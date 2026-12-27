@@ -4,34 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCompactionSummaryItemParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaCompactionSummaryItemParam.TypeValue
-        public var encryptedContent: String
-        public var agent: OpenAI.BetaAgentTagParam?
-        public var id: String?
+    public struct BetaImageGenToolUsage: Hashable, Sendable, JSON.Coded {
+        public var inputTokens: Int64
+        public var totalTokens: Int64
+        public var outputTokens: Int64
+        public var inputTokensDetails: OpenAI.BetaImageGenInputUsageDetails
+        public var outputTokensDetails: OpenAI.BetaImageGenOutputTokensDetails?
+        public var cachedTokens: Int64?
+        public var cachedTokensDetails: OpenAI.BetaCachedUsageDetails?
 
-        public init(encryptedContent: String, agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
-            self.encryptedContent = encryptedContent
-            self.agent = agent
-            self.id = id
-            self.type = .compaction
+        public init(
+            inputTokens: Int64,
+            totalTokens: Int64,
+            outputTokens: Int64,
+            inputTokensDetails: OpenAI.BetaImageGenInputUsageDetails,
+            outputTokensDetails: OpenAI.BetaImageGenOutputTokensDetails? = nil,
+            cachedTokens: Int64? = nil,
+            cachedTokensDetails: OpenAI.BetaCachedUsageDetails? = nil
+        ) {
+            self.inputTokens = inputTokens
+            self.totalTokens = totalTokens
+            self.outputTokens = outputTokens
+            self.inputTokensDetails = inputTokensDetails
+            self.outputTokensDetails = outputTokensDetails
+            self.cachedTokens = cachedTokens
+            self.cachedTokensDetails = cachedTokensDetails
         }
-
-        private init(type: OpenAI.BetaCompactionSummaryItemParam.TypeValue, encryptedContent: String, agent: OpenAI.BetaAgentTagParam?, id: String?) {
-            self.type = type
-            self.encryptedContent = encryptedContent
-            self.agent = agent
-            self.id = id
-        }
-    }
-}
-
-extension OpenAI.BetaCompactionSummaryItemParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaCompactionSummaryItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case compaction
     }
 }

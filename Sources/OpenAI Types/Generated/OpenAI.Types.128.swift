@@ -1,71 +1,66 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_5
+public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaToolSearchOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaToolSearchOutput.TypeValue
+    public struct BetaResponseConfigurationUpdate: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var execution: OpenAI.BetaToolSearchOutput.Execution
-        public var tools: [OpenAI.BetaReplayTool]
-        public var status: OpenAI.BetaToolSearchOutput.Status
+        public let type: OpenAI.BetaResponseConfigurationUpdate.TypeValue
         public var agent: OpenAI.BetaAgentTag?
-        public var callId: String?
-        public var createdBy: String?
+        public var reasoning: OpenAI.BetaResponseConfigurationUpdate.Reasoning?
+        public var text: OpenAI.BetaResponseConfigurationUpdate.Text?
+        public var tools: OpenAI.BetaConfigurationToolUpdate?
 
         public init(
             id: String,
-            execution: OpenAI.BetaToolSearchOutput.Execution,
-            tools: [OpenAI.BetaReplayTool],
-            status: OpenAI.BetaToolSearchOutput.Status,
             agent: OpenAI.BetaAgentTag? = nil,
-            callId: String? = nil,
-            createdBy: String? = nil
+            reasoning: OpenAI.BetaResponseConfigurationUpdate.Reasoning? = nil,
+            text: OpenAI.BetaResponseConfigurationUpdate.Text? = nil,
+            tools: OpenAI.BetaConfigurationToolUpdate? = nil
         ) {
             self.id = id
-            self.execution = execution
-            self.tools = tools
-            self.status = status
             self.agent = agent
-            self.callId = callId
-            self.createdBy = createdBy
-            self.type = .toolSearchOutput
+            self.reasoning = reasoning
+            self.text = text
+            self.tools = tools
+            self.type = .configurationUpdate
         }
 
         private init(
-            type: OpenAI.BetaToolSearchOutput.TypeValue,
             id: String,
-            execution: OpenAI.BetaToolSearchOutput.Execution,
-            tools: [OpenAI.BetaReplayTool],
-            status: OpenAI.BetaToolSearchOutput.Status,
+            type: OpenAI.BetaResponseConfigurationUpdate.TypeValue,
             agent: OpenAI.BetaAgentTag?,
-            callId: String?,
-            createdBy: String?
+            reasoning: OpenAI.BetaResponseConfigurationUpdate.Reasoning?,
+            text: OpenAI.BetaResponseConfigurationUpdate.Text?,
+            tools: OpenAI.BetaConfigurationToolUpdate?
         ) {
-            self.type = type
             self.id = id
-            self.execution = execution
-            self.tools = tools
-            self.status = status
+            self.type = type
             self.agent = agent
-            self.callId = callId
-            self.createdBy = createdBy
+            self.reasoning = reasoning
+            self.text = text
+            self.tools = tools
         }
     }
 }
 
-extension OpenAI.BetaToolSearchOutput.TypeValue {
+extension OpenAI.BetaResponseConfigurationUpdate.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaToolSearchOutput.Execution {
+extension OpenAI.BetaResponseConfigurationUpdate.Reasoning.Effort {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "server": .server
-            case "client": .client
+            case "none": .none
+            case "minimal": .minimal
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "xhigh": .xhigh
+            case "max": .max
             default: .other(rawValue)
             }
     }
@@ -74,55 +69,84 @@ extension OpenAI.BetaToolSearchOutput.Execution {
 
     public var description: String {
         switch self {
-        case .server: "server"
-        case .client: "client"
+        case .none: "none"
+        case .minimal: "minimal"
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .xhigh: "xhigh"
+        case .max: "max"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaToolSearchOutput.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
+extension OpenAI.BetaResponseConfigurationUpdate.Reasoning {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case minimal
+        case low
+        case medium
+        case high
+        case xhigh
+        case max
+        case other(String)
+    }
+}
+
+extension OpenAI.BetaResponseConfigurationUpdate.Text.Format {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("json_schema") { return .betaTextResponseFormatJsonSchema(try OpenAI.BetaTextResponseFormatJsonSchema.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("text") { return .betaResponseFormatText(try OpenAI.BetaResponseFormatText.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaResponseFormatText(let value): try OpenAI.BetaResponseFormatText.coder.json(value)
+                case .betaTextResponseFormatJsonSchema(let value): try OpenAI.BetaTextResponseFormatJsonSchema.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.BetaToolSearchOutput {
+extension OpenAI.BetaResponseConfigurationUpdate.Text {
+    public enum Format: Hashable, Sendable, JSON.Coded {
+        indirect case betaResponseFormatText(OpenAI.BetaResponseFormatText)
+        indirect case betaTextResponseFormatJsonSchema(OpenAI.BetaTextResponseFormatJsonSchema)
+        case other(JSON)
+    }
+}
+
+extension OpenAI.BetaResponseConfigurationUpdate {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearchOutput = "tool_search_output"
+        case configurationUpdate = "configuration_update"
     }
 }
 
-extension OpenAI.BetaToolSearchOutput {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case server
-        case client
-        case other(String)
+extension OpenAI.BetaResponseConfigurationUpdate {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Reasoning: Hashable, Sendable, JSON.Coded {
+        public var experimental: OpenAI.BetaExperimentalReasoning?
+        public var effort: OpenAI.BetaResponseConfigurationUpdate.Reasoning.Effort?
+
+        public init(experimental: OpenAI.BetaExperimentalReasoning? = nil, effort: OpenAI.BetaResponseConfigurationUpdate.Reasoning.Effort? = nil) {
+            self.experimental = experimental
+            self.effort = effort
+        }
     }
 }
 
-extension OpenAI.BetaToolSearchOutput {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
+extension OpenAI.BetaResponseConfigurationUpdate {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Text: Hashable, Sendable, JSON.Coded {
+        public var format: OpenAI.BetaResponseConfigurationUpdate.Text.Format
+
+        public init(format: OpenAI.BetaResponseConfigurationUpdate.Text.Format) {
+            self.format = format
+        }
     }
 }

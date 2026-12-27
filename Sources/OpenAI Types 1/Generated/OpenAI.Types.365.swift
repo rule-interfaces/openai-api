@@ -3,55 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionInputJson: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.DecisionInputJson.TypeValue
-        public var data: OpenAI.DecisionInputJson.Data
+    public struct AutomationTargetResourceExistingSession: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AutomationTargetResourceExistingSession.TypeValue
+        public var sessionId: String
+        public var instructions: String
 
-        public init(data: OpenAI.DecisionInputJson.Data) {
-            self.data = data
-            self.type = .inputJson
+        public init(sessionId: String, instructions: String) {
+            self.sessionId = sessionId
+            self.instructions = instructions
+            self.type = .existingSession
         }
 
-        private init(type: OpenAI.DecisionInputJson.TypeValue, data: OpenAI.DecisionInputJson.Data) {
+        private init(type: OpenAI.AutomationTargetResourceExistingSession.TypeValue, sessionId: String, instructions: String) {
             self.type = type
-            self.data = data
+            self.sessionId = sessionId
+            self.instructions = instructions
         }
     }
 }
 
-extension OpenAI.DecisionInputJson.TypeValue {
+extension OpenAI.AutomationTargetResourceExistingSession.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DecisionInputJson.Data {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .object(try JSON.Dictionary(JSON.coder).parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.Dictionary(JSON.coder)).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .object(let value): try JSON.Dictionary(JSON.coder).json(value)
-                case .list(let value): try JSON.Array(JSON.Dictionary(JSON.coder)).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.DecisionInputJson {
+extension OpenAI.AutomationTargetResourceExistingSession {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputJson = "input_json"
-    }
-}
-
-extension OpenAI.DecisionInputJson {
-    public enum Data: Hashable, Sendable, JSON.Coded {
-        indirect case object([String: JSON])
-        indirect case list([[String: JSON]])
-        case other(JSON)
+        case existingSession = "existing_session"
     }
 }

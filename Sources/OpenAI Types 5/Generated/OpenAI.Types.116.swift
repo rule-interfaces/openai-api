@@ -5,55 +5,68 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMultiAgentCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMultiAgentCallOutput.TypeValue
+    public struct BetaComputerToolCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaComputerToolCall.TypeValue
         public var id: String
         public var callId: String
-        public var action: OpenAI.BetaMultiAgentCallOutput.Action
-        public var output: [OpenAI.BetaOutputTextContent]
+        public var pendingSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]
+        public var status: OpenAI.BetaComputerToolCall.Status
         public var agent: OpenAI.BetaAgentTag?
+        public var action: OpenAI.BetaComputerAction?
+        public var actions: [OpenAI.BetaComputerAction]?
 
-        public init(id: String, callId: String, action: OpenAI.BetaMultiAgentCallOutput.Action, output: [OpenAI.BetaOutputTextContent], agent: OpenAI.BetaAgentTag? = nil) {
+        public init(
+            id: String,
+            callId: String,
+            pendingSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam],
+            status: OpenAI.BetaComputerToolCall.Status,
+            agent: OpenAI.BetaAgentTag? = nil,
+            action: OpenAI.BetaComputerAction? = nil,
+            actions: [OpenAI.BetaComputerAction]? = nil
+        ) {
             self.id = id
             self.callId = callId
-            self.action = action
-            self.output = output
+            self.pendingSafetyChecks = pendingSafetyChecks
+            self.status = status
             self.agent = agent
-            self.type = .multiAgentCallOutput
+            self.action = action
+            self.actions = actions
+            self.type = .computerCall
         }
 
         private init(
-            type: OpenAI.BetaMultiAgentCallOutput.TypeValue,
+            type: OpenAI.BetaComputerToolCall.TypeValue,
             id: String,
             callId: String,
-            action: OpenAI.BetaMultiAgentCallOutput.Action,
-            output: [OpenAI.BetaOutputTextContent],
-            agent: OpenAI.BetaAgentTag?
+            pendingSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam],
+            status: OpenAI.BetaComputerToolCall.Status,
+            agent: OpenAI.BetaAgentTag?,
+            action: OpenAI.BetaComputerAction?,
+            actions: [OpenAI.BetaComputerAction]?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
-            self.action = action
-            self.output = output
+            self.pendingSafetyChecks = pendingSafetyChecks
+            self.status = status
             self.agent = agent
+            self.action = action
+            self.actions = actions
         }
     }
 }
 
-extension OpenAI.BetaMultiAgentCallOutput.TypeValue {
+extension OpenAI.BetaComputerToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMultiAgentCallOutput.Action {
+extension OpenAI.BetaComputerToolCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "spawn_agent": .spawnAgent
-            case "interrupt_agent": .interruptAgent
-            case "list_agents": .listAgents
-            case "send_message": .sendMessage
-            case "followup_task": .followupTask
-            case "wait_agent": .waitAgent
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -62,31 +75,25 @@ extension OpenAI.BetaMultiAgentCallOutput.Action {
 
     public var description: String {
         switch self {
-        case .spawnAgent: "spawn_agent"
-        case .interruptAgent: "interrupt_agent"
-        case .listAgents: "list_agents"
-        case .sendMessage: "send_message"
-        case .followupTask: "followup_task"
-        case .waitAgent: "wait_agent"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaMultiAgentCallOutput {
+extension OpenAI.BetaComputerToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case multiAgentCallOutput = "multi_agent_call_output"
+        case computerCall = "computer_call"
     }
 }
 
-extension OpenAI.BetaMultiAgentCallOutput {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case spawnAgent
-        case interruptAgent
-        case listAgents
-        case sendMessage
-        case followupTask
-        case waitAgent
+extension OpenAI.BetaComputerToolCall {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
         case other(String)
     }
 }

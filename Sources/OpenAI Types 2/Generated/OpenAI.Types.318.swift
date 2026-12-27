@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolResourceProgrammaticToolCalling: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolResourceProgrammaticToolCalling.TypeValue
-        public var enabled: Bool
+    public struct PersistedAgentToolResourceHistory: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolResourceHistory.TypeValue
+        public var storeId: String?
 
-        public init(enabled: Bool) {
-            self.enabled = enabled
-            self.type = .programmaticToolCalling
+        public init(storeId: String? = nil) {
+            self.storeId = storeId
+            self.type = .history
         }
 
-        private init(type: OpenAI.PersistedAgentToolResourceProgrammaticToolCalling.TypeValue, enabled: Bool) {
+        private init(type: OpenAI.PersistedAgentToolResourceHistory.TypeValue, storeId: String?) {
             self.type = type
-            self.enabled = enabled
+            self.storeId = storeId
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceProgrammaticToolCalling.TypeValue {
+extension OpenAI.PersistedAgentToolResourceHistory.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolResourceProgrammaticToolCalling {
+extension OpenAI.PersistedAgentToolResourceHistory {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case programmaticToolCalling = "programmatic_tool_calling"
+        case history
     }
 }

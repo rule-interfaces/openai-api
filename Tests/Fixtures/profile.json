@@ -73,5 +73,99 @@
     "POST /threads/{thread_id}/runs/{run_id}/submit_tool_outputs": {
       "end": "[DONE]"
     }
+  },
+  "corrections": {
+    "paths": {
+      "/audio/transcriptions": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "encoding": {
+                  "chunking_strategy": {
+                                        "explode": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/files": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "encoding": {
+                  "expires_after": {
+                                        "explode": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/images/edits": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "encoding": {
+                  "svg": {
+                                        "explode": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/videos": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "encoding": {
+                  "input_reference": {
+                                        "explode": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/videos/edits": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "encoding": {
+                  "video": {
+                                        "explode": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/videos/extensions": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "multipart/form-data": {
+                "encoding": {
+                  "video": {
+                                        "explode": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }

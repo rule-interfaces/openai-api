@@ -4,39 +4,76 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDetailsToolCallsCodeOutputImageObject: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.TypeValue
-        public var image: OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.Image
+    public struct MessageDeltaContentImageFileObject: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public let type: OpenAI.MessageDeltaContentImageFileObject.TypeValue
+        public var imageFile: OpenAI.MessageDeltaContentImageFileObject.ImageFile?
 
-        public init(image: OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.Image) {
-            self.image = image
-            self.type = .image
+        public init(index: Int64, imageFile: OpenAI.MessageDeltaContentImageFileObject.ImageFile? = nil) {
+            self.index = index
+            self.imageFile = imageFile
+            self.type = .imageFile
         }
 
-        private init(type: OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.TypeValue, image: OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.Image) {
+        private init(index: Int64, type: OpenAI.MessageDeltaContentImageFileObject.TypeValue, imageFile: OpenAI.MessageDeltaContentImageFileObject.ImageFile?) {
+            self.index = index
             self.type = type
-            self.image = image
+            self.imageFile = imageFile
         }
     }
 }
 
-extension OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.TypeValue {
+extension OpenAI.MessageDeltaContentImageFileObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDetailsToolCallsCodeOutputImageObject {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case image
+extension OpenAI.MessageDeltaContentImageFileObject.ImageFile.Detail {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "low": .low
+            case "high": .high
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .low: "low"
+        case .high: "high"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.RunStepDetailsToolCallsCodeOutputImageObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Image: Hashable, Sendable, JSON.Coded {
-        public var fileId: String
+extension OpenAI.MessageDeltaContentImageFileObject.ImageFile {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case low
+        case high
+        case other(String)
+    }
+}
 
-        public init(fileId: String) {
+extension OpenAI.MessageDeltaContentImageFileObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case imageFile = "image_file"
+    }
+}
+
+extension OpenAI.MessageDeltaContentImageFileObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ImageFile: Hashable, Sendable, JSON.Coded {
+        public var fileId: String?
+        public var detail: OpenAI.MessageDeltaContentImageFileObject.ImageFile.Detail?
+
+        public init(fileId: String? = nil, detail: OpenAI.MessageDeltaContentImageFileObject.ImageFile.Detail? = nil) {
             self.fileId = fileId
+            self.detail = detail
         }
     }
 }

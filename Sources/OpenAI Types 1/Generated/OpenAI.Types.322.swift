@@ -3,28 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCodeInterpreterOutputLogs: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaCodeInterpreterOutputLogs.TypeValue
-        public var logs: String
+    public struct BetaLocalEnvironmentResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaLocalEnvironmentResource.TypeValue
 
-        public init(logs: String) {
-            self.logs = logs
-            self.type = .logs
+        public init() {
+            self.type = .local
         }
 
-        private init(type: OpenAI.BetaCodeInterpreterOutputLogs.TypeValue, logs: String) {
+        private init(type: OpenAI.BetaLocalEnvironmentResource.TypeValue) {
             self.type = type
-            self.logs = logs
         }
     }
 }
 
-extension OpenAI.BetaCodeInterpreterOutputLogs.TypeValue {
+extension OpenAI.BetaLocalEnvironmentResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaCodeInterpreterOutputLogs {
+extension OpenAI.BetaLocalEnvironmentResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case logs
+        case local
     }
 }

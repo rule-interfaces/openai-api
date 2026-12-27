@@ -4,28 +4,49 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveContainerReferenceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveContainerReferenceParam.TypeValue
-        public var containerId: String
+    public struct RunStepDeltaStepDetailsToolCallsFunctionObject: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public let type: OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.TypeValue
+        public var id: String?
+        public var function: OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.Function?
 
-        public init(containerId: String) {
-            self.containerId = containerId
-            self.type = .containerReference
+        public init(index: Int64, id: String? = nil, function: OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.Function? = nil) {
+            self.index = index
+            self.id = id
+            self.function = function
+            self.type = .function
         }
 
-        private init(type: OpenAI.LiveContainerReferenceParam.TypeValue, containerId: String) {
+        private init(index: Int64, type: OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.TypeValue, id: String?, function: OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.Function?) {
+            self.index = index
             self.type = type
-            self.containerId = containerId
+            self.id = id
+            self.function = function
         }
     }
 }
 
-extension OpenAI.LiveContainerReferenceParam.TypeValue {
+extension OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveContainerReferenceParam {
+extension OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerReference = "container_reference"
+        case function
+    }
+}
+
+extension OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Function: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var arguments: String?
+        public var output: String?
+
+        public init(name: String? = nil, arguments: String? = nil, output: String? = nil) {
+            self.name = name
+            self.arguments = arguments
+            self.output = output
+        }
     }
 }

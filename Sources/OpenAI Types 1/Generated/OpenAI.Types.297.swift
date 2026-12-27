@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentToolConfigParamProgrammaticToolCalling: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AgentToolConfigParamProgrammaticToolCalling.TypeValue
-        public var enabled: Bool?
+    public struct AgentToolConfigParamMemory: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AgentToolConfigParamMemory.TypeValue
+        public var storeId: String?
+        public var instructions: String?
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
-            self.type = .programmaticToolCalling
+        public init(storeId: String? = nil, instructions: String? = nil) {
+            self.storeId = storeId
+            self.instructions = instructions
+            self.type = .memory
         }
 
-        private init(type: OpenAI.AgentToolConfigParamProgrammaticToolCalling.TypeValue, enabled: Bool?) {
+        private init(type: OpenAI.AgentToolConfigParamMemory.TypeValue, storeId: String?, instructions: String?) {
             self.type = type
-            self.enabled = enabled
+            self.storeId = storeId
+            self.instructions = instructions
         }
     }
 }
 
-extension OpenAI.AgentToolConfigParamProgrammaticToolCalling.TypeValue {
+extension OpenAI.AgentToolConfigParamMemory.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AgentToolConfigParamProgrammaticToolCalling {
+extension OpenAI.AgentToolConfigParamMemory {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case programmaticToolCalling = "programmatic_tool_calling"
+        case memory
     }
 }

@@ -1,39 +1,34 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum BetaPromptCacheDiagnostics: Hashable, Sendable, JSON.Coded {
-        indirect case betaPromptCacheMissDiagnosticsBody(OpenAI.BetaPromptCacheMissDiagnosticsBody)
-        indirect case betaPromptCacheHitDiagnosticsBody(OpenAI.BetaPromptCacheHitDiagnosticsBody)
-        indirect case betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody)
-        indirect case betaPromptCacheUnavailableDiagnosticsBody(OpenAI.BetaPromptCacheUnavailableDiagnosticsBody)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BetaResponseAudioDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseAudioDoneEvent.TypeValue
+        public var sequenceNumber: Int64
+        public var agent: OpenAI.BetaAgentTag?
+
+        public init(sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+            self.sequenceNumber = sequenceNumber
+            self.agent = agent
+            self.type = .responseAudioDone
+        }
+
+        private init(type: OpenAI.BetaResponseAudioDoneEvent.TypeValue, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+            self.type = type
+            self.sequenceNumber = sequenceNumber
+            self.agent = agent
+        }
     }
 }
 
-extension OpenAI.BetaPromptCacheDiagnostics {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("cache_miss") { return .betaPromptCacheMissDiagnosticsBody(try OpenAI.BetaPromptCacheMissDiagnosticsBody.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("cache_hit") { return .betaPromptCacheHitDiagnosticsBody(try OpenAI.BetaPromptCacheHitDiagnosticsBody.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("comparison_response_not_found") {
-                    return .betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(try OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("unavailable") {
-                    return .betaPromptCacheUnavailableDiagnosticsBody(try OpenAI.BetaPromptCacheUnavailableDiagnosticsBody.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaPromptCacheMissDiagnosticsBody(let value): try OpenAI.BetaPromptCacheMissDiagnosticsBody.coder.json(value)
-                case .betaPromptCacheHitDiagnosticsBody(let value): try OpenAI.BetaPromptCacheHitDiagnosticsBody.coder.json(value)
-                case .betaPromptCacheComparisonResponseNotFoundDiagnosticsBody(let value): try OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.coder.json(value)
-                case .betaPromptCacheUnavailableDiagnosticsBody(let value): try OpenAI.BetaPromptCacheUnavailableDiagnosticsBody.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.BetaResponseAudioDoneEvent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaResponseAudioDoneEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseAudioDone = "response.audio.done"
     }
 }

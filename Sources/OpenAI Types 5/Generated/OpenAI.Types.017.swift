@@ -1,58 +1,38 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectSpendLimitResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ProjectSpendLimitResource.Object
-        public var thresholdAmount: Int64
-        public var currency: OpenAI.SpendLimitCurrency
-        public var interval: OpenAI.SpendLimitInterval
-        public var enforcement: OpenAI.SpendLimitEnforcement
-        public var notificationChannel: OpenAI.EmailNotificationChannel
+    public struct UsageResponse: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.UsageResponse.Object
+        public var data: [OpenAI.UsageTimeBucket]
+        public var hasMore: Bool
+        public var nextPage: String?
 
-        public init(
-            thresholdAmount: Int64,
-            currency: OpenAI.SpendLimitCurrency,
-            interval: OpenAI.SpendLimitInterval,
-            enforcement: OpenAI.SpendLimitEnforcement,
-            notificationChannel: OpenAI.EmailNotificationChannel
-        ) {
-            self.thresholdAmount = thresholdAmount
-            self.currency = currency
-            self.interval = interval
-            self.enforcement = enforcement
-            self.notificationChannel = notificationChannel
-            self.object = .projectSpendLimit
+        public init(data: [OpenAI.UsageTimeBucket], hasMore: Bool, nextPage: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.nextPage = nextPage
+            self.object = .page
         }
 
-        private init(
-            object: OpenAI.ProjectSpendLimitResource.Object,
-            thresholdAmount: Int64,
-            currency: OpenAI.SpendLimitCurrency,
-            interval: OpenAI.SpendLimitInterval,
-            enforcement: OpenAI.SpendLimitEnforcement,
-            notificationChannel: OpenAI.EmailNotificationChannel
-        ) {
+        private init(object: OpenAI.UsageResponse.Object, data: [OpenAI.UsageTimeBucket], hasMore: Bool, nextPage: String?) {
             self.object = object
-            self.thresholdAmount = thresholdAmount
-            self.currency = currency
-            self.interval = interval
-            self.enforcement = enforcement
-            self.notificationChannel = notificationChannel
+            self.data = data
+            self.hasMore = hasMore
+            self.nextPage = nextPage
         }
     }
 }
 
-extension OpenAI.ProjectSpendLimitResource.Object {
+extension OpenAI.UsageResponse.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProjectSpendLimitResource {
+extension OpenAI.UsageResponse {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case projectSpendLimit = "project.spend_limit"
+        case page
     }
 }

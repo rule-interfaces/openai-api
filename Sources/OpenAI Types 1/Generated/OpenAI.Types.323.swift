@@ -1,33 +1,30 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCodeInterpreterOutputImage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaCodeInterpreterOutputImage.TypeValue
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+    public struct BetaContainerReferenceResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaContainerReferenceResource.TypeValue
+        public var containerId: String
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
-            self.url = url
-            self.type = .image
+        public init(containerId: String) {
+            self.containerId = containerId
+            self.type = .containerReference
         }
 
-        private init(type: OpenAI.BetaCodeInterpreterOutputImage.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+        private init(type: OpenAI.BetaContainerReferenceResource.TypeValue, containerId: String) {
             self.type = type
-            self.url = url
+            self.containerId = containerId
         }
     }
 }
 
-extension OpenAI.BetaCodeInterpreterOutputImage.TypeValue {
+extension OpenAI.BetaContainerReferenceResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaCodeInterpreterOutputImage {
+extension OpenAI.BetaContainerReferenceResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case image
+        case containerReference = "container_reference"
     }
 }

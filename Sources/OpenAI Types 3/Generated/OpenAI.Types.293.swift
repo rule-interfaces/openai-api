@@ -1,100 +1,52 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveDecisionChoiceQuestionParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveDecisionChoiceQuestionParam.TypeValue
-        public var instructions: OpenAI.LiveDecisionChoiceQuestionParam.Instructions
-        public var choices: [OpenAI.LiveDecisionChoiceParam]
-        public var name: String?
+    public struct BetaClientVideoReferenceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaClientVideoReferenceParam.TypeValue
+        public let execution: OpenAI.BetaClientVideoReferenceParam.Execution
+        public var videoId: String
+        public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
 
-        public init(instructions: OpenAI.LiveDecisionChoiceQuestionParam.Instructions, choices: [OpenAI.LiveDecisionChoiceParam], name: String? = nil) {
-            self.instructions = instructions
-            self.choices = choices
-            self.name = name
-            self.type = .choice
+        public init(videoId: String, promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil) {
+            self.videoId = videoId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputVideoReference
+            self.execution = .client
         }
 
         private init(
-            type: OpenAI.LiveDecisionChoiceQuestionParam.TypeValue,
-            instructions: OpenAI.LiveDecisionChoiceQuestionParam.Instructions,
-            choices: [OpenAI.LiveDecisionChoiceParam],
-            name: String?
+            type: OpenAI.BetaClientVideoReferenceParam.TypeValue,
+            execution: OpenAI.BetaClientVideoReferenceParam.Execution,
+            videoId: String,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
         ) {
             self.type = type
-            self.instructions = instructions
-            self.choices = choices
-            self.name = name
+            self.execution = execution
+            self.videoId = videoId
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.LiveDecisionChoiceQuestionParam.TypeValue {
+extension OpenAI.BetaClientVideoReferenceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveDecisionChoiceQuestionParam.Instructions.List {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("input_text") { return .liveDecisionInputTextParam(try OpenAI.LiveDecisionInputTextParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_image") { return .liveDecisionInputImageParam(try OpenAI.LiveDecisionInputImageParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("input_json") { return .liveDecisionInputJsonParam(try OpenAI.LiveDecisionInputJsonParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .liveDecisionInputTextParam(let value): try OpenAI.LiveDecisionInputTextParam.coder.json(value)
-                case .liveDecisionInputImageParam(let value): try OpenAI.LiveDecisionInputImageParam.coder.json(value)
-                case .liveDecisionInputJsonParam(let value): try OpenAI.LiveDecisionInputJsonParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension OpenAI.BetaClientVideoReferenceParam.Execution {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.LiveDecisionChoiceQuestionParam.Instructions {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.LiveDecisionChoiceQuestionParam.Instructions.List.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.LiveDecisionChoiceQuestionParam.Instructions.List.coder).json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.LiveDecisionChoiceQuestionParam.Instructions {
-    public enum List: Hashable, Sendable, JSON.Coded {
-        indirect case liveDecisionInputTextParam(OpenAI.LiveDecisionInputTextParam)
-        indirect case liveDecisionInputImageParam(OpenAI.LiveDecisionInputImageParam)
-        indirect case liveDecisionInputJsonParam(OpenAI.LiveDecisionInputJsonParam)
-        case other(JSON)
-    }
-}
-
-extension OpenAI.LiveDecisionChoiceQuestionParam {
+extension OpenAI.BetaClientVideoReferenceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case choice
+        case inputVideoReference = "input_video_reference"
     }
 }
 
-extension OpenAI.LiveDecisionChoiceQuestionParam {
-    public enum Instructions: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([OpenAI.LiveDecisionChoiceQuestionParam.Instructions.List])
-        case other(JSON)
+extension OpenAI.BetaClientVideoReferenceParam {
+    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case client
     }
 }

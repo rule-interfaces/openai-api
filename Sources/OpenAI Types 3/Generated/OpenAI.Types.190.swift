@@ -4,37 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCompactionBody: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaCompactionBody.TypeValue
+    public struct BetaMCPApprovalRequest: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaMCPApprovalRequest.TypeValue
         public var id: String
-        public var encryptedContent: String
+        public var serverLabel: String
+        public var name: String
+        public var arguments: String
         public var agent: OpenAI.BetaAgentTag?
-        public var createdBy: String?
 
-        public init(id: String, encryptedContent: String, agent: OpenAI.BetaAgentTag? = nil, createdBy: String? = nil) {
+        public init(id: String, serverLabel: String, name: String, arguments: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.id = id
-            self.encryptedContent = encryptedContent
+            self.serverLabel = serverLabel
+            self.name = name
+            self.arguments = arguments
             self.agent = agent
-            self.createdBy = createdBy
-            self.type = .compaction
+            self.type = .mcpApprovalRequest
         }
 
-        private init(type: OpenAI.BetaCompactionBody.TypeValue, id: String, encryptedContent: String, agent: OpenAI.BetaAgentTag?, createdBy: String?) {
+        private init(type: OpenAI.BetaMCPApprovalRequest.TypeValue, id: String, serverLabel: String, name: String, arguments: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.id = id
-            self.encryptedContent = encryptedContent
+            self.serverLabel = serverLabel
+            self.name = name
+            self.arguments = arguments
             self.agent = agent
-            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaCompactionBody.TypeValue {
+extension OpenAI.BetaMCPApprovalRequest.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaCompactionBody {
+extension OpenAI.BetaMCPApprovalRequest {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case compaction
+        case mcpApprovalRequest = "mcp_approval_request"
     }
 }

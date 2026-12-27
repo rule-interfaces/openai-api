@@ -4,39 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunStepDetailsMessageCreationObject: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RunStepDetailsMessageCreationObject.TypeValue
-        public var messageCreation: OpenAI.RunStepDetailsMessageCreationObject.MessageCreation
+    public struct LockedStatus: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LockedStatus.TypeValue
+        public var reason: String?
 
-        public init(messageCreation: OpenAI.RunStepDetailsMessageCreationObject.MessageCreation) {
-            self.messageCreation = messageCreation
-            self.type = .messageCreation
+        public init(reason: String? = nil) {
+            self.reason = reason
+            self.type = .locked
         }
 
-        private init(type: OpenAI.RunStepDetailsMessageCreationObject.TypeValue, messageCreation: OpenAI.RunStepDetailsMessageCreationObject.MessageCreation) {
+        private init(type: OpenAI.LockedStatus.TypeValue, reason: String?) {
             self.type = type
-            self.messageCreation = messageCreation
+            self.reason = reason
         }
     }
 }
 
-extension OpenAI.RunStepDetailsMessageCreationObject.TypeValue {
+extension OpenAI.LockedStatus.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RunStepDetailsMessageCreationObject {
+extension OpenAI.LockedStatus {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case messageCreation = "message_creation"
-    }
-}
-
-extension OpenAI.RunStepDetailsMessageCreationObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageCreation: Hashable, Sendable, JSON.Coded {
-        public var messageId: String
-
-        public init(messageId: String) {
-            self.messageId = messageId
-        }
+        case locked
     }
 }

@@ -4,40 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseShellCallCommandDeltaStreamingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue
-        public var sequenceNumber: Int64
+    public struct ResponseReasoningTextDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseReasoningTextDeltaEvent.TypeValue
+        public var itemId: String
         public var outputIndex: Int64
-        public var commandIndex: Int64
+        public var contentIndex: Int64
         public var delta: String
-        public var obfuscation: String?
+        public var sequenceNumber: Int64
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, delta: String, obfuscation: String? = nil) {
-            self.sequenceNumber = sequenceNumber
+        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64) {
+            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.commandIndex = commandIndex
+            self.contentIndex = contentIndex
             self.delta = delta
-            self.obfuscation = obfuscation
-            self.type = .responseShellCallCommandDelta
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseReasoningTextDelta
         }
 
-        private init(type: OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, delta: String, obfuscation: String?) {
+        private init(type: OpenAI.ResponseReasoningTextDeltaEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64) {
             self.type = type
-            self.sequenceNumber = sequenceNumber
+            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.commandIndex = commandIndex
+            self.contentIndex = contentIndex
             self.delta = delta
-            self.obfuscation = obfuscation
+            self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue {
+extension OpenAI.ResponseReasoningTextDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseShellCallCommandDeltaStreamingEvent {
+extension OpenAI.ResponseReasoningTextDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseShellCallCommandDelta = "response.shell_call_command.delta"
+        case responseReasoningTextDelta = "response.reasoning_text.delta"
     }
 }

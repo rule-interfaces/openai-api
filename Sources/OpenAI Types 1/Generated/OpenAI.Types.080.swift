@@ -3,31 +3,34 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeletedAutomationResource: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let object: OpenAI.DeletedAutomationResource.Object
-        public var deleted: Bool
+    public struct EnvironmentFileResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.EnvironmentFileResource.Object
+        public var environmentId: String
+        public var path: String
+        public var sizeBytes: Int64
 
-        public init(id: String, deleted: Bool) {
-            self.id = id
-            self.deleted = deleted
-            self.object = .agentAutomationDeleted
+        public init(environmentId: String, path: String, sizeBytes: Int64) {
+            self.environmentId = environmentId
+            self.path = path
+            self.sizeBytes = sizeBytes
+            self.object = .agentEnvironmentFile
         }
 
-        private init(id: String, object: OpenAI.DeletedAutomationResource.Object, deleted: Bool) {
-            self.id = id
+        private init(object: OpenAI.EnvironmentFileResource.Object, environmentId: String, path: String, sizeBytes: Int64) {
             self.object = object
-            self.deleted = deleted
+            self.environmentId = environmentId
+            self.path = path
+            self.sizeBytes = sizeBytes
         }
     }
 }
 
-extension OpenAI.DeletedAutomationResource.Object {
+extension OpenAI.EnvironmentFileResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DeletedAutomationResource {
+extension OpenAI.EnvironmentFileResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentAutomationDeleted = "agent.automation.deleted"
+        case agentEnvironmentFile = "agent.environment.file"
     }
 }

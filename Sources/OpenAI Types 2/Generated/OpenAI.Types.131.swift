@@ -4,37 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseCodeInterpreterCallCodeDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent.TypeValue
-        public var outputIndex: Int64
-        public var itemId: String
-        public var delta: String
+    public struct ResponseErrorEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseErrorEvent.TypeValue
+        public var message: String
         public var sequenceNumber: Int64
+        public var code: String?
+        public var param: String?
 
-        public init(outputIndex: Int64, itemId: String, delta: String, sequenceNumber: Int64) {
-            self.outputIndex = outputIndex
-            self.itemId = itemId
-            self.delta = delta
+        public init(message: String, sequenceNumber: Int64, code: String? = nil, param: String? = nil) {
+            self.message = message
             self.sequenceNumber = sequenceNumber
-            self.type = .responseCodeInterpreterCallCodeDelta
+            self.code = code
+            self.param = param
+            self.type = .error
         }
 
-        private init(type: OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent.TypeValue, outputIndex: Int64, itemId: String, delta: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseErrorEvent.TypeValue, message: String, sequenceNumber: Int64, code: String?, param: String?) {
             self.type = type
-            self.outputIndex = outputIndex
-            self.itemId = itemId
-            self.delta = delta
+            self.message = message
             self.sequenceNumber = sequenceNumber
+            self.code = code
+            self.param = param
         }
     }
 }
 
-extension OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent.TypeValue {
+extension OpenAI.ResponseErrorEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent {
+extension OpenAI.ResponseErrorEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCodeInterpreterCallCodeDelta = "response.code_interpreter_call_code.delta"
+        case error
     }
 }

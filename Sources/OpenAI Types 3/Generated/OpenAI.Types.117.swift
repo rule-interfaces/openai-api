@@ -4,51 +4,79 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseShellCallCommandDeltaStreamingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue
-        public var sequenceNumber: Int64
+    public struct BetaResponseReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue
+        public var itemId: String
         public var outputIndex: Int64
-        public var commandIndex: Int64
-        public var delta: String
+        public var summaryIndex: Int64
+        public var sequenceNumber: Int64
+        public var part: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part
         public var agent: OpenAI.BetaAgentTag?
-        public var obfuscation: String?
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, delta: String, agent: OpenAI.BetaAgentTag? = nil, obfuscation: String? = nil) {
-            self.sequenceNumber = sequenceNumber
+        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, sequenceNumber: Int64, part: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part, agent: OpenAI.BetaAgentTag? = nil) {
+            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.commandIndex = commandIndex
-            self.delta = delta
+            self.summaryIndex = summaryIndex
+            self.sequenceNumber = sequenceNumber
+            self.part = part
             self.agent = agent
-            self.obfuscation = obfuscation
-            self.type = .responseShellCallCommandDelta
+            self.type = .responseReasoningSummaryPartAdded
         }
 
         private init(
-            type: OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue,
-            sequenceNumber: Int64,
+            type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue,
+            itemId: String,
             outputIndex: Int64,
-            commandIndex: Int64,
-            delta: String,
-            agent: OpenAI.BetaAgentTag?,
-            obfuscation: String?
+            summaryIndex: Int64,
+            sequenceNumber: Int64,
+            part: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part,
+            agent: OpenAI.BetaAgentTag?
         ) {
             self.type = type
-            self.sequenceNumber = sequenceNumber
+            self.itemId = itemId
             self.outputIndex = outputIndex
-            self.commandIndex = commandIndex
-            self.delta = delta
+            self.summaryIndex = summaryIndex
+            self.sequenceNumber = sequenceNumber
+            self.part = part
             self.agent = agent
-            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue {
+extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent {
+extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseShellCallCommandDelta = "response.shell_call_command.delta"
+        case summaryText = "summary_text"
+    }
+}
+
+extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
+    }
+}
+
+extension OpenAI.BetaResponseReasoningSummaryPartAddedEvent {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Part: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue
+        public var text: String
+
+        public init(text: String) {
+            self.text = text
+            self.type = .summaryText
+        }
+
+        private init(type: OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue, text: String) {
+            self.type = type
+            self.text = text
+        }
     }
 }

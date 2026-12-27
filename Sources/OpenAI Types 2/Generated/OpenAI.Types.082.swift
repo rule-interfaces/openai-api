@@ -3,19 +3,54 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum RealtimeTruncation: Hashable, Sendable, JSON.Coded {
-        indirect case choice(OpenAI.RealtimeTruncation.Choice)
-        indirect case retentionRatioTruncation(OpenAI.RealtimeTruncation.RetentionRatioTruncation)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VectorStoreFileBatchObject: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let object: OpenAI.VectorStoreFileBatchObject.Object
+        public var createdAt: Int64
+        public var vectorStoreId: String
+        public var status: OpenAI.VectorStoreFileBatchObject.Status
+        public var fileCounts: OpenAI.VectorStoreFileBatchObject.FileCounts
+
+        public init(id: String, createdAt: Int64, vectorStoreId: String, status: OpenAI.VectorStoreFileBatchObject.Status, fileCounts: OpenAI.VectorStoreFileBatchObject.FileCounts) {
+            self.id = id
+            self.createdAt = createdAt
+            self.vectorStoreId = vectorStoreId
+            self.status = status
+            self.fileCounts = fileCounts
+            self.object = .vectorStoreFileBatch
+        }
+
+        private init(
+            id: String,
+            object: OpenAI.VectorStoreFileBatchObject.Object,
+            createdAt: Int64,
+            vectorStoreId: String,
+            status: OpenAI.VectorStoreFileBatchObject.Status,
+            fileCounts: OpenAI.VectorStoreFileBatchObject.FileCounts
+        ) {
+            self.id = id
+            self.object = object
+            self.createdAt = createdAt
+            self.vectorStoreId = vectorStoreId
+            self.status = status
+            self.fileCounts = fileCounts
+        }
     }
 }
 
-extension OpenAI.RealtimeTruncation.Choice {
+extension OpenAI.VectorStoreFileBatchObject.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.VectorStoreFileBatchObject.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
-            case "disabled": .disabled
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "cancelled": .cancelled
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -24,78 +59,46 @@ extension OpenAI.RealtimeTruncation.Choice {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
-        case .disabled: "disabled"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .cancelled: "cancelled"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.RealtimeTruncation.RetentionRatioTruncation.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.RealtimeTruncation.RetentionRatioTruncation {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case retentionRatio = "retention_ratio"
+extension OpenAI.VectorStoreFileBatchObject {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case vectorStoreFileBatch = "vector_store.file_batch"
     }
 }
 
-extension OpenAI.RealtimeTruncation.RetentionRatioTruncation {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TokenLimits: Hashable, Sendable, JSON.Coded {
-        public var postInstructions: Int64?
-
-        public init(postInstructions: Int64? = nil) {
-            self.postInstructions = postInstructions
-        }
-    }
-}
-
-extension OpenAI.RealtimeTruncation {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("retention_ratio") { return .retentionRatioTruncation(try OpenAI.RealtimeTruncation.RetentionRatioTruncation.coder.parse(json: json)) }
-                if json.isString && [.string("auto"), .string("disabled")].contains(json) { return .choice(try OpenAI.RealtimeTruncation.Choice.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .choice(let value): try OpenAI.RealtimeTruncation.Choice.coder.json(value)
-                case .retentionRatioTruncation(let value): try OpenAI.RealtimeTruncation.RetentionRatioTruncation.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.RealtimeTruncation {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case disabled
+extension OpenAI.VectorStoreFileBatchObject {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case cancelled
+        case failed
         case other(String)
     }
 }
 
-extension OpenAI.RealtimeTruncation {
+extension OpenAI.VectorStoreFileBatchObject {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RetentionRatioTruncation: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RealtimeTruncation.RetentionRatioTruncation.TypeValue
-        public var retentionRatio: Double
-        public var tokenLimits: OpenAI.RealtimeTruncation.RetentionRatioTruncation.TokenLimits?
+    public struct FileCounts: Hashable, Sendable, JSON.Coded {
+        public var inProgress: Int64
+        public var completed: Int64
+        public var failed: Int64
+        public var cancelled: Int64
+        public var total: Int64
 
-        public init(retentionRatio: Double, tokenLimits: OpenAI.RealtimeTruncation.RetentionRatioTruncation.TokenLimits? = nil) {
-            self.retentionRatio = retentionRatio
-            self.tokenLimits = tokenLimits
-            self.type = .retentionRatio
-        }
-
-        private init(type: OpenAI.RealtimeTruncation.RetentionRatioTruncation.TypeValue, retentionRatio: Double, tokenLimits: OpenAI.RealtimeTruncation.RetentionRatioTruncation.TokenLimits?) {
-            self.type = type
-            self.retentionRatio = retentionRatio
-            self.tokenLimits = tokenLimits
+        public init(inProgress: Int64, completed: Int64, failed: Int64, cancelled: Int64, total: Int64) {
+            self.inProgress = inProgress
+            self.completed = completed
+            self.failed = failed
+            self.cancelled = cancelled
+            self.total = total
         }
     }
 }

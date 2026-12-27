@@ -1,49 +1,36 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CustomToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.CustomToolCall.TypeValue
-        public var callId: String
-        public var name: String
-        public var input: String
-        public var id: String?
-        public var caller: OpenAI.ToolCallCaller?
-        public var namespace: String?
-        public var async: Bool?
-
-        public init(callId: String, name: String, input: String, id: String? = nil, caller: OpenAI.ToolCallCaller? = nil, namespace: String? = nil, async: Bool? = nil) {
-            self.callId = callId
-            self.name = name
-            self.input = input
-            self.id = id
-            self.caller = caller
-            self.namespace = namespace
-            self.async = async
-            self.type = .customToolCall
-        }
-
-        private init(type: OpenAI.CustomToolCall.TypeValue, callId: String, name: String, input: String, id: String?, caller: OpenAI.ToolCallCaller?, namespace: String?, async: Bool?) {
-            self.type = type
-            self.callId = callId
-            self.name = name
-            self.input = input
-            self.id = id
-            self.caller = caller
-            self.namespace = namespace
-            self.async = async
-        }
+    public enum FunctionAndCustomToolCallOutput: Hashable, Sendable, JSON.Coded {
+        indirect case inputTextContent(OpenAI.InputTextContent)
+        indirect case inputImageContent(OpenAI.InputImageContent)
+        indirect case inputFileContent(OpenAI.InputFileContent)
+        indirect case toolAudioContent(OpenAI.ToolAudioContent)
+        case other(JSON)
     }
 }
 
-extension OpenAI.CustomToolCall.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.CustomToolCall {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCall = "custom_tool_call"
+extension OpenAI.FunctionAndCustomToolCallOutput {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("input_audio") { return .toolAudioContent(try OpenAI.ToolAudioContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_text") { return .inputTextContent(try OpenAI.InputTextContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_image") { return .inputImageContent(try OpenAI.InputImageContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_file") { return .inputFileContent(try OpenAI.InputFileContent.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .inputTextContent(let value): try OpenAI.InputTextContent.coder.json(value)
+                case .inputImageContent(let value): try OpenAI.InputImageContent.coder.json(value)
+                case .inputFileContent(let value): try OpenAI.InputFileContent.coder.json(value)
+                case .toolAudioContent(let value): try OpenAI.ToolAudioContent.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

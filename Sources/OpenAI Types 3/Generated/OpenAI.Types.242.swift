@@ -1,34 +1,32 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaContainerNetworkPolicyAllowlistParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue
-        public var allowedDomains: [String]
-        public var domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?
-
-        public init(allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]? = nil) {
-            self.allowedDomains = allowedDomains
-            self.domainSecrets = domainSecrets
-            self.type = .allowlist
-        }
-
-        private init(type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue, allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?) {
-            self.type = type
-            self.allowedDomains = allowedDomains
-            self.domainSecrets = domainSecrets
-        }
+    public enum BetaMCPToolCallError: Hashable, Sendable, JSON.Coded {
+        indirect case betaMcpProtocolError(OpenAI.BetaMCPProtocolError)
+        indirect case betaMcpToolExecutionError(OpenAI.BetaMCPToolExecutionError)
+        indirect case betaHttpError(OpenAI.BetaHTTPError)
+        case other(JSON)
     }
 }
 
-extension OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaContainerNetworkPolicyAllowlistParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allowlist
+extension OpenAI.BetaMCPToolCallError {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("mcp_protocol_error") { return .betaMcpProtocolError(try OpenAI.BetaMCPProtocolError.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("http_error") { return .betaHttpError(try OpenAI.BetaHTTPError.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mcp_tool_execution_error") { return .betaMcpToolExecutionError(try OpenAI.BetaMCPToolExecutionError.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaMcpProtocolError(let value): try OpenAI.BetaMCPProtocolError.coder.json(value)
+                case .betaMcpToolExecutionError(let value): try OpenAI.BetaMCPToolExecutionError.coder.json(value)
+                case .betaHttpError(let value): try OpenAI.BetaHTTPError.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

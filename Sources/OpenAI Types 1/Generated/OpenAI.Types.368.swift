@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutomationTargetResourceExistingSession: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AutomationTargetResourceExistingSession.TypeValue
-        public var sessionId: String
-        public var instructions: String
+    public struct ComputerScreenshotResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ComputerScreenshotResource.TypeValue
+        public var imageUrl: String
 
-        public init(sessionId: String, instructions: String) {
-            self.sessionId = sessionId
-            self.instructions = instructions
-            self.type = .existingSession
+        public init(imageUrl: String) {
+            self.imageUrl = imageUrl
+            self.type = .computerScreenshot
         }
 
-        private init(type: OpenAI.AutomationTargetResourceExistingSession.TypeValue, sessionId: String, instructions: String) {
+        private init(type: OpenAI.ComputerScreenshotResource.TypeValue, imageUrl: String) {
             self.type = type
-            self.sessionId = sessionId
-            self.instructions = instructions
+            self.imageUrl = imageUrl
         }
     }
 }
 
-extension OpenAI.AutomationTargetResourceExistingSession.TypeValue {
+extension OpenAI.ComputerScreenshotResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AutomationTargetResourceExistingSession {
+extension OpenAI.ComputerScreenshotResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case existingSession = "existing_session"
+        case computerScreenshot = "computer_screenshot"
     }
 }

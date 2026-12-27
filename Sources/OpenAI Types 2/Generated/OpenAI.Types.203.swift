@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheHitRateCondition: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PromptCacheHitRateCondition.TypeValue
-        public var threshold: Double
+    public struct RestrictedPermissions: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.RestrictedPermissions.TypeValue
+        public var scopes: [String]
 
-        public init(threshold: Double) {
-            self.threshold = threshold
-            self.type = .promptCacheHitRate
+        public init(scopes: [String]) {
+            self.scopes = scopes
+            self.type = .restricted
         }
 
-        private init(type: OpenAI.PromptCacheHitRateCondition.TypeValue, threshold: Double) {
+        private init(type: OpenAI.RestrictedPermissions.TypeValue, scopes: [String]) {
             self.type = type
-            self.threshold = threshold
+            self.scopes = scopes
         }
     }
 }
 
-extension OpenAI.PromptCacheHitRateCondition.TypeValue {
+extension OpenAI.RestrictedPermissions.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheHitRateCondition {
+extension OpenAI.RestrictedPermissions {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case promptCacheHitRate = "prompt_cache_hit_rate"
+        case restricted
     }
 }

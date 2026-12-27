@@ -4,28 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputTextResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.OutputTextResource.TypeValue
-        public var text: String
+    public struct SessionFunctionParamFunctionCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionFunctionParamFunctionCall.TypeValue
+        public var callId: String
+        public var name: String
+        public var arguments: String
 
-        public init(text: String) {
-            self.text = text
-            self.type = .outputText
+        public init(callId: String, name: String, arguments: String) {
+            self.callId = callId
+            self.name = name
+            self.arguments = arguments
+            self.type = .functionCall
         }
 
-        private init(type: OpenAI.OutputTextResource.TypeValue, text: String) {
+        private init(type: OpenAI.SessionFunctionParamFunctionCall.TypeValue, callId: String, name: String, arguments: String) {
             self.type = type
-            self.text = text
+            self.callId = callId
+            self.name = name
+            self.arguments = arguments
         }
     }
 }
 
-extension OpenAI.OutputTextResource.TypeValue {
+extension OpenAI.SessionFunctionParamFunctionCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.OutputTextResource {
+extension OpenAI.SessionFunctionParamFunctionCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case outputText = "output_text"
+        case functionCall = "function_call"
     }
 }

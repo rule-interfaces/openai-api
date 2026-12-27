@@ -5,72 +5,59 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFunctionShellCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaFunctionShellCall.TypeValue
+    public struct BetaWebSearchToolCall: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var callId: String
-        public var action: OpenAI.BetaFunctionShellAction
-        public var status: OpenAI.BetaFunctionShellCall.Status
+        public let type: OpenAI.BetaWebSearchToolCall.TypeValue
+        public var status: OpenAI.BetaWebSearchToolCall.Status
         public var agent: OpenAI.BetaAgentTag?
-        public var caller: OpenAI.BetaToolCallCaller?
-        public var environment: OpenAI.BetaFunctionShellCall.Environment?
-        public var createdBy: String?
+        public var action: OpenAI.BetaWebSearchToolCall.Action?
+        public var results: [OpenAI.BetaWebSearchResult]?
 
         public init(
             id: String,
-            callId: String,
-            action: OpenAI.BetaFunctionShellAction,
-            status: OpenAI.BetaFunctionShellCall.Status,
+            status: OpenAI.BetaWebSearchToolCall.Status,
             agent: OpenAI.BetaAgentTag? = nil,
-            caller: OpenAI.BetaToolCallCaller? = nil,
-            environment: OpenAI.BetaFunctionShellCall.Environment? = nil,
-            createdBy: String? = nil
+            action: OpenAI.BetaWebSearchToolCall.Action? = nil,
+            results: [OpenAI.BetaWebSearchResult]? = nil
         ) {
             self.id = id
-            self.callId = callId
-            self.action = action
             self.status = status
             self.agent = agent
-            self.caller = caller
-            self.environment = environment
-            self.createdBy = createdBy
-            self.type = .shellCall
+            self.action = action
+            self.results = results
+            self.type = .webSearchCall
         }
 
         private init(
-            type: OpenAI.BetaFunctionShellCall.TypeValue,
             id: String,
-            callId: String,
-            action: OpenAI.BetaFunctionShellAction,
-            status: OpenAI.BetaFunctionShellCall.Status,
+            type: OpenAI.BetaWebSearchToolCall.TypeValue,
+            status: OpenAI.BetaWebSearchToolCall.Status,
             agent: OpenAI.BetaAgentTag?,
-            caller: OpenAI.BetaToolCallCaller?,
-            environment: OpenAI.BetaFunctionShellCall.Environment?,
-            createdBy: String?
+            action: OpenAI.BetaWebSearchToolCall.Action?,
+            results: [OpenAI.BetaWebSearchResult]?
         ) {
-            self.type = type
             self.id = id
-            self.callId = callId
-            self.action = action
+            self.type = type
             self.status = status
             self.agent = agent
-            self.caller = caller
-            self.environment = environment
-            self.createdBy = createdBy
+            self.action = action
+            self.results = results
         }
     }
 }
 
-extension OpenAI.BetaFunctionShellCall.TypeValue {
+extension OpenAI.BetaWebSearchToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFunctionShellCall.Status {
+extension OpenAI.BetaWebSearchToolCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
+            case "searching": .searching
             case "completed": .completed
+            case "failed": .failed
             case "incomplete": .incomplete
             default: .other(rawValue)
             }
@@ -81,25 +68,29 @@ extension OpenAI.BetaFunctionShellCall.Status {
     public var description: String {
         switch self {
         case .inProgress: "in_progress"
+        case .searching: "searching"
         case .completed: "completed"
+        case .failed: "failed"
         case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaFunctionShellCall.Environment {
+extension OpenAI.BetaWebSearchToolCall.Action {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("container_reference") { return .betaContainerReferenceResource(try OpenAI.BetaContainerReferenceResource.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("local") { return .betaLocalEnvironmentResource(try OpenAI.BetaLocalEnvironmentResource.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("find_in_page") { return .betaWebSearchActionFind(try OpenAI.BetaWebSearchActionFind.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("search") { return .betaWebSearchActionSearch(try OpenAI.BetaWebSearchActionSearch.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("open_page") { return .betaWebSearchActionOpenPage(try OpenAI.BetaWebSearchActionOpenPage.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .betaLocalEnvironmentResource(let value): try OpenAI.BetaLocalEnvironmentResource.coder.json(value)
-                case .betaContainerReferenceResource(let value): try OpenAI.BetaContainerReferenceResource.coder.json(value)
+                case .betaWebSearchActionSearch(let value): try OpenAI.BetaWebSearchActionSearch.coder.json(value)
+                case .betaWebSearchActionOpenPage(let value): try OpenAI.BetaWebSearchActionOpenPage.coder.json(value)
+                case .betaWebSearchActionFind(let value): try OpenAI.BetaWebSearchActionFind.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -107,25 +98,28 @@ extension OpenAI.BetaFunctionShellCall.Environment {
     }
 }
 
-extension OpenAI.BetaFunctionShellCall {
+extension OpenAI.BetaWebSearchToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shellCall = "shell_call"
+        case webSearchCall = "web_search_call"
     }
 }
 
-extension OpenAI.BetaFunctionShellCall {
+extension OpenAI.BetaWebSearchToolCall {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
+        case searching
         case completed
+        case failed
         case incomplete
         case other(String)
     }
 }
 
-extension OpenAI.BetaFunctionShellCall {
-    public enum Environment: Hashable, Sendable, JSON.Coded {
-        indirect case betaLocalEnvironmentResource(OpenAI.BetaLocalEnvironmentResource)
-        indirect case betaContainerReferenceResource(OpenAI.BetaContainerReferenceResource)
+extension OpenAI.BetaWebSearchToolCall {
+    public enum Action: Hashable, Sendable, JSON.Coded {
+        indirect case betaWebSearchActionSearch(OpenAI.BetaWebSearchActionSearch)
+        indirect case betaWebSearchActionOpenPage(OpenAI.BetaWebSearchActionOpenPage)
+        indirect case betaWebSearchActionFind(OpenAI.BetaWebSearchActionFind)
         case other(JSON)
     }
 }

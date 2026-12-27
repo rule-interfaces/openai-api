@@ -4,34 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseWebSearchCallInProgressEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue
+    public struct ResponseMCPCallArgumentsDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseMCPCallArgumentsDeltaEvent.TypeValue
         public var outputIndex: Int64
         public var itemId: String
+        public var delta: String
         public var sequenceNumber: Int64
 
-        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        public init(outputIndex: Int64, itemId: String, delta: String, sequenceNumber: Int64) {
             self.outputIndex = outputIndex
             self.itemId = itemId
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
-            self.type = .responseWebSearchCallInProgress
+            self.type = .responseMcpCallArgumentsDelta
         }
 
-        private init(type: OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseMCPCallArgumentsDeltaEvent.TypeValue, outputIndex: Int64, itemId: String, delta: String, sequenceNumber: Int64) {
             self.type = type
             self.outputIndex = outputIndex
             self.itemId = itemId
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue {
+extension OpenAI.ResponseMCPCallArgumentsDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseWebSearchCallInProgressEvent {
+extension OpenAI.ResponseMCPCallArgumentsDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseWebSearchCallInProgress = "response.web_search_call.in_progress"
+        case responseMcpCallArgumentsDelta = "response.mcp_call_arguments.delta"
     }
 }

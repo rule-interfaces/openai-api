@@ -4,49 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RealtimeReasoning: Hashable, Sendable, JSON.Coded {
-        public var effort: OpenAI.RealtimeReasoning.Effort?
+    public struct UploadPart: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var createdAt: Int64
+        public var uploadId: String
+        public let object: OpenAI.UploadPart.Object
 
-        public init(effort: OpenAI.RealtimeReasoning.Effort? = nil) {
-            self.effort = effort
+        public init(id: String, createdAt: Int64, uploadId: String) {
+            self.id = id
+            self.createdAt = createdAt
+            self.uploadId = uploadId
+            self.object = .uploadPart
+        }
+
+        private init(id: String, createdAt: Int64, uploadId: String, object: OpenAI.UploadPart.Object) {
+            self.id = id
+            self.createdAt = createdAt
+            self.uploadId = uploadId
+            self.object = object
         }
     }
 }
 
-extension OpenAI.RealtimeReasoning.Effort {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "minimal": .minimal
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .minimal: "minimal"
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.UploadPart.Object {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.RealtimeReasoning {
-    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case minimal
-        case low
-        case medium
-        case high
-        case xhigh
-        case other(String)
+extension OpenAI.UploadPart {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case uploadPart = "upload.part"
     }
 }

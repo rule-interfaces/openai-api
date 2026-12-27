@@ -5,8 +5,8 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionOutcomeEvaluationStarted: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionOutcomeEvaluationStarted.TypeValue
+    public struct SessionEventAgentSessionOutcomeEvaluationFailed: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionOutcomeEvaluationFailed.TypeValue
         public var eventId: String
         public var sessionId: String
         public var turnId: String
@@ -19,11 +19,11 @@ extension OpenAI {
             self.turnId = turnId
             self.evaluation = evaluation
             self.obfuscation = obfuscation
-            self.type = .agentSessionOutcomeEvaluationStarted
+            self.type = .agentSessionOutcomeEvaluationFailed
         }
 
         private init(
-            type: OpenAI.SessionEventAgentSessionOutcomeEvaluationStarted.TypeValue,
+            type: OpenAI.SessionEventAgentSessionOutcomeEvaluationFailed.TypeValue,
             eventId: String,
             sessionId: String,
             turnId: String,
@@ -40,12 +40,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.SessionEventAgentSessionOutcomeEvaluationStarted.TypeValue {
+extension OpenAI.SessionEventAgentSessionOutcomeEvaluationFailed.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionOutcomeEvaluationStarted {
+extension OpenAI.SessionEventAgentSessionOutcomeEvaluationFailed {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionOutcomeEvaluationStarted = "agent.session.outcome.evaluation.started"
+        case agentSessionOutcomeEvaluationFailed = "agent.session.outcome.evaluation.failed"
     }
 }

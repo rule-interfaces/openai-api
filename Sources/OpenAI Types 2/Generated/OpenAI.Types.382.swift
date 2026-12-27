@@ -4,44 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TaskGroupTask: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.TaskGroupTask.TypeValue
-        public var heading: String?
-        public var summary: String?
+    public struct PersistedMcpTransportConfigParamHttp: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue
+        public var serverUrl: String
+        public var headers: [String: String]?
 
-        public init(type: OpenAI.TaskGroupTask.TypeValue, heading: String? = nil, summary: String? = nil) {
+        public init(serverUrl: String, headers: [String: String]? = nil) {
+            self.serverUrl = serverUrl
+            self.headers = headers
+            self.type = .http
+        }
+
+        private init(type: OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue, serverUrl: String, headers: [String: String]?) {
             self.type = type
-            self.heading = heading
-            self.summary = summary
+            self.serverUrl = serverUrl
+            self.headers = headers
         }
     }
 }
 
-extension OpenAI.TaskGroupTask.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "custom": .custom
-            case "thought": .thought
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .custom: "custom"
-        case .thought: "thought"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.TaskGroupTask {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case custom
-        case thought
-        case other(String)
+extension OpenAI.PersistedMcpTransportConfigParamHttp {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case http
     }
 }

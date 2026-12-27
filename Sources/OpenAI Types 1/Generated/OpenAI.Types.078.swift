@@ -3,28 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExpiresAfterParam: Hashable, Sendable, JSON.Coded {
-        public let anchor: OpenAI.ExpiresAfterParam.Anchor
-        public var seconds: Int64
+    public struct DeletedThreadResource: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let object: OpenAI.DeletedThreadResource.Object
+        public var deleted: Bool
 
-        public init(seconds: Int64) {
-            self.seconds = seconds
-            self.anchor = .createdAt
+        public init(id: String, deleted: Bool) {
+            self.id = id
+            self.deleted = deleted
+            self.object = .chatkitThreadDeleted
         }
 
-        private init(anchor: OpenAI.ExpiresAfterParam.Anchor, seconds: Int64) {
-            self.anchor = anchor
-            self.seconds = seconds
+        private init(id: String, object: OpenAI.DeletedThreadResource.Object, deleted: Bool) {
+            self.id = id
+            self.object = object
+            self.deleted = deleted
         }
     }
 }
 
-extension OpenAI.ExpiresAfterParam.Anchor {
+extension OpenAI.DeletedThreadResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ExpiresAfterParam {
-    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case createdAt = "created_at"
+extension OpenAI.DeletedThreadResource {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case chatkitThreadDeleted = "chatkit.thread.deleted"
     }
 }

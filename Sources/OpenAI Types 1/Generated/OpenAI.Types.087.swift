@@ -3,43 +3,31 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AccessProgramsUpdateParam: Hashable, Sendable, JSON.Coded {
-        public var cyber: OpenAI.AccessProgramsUpdateParam.Cyber?
+    public struct DeletedSessionResource: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public let object: OpenAI.DeletedSessionResource.Object
+        public var deleted: Bool
 
-        public init(cyber: OpenAI.AccessProgramsUpdateParam.Cyber? = nil) {
-            self.cyber = cyber
+        public init(id: String, deleted: Bool) {
+            self.id = id
+            self.deleted = deleted
+            self.object = .agentSessionDeleted
+        }
+
+        private init(id: String, object: OpenAI.DeletedSessionResource.Object, deleted: Bool) {
+            self.id = id
+            self.object = object
+            self.deleted = deleted
         }
     }
 }
 
-extension OpenAI.AccessProgramsUpdateParam.Cyber {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "standard": .standard
-            case "daybreak_blue": .daybreakBlue
-            case "daybreak_red": .daybreakRed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .standard: "standard"
-        case .daybreakBlue: "daybreak_blue"
-        case .daybreakRed: "daybreak_red"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.DeletedSessionResource.Object {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.AccessProgramsUpdateParam {
-    public enum Cyber: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case standard
-        case daybreakBlue
-        case daybreakRed
-        case other(String)
+extension OpenAI.DeletedSessionResource {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentSessionDeleted = "agent.session.deleted"
     }
 }

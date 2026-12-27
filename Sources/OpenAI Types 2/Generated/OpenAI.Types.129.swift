@@ -4,31 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseAudioTranscriptDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue
-        public var delta: String
+    public struct ResponseCodeInterpreterCallInterpretingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseCodeInterpreterCallInterpretingEvent.TypeValue
+        public var outputIndex: Int64
+        public var itemId: String
         public var sequenceNumber: Int64
 
-        public init(delta: String, sequenceNumber: Int64) {
-            self.delta = delta
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.type = .responseAudioTranscriptDelta
+            self.type = .responseCodeInterpreterCallInterpreting
         }
 
-        private init(type: OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue, delta: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseCodeInterpreterCallInterpretingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.type = type
-            self.delta = delta
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue {
+extension OpenAI.ResponseCodeInterpreterCallInterpretingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseAudioTranscriptDeltaEvent {
+extension OpenAI.ResponseCodeInterpreterCallInterpretingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseAudioTranscriptDelta = "response.audio.transcript.delta"
+        case responseCodeInterpreterCallInterpreting = "response.code_interpreter_call.interpreting"
     }
 }

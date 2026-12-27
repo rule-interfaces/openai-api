@@ -3,31 +3,37 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HostedTemplateFileResourceInline: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.HostedTemplateFileResourceInline.TypeValue
+    public struct HostedEnvironmentFileResourceFileId: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.HostedEnvironmentFileResourceFileId.TypeValue
+        public var id: String
+        public var fileId: String
         public var path: String
         public var sizeBytes: Int64
 
-        public init(path: String, sizeBytes: Int64) {
+        public init(id: String, fileId: String, path: String, sizeBytes: Int64) {
+            self.id = id
+            self.fileId = fileId
             self.path = path
             self.sizeBytes = sizeBytes
-            self.type = .inline
+            self.type = .fileId
         }
 
-        private init(type: OpenAI.HostedTemplateFileResourceInline.TypeValue, path: String, sizeBytes: Int64) {
+        private init(type: OpenAI.HostedEnvironmentFileResourceFileId.TypeValue, id: String, fileId: String, path: String, sizeBytes: Int64) {
             self.type = type
+            self.id = id
+            self.fileId = fileId
             self.path = path
             self.sizeBytes = sizeBytes
         }
     }
 }
 
-extension OpenAI.HostedTemplateFileResourceInline.TypeValue {
+extension OpenAI.HostedEnvironmentFileResourceFileId.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.HostedTemplateFileResourceInline {
+extension OpenAI.HostedEnvironmentFileResourceFileId {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inline
+        case fileId = "file_id"
     }
 }

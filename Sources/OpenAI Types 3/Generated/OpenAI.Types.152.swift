@@ -1,70 +1,87 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionResponseMessage: Hashable, Sendable, JSON.Coded {
-        public let role: OpenAI.ChatCompletionResponseMessage.Role
-        public var content: String?
-        public var refusal: String?
-        public var toolCalls: [OpenAI.ChatCompletionResponseMessage.ToolCalls]?
-        public var annotations: [OpenAI.ChatCompletionResponseMessage.Annotations]?
-        public var functionCall: OpenAI.ChatCompletionResponseMessage.FunctionCall?
-        public var audio: OpenAI.ChatCompletionResponseMessage.Audio?
+    public struct CodeInterpreterToolCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CodeInterpreterToolCall.TypeValue
+        public var id: String
+        public var status: OpenAI.CodeInterpreterToolCall.Status
+        public var containerId: String
+        public var code: String?
+        public var outputs: [OpenAI.CodeInterpreterToolCall.Outputs]?
 
-        public init(
-            content: String? = nil,
-            refusal: String? = nil,
-            toolCalls: [OpenAI.ChatCompletionResponseMessage.ToolCalls]? = nil,
-            annotations: [OpenAI.ChatCompletionResponseMessage.Annotations]? = nil,
-            functionCall: OpenAI.ChatCompletionResponseMessage.FunctionCall? = nil,
-            audio: OpenAI.ChatCompletionResponseMessage.Audio? = nil
-        ) {
-            self.content = content
-            self.refusal = refusal
-            self.toolCalls = toolCalls
-            self.annotations = annotations
-            self.functionCall = functionCall
-            self.audio = audio
-            self.role = .assistant
+        public init(id: String, status: OpenAI.CodeInterpreterToolCall.Status, containerId: String, code: String? = nil, outputs: [OpenAI.CodeInterpreterToolCall.Outputs]? = nil) {
+            self.id = id
+            self.status = status
+            self.containerId = containerId
+            self.code = code
+            self.outputs = outputs
+            self.type = .codeInterpreterCall
         }
 
         private init(
-            role: OpenAI.ChatCompletionResponseMessage.Role,
-            content: String?,
-            refusal: String?,
-            toolCalls: [OpenAI.ChatCompletionResponseMessage.ToolCalls]?,
-            annotations: [OpenAI.ChatCompletionResponseMessage.Annotations]?,
-            functionCall: OpenAI.ChatCompletionResponseMessage.FunctionCall?,
-            audio: OpenAI.ChatCompletionResponseMessage.Audio?
+            type: OpenAI.CodeInterpreterToolCall.TypeValue,
+            id: String,
+            status: OpenAI.CodeInterpreterToolCall.Status,
+            containerId: String,
+            code: String?,
+            outputs: [OpenAI.CodeInterpreterToolCall.Outputs]?
         ) {
-            self.role = role
-            self.content = content
-            self.refusal = refusal
-            self.toolCalls = toolCalls
-            self.annotations = annotations
-            self.functionCall = functionCall
-            self.audio = audio
+            self.type = type
+            self.id = id
+            self.status = status
+            self.containerId = containerId
+            self.code = code
+            self.outputs = outputs
         }
     }
 }
 
-extension OpenAI.ChatCompletionResponseMessage.ToolCalls {
+extension OpenAI.CodeInterpreterToolCall.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.CodeInterpreterToolCall.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            case "interpreting": .interpreting
+            case "failed": .failed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .interpreting: "interpreting"
+        case .failed: "failed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.CodeInterpreterToolCall.Outputs {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("function") { return .chatCompletionMessageToolCall(try OpenAI.ChatCompletionMessageToolCall.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("custom") { return .chatCompletionMessageCustomToolCall(try OpenAI.ChatCompletionMessageCustomToolCall.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("logs") { return .codeInterpreterOutputLogs(try OpenAI.CodeInterpreterOutputLogs.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("image") { return .codeInterpreterOutputImage(try OpenAI.CodeInterpreterOutputImage.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .chatCompletionMessageToolCall(let value): try OpenAI.ChatCompletionMessageToolCall.coder.json(value)
-                case .chatCompletionMessageCustomToolCall(let value): try OpenAI.ChatCompletionMessageCustomToolCall.coder.json(value)
+                case .codeInterpreterOutputLogs(let value): try OpenAI.CodeInterpreterOutputLogs.coder.json(value)
+                case .codeInterpreterOutputImage(let value): try OpenAI.CodeInterpreterOutputImage.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -72,95 +89,27 @@ extension OpenAI.ChatCompletionResponseMessage.ToolCalls {
     }
 }
 
-extension OpenAI.ChatCompletionResponseMessage.Annotations.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ChatCompletionResponseMessage.Annotations {
+extension OpenAI.CodeInterpreterToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case urlCitation = "url_citation"
+        case codeInterpreterCall = "code_interpreter_call"
     }
 }
 
-extension OpenAI.ChatCompletionResponseMessage.Annotations {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UrlCitation: Hashable, Sendable, JSON.Coded {
-        public var endIndex: Int64
-        public var startIndex: Int64
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var title: String
-
-        public init(endIndex: Int64, startIndex: Int64, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, title: String) {
-            self.endIndex = endIndex
-            self.startIndex = startIndex
-            self.url = url
-            self.title = title
-        }
+extension OpenAI.CodeInterpreterToolCall {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case interpreting
+        case failed
+        case other(String)
     }
 }
 
-extension OpenAI.ChatCompletionResponseMessage.Role {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ChatCompletionResponseMessage {
-    public enum ToolCalls: Hashable, Sendable, JSON.Coded {
-        indirect case chatCompletionMessageToolCall(OpenAI.ChatCompletionMessageToolCall)
-        indirect case chatCompletionMessageCustomToolCall(OpenAI.ChatCompletionMessageCustomToolCall)
+extension OpenAI.CodeInterpreterToolCall {
+    public enum Outputs: Hashable, Sendable, JSON.Coded {
+        indirect case codeInterpreterOutputLogs(OpenAI.CodeInterpreterOutputLogs)
+        indirect case codeInterpreterOutputImage(OpenAI.CodeInterpreterOutputImage)
         case other(JSON)
-    }
-}
-
-extension OpenAI.ChatCompletionResponseMessage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Annotations: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionResponseMessage.Annotations.TypeValue
-        public var urlCitation: OpenAI.ChatCompletionResponseMessage.Annotations.UrlCitation
-
-        public init(urlCitation: OpenAI.ChatCompletionResponseMessage.Annotations.UrlCitation) {
-            self.urlCitation = urlCitation
-            self.type = .urlCitation
-        }
-
-        private init(type: OpenAI.ChatCompletionResponseMessage.Annotations.TypeValue, urlCitation: OpenAI.ChatCompletionResponseMessage.Annotations.UrlCitation) {
-            self.type = type
-            self.urlCitation = urlCitation
-        }
-    }
-}
-
-extension OpenAI.ChatCompletionResponseMessage {
-    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assistant
-    }
-}
-
-extension OpenAI.ChatCompletionResponseMessage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FunctionCall: Hashable, Sendable, JSON.Coded {
-        public var arguments: String
-        public var name: String
-
-        public init(arguments: String, name: String) {
-            self.arguments = arguments
-            self.name = name
-        }
-    }
-}
-
-extension OpenAI.ChatCompletionResponseMessage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Audio: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var expiresAt: Int64
-        public var data: String
-        public var transcript: String
-
-        public init(id: String, expiresAt: Int64, data: String, transcript: String) {
-            self.id = id
-            self.expiresAt = expiresAt
-            self.data = data
-            self.transcript = transcript
-        }
     }
 }

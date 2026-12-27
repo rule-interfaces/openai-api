@@ -4,44 +4,45 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RunToolCallObject: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: OpenAI.RunToolCallObject.TypeValue
-        public var function: OpenAI.RunToolCallObject.Function
+    public struct NetworkPolicyResource: Hashable, Sendable, JSON.Coded {
+        public var access: OpenAI.NetworkPolicyResource.Access
+        public var allowedDomains: [String]
 
-        public init(id: String, function: OpenAI.RunToolCallObject.Function) {
-            self.id = id
-            self.function = function
-            self.type = .function
-        }
-
-        private init(id: String, type: OpenAI.RunToolCallObject.TypeValue, function: OpenAI.RunToolCallObject.Function) {
-            self.id = id
-            self.type = type
-            self.function = function
+        public init(access: OpenAI.NetworkPolicyResource.Access, allowedDomains: [String]) {
+            self.access = access
+            self.allowedDomains = allowedDomains
         }
     }
 }
 
-extension OpenAI.RunToolCallObject.TypeValue {
-    public var description: String { rawValue }
-}
+extension OpenAI.NetworkPolicyResource.Access {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            case "restricted": .restricted
+            default: .other(rawValue)
+            }
+    }
 
-extension OpenAI.RunToolCallObject {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case function
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .restricted: "restricted"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.RunToolCallObject {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Function: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var arguments: String
-
-        public init(name: String, arguments: String) {
-            self.name = name
-            self.arguments = arguments
-        }
+extension OpenAI.NetworkPolicyResource {
+    public enum Access: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case restricted
+        case other(String)
     }
 }

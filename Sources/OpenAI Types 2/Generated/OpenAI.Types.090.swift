@@ -1,50 +1,29 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VectorStoreFileContentResponse: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.VectorStoreFileContentResponse.Object
-        public var data: [OpenAI.VectorStoreFileContentResponse.Data]
-        public var hasMore: Bool
-        public var nextPage: String?
+    public struct RateLimitsParam: Hashable, Sendable, JSON.Coded {
+        @Named("max_requests_per_1_minute")
+        public var maxRequestsPer1Minute: Int64?
 
-        public init(data: [OpenAI.VectorStoreFileContentResponse.Data], hasMore: Bool, nextPage: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.nextPage = nextPage
-            self.object = .vectorStoreFileContentPage
-        }
-
-        private init(object: OpenAI.VectorStoreFileContentResponse.Object, data: [OpenAI.VectorStoreFileContentResponse.Data], hasMore: Bool, nextPage: String?) {
-            self.object = object
-            self.data = data
-            self.hasMore = hasMore
-            self.nextPage = nextPage
+        public init(maxRequestsPer1Minute: Int64? = nil) {
+            self.maxRequestsPer1Minute = maxRequestsPer1Minute
         }
     }
 }
 
-extension OpenAI.VectorStoreFileContentResponse.Object {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.VectorStoreFileContentResponse {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case vectorStoreFileContentPage = "vector_store.file_content.page"
-    }
-}
-
-extension OpenAI.VectorStoreFileContentResponse {
+extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Data: Hashable, Sendable, JSON.Coded {
-        public var type: String?
-        public var text: String?
+    public struct SetupCommandParam: Hashable, Sendable, JSON.Coded {
+        public var command: String
+        public var cwd: String?
 
-        public init(type: String? = nil, text: String? = nil) {
-            self.type = type
-            self.text = text
+        public init(command: String, cwd: String? = nil) {
+            self.command = command
+            self.cwd = cwd
         }
     }
 }

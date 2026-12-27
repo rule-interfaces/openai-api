@@ -5,19 +5,45 @@ public import OpenAI_Types_4
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionOutcomeResource: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var model: String
-        public var input: OpenAI.OutcomeInputResource
-        public var maxIterations: Int64
-        public var remainingIterations: Int64
+    public struct TextResource: Hashable, Sendable, JSON.Coded {
+        public var format: OpenAI.TextFormatResource
+        public var verbosity: OpenAI.TextResource.Verbosity
 
-        public init(id: String, model: String, input: OpenAI.OutcomeInputResource, maxIterations: Int64, remainingIterations: Int64) {
-            self.id = id
-            self.model = model
-            self.input = input
-            self.maxIterations = maxIterations
-            self.remainingIterations = remainingIterations
+        public init(format: OpenAI.TextFormatResource, verbosity: OpenAI.TextResource.Verbosity) {
+            self.format = format
+            self.verbosity = verbosity
         }
+    }
+}
+
+extension OpenAI.TextResource.Verbosity {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.TextResource {
+    public enum Verbosity: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case other(String)
     }
 }

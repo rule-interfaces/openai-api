@@ -5,80 +5,67 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPToolCall.TypeValue
+    public struct BetaApplyPatchToolCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaApplyPatchToolCall.TypeValue
         public var id: String
-        public var serverLabel: String
-        public var name: String
-        public var arguments: String
+        public var callId: String
+        public var status: OpenAI.BetaApplyPatchToolCall.Status
+        public var operation: OpenAI.BetaApplyPatchToolCall.Operation
         public var agent: OpenAI.BetaAgentTag?
-        public var output: String?
-        public var error: OpenAI.BetaMCPToolCallError?
-        public var status: OpenAI.BetaMCPToolCall.Status?
-        public var approvalRequestId: String?
+        public var caller: OpenAI.BetaToolCallCaller?
+        public var createdBy: String?
 
         public init(
             id: String,
-            serverLabel: String,
-            name: String,
-            arguments: String,
+            callId: String,
+            status: OpenAI.BetaApplyPatchToolCall.Status,
+            operation: OpenAI.BetaApplyPatchToolCall.Operation,
             agent: OpenAI.BetaAgentTag? = nil,
-            output: String? = nil,
-            error: OpenAI.BetaMCPToolCallError? = nil,
-            status: OpenAI.BetaMCPToolCall.Status? = nil,
-            approvalRequestId: String? = nil
+            caller: OpenAI.BetaToolCallCaller? = nil,
+            createdBy: String? = nil
         ) {
             self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
-            self.agent = agent
-            self.output = output
-            self.error = error
+            self.callId = callId
             self.status = status
-            self.approvalRequestId = approvalRequestId
-            self.type = .mcpCall
+            self.operation = operation
+            self.agent = agent
+            self.caller = caller
+            self.createdBy = createdBy
+            self.type = .applyPatchCall
         }
 
         private init(
-            type: OpenAI.BetaMCPToolCall.TypeValue,
+            type: OpenAI.BetaApplyPatchToolCall.TypeValue,
             id: String,
-            serverLabel: String,
-            name: String,
-            arguments: String,
+            callId: String,
+            status: OpenAI.BetaApplyPatchToolCall.Status,
+            operation: OpenAI.BetaApplyPatchToolCall.Operation,
             agent: OpenAI.BetaAgentTag?,
-            output: String?,
-            error: OpenAI.BetaMCPToolCallError?,
-            status: OpenAI.BetaMCPToolCall.Status?,
-            approvalRequestId: String?
+            caller: OpenAI.BetaToolCallCaller?,
+            createdBy: String?
         ) {
             self.type = type
             self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
-            self.agent = agent
-            self.output = output
-            self.error = error
+            self.callId = callId
             self.status = status
-            self.approvalRequestId = approvalRequestId
+            self.operation = operation
+            self.agent = agent
+            self.caller = caller
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaMCPToolCall.TypeValue {
+extension OpenAI.BetaApplyPatchToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMCPToolCall.Status {
+extension OpenAI.BetaApplyPatchToolCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
-            case "incomplete": .incomplete
-            case "calling": .calling
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -89,27 +76,51 @@ extension OpenAI.BetaMCPToolCall.Status {
         switch self {
         case .inProgress: "in_progress"
         case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .calling: "calling"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaMCPToolCall {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpCall = "mcp_call"
+extension OpenAI.BetaApplyPatchToolCall.Operation {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("create_file") { return .betaApplyPatchCreateFileOperation(try OpenAI.BetaApplyPatchCreateFileOperation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("update_file") { return .betaApplyPatchUpdateFileOperation(try OpenAI.BetaApplyPatchUpdateFileOperation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("delete_file") { return .betaApplyPatchDeleteFileOperation(try OpenAI.BetaApplyPatchDeleteFileOperation.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaApplyPatchCreateFileOperation(let value): try OpenAI.BetaApplyPatchCreateFileOperation.coder.json(value)
+                case .betaApplyPatchDeleteFileOperation(let value): try OpenAI.BetaApplyPatchDeleteFileOperation.coder.json(value)
+                case .betaApplyPatchUpdateFileOperation(let value): try OpenAI.BetaApplyPatchUpdateFileOperation.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.BetaMCPToolCall {
+extension OpenAI.BetaApplyPatchToolCall {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case applyPatchCall = "apply_patch_call"
+    }
+}
+
+extension OpenAI.BetaApplyPatchToolCall {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
-        case incomplete
-        case calling
-        case failed
         case other(String)
+    }
+}
+
+extension OpenAI.BetaApplyPatchToolCall {
+    public enum Operation: Hashable, Sendable, JSON.Coded {
+        indirect case betaApplyPatchCreateFileOperation(OpenAI.BetaApplyPatchCreateFileOperation)
+        indirect case betaApplyPatchDeleteFileOperation(OpenAI.BetaApplyPatchDeleteFileOperation)
+        indirect case betaApplyPatchUpdateFileOperation(OpenAI.BetaApplyPatchUpdateFileOperation)
+        case other(JSON)
     }
 }

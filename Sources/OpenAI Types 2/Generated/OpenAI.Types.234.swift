@@ -4,59 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionTurnOutputTextDelta: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue
-        public var eventId: String
-        public var sessionId: String
-        public var itemId: String
-        public var outputIndex: Int64
-        public var contentIndex: Int64
-        public var delta: String
-        public var turnId: String?
-        public var obfuscation: String?
+    public struct SessionExpirationResource: Hashable, Sendable, JSON.Coded {
+        public let anchor: OpenAI.SessionExpirationResource.Anchor
+        public var minutes: Int64
 
-        public init(eventId: String, sessionId: String, itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, turnId: String? = nil, obfuscation: String? = nil) {
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.delta = delta
-            self.turnId = turnId
-            self.obfuscation = obfuscation
-            self.type = .agentSessionTurnOutputTextDelta
+        public init(minutes: Int64) {
+            self.minutes = minutes
+            self.anchor = .lastActiveAt
         }
 
-        private init(
-            type: OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue,
-            eventId: String,
-            sessionId: String,
-            itemId: String,
-            outputIndex: Int64,
-            contentIndex: Int64,
-            delta: String,
-            turnId: String?,
-            obfuscation: String?
-        ) {
-            self.type = type
-            self.eventId = eventId
-            self.sessionId = sessionId
-            self.itemId = itemId
-            self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.delta = delta
-            self.turnId = turnId
-            self.obfuscation = obfuscation
+        private init(anchor: OpenAI.SessionExpirationResource.Anchor, minutes: Int64) {
+            self.anchor = anchor
+            self.minutes = minutes
         }
     }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue {
+extension OpenAI.SessionExpirationResource.Anchor {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnOutputTextDelta {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionTurnOutputTextDelta = "agent.session.turn.output_text.delta"
+extension OpenAI.SessionExpirationResource {
+    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case lastActiveAt = "last_active_at"
     }
 }

@@ -4,17 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchLocationParam: Hashable, Sendable, JSON.Coded {
-        public var country: String?
-        public var region: String?
-        public var city: String?
-        public var timezone: String?
+    public struct BetaContainerNetworkPolicyAllowlistParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue
+        public var allowedDomains: [String]
+        public var domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?
 
-        public init(country: String? = nil, region: String? = nil, city: String? = nil, timezone: String? = nil) {
-            self.country = country
-            self.region = region
-            self.city = city
-            self.timezone = timezone
+        public init(allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]? = nil) {
+            self.allowedDomains = allowedDomains
+            self.domainSecrets = domainSecrets
+            self.type = .allowlist
         }
+
+        private init(type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue, allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?) {
+            self.type = type
+            self.allowedDomains = allowedDomains
+            self.domainSecrets = domainSecrets
+        }
+    }
+}
+
+extension OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaContainerNetworkPolicyAllowlistParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case allowlist
     }
 }

@@ -5,67 +5,96 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExternalStorageResponse: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ExternalStorageResponse.Object
+    public struct PlatformProvider: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.PlatformProvider.Object
         public var id: String
-        public var projectId: String
-        public var provider: OpenAI.ExternalStorageResponse.Provider
-        public var geography: String
-        public var status: OpenAI.ExternalStorageResponse.Status
+        public let type: OpenAI.PlatformProvider.TypeValue
+        public var name: String
+        public var issuer: String
+        public var audience: String
+        public var verification: OpenAI.PlatformProvider.Verification
+        public var attributeTransformations: [OpenAI.Transformation]
+        public var enabled: Bool
         public var createdAt: Int64
+        public var updatedAt: Int64
+        public var description: String?
 
-        public init(id: String, projectId: String, provider: OpenAI.ExternalStorageResponse.Provider, geography: String, status: OpenAI.ExternalStorageResponse.Status, createdAt: Int64) {
+        public init(
+            id: String,
+            name: String,
+            issuer: String,
+            audience: String,
+            verification: OpenAI.PlatformProvider.Verification,
+            attributeTransformations: [OpenAI.Transformation],
+            enabled: Bool,
+            createdAt: Int64,
+            updatedAt: Int64,
+            description: String? = nil
+        ) {
             self.id = id
-            self.projectId = projectId
-            self.provider = provider
-            self.geography = geography
-            self.status = status
+            self.name = name
+            self.issuer = issuer
+            self.audience = audience
+            self.verification = verification
+            self.attributeTransformations = attributeTransformations
+            self.enabled = enabled
             self.createdAt = createdAt
-            self.object = .organizationExternalStorage
+            self.updatedAt = updatedAt
+            self.description = description
+            self.object = .organizationWorkloadIdentityProvider
+            self.type = .oidc
         }
 
         private init(
-            object: OpenAI.ExternalStorageResponse.Object,
+            object: OpenAI.PlatformProvider.Object,
             id: String,
-            projectId: String,
-            provider: OpenAI.ExternalStorageResponse.Provider,
-            geography: String,
-            status: OpenAI.ExternalStorageResponse.Status,
-            createdAt: Int64
+            type: OpenAI.PlatformProvider.TypeValue,
+            name: String,
+            issuer: String,
+            audience: String,
+            verification: OpenAI.PlatformProvider.Verification,
+            attributeTransformations: [OpenAI.Transformation],
+            enabled: Bool,
+            createdAt: Int64,
+            updatedAt: Int64,
+            description: String?
         ) {
             self.object = object
             self.id = id
-            self.projectId = projectId
-            self.provider = provider
-            self.geography = geography
-            self.status = status
+            self.type = type
+            self.name = name
+            self.issuer = issuer
+            self.audience = audience
+            self.verification = verification
+            self.attributeTransformations = attributeTransformations
+            self.enabled = enabled
             self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.description = description
         }
     }
 }
 
-extension OpenAI.ExternalStorageResponse.Object {
+extension OpenAI.PlatformProvider.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ExternalStorageResponse.Provider {
+extension OpenAI.PlatformProvider.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.PlatformProvider.Verification {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("azure") { return .azureExternalStorageProviderResponse(try OpenAI.AzureExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("gcp") { return .gcpExternalStorageProviderResponse(try OpenAI.GcpExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("aws") { return .awsExternalStorageProviderResponse(try OpenAI.AwsExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("oci") { return .ociExternalStorageProviderResponse(try OpenAI.OciExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("custom_endpoint") { return .customEndpointProviderResponse(try OpenAI.CustomEndpointProviderResponse.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("uploaded_jwks") { return .uploadedJwksVerification(try OpenAI.UploadedJwksVerification.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("discovery") { return .discoveryVerification(try OpenAI.DiscoveryVerification.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .awsExternalStorageProviderResponse(let value): try OpenAI.AwsExternalStorageProviderResponse.coder.json(value)
-                case .azureExternalStorageProviderResponse(let value): try OpenAI.AzureExternalStorageProviderResponse.coder.json(value)
-                case .gcpExternalStorageProviderResponse(let value): try OpenAI.GcpExternalStorageProviderResponse.coder.json(value)
-                case .ociExternalStorageProviderResponse(let value): try OpenAI.OciExternalStorageProviderResponse.coder.json(value)
-                case .customEndpointProviderResponse(let value): try OpenAI.CustomEndpointProviderResponse.coder.json(value)
+                case .discoveryVerification(let value): try OpenAI.DiscoveryVerification.coder.json(value)
+                case .uploadedJwksVerification(let value): try OpenAI.UploadedJwksVerification.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -73,54 +102,22 @@ extension OpenAI.ExternalStorageResponse.Provider {
     }
 }
 
-extension OpenAI.ExternalStorageResponse.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "pending": .pending
-            case "validated": .validated
-            case "degraded": .degraded
-            case "unhealthy": .unhealthy
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .pending: "pending"
-        case .validated: "validated"
-        case .degraded: "degraded"
-        case .unhealthy: "unhealthy"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.ExternalStorageResponse {
+extension OpenAI.PlatformProvider {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case organizationExternalStorage = "organization.external_storage"
+        case organizationWorkloadIdentityProvider = "organization.workload_identity_provider"
     }
 }
 
-extension OpenAI.ExternalStorageResponse {
-    public enum Provider: Hashable, Sendable, JSON.Coded {
-        indirect case awsExternalStorageProviderResponse(OpenAI.AwsExternalStorageProviderResponse)
-        indirect case azureExternalStorageProviderResponse(OpenAI.AzureExternalStorageProviderResponse)
-        indirect case gcpExternalStorageProviderResponse(OpenAI.GcpExternalStorageProviderResponse)
-        indirect case ociExternalStorageProviderResponse(OpenAI.OciExternalStorageProviderResponse)
-        indirect case customEndpointProviderResponse(OpenAI.CustomEndpointProviderResponse)
+extension OpenAI.PlatformProvider {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case oidc
+    }
+}
+
+extension OpenAI.PlatformProvider {
+    public enum Verification: Hashable, Sendable, JSON.Coded {
+        indirect case discoveryVerification(OpenAI.DiscoveryVerification)
+        indirect case uploadedJwksVerification(OpenAI.UploadedJwksVerification)
         case other(JSON)
-    }
-}
-
-extension OpenAI.ExternalStorageResponse {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case validated
-        case degraded
-        case unhealthy
-        case other(String)
     }
 }

@@ -549,10 +549,10 @@ extension OpenAIContracts2.Chat.Completions.Request.Create.FunctionCall {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["name"]) { return .chatCompletionFunctionCallOption(try OpenAI.ChatCompletionFunctionCallOption.coder.parse(json: json)) }
                 if json.isString && [.string("none"), .string("auto")].contains(json) {
                     return .choice(try OpenAIContracts2.Chat.Completions.Request.Create.FunctionCall.Choice.coder.parse(json: json))
                 }
+                if json.isObject && OpenAI.has(json, ["name"]) { return .chatCompletionFunctionCallOption(try OpenAI.ChatCompletionFunctionCallOption.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

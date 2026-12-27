@@ -3,94 +3,55 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionInputImage: Hashable, Sendable, JSON.Coded {
-        public var imageUrl: String
-        public let type: OpenAI.DecisionInputImage.TypeValue
-        public var detail: OpenAI.DecisionInputImage.Detail?
-        public var promptCacheBreakpoint: OpenAI.DecisionInputImage.PromptCacheBreakpoint?
+    public struct DecisionInputJson: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.DecisionInputJson.TypeValue
+        public var data: OpenAI.DecisionInputJson.Data
 
-        public init(imageUrl: String, detail: OpenAI.DecisionInputImage.Detail? = nil, promptCacheBreakpoint: OpenAI.DecisionInputImage.PromptCacheBreakpoint? = nil) {
-            self.imageUrl = imageUrl
-            self.detail = detail
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputImage
+        public init(data: OpenAI.DecisionInputJson.Data) {
+            self.data = data
+            self.type = .inputJson
         }
 
-        private init(imageUrl: String, type: OpenAI.DecisionInputImage.TypeValue, detail: OpenAI.DecisionInputImage.Detail?, promptCacheBreakpoint: OpenAI.DecisionInputImage.PromptCacheBreakpoint?) {
-            self.imageUrl = imageUrl
+        private init(type: OpenAI.DecisionInputJson.TypeValue, data: OpenAI.DecisionInputJson.Data) {
             self.type = type
-            self.detail = detail
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.data = data
         }
     }
 }
 
-extension OpenAI.DecisionInputImage.Detail {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "high": .high
-            case "auto": .auto
-            case "original": .original
-            default: .other(rawValue)
+extension OpenAI.DecisionInputJson.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.DecisionInputJson.Data {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .object(try JSON.Dictionary(JSON.coder).parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(JSON.Dictionary(JSON.coder)).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .object(let value): try JSON.Dictionary(JSON.coder).json(value)
+                case .list(let value): try JSON.Array(JSON.Dictionary(JSON.coder)).json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .high: "high"
-        case .auto: "auto"
-        case .original: "original"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.DecisionInputImage.PromptCacheBreakpoint.Mode {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.DecisionInputImage.PromptCacheBreakpoint {
-    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case explicit
-    }
-}
-
-extension OpenAI.DecisionInputImage.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.DecisionInputImage {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case high
-        case auto
-        case original
-        case other(String)
-    }
-}
-
-extension OpenAI.DecisionInputImage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheBreakpoint: Hashable, Sendable, JSON.Coded {
-        public let mode: OpenAI.DecisionInputImage.PromptCacheBreakpoint.Mode
-
-        public init() {
-            self.mode = .explicit
-        }
-
-        private init(mode: OpenAI.DecisionInputImage.PromptCacheBreakpoint.Mode) {
-            self.mode = mode
-        }
-    }
-}
-
-extension OpenAI.DecisionInputImage {
+extension OpenAI.DecisionInputJson {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
+        case inputJson = "input_json"
+    }
+}
+
+extension OpenAI.DecisionInputJson {
+    public enum Data: Hashable, Sendable, JSON.Coded {
+        indirect case object([String: JSON])
+        indirect case list([[String: JSON]])
+        case other(JSON)
     }
 }

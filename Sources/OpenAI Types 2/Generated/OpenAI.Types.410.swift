@@ -4,31 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WebSearchActionResourceSearch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.WebSearchActionResourceSearch.TypeValue
-        public var query: String?
-        public var queries: [String]?
+    public struct WebSearchActionResourceOther: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.WebSearchActionResourceOther.TypeValue
 
-        public init(query: String? = nil, queries: [String]? = nil) {
-            self.query = query
-            self.queries = queries
-            self.type = .search
+        public init() {
+            self.type = .other
         }
 
-        private init(type: OpenAI.WebSearchActionResourceSearch.TypeValue, query: String?, queries: [String]?) {
+        private init(type: OpenAI.WebSearchActionResourceOther.TypeValue) {
             self.type = type
-            self.query = query
-            self.queries = queries
         }
     }
 }
 
-extension OpenAI.WebSearchActionResourceSearch.TypeValue {
+extension OpenAI.WebSearchActionResourceOther.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.WebSearchActionResourceSearch {
+extension OpenAI.WebSearchActionResourceOther {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case search
+        case other
     }
 }

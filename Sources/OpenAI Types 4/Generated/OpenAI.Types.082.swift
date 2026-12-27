@@ -1,30 +1,54 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum ToolCallCallerParam: Hashable, Sendable, JSON.Coded {
-        indirect case directToolCallCallerParam(OpenAI.DirectToolCallCallerParam)
-        indirect case programToolCallCallerParam(OpenAI.ProgramToolCallCallerParam)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ResponseUsage: Hashable, Sendable, JSON.Coded {
+        public var inputTokens: Int64
+        public var inputTokensDetails: OpenAI.ResponseUsage.InputTokensDetails
+        public var outputTokens: Int64
+        public var outputTokensDetails: OpenAI.ResponseUsage.OutputTokensDetails
+        public var totalTokens: Int64
+
+        public init(
+            inputTokens: Int64,
+            inputTokensDetails: OpenAI.ResponseUsage.InputTokensDetails,
+            outputTokens: Int64,
+            outputTokensDetails: OpenAI.ResponseUsage.OutputTokensDetails,
+            totalTokens: Int64
+        ) {
+            self.inputTokens = inputTokens
+            self.inputTokensDetails = inputTokensDetails
+            self.outputTokens = outputTokens
+            self.outputTokensDetails = outputTokensDetails
+            self.totalTokens = totalTokens
+        }
     }
 }
 
-extension OpenAI.ToolCallCallerParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("program") { return .programToolCallCallerParam(try OpenAI.ProgramToolCallCallerParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("direct") { return .directToolCallCallerParam(try OpenAI.DirectToolCallCallerParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .directToolCallCallerParam(let value): try OpenAI.DirectToolCallCallerParam.coder.json(value)
-                case .programToolCallCallerParam(let value): try OpenAI.ProgramToolCallCallerParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.ResponseUsage {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InputTokensDetails: Hashable, Sendable, JSON.Coded {
+        public var cachedTokens: Int64
+        public var cacheWriteTokens: Int64
+        public var cacheWriteTokensDetails: OpenAI.CacheWriteTokensDetails?
+
+        public init(cachedTokens: Int64, cacheWriteTokens: Int64, cacheWriteTokensDetails: OpenAI.CacheWriteTokensDetails? = nil) {
+            self.cachedTokens = cachedTokens
+            self.cacheWriteTokens = cacheWriteTokens
+            self.cacheWriteTokensDetails = cacheWriteTokensDetails
+        }
+    }
+}
+
+extension OpenAI.ResponseUsage {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OutputTokensDetails: Hashable, Sendable, JSON.Coded {
+        public var reasoningTokens: Int64
+
+        public init(reasoningTokens: Int64) {
+            self.reasoningTokens = reasoningTokens
+        }
     }
 }

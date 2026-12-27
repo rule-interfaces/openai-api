@@ -5,69 +5,97 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ExternalStorageCreateResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ExternalStorageCreateResource.Object
+    public struct PlatformFederationRule: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.PlatformFederationRule.Object
         public var id: String
+        public var workloadIdentityProviderId: String
         public var projectId: String
-        public var provider: OpenAI.ExternalStorageCreateResource.Provider
-        public var geography: String
-        public var status: OpenAI.ExternalStorageCreateResource.Status
+        public var serviceAccountId: String
+        public var attributeMatchers: [String: OpenAI.PlatformFederationRule.AttributeMatchers]
+        public var permissions: OpenAI.PlatformFederationRule.Permissions
+        public var enabled: Bool
         public var createdAt: Int64
+        public var updatedAt: Int64
+        public var name: String?
+        public var description: String?
 
-        public init(id: String, projectId: String, provider: OpenAI.ExternalStorageCreateResource.Provider, geography: String, status: OpenAI.ExternalStorageCreateResource.Status, createdAt: Int64) {
+        public init(
+            id: String,
+            workloadIdentityProviderId: String,
+            projectId: String,
+            serviceAccountId: String,
+            attributeMatchers: [String: OpenAI.PlatformFederationRule.AttributeMatchers],
+            permissions: OpenAI.PlatformFederationRule.Permissions,
+            enabled: Bool,
+            createdAt: Int64,
+            updatedAt: Int64,
+            name: String? = nil,
+            description: String? = nil
+        ) {
             self.id = id
+            self.workloadIdentityProviderId = workloadIdentityProviderId
             self.projectId = projectId
-            self.provider = provider
-            self.geography = geography
-            self.status = status
+            self.serviceAccountId = serviceAccountId
+            self.attributeMatchers = attributeMatchers
+            self.permissions = permissions
+            self.enabled = enabled
             self.createdAt = createdAt
-            self.object = .organizationExternalStorage
+            self.updatedAt = updatedAt
+            self.name = name
+            self.description = description
+            self.object = .organizationWorkloadIdentityFederationRule
         }
 
         private init(
-            object: OpenAI.ExternalStorageCreateResource.Object,
+            object: OpenAI.PlatformFederationRule.Object,
             id: String,
+            workloadIdentityProviderId: String,
             projectId: String,
-            provider: OpenAI.ExternalStorageCreateResource.Provider,
-            geography: String,
-            status: OpenAI.ExternalStorageCreateResource.Status,
-            createdAt: Int64
+            serviceAccountId: String,
+            attributeMatchers: [String: OpenAI.PlatformFederationRule.AttributeMatchers],
+            permissions: OpenAI.PlatformFederationRule.Permissions,
+            enabled: Bool,
+            createdAt: Int64,
+            updatedAt: Int64,
+            name: String?,
+            description: String?
         ) {
             self.object = object
             self.id = id
+            self.workloadIdentityProviderId = workloadIdentityProviderId
             self.projectId = projectId
-            self.provider = provider
-            self.geography = geography
-            self.status = status
+            self.serviceAccountId = serviceAccountId
+            self.attributeMatchers = attributeMatchers
+            self.permissions = permissions
+            self.enabled = enabled
             self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.name = name
+            self.description = description
         }
     }
 }
 
-extension OpenAI.ExternalStorageCreateResource.Object {
+extension OpenAI.PlatformFederationRule.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ExternalStorageCreateResource.Provider {
+extension OpenAI.PlatformFederationRule.AttributeMatchers.`Any` {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("azure") { return .azureExternalStorageProviderResponse(try OpenAI.AzureExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("gcp") { return .gcpExternalStorageProviderResponse(try OpenAI.GcpExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("aws") { return .awsExternalStorageProviderResponse(try OpenAI.AwsExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("oci") { return .ociExternalStorageProviderResponse(try OpenAI.OciExternalStorageProviderResponse.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("custom_endpoint") {
-                    return .createdCustomEndpointProviderResponse(try OpenAI.CreatedCustomEndpointProviderResponse.coder.parse(json: json))
+                if json.isNumber {
+                    do throws(JSON.Error) {
+                        return .integer(try Int64.coder.parse(json: json))
+                    } catch {}
                 }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .awsExternalStorageProviderResponse(let value): try OpenAI.AwsExternalStorageProviderResponse.coder.json(value)
-                case .azureExternalStorageProviderResponse(let value): try OpenAI.AzureExternalStorageProviderResponse.coder.json(value)
-                case .gcpExternalStorageProviderResponse(let value): try OpenAI.GcpExternalStorageProviderResponse.coder.json(value)
-                case .ociExternalStorageProviderResponse(let value): try OpenAI.OciExternalStorageProviderResponse.coder.json(value)
-                case .createdCustomEndpointProviderResponse(let value): try OpenAI.CreatedCustomEndpointProviderResponse.coder.json(value)
+                case .integer(let value): try Int64.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -75,54 +103,73 @@ extension OpenAI.ExternalStorageCreateResource.Provider {
     }
 }
 
-extension OpenAI.ExternalStorageCreateResource.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "pending": .pending
-            case "validated": .validated
-            case "degraded": .degraded
-            case "unhealthy": .unhealthy
-            default: .other(rawValue)
+extension OpenAI.PlatformFederationRule.AttributeMatchers {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                if true { return .any(try OpenAI.PlatformFederationRule.AttributeMatchers.`Any`.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .any(let value): try OpenAI.PlatformFederationRule.AttributeMatchers.`Any`.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .pending: "pending"
-        case .validated: "validated"
-        case .degraded: "degraded"
-        case .unhealthy: "unhealthy"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.ExternalStorageCreateResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case organizationExternalStorage = "organization.external_storage"
-    }
-}
-
-extension OpenAI.ExternalStorageCreateResource {
-    public enum Provider: Hashable, Sendable, JSON.Coded {
-        indirect case awsExternalStorageProviderResponse(OpenAI.AwsExternalStorageProviderResponse)
-        indirect case azureExternalStorageProviderResponse(OpenAI.AzureExternalStorageProviderResponse)
-        indirect case gcpExternalStorageProviderResponse(OpenAI.GcpExternalStorageProviderResponse)
-        indirect case ociExternalStorageProviderResponse(OpenAI.OciExternalStorageProviderResponse)
-        indirect case createdCustomEndpointProviderResponse(OpenAI.CreatedCustomEndpointProviderResponse)
+extension OpenAI.PlatformFederationRule.AttributeMatchers {
+    public enum `Any`: Hashable, Sendable, JSON.Coded {
+        indirect case integer(Int64)
+        indirect case number(Double)
         case other(JSON)
     }
 }
 
-extension OpenAI.ExternalStorageCreateResource {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case validated
-        case degraded
-        case unhealthy
-        case other(String)
+extension OpenAI.PlatformFederationRule.Permissions {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("restricted") { return .restrictedPermissions(try OpenAI.RestrictedPermissions.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("service_account_default") { return .defaultPermissions(try OpenAI.DefaultPermissions.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .defaultPermissions(let value): try OpenAI.DefaultPermissions.coder.json(value)
+                case .restrictedPermissions(let value): try OpenAI.RestrictedPermissions.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.PlatformFederationRule {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case organizationWorkloadIdentityFederationRule = "organization.workload_identity_federation_rule"
+    }
+}
+
+extension OpenAI.PlatformFederationRule {
+    public enum AttributeMatchers: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case flag(Bool)
+        indirect case any(OpenAI.PlatformFederationRule.AttributeMatchers.`Any`)
+        case other(JSON)
+    }
+}
+
+extension OpenAI.PlatformFederationRule {
+    public enum Permissions: Hashable, Sendable, JSON.Coded {
+        indirect case defaultPermissions(OpenAI.DefaultPermissions)
+        indirect case restrictedPermissions(OpenAI.RestrictedPermissions)
+        case other(JSON)
     }
 }

@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionIdle: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionIdle.TypeValue
+    public struct SessionEventAgentSessionInProgress: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionInProgress.TypeValue
         public var eventId: String
         public var session: OpenAI.SessionResource
         public var obfuscation: String?
@@ -14,10 +14,10 @@ extension OpenAI {
             self.eventId = eventId
             self.session = session
             self.obfuscation = obfuscation
-            self.type = .agentSessionIdle
+            self.type = .agentSessionInProgress
         }
 
-        private init(type: OpenAI.SessionEventAgentSessionIdle.TypeValue, eventId: String, session: OpenAI.SessionResource, obfuscation: String?) {
+        private init(type: OpenAI.SessionEventAgentSessionInProgress.TypeValue, eventId: String, session: OpenAI.SessionResource, obfuscation: String?) {
             self.type = type
             self.eventId = eventId
             self.session = session
@@ -26,12 +26,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.SessionEventAgentSessionIdle.TypeValue {
+extension OpenAI.SessionEventAgentSessionInProgress.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionIdle {
+extension OpenAI.SessionEventAgentSessionInProgress {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionIdle = "agent.session.idle"
+        case agentSessionInProgress = "agent.session.in_progress"
     }
 }

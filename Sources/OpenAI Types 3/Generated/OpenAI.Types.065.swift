@@ -1,29 +1,37 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum HostedEnvironmentFileParam: Hashable, Sendable, JSON.Coded {
-        indirect case hostedEnvironmentFileParamFileId(OpenAI.HostedEnvironmentFileParamFileId)
-        indirect case hostedEnvironmentFileParamInline(OpenAI.HostedEnvironmentFileParamInline)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct HistoryStoreList: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.HistoryStoreList.Object
+        public var data: [OpenAI.HistoryStoreResource]
+        public var hasMore: Bool
+        public var next: String?
+
+        public init(data: [OpenAI.HistoryStoreResource], hasMore: Bool, next: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.next = next
+            self.object = .page
+        }
+
+        private init(object: OpenAI.HistoryStoreList.Object, data: [OpenAI.HistoryStoreResource], hasMore: Bool, next: String?) {
+            self.object = object
+            self.data = data
+            self.hasMore = hasMore
+            self.next = next
+        }
     }
 }
 
-extension OpenAI.HostedEnvironmentFileParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("file_id") { return .hostedEnvironmentFileParamFileId(try OpenAI.HostedEnvironmentFileParamFileId.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("inline") { return .hostedEnvironmentFileParamInline(try OpenAI.HostedEnvironmentFileParamInline.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .hostedEnvironmentFileParamFileId(let value): try OpenAI.HostedEnvironmentFileParamFileId.coder.json(value)
-                case .hostedEnvironmentFileParamInline(let value): try OpenAI.HostedEnvironmentFileParamInline.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.HistoryStoreList.Object {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.HistoryStoreList {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case page
     }
 }

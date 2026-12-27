@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedMcpTransportConfigParamHttp: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue
-        public var serverUrl: String
-        public var headers: [String: String]?
+    public struct TextFormatResourceJsonSchema: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.TextFormatResourceJsonSchema.TypeValue
+        public var schema: JSON
 
-        public init(serverUrl: String, headers: [String: String]? = nil) {
-            self.serverUrl = serverUrl
-            self.headers = headers
-            self.type = .http
+        public init(schema: JSON) {
+            self.schema = schema
+            self.type = .jsonSchema
         }
 
-        private init(type: OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue, serverUrl: String, headers: [String: String]?) {
+        private init(type: OpenAI.TextFormatResourceJsonSchema.TypeValue, schema: JSON) {
             self.type = type
-            self.serverUrl = serverUrl
-            self.headers = headers
+            self.schema = schema
         }
     }
 }
 
-extension OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue {
+extension OpenAI.TextFormatResourceJsonSchema.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedMcpTransportConfigParamHttp {
+extension OpenAI.TextFormatResourceJsonSchema {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case http
+        case jsonSchema = "json_schema"
     }
 }

@@ -1,40 +1,32 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApiKeyList: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ApiKeyList.Object
-        public var data: [OpenAI.AdminApiKey]
-        public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+    public struct OrganizationCertificateActivationResponse: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.OrganizationCertificateActivationResponse.Object
+        public var data: [OpenAI.OrganizationCertificate]
 
-        public init(data: [OpenAI.AdminApiKey], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+        public init(data: [OpenAI.OrganizationCertificate]) {
             self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
+            self.object = .organizationCertificateActivation
         }
 
-        private init(object: OpenAI.ApiKeyList.Object, data: [OpenAI.AdminApiKey], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.OrganizationCertificateActivationResponse.Object, data: [OpenAI.OrganizationCertificate]) {
             self.object = object
             self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
         }
     }
 }
 
-extension OpenAI.ApiKeyList.Object {
+extension OpenAI.OrganizationCertificateActivationResponse.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ApiKeyList {
+extension OpenAI.OrganizationCertificateActivationResponse {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case organizationCertificateActivation = "organization.certificate.activation"
     }
 }

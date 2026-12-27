@@ -3,31 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeletedSkillResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.DeletedSkillResource.Object
-        public var deleted: Bool
-        public var id: String
+    public struct ExpiresAfterParam: Hashable, Sendable, JSON.Coded {
+        public let anchor: OpenAI.ExpiresAfterParam.Anchor
+        public var seconds: Int64
 
-        public init(deleted: Bool, id: String) {
-            self.deleted = deleted
-            self.id = id
-            self.object = .skillDeleted
+        public init(seconds: Int64) {
+            self.seconds = seconds
+            self.anchor = .createdAt
         }
 
-        private init(object: OpenAI.DeletedSkillResource.Object, deleted: Bool, id: String) {
-            self.object = object
-            self.deleted = deleted
-            self.id = id
+        private init(anchor: OpenAI.ExpiresAfterParam.Anchor, seconds: Int64) {
+            self.anchor = anchor
+            self.seconds = seconds
         }
     }
 }
 
-extension OpenAI.DeletedSkillResource.Object {
+extension OpenAI.ExpiresAfterParam.Anchor {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DeletedSkillResource {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skillDeleted = "skill.deleted"
+extension OpenAI.ExpiresAfterParam {
+    public enum Anchor: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case createdAt = "created_at"
     }
 }

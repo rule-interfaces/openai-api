@@ -1,35 +1,41 @@
-public import Form
-public import Form_Macros
+public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct InputTextContentForm: Hashable, Sendable, Form.Coded {
-        public let type: OpenAI.InputTextContentForm.TypeValue
-        public var text: String
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointConfigForm?
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OrganizationWebhookEndpointListResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.OrganizationWebhookEndpointListResource.Object
+        public var data: [OpenAI.OrganizationWebhookEndpointBody]
+        public var hasMore: Bool
+        public var firstId: String?
+        public var lastId: String?
 
-        public init(text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointConfigForm? = nil) {
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputText
+        public init(data: [OpenAI.OrganizationWebhookEndpointBody], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
+            self.object = .list
         }
 
-        private init(type: OpenAI.InputTextContentForm.TypeValue, text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointConfigForm?) {
-            self.type = type
-            self.text = text
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+        private init(object: OpenAI.OrganizationWebhookEndpointListResource.Object, data: [OpenAI.OrganizationWebhookEndpointBody], hasMore: Bool, firstId: String?, lastId: String?) {
+            self.object = object
+            self.data = data
+            self.hasMore = hasMore
+            self.firstId = firstId
+            self.lastId = lastId
         }
     }
 }
 
-extension OpenAI.InputTextContentForm.TypeValue {
+extension OpenAI.OrganizationWebhookEndpointListResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InputTextContentForm {
-    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case inputText = "input_text"
+extension OpenAI.OrganizationWebhookEndpointListResource {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case list
     }
 }

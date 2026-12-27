@@ -4,13 +4,15 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoFrame: Hashable, Sendable, JSON.Coded {
-        public var timestampSeconds: Double
-        public var imageUrl: String?
+    public struct TopLogProb: Hashable, Sendable, JSON.Coded {
+        public var token: String
+        public var logprob: Double
+        public var bytes: [Int64]
 
-        public init(timestampSeconds: Double, imageUrl: String? = nil) {
-            self.timestampSeconds = timestampSeconds
-            self.imageUrl = imageUrl
+        public init(token: String, logprob: Double, bytes: [Int64]) {
+            self.token = token
+            self.logprob = logprob
+            self.bytes = bytes
         }
     }
 }

@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrowserAuthenticationOptionResource: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var label: String
-        public var fieldIds: [String]
+    public struct BrowserAuthenticationFieldValueParam: Hashable, Sendable, JSON.Coded {
+        public var fieldId: String
+        public var value: String
 
-        public init(id: String, label: String, fieldIds: [String]) {
-            self.id = id
-            self.label = label
-            self.fieldIds = fieldIds
+        public init(fieldId: String, value: String) {
+            self.fieldId = fieldId
+            self.value = value
         }
     }
 }

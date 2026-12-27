@@ -4,41 +4,38 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RealtimeTranslationSession: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: OpenAI.RealtimeTranslationSession.TypeValue
-        public var expiresAt: Int64
-        public var model: String
-        public var audio: OpenAI.RealtimeTranslationSession.Audio
+    public struct SynthIDProvenanceResult: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SynthIDProvenanceResult.TypeValue
+        public var outcome: OpenAI.SynthIDProvenanceResult.Outcome
+        public var model: String?
+        public var generatedAt: String?
 
-        public init(id: String, expiresAt: Int64, model: String, audio: OpenAI.RealtimeTranslationSession.Audio) {
-            self.id = id
-            self.expiresAt = expiresAt
+        public init(outcome: OpenAI.SynthIDProvenanceResult.Outcome, model: String? = nil, generatedAt: String? = nil) {
+            self.outcome = outcome
             self.model = model
-            self.audio = audio
-            self.type = .translation
+            self.generatedAt = generatedAt
+            self.type = .synthid
         }
 
-        private init(id: String, type: OpenAI.RealtimeTranslationSession.TypeValue, expiresAt: Int64, model: String, audio: OpenAI.RealtimeTranslationSession.Audio) {
-            self.id = id
+        private init(type: OpenAI.SynthIDProvenanceResult.TypeValue, outcome: OpenAI.SynthIDProvenanceResult.Outcome, model: String?, generatedAt: String?) {
             self.type = type
-            self.expiresAt = expiresAt
+            self.outcome = outcome
             self.model = model
-            self.audio = audio
+            self.generatedAt = generatedAt
         }
     }
 }
 
-extension OpenAI.RealtimeTranslationSession.TypeValue {
+extension OpenAI.SynthIDProvenanceResult.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction.TypeValue {
+extension OpenAI.SynthIDProvenanceResult.Outcome {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "near_field": .nearField
-            case "far_field": .farField
+            case "detected": .detected
+            case "not_detected": .notDetected
             default: .other(rawValue)
             }
     }
@@ -47,84 +44,23 @@ extension OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction.TypeValue
 
     public var description: String {
         switch self {
-        case .nearField: "near_field"
-        case .farField: "far_field"
+        case .detected: "detected"
+        case .notDetected: "not_detected"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case nearField
-        case farField
-        case other(String)
-    }
-}
-
-extension OpenAI.RealtimeTranslationSession.Audio.Input {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Transcription: Hashable, Sendable, JSON.Coded {
-        public var model: String
-
-        public init(model: String) {
-            self.model = model
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranslationSession.Audio.Input {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct NoiseReduction: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction.TypeValue
-        public var strength: Double?
-
-        public init(type: OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction.TypeValue, strength: Double? = nil) {
-            self.type = type
-            self.strength = strength
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranslationSession.Audio {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Input: Hashable, Sendable, JSON.Coded {
-        public var transcription: OpenAI.RealtimeTranslationSession.Audio.Input.Transcription?
-        public var noiseReduction: OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction?
-
-        public init(transcription: OpenAI.RealtimeTranslationSession.Audio.Input.Transcription? = nil, noiseReduction: OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction? = nil) {
-            self.transcription = transcription
-            self.noiseReduction = noiseReduction
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranslationSession.Audio {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Output: Hashable, Sendable, JSON.Coded {
-        public var language: String?
-
-        public init(language: String? = nil) {
-            self.language = language
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranslationSession {
+extension OpenAI.SynthIDProvenanceResult {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case translation
+        case synthid
     }
 }
 
-extension OpenAI.RealtimeTranslationSession {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Audio: Hashable, Sendable, JSON.Coded {
-        public var input: OpenAI.RealtimeTranslationSession.Audio.Input?
-        public var output: OpenAI.RealtimeTranslationSession.Audio.Output?
-
-        public init(input: OpenAI.RealtimeTranslationSession.Audio.Input? = nil, output: OpenAI.RealtimeTranslationSession.Audio.Output? = nil) {
-            self.input = input
-            self.output = output
-        }
+extension OpenAI.SynthIDProvenanceResult {
+    public enum Outcome: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case detected
+        case notDetected
+        case other(String)
     }
 }

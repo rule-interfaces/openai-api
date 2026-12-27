@@ -1,61 +1,53 @@
-public import Coder
-public import IETF_RFC_3986
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerScreenshotContent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerScreenshotContent.TypeValue
-        public var detail: OpenAI.ComputerScreenshotContent.Detail
-        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var fileId: String?
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointConfig?
+    public struct LiveInitialAssistantMessageItemParam: Hashable, Sendable, JSON.Coded {
+        @Absent(OpenAI.LiveInitialAssistantMessageItemParam.TypeValue.message)
+        public let type: OpenAI.LiveInitialAssistantMessageItemParam.TypeValue
+        public let role: OpenAI.LiveInitialAssistantMessageItemParam.Role
+        public var content: [OpenAI.LiveInitialAssistantMessageItemParam.Content]
+        public var id: String?
+        public var status: OpenAI.LiveInitialAssistantMessageItemParam.Status?
 
-        public init(
-            detail: OpenAI.ComputerScreenshotContent.Detail,
-            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            fileId: String? = nil,
-            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointConfig? = nil
-        ) {
-            self.detail = detail
-            self.imageUrl = imageUrl
-            self.fileId = fileId
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .computerScreenshot
+        public init(content: [OpenAI.LiveInitialAssistantMessageItemParam.Content], id: String? = nil, status: OpenAI.LiveInitialAssistantMessageItemParam.Status? = nil) {
+            self.content = content
+            self.id = id
+            self.status = status
+            self.type = .message
+            self.role = .assistant
         }
 
         private init(
-            type: OpenAI.ComputerScreenshotContent.TypeValue,
-            detail: OpenAI.ComputerScreenshotContent.Detail,
-            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
-            fileId: String?,
-            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointConfig?
+            type: OpenAI.LiveInitialAssistantMessageItemParam.TypeValue,
+            role: OpenAI.LiveInitialAssistantMessageItemParam.Role,
+            content: [OpenAI.LiveInitialAssistantMessageItemParam.Content],
+            id: String?,
+            status: OpenAI.LiveInitialAssistantMessageItemParam.Status?
         ) {
             self.type = type
-            self.detail = detail
-            self.imageUrl = imageUrl
-            self.fileId = fileId
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.role = role
+            self.content = content
+            self.id = id
+            self.status = status
         }
     }
 }
 
-extension OpenAI.ComputerScreenshotContent.TypeValue {
+extension OpenAI.LiveInitialAssistantMessageItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerScreenshotContent.Detail {
+extension OpenAI.LiveInitialAssistantMessageItemParam.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "low": .low
-            case "high": .high
-            case "auto": .auto
-            case "original": .original
+            case "incomplete": .incomplete
+            case "completed": .completed
             default: .other(rawValue)
             }
     }
@@ -64,27 +56,60 @@ extension OpenAI.ComputerScreenshotContent.Detail {
 
     public var description: String {
         switch self {
-        case .low: "low"
-        case .high: "high"
-        case .auto: "auto"
-        case .original: "original"
+        case .incomplete: "incomplete"
+        case .completed: "completed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ComputerScreenshotContent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerScreenshot = "computer_screenshot"
+extension OpenAI.LiveInitialAssistantMessageItemParam.Role {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.LiveInitialAssistantMessageItemParam.Content {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("output_text") { return .liveInitialOutputTextContentPartParam(try OpenAI.LiveInitialOutputTextContentPartParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("text") { return .liveInitialTextContentPartParam(try OpenAI.LiveInitialTextContentPartParam.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .liveInitialTextContentPartParam(let value): try OpenAI.LiveInitialTextContentPartParam.coder.json(value)
+                case .liveInitialOutputTextContentPartParam(let value): try OpenAI.LiveInitialOutputTextContentPartParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.ComputerScreenshotContent {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case high
-        case auto
-        case original
+extension OpenAI.LiveInitialAssistantMessageItemParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case message
+    }
+}
+
+extension OpenAI.LiveInitialAssistantMessageItemParam {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case incomplete
+        case completed
         case other(String)
+    }
+}
+
+extension OpenAI.LiveInitialAssistantMessageItemParam {
+    public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case assistant
+    }
+}
+
+extension OpenAI.LiveInitialAssistantMessageItemParam {
+    public enum Content: Hashable, Sendable, JSON.Coded {
+        indirect case liveInitialTextContentPartParam(OpenAI.LiveInitialTextContentPartParam)
+        indirect case liveInitialOutputTextContentPartParam(OpenAI.LiveInitialOutputTextContentPartParam)
+        case other(JSON)
     }
 }
