@@ -13,11 +13,13 @@ let package = Package(
     ],
     products: [
         .library(name: "OpenAI", targets: ["OpenAI"]),
+        .library(name: "OpenAI Agent Sessions", targets: ["OpenAI Agent Sessions"]),
         .library(name: "OpenAI HTTP Client", targets: ["OpenAI HTTP Client"]),
         .library(name: "OpenAI Language Model", targets: ["OpenAI Language Model"]),
         .library(name: "OpenAI Test Support", targets: ["OpenAI Test Support"]),
     ],
     traits: [
+        .trait(name: "Agent", description: "OpenAI Agent Sessions: Codex's session records as the sessions of agent"),
         .trait(name: "HTTPClient", description: "OpenAI HTTP Client: the origin and the bearer key over http-client"),
         .trait(
             name: "LanguageModel",
@@ -27,6 +29,9 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
+        .package(url: "https://github.com/rule-codes/agent", branch: "main"),
+        .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Multipart", "Stream"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3986", "Macros"]),
@@ -299,6 +304,18 @@ let package = Package(
             ]
         ),
         .target(
+            name: "OpenAI Agent Sessions",
+            dependencies: [
+                .target(name: "OpenAI Types 1"),
+                .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Agent"])),
+                .product(name: "ISO 8601-1", package: "iso-8601-1", condition: .when(traits: ["Agent"])),
+                .product(name: "JSON", package: "json", condition: .when(traits: ["Agent"])),
+                .product(name: "JSON Standard Library Integration", package: "json", condition: .when(traits: ["Agent"])),
+            ]
+        ),
+        .target(
             name: "OpenAI HTTP Client",
             dependencies: [
                 .target(name: "OpenAI"),
@@ -344,6 +361,16 @@ let package = Package(
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "OpenAI Agent Sessions Tests",
+            dependencies: [
+                .product(name: "File System Test Support", package: "file-system", condition: .when(traits: ["Agent"])),
+                .target(name: "OpenAI Types 1"),
+                .target(name: "OpenAI Agent Sessions"),
+                .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
             ]
         ),
         .testTarget(
