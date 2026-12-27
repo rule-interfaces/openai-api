@@ -6,7 +6,6 @@
     public import OpenAI_Types_1
 
     extension OpenAI.Codex {
-        /// A thread's name, one line of the index of names.
         public struct Name: Equatable, Sendable {
             public var id: Agent.Session.ID
             public var title: Swift.String

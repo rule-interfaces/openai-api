@@ -37,7 +37,6 @@
                     if let name = OpenAI.Codex.Name(line: line) { names[name.id] = name.title }
                 }
             } catch {
-                // No index yet, or one that cannot be read: the names read before stay.
             }
             return rollouts.read(at: now).map { session in
                 var named = session
