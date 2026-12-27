@@ -1,5 +1,5 @@
 extension OpenAI {
-    public enum Incomplete: Swift.Error, Hashable, Sendable {
+    public enum Incomplete: Swift.Error, Hashable {
         case id
         case name
     }
