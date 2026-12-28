@@ -4,7 +4,7 @@
     extension OpenAI.Codex.Rollout {
         struct Line: Decodable {
             var type: Swift.String
-            var timestamp: Swift.String?
+            var timestamp: OpenAI.Codex.Stamp?
             var payload: Payload?
         }
     }

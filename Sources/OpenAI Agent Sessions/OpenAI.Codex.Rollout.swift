@@ -23,7 +23,7 @@
             } catch {
                 return
             }
-            let time = row.timestamp.flatMap(OpenAI.Codex.instant)
+            let time = row.timestamp?.instant
             if let time, transcript.recorded.map({ time > $0 }) ?? true { transcript.recorded = time }
             if row.type == "session_meta", let payload = row.payload,
                 (payload.id ?? payload.session_id).flatMap(Agent.Session.ID.init) == transcript.session.id
