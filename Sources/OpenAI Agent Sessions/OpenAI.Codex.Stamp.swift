@@ -1,4 +1,6 @@
 #if Agent
+    import Byte
+    import ISO_8601_1
     import OpenAI_Types_1
     import Time
 
@@ -7,7 +9,12 @@
             var instant: Time.Instant?
 
             init(from decoder: any Decoder) throws {
-                instant = OpenAI.Codex.instant(try decoder.singleValueContainer().decode(Swift.String.self))
+                let text = try decoder.singleValueContainer().decode(Swift.String.self)
+                do throws(ISO.`8601`.`1`.DateTime.Parser<ArraySlice<Byte>>.Error) {
+                    instant = try ISO.`8601`.`1`.DateTime(text).instant
+                } catch {
+                    instant = nil
+                }
             }
         }
     }
