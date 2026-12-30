@@ -1,26 +1,57 @@
 # openai-api
 
+An unofficial interface for the OpenAI API. Not affiliated with or endorsed by OpenAI.
+
 OpenAI's API as a typed interface.
 
 Class: composition.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/openai-api", branch: "main")`
 - `.product(name: "OpenAI", package: "openai-api")`
+- `.product(name: "OpenAI Agent Sessions", package: "openai-api")`
 - `.product(name: "OpenAI HTTP Client", package: "openai-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "OpenAI Language Model", package: "openai-api")`, which needs `traits: ["LanguageModel"]` on the `.package` line
 - `.product(name: "OpenAI Test Support", package: "openai-api")`
 
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `OpenAI` (library)
+- `OpenAI Agent Sessions` (library)
 - `OpenAI HTTP Client` (library)
 - `OpenAI Language Model` (library)
 - `OpenAI Test Support` (library)
 
 ## Traits
 
+- `Agent`
 - `HTTPClient`
 - `LanguageModel`
 - `Generator`
@@ -38,7 +69,7 @@ Class: composition.
 ### OpenAI
 
 - `OpenAI.API` (typealias)
-- `OpenAI.ChatCompletionMessageToolCallChunk.Incomplete` (enum)
+- `OpenAI.Incomplete` (enum)
 - `OpenAI.Key` (struct)
 - `OpenAI.Key.Error` (enum)
 - `OpenAI.Path` (struct)
@@ -342,936 +373,6575 @@ Class: composition.
 - `OpenAIContracts.API.WebhookEndpoints` (typealias)
 - `OpenAIContracts.API.WebhookEventTypes` (typealias)
 
+### OpenAI_Agent_Sessions
+
+- `OpenAI.Codex` (enum)
+- `OpenAI.Codex.Name` (struct)
+- `OpenAI.Codex.Reader` (struct)
+- `OpenAI.Codex.Rollout` (enum)
+
+### OpenAI_Contracts_1
+
+- `OpenAIContracts1` (enum)
+- `OpenAIContracts1.Organization` (enum)
+- `OpenAIContracts1.Organization.AdminApiKeys` (struct)
+- `OpenAIContracts1.Organization.AdminApiKeys.Interface` (protocol)
+- `OpenAIContracts1.Organization.AdminApiKeys.Reply` (enum)
+- `OpenAIContracts1.Organization.AdminApiKeys.Reply.Delete` (struct)
+- `OpenAIContracts1.Organization.AdminApiKeys.Reply.Delete.Object` (enum)
+- `OpenAIContracts1.Organization.AdminApiKeys.Request` (enum)
+- `OpenAIContracts1.Organization.AdminApiKeys.Request.Create` (struct)
+- `OpenAIContracts1.Organization.AdminApiKeys.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.AdminApiKeys.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.AuditLogs` (struct)
+- `OpenAIContracts1.Organization.AuditLogs.Interface` (protocol)
+- `OpenAIContracts1.Organization.AuditLogs.Request` (enum)
+- `OpenAIContracts1.Organization.AuditLogs.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.AuditLogs.Request.ListQuery.EffectiveAt` (struct)
+- `OpenAIContracts1.Organization.AuditLogs.Request.ListQuery.EventTypes` (enum)
+- `OpenAIContracts1.Organization.Certificates` (struct)
+- `OpenAIContracts1.Organization.Certificates.Activate` (struct)
+- `OpenAIContracts1.Organization.Certificates.Activate.Interface` (protocol)
+- `OpenAIContracts1.Organization.Certificates.Activate.Request` (enum)
+- `OpenAIContracts1.Organization.Certificates.Activate.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Certificates.Deactivate` (struct)
+- `OpenAIContracts1.Organization.Certificates.Deactivate.Interface` (protocol)
+- `OpenAIContracts1.Organization.Certificates.Deactivate.Request` (enum)
+- `OpenAIContracts1.Organization.Certificates.Deactivate.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Certificates.Interface` (protocol)
+- `OpenAIContracts1.Organization.Certificates.Request` (enum)
+- `OpenAIContracts1.Organization.Certificates.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Certificates.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Certificates.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Certificates.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Certificates.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Costs` (struct)
+- `OpenAIContracts1.Organization.Costs.Interface` (protocol)
+- `OpenAIContracts1.Organization.Costs.Request` (enum)
+- `OpenAIContracts1.Organization.Costs.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Costs.Request.GetQuery.ApiSource` (enum)
+- `OpenAIContracts1.Organization.Costs.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Costs.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Costs.Request.GetQuery.ModelFamilies` (enum)
+- `OpenAIContracts1.Organization.DataRetention` (struct)
+- `OpenAIContracts1.Organization.DataRetention.Interface` (protocol)
+- `OpenAIContracts1.Organization.DataRetention.Request` (enum)
+- `OpenAIContracts1.Organization.DataRetention.Request.Update` (struct)
+- `OpenAIContracts1.Organization.DataRetention.Request.Update.RetentionType` (enum)
+- `OpenAIContracts1.Organization.ExternalKeys` (struct)
+- `OpenAIContracts1.Organization.ExternalKeys.Interface` (protocol)
+- `OpenAIContracts1.Organization.ExternalKeys.Request` (enum)
+- `OpenAIContracts1.Organization.ExternalKeys.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.ExternalKeys.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.ExternalKeys.Request.ListQuery.Purpose` (enum)
+- `OpenAIContracts1.Organization.Groups` (struct)
+- `OpenAIContracts1.Organization.Groups.Interface` (protocol)
+- `OpenAIContracts1.Organization.Groups.Request` (enum)
+- `OpenAIContracts1.Organization.Groups.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Groups.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Groups.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Groups.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Groups.Roles` (struct)
+- `OpenAIContracts1.Organization.Groups.Roles.Interface` (protocol)
+- `OpenAIContracts1.Organization.Groups.Roles.Request` (enum)
+- `OpenAIContracts1.Organization.Groups.Roles.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Groups.Roles.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Groups.Roles.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Groups.Users` (struct)
+- `OpenAIContracts1.Organization.Groups.Users.Interface` (protocol)
+- `OpenAIContracts1.Organization.Groups.Users.Request` (enum)
+- `OpenAIContracts1.Organization.Groups.Users.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Groups.Users.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Groups.Users.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Invites` (struct)
+- `OpenAIContracts1.Organization.Invites.Interface` (protocol)
+- `OpenAIContracts1.Organization.Invites.Request` (enum)
+- `OpenAIContracts1.Organization.Invites.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Invites.Request.Create.Projects` (struct)
+- `OpenAIContracts1.Organization.Invites.Request.Create.Projects.Role` (enum)
+- `OpenAIContracts1.Organization.Invites.Request.Create.Role` (enum)
+- `OpenAIContracts1.Organization.Invites.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects` (struct)
+- `OpenAIContracts1.Organization.Projects.ApiKeyExpiryPolicy` (struct)
+- `OpenAIContracts1.Organization.Projects.ApiKeyExpiryPolicy.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.ApiKeys` (struct)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Request.ListQuery.OwnerProjectAccess` (enum)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Request.ListQuery.Status` (enum)
+- `OpenAIContracts1.Organization.Projects.ApiKeys.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates.Activate` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates.Activate.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Certificates.Activate.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Certificates.Activate.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates.Deactivate` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates.Deactivate.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Certificates.Deactivate.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Certificates.Deactivate.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Certificates.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Certificates.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Certificates.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Projects.DataRetention` (struct)
+- `OpenAIContracts1.Organization.Projects.DataRetention.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.DataRetention.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.DataRetention.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.DataRetention.Request.Update.RetentionType` (enum)
+- `OpenAIContracts1.Organization.Projects.Groups` (struct)
+- `OpenAIContracts1.Organization.Projects.Groups.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Groups.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Groups.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.Groups.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Groups.Request.GetQuery.GroupType` (enum)
+- `OpenAIContracts1.Organization.Projects.Groups.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Groups.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Projects.Health` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.Create.Condition` (enum)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.DeleteQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.GetProjectIdQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.GetProjectIdQuery.TypeValue` (enum)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.AlertRules.Request.Update.Condition` (enum)
+- `OpenAIContracts1.Organization.Projects.Health.Alerts` (struct)
+- `OpenAIContracts1.Organization.Projects.Health.Alerts.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Health.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.HostedToolPermissions` (struct)
+- `OpenAIContracts1.Organization.Projects.HostedToolPermissions.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.HostedToolPermissions.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.HostedToolPermissions.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.ModelPermissions` (struct)
+- `OpenAIContracts1.Organization.Projects.ModelPermissions.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.ModelPermissions.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.ModelPermissions.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.ModelPermissions.Request.Update.Mode` (enum)
+- `OpenAIContracts1.Organization.Projects.RateLimits` (struct)
+- `OpenAIContracts1.Organization.Projects.RateLimits.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.RateLimits.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.RateLimits.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.RateLimits.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.Request.Create.Residency` (enum)
+- `OpenAIContracts1.Organization.Projects.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Request.ApiKeys` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceAccounts.Request.Update.Role` (enum)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings.Request.Update.Default` (enum)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings.Request.Update.EnabledTiers` (enum)
+- `OpenAIContracts1.Organization.Projects.ServiceTierSettings.Request.Update.EnabledTiers.List` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts` (struct)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.Create.Currency` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.Create.Interval` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.Update.Currency` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendAlerts.Request.Update.Interval` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendLimit` (struct)
+- `OpenAIContracts1.Organization.Projects.SpendLimit.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.SpendLimit.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendLimit.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.SpendLimit.Request.Update.Currency` (enum)
+- `OpenAIContracts1.Organization.Projects.SpendLimit.Request.Update.Interval` (enum)
+- `OpenAIContracts1.Organization.Projects.TextWatermarking` (struct)
+- `OpenAIContracts1.Organization.Projects.TextWatermarking.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.TextWatermarking.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.TextWatermarking.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Projects.TextWatermarking.Request.Update.Source` (enum)
+- `OpenAIContracts1.Organization.Projects.Users` (struct)
+- `OpenAIContracts1.Organization.Projects.Users.Interface` (protocol)
+- `OpenAIContracts1.Organization.Projects.Users.Request` (enum)
+- `OpenAIContracts1.Organization.Projects.Users.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Projects.Users.Request.GetProjectIdQuery` (struct)
+- `OpenAIContracts1.Organization.Projects.Users.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Roles` (struct)
+- `OpenAIContracts1.Organization.Roles.Interface` (protocol)
+- `OpenAIContracts1.Organization.Roles.Request` (enum)
+- `OpenAIContracts1.Organization.Roles.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Roles.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Roles.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.Roles.Request.Update` (struct)
+- `OpenAIContracts1.Organization.SpendAlerts` (struct)
+- `OpenAIContracts1.Organization.SpendAlerts.Interface` (protocol)
+- `OpenAIContracts1.Organization.SpendAlerts.Request` (enum)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.Create` (struct)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.Create.Currency` (enum)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.Create.Interval` (enum)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.ListQuery.Order` (enum)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.Update` (struct)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.Update.Currency` (enum)
+- `OpenAIContracts1.Organization.SpendAlerts.Request.Update.Interval` (enum)
+- `OpenAIContracts1.Organization.Usage` (struct)
+- `OpenAIContracts1.Organization.Usage.AudioSpeeches` (struct)
+- `OpenAIContracts1.Organization.Usage.AudioSpeeches.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.AudioSpeeches.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.AudioSpeeches.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.AudioSpeeches.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.AudioSpeeches.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.AudioTranscriptions` (struct)
+- `OpenAIContracts1.Organization.Usage.AudioTranscriptions.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.AudioTranscriptions.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.AudioTranscriptions.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.AudioTranscriptions.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.AudioTranscriptions.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.CodeInterpreterSessions` (struct)
+- `OpenAIContracts1.Organization.Usage.CodeInterpreterSessions.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.CodeInterpreterSessions.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.CodeInterpreterSessions.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.CodeInterpreterSessions.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.Completions` (struct)
+- `OpenAIContracts1.Organization.Usage.Completions.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.Completions.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.Completions.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.Completions.Request.GetQuery.ApiSource` (enum)
+- `OpenAIContracts1.Organization.Usage.Completions.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.Completions.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.Decisions` (struct)
+- `OpenAIContracts1.Organization.Usage.Decisions.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.Decisions.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.Decisions.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.Decisions.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.Decisions.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.Embeddings` (struct)
+- `OpenAIContracts1.Organization.Usage.Embeddings.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.Embeddings.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.Embeddings.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.Embeddings.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.Embeddings.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.FileSearchCalls` (struct)
+- `OpenAIContracts1.Organization.Usage.FileSearchCalls.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.FileSearchCalls.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.FileSearchCalls.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.FileSearchCalls.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.FileSearchCalls.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.Images` (struct)
+- `OpenAIContracts1.Organization.Usage.Images.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.Images.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.Images.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.Images.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.Images.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.Images.Request.GetQuery.Sizes` (enum)
+- `OpenAIContracts1.Organization.Usage.Images.Request.GetQuery.Sources` (enum)
+- `OpenAIContracts1.Organization.Usage.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.Moderations` (struct)
+- `OpenAIContracts1.Organization.Usage.Moderations.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.Moderations.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.Moderations.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.Moderations.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.Moderations.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Usage.VectorStores` (struct)
+- `OpenAIContracts1.Organization.Usage.VectorStores.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.VectorStores.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.VectorStores.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.VectorStores.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls` (struct)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls.Interface` (protocol)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls.Request` (enum)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls.Request.GetQuery` (struct)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls.Request.GetQuery.BucketWidth` (enum)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls.Request.GetQuery.ContextLevels` (enum)
+- `OpenAIContracts1.Organization.Usage.WebSearchCalls.Request.GetQuery.GroupBy` (enum)
+- `OpenAIContracts1.Organization.Users` (struct)
+- `OpenAIContracts1.Organization.Users.Interface` (protocol)
+- `OpenAIContracts1.Organization.Users.Request` (enum)
+- `OpenAIContracts1.Organization.Users.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Users.Request.Update` (struct)
+- `OpenAIContracts1.Organization.Users.Roles` (struct)
+- `OpenAIContracts1.Organization.Users.Roles.Interface` (protocol)
+- `OpenAIContracts1.Organization.Users.Roles.Request` (enum)
+- `OpenAIContracts1.Organization.Users.Roles.Request.Create` (struct)
+- `OpenAIContracts1.Organization.Users.Roles.Request.ListQuery` (struct)
+- `OpenAIContracts1.Organization.Users.Roles.Request.ListQuery.Order` (enum)
+
+### OpenAI_Contracts_2
+
+- `OpenAIContracts2` (enum)
+- `OpenAIContracts2.Assistants` (struct)
+- `OpenAIContracts2.Assistants.Interface` (protocol)
+- `OpenAIContracts2.Assistants.Request` (enum)
+- `OpenAIContracts2.Assistants.Request.Create` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.Model` (enum)
+- `OpenAIContracts2.Assistants.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts2.Assistants.Request.Create.ReasoningEffort` (enum)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.CodeInterpreter` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy` (enum)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.AutoChunkingStrategy` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.AutoChunkingStrategy.TypeValue` (enum)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy.Static` (struct)
+- `OpenAIContracts2.Assistants.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy.TypeValue` (enum)
+- `OpenAIContracts2.Assistants.Request.Create.Tools` (enum)
+- `OpenAIContracts2.Assistants.Request.GetQuery` (struct)
+- `OpenAIContracts2.Assistants.Request.GetQuery.Order` (enum)
+- `OpenAIContracts2.Assistants.Request.Update` (struct)
+- `OpenAIContracts2.Assistants.Request.Update.Model` (enum)
+- `OpenAIContracts2.Assistants.Request.Update.Model.Choice` (enum)
+- `OpenAIContracts2.Assistants.Request.Update.ReasoningEffort` (enum)
+- `OpenAIContracts2.Assistants.Request.Update.ToolResources` (struct)
+- `OpenAIContracts2.Assistants.Request.Update.ToolResources.CodeInterpreter` (struct)
+- `OpenAIContracts2.Assistants.Request.Update.ToolResources.FileSearch` (struct)
+- `OpenAIContracts2.Assistants.Request.Update.Tools` (enum)
+- `OpenAIContracts2.Audio` (struct)
+- `OpenAIContracts2.Audio.Interface` (protocol)
+- `OpenAIContracts2.Audio.Speech` (struct)
+- `OpenAIContracts2.Audio.Speech.CreateStream.Part` (typealias)
+- `OpenAIContracts2.Audio.Speech.Interface` (protocol)
+- `OpenAIContracts2.Audio.Speech.Reply` (enum)
+- `OpenAIContracts2.Audio.Speech.Reply.CreateHeaders` (struct)
+- `OpenAIContracts2.Audio.Speech.Reply.CreateHeaders.Values` (struct)
+- `OpenAIContracts2.Audio.Speech.Request` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create` (struct)
+- `OpenAIContracts2.Audio.Speech.Request.Create.Model` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create.ResponseFormat` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create.Voice` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create.Voice.Any` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create.Voice.Any.Choice` (enum)
+- `OpenAIContracts2.Audio.Speech.Request.Create.Voice.Object` (struct)
+- `OpenAIContracts2.Audio.Transcriptions` (struct)
+- `OpenAIContracts2.Audio.Transcriptions.CreateStream.Part` (typealias)
+- `OpenAIContracts2.Audio.Transcriptions.Interface` (protocol)
+- `OpenAIContracts2.Audio.Transcriptions.Reply` (enum)
+- `OpenAIContracts2.Audio.Transcriptions.Reply.Create` (enum)
+- `OpenAIContracts2.Audio.Transcriptions.Request` (enum)
+- `OpenAIContracts2.Audio.Transcriptions.Request.Create` (struct)
+- `OpenAIContracts2.Audio.Transcriptions.Request.Create.Values` (struct)
+- `OpenAIContracts2.Audio.Transcriptions.Request.Create.Values.ChunkingStrategy` (enum)
+- `OpenAIContracts2.Audio.Transcriptions.Request.Create.Values.ResponseFormat` (enum)
+- `OpenAIContracts2.Audio.Transcriptions.Request.Create.Values.TimestampGranularities` (enum)
+- `OpenAIContracts2.Audio.Translations` (struct)
+- `OpenAIContracts2.Audio.Translations.Interface` (protocol)
+- `OpenAIContracts2.Audio.Translations.Reply` (enum)
+- `OpenAIContracts2.Audio.Translations.Reply.Create` (enum)
+- `OpenAIContracts2.Audio.Translations.Request` (enum)
+- `OpenAIContracts2.Audio.Translations.Request.Create` (struct)
+- `OpenAIContracts2.Audio.Translations.Request.Create.Values` (struct)
+- `OpenAIContracts2.Audio.Translations.Request.Create.Values.ResponseFormat` (enum)
+- `OpenAIContracts2.Audio.VoiceConsents` (struct)
+- `OpenAIContracts2.Audio.VoiceConsents.Interface` (protocol)
+- `OpenAIContracts2.Audio.VoiceConsents.Request` (enum)
+- `OpenAIContracts2.Audio.VoiceConsents.Request.Create` (struct)
+- `OpenAIContracts2.Audio.VoiceConsents.Request.Create.Values` (struct)
+- `OpenAIContracts2.Audio.VoiceConsents.Request.ListQuery` (struct)
+- `OpenAIContracts2.Audio.VoiceConsents.Request.Update` (struct)
+- `OpenAIContracts2.Audio.Voices` (struct)
+- `OpenAIContracts2.Audio.Voices.Interface` (protocol)
+- `OpenAIContracts2.Audio.Voices.Request` (enum)
+- `OpenAIContracts2.Audio.Voices.Request.Create` (struct)
+- `OpenAIContracts2.Audio.Voices.Request.Create.Model` (enum)
+- `OpenAIContracts2.Audio.Voices.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts2.Audio.Voices.Request.Create.TypeValue` (enum)
+- `OpenAIContracts2.Batches` (struct)
+- `OpenAIContracts2.Batches.Interface` (protocol)
+- `OpenAIContracts2.Batches.Request` (enum)
+- `OpenAIContracts2.Batches.Request.Create` (struct)
+- `OpenAIContracts2.Batches.Request.Create.CompletionWindow` (enum)
+- `OpenAIContracts2.Batches.Request.Create.Endpoint` (enum)
+- `OpenAIContracts2.Batches.Request.ListQuery` (struct)
+- `OpenAIContracts2.Chat` (struct)
+- `OpenAIContracts2.Chat.Completions` (struct)
+- `OpenAIContracts2.Chat.Completions.CreateStream.Part` (typealias)
+- `OpenAIContracts2.Chat.Completions.Interface` (protocol)
+- `OpenAIContracts2.Chat.Completions.Messages` (struct)
+- `OpenAIContracts2.Chat.Completions.Messages.Interface` (protocol)
+- `OpenAIContracts2.Chat.Completions.Messages.Request` (enum)
+- `OpenAIContracts2.Chat.Completions.Messages.Request.ListQuery` (struct)
+- `OpenAIContracts2.Chat.Completions.Messages.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Chat.Completions.Request` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create` (struct)
+- `OpenAIContracts2.Chat.Completions.Request.Create.Audio` (struct)
+- `OpenAIContracts2.Chat.Completions.Request.Create.Audio.Format` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.FunctionCall` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.FunctionCall.Choice` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.Modalities` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.PromptCacheRetention` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.ReasoningEffort` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.ResponseFormat` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.ServiceTier` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.StreamOptions` (struct)
+- `OpenAIContracts2.Chat.Completions.Request.Create.Tools` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.Verbosity` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.WebSearchOptions` (struct)
+- `OpenAIContracts2.Chat.Completions.Request.Create.WebSearchOptions.SearchContextSize` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Create.WebSearchOptions.UserLocation` (struct)
+- `OpenAIContracts2.Chat.Completions.Request.Create.WebSearchOptions.UserLocation.TypeValue` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.ListQuery` (struct)
+- `OpenAIContracts2.Chat.Completions.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Chat.Completions.Request.Update` (struct)
+- `OpenAIContracts2.Chat.Interface` (protocol)
+- `OpenAIContracts2.Completions` (struct)
+- `OpenAIContracts2.Completions.CreateStream.Part` (typealias)
+- `OpenAIContracts2.Completions.Interface` (protocol)
+- `OpenAIContracts2.Completions.Request` (enum)
+- `OpenAIContracts2.Completions.Request.Create` (struct)
+- `OpenAIContracts2.Completions.Request.Create.Model` (enum)
+- `OpenAIContracts2.Completions.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts2.Completions.Request.Create.Prompt` (enum)
+- `OpenAIContracts2.Completions.Request.Create.StreamOptions` (struct)
+- `OpenAIContracts2.Containers` (struct)
+- `OpenAIContracts2.Containers.Files` (struct)
+- `OpenAIContracts2.Containers.Files.Content` (struct)
+- `OpenAIContracts2.Containers.Files.Content.Interface` (protocol)
+- `OpenAIContracts2.Containers.Files.Interface` (protocol)
+- `OpenAIContracts2.Containers.Files.Reply` (enum)
+- `OpenAIContracts2.Containers.Files.Reply.Delete` (struct)
+- `OpenAIContracts2.Containers.Files.Reply.Delete.Object` (enum)
+- `OpenAIContracts2.Containers.Files.Request` (enum)
+- `OpenAIContracts2.Containers.Files.Request.Create` (struct)
+- `OpenAIContracts2.Containers.Files.Request.ListQuery` (struct)
+- `OpenAIContracts2.Containers.Files.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Containers.Interface` (protocol)
+- `OpenAIContracts2.Containers.Reply` (enum)
+- `OpenAIContracts2.Containers.Reply.Delete` (struct)
+- `OpenAIContracts2.Containers.Reply.Delete.Object` (enum)
+- `OpenAIContracts2.Containers.Request` (enum)
+- `OpenAIContracts2.Containers.Request.Create` (struct)
+- `OpenAIContracts2.Containers.Request.Create.ExpiresAfter` (struct)
+- `OpenAIContracts2.Containers.Request.Create.ExpiresAfter.Anchor` (enum)
+- `OpenAIContracts2.Containers.Request.Create.MemoryLimit` (enum)
+- `OpenAIContracts2.Containers.Request.Create.NetworkPolicy` (enum)
+- `OpenAIContracts2.Containers.Request.Create.Skills` (enum)
+- `OpenAIContracts2.Containers.Request.ListQuery` (struct)
+- `OpenAIContracts2.Containers.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Conversations` (struct)
+- `OpenAIContracts2.Conversations.Interface` (protocol)
+- `OpenAIContracts2.Conversations.Items` (struct)
+- `OpenAIContracts2.Conversations.Items.Interface` (protocol)
+- `OpenAIContracts2.Conversations.Items.Request` (enum)
+- `OpenAIContracts2.Conversations.Items.Request.Create` (struct)
+- `OpenAIContracts2.Conversations.Items.Request.CreateQuery` (struct)
+- `OpenAIContracts2.Conversations.Items.Request.CreateQuery.Include` (enum)
+- `OpenAIContracts2.Conversations.Items.Request.GetQuery` (struct)
+- `OpenAIContracts2.Conversations.Items.Request.GetQuery.Include` (enum)
+- `OpenAIContracts2.Conversations.Items.Request.ListQuery` (struct)
+- `OpenAIContracts2.Conversations.Items.Request.ListQuery.Include` (enum)
+- `OpenAIContracts2.Conversations.Items.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Conversations.Request` (enum)
+- `OpenAIContracts2.Conversations.Request.Create` (struct)
+- `OpenAIContracts2.Conversations.Request.Update` (struct)
+- `OpenAIContracts2.Embeddings` (struct)
+- `OpenAIContracts2.Embeddings.Interface` (protocol)
+- `OpenAIContracts2.Embeddings.Request` (enum)
+- `OpenAIContracts2.Embeddings.Request.Create` (struct)
+- `OpenAIContracts2.Embeddings.Request.Create.EncodingFormat` (enum)
+- `OpenAIContracts2.Embeddings.Request.Create.Input` (enum)
+- `OpenAIContracts2.Embeddings.Request.Create.Model` (enum)
+- `OpenAIContracts2.Embeddings.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts2.Organization` (enum)
+- `OpenAIContracts2.Organization.ApiKeyExpiryPolicy` (struct)
+- `OpenAIContracts2.Organization.ApiKeyExpiryPolicy.Interface` (protocol)
+- `OpenAIContracts2.Organization.ApiKeySettings` (struct)
+- `OpenAIContracts2.Organization.ApiKeySettings.Interface` (protocol)
+- `OpenAIContracts2.Organization.ApiKeySettings.Request` (enum)
+- `OpenAIContracts2.Organization.ApiKeySettings.Request.Update` (struct)
+- `OpenAIContracts2.Organization.ExternalStorage` (struct)
+- `OpenAIContracts2.Organization.ExternalStorage.Interface` (protocol)
+- `OpenAIContracts2.Organization.ExternalStorage.Request` (enum)
+- `OpenAIContracts2.Organization.ExternalStorage.Request.Create` (struct)
+- `OpenAIContracts2.Organization.ExternalStorage.Request.Create.Provider` (enum)
+- `OpenAIContracts2.Organization.ExternalStorage.Request.ListQuery` (struct)
+- `OpenAIContracts2.Organization.ExternalStorage.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Organization.Health` (struct)
+- `OpenAIContracts2.Organization.Health.AlertRules` (struct)
+- `OpenAIContracts2.Organization.Health.AlertRules.Interface` (protocol)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request` (enum)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.Create` (struct)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.Create.Condition` (enum)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.DeleteQuery` (struct)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.GetQuery` (struct)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.GetQuery.TypeValue` (enum)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.Update` (struct)
+- `OpenAIContracts2.Organization.Health.AlertRules.Request.Update.Condition` (enum)
+- `OpenAIContracts2.Organization.Health.Alerts` (struct)
+- `OpenAIContracts2.Organization.Health.Alerts.Interface` (protocol)
+- `OpenAIContracts2.Organization.Health.Interface` (protocol)
+- `OpenAIContracts2.Organization.ServiceTierSettings` (struct)
+- `OpenAIContracts2.Organization.ServiceTierSettings.Interface` (protocol)
+- `OpenAIContracts2.Organization.ServiceTierSettings.Request` (enum)
+- `OpenAIContracts2.Organization.ServiceTierSettings.Request.Update` (struct)
+- `OpenAIContracts2.Organization.ServiceTierSettings.Request.Update.EnabledTiers` (enum)
+- `OpenAIContracts2.Organization.ServiceTierSettings.Request.Update.EnabledTiers.List` (enum)
+- `OpenAIContracts2.Organization.SpendLimit` (struct)
+- `OpenAIContracts2.Organization.SpendLimit.Interface` (protocol)
+- `OpenAIContracts2.Organization.SpendLimit.Request` (enum)
+- `OpenAIContracts2.Organization.SpendLimit.Request.Update` (struct)
+- `OpenAIContracts2.Organization.SpendLimit.Request.Update.Currency` (enum)
+- `OpenAIContracts2.Organization.SpendLimit.Request.Update.Interval` (enum)
+- `OpenAIContracts2.Organization.TextWatermarking` (struct)
+- `OpenAIContracts2.Organization.TextWatermarking.Interface` (protocol)
+- `OpenAIContracts2.Organization.TextWatermarking.Request` (enum)
+- `OpenAIContracts2.Organization.TextWatermarking.Request.Update` (struct)
+- `OpenAIContracts2.Organization.WebhookEndpoints` (struct)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Interface` (protocol)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request` (enum)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request.Create` (struct)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request.ListQuery` (struct)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request.RotateSecret` (struct)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request.Test` (struct)
+- `OpenAIContracts2.Organization.WebhookEndpoints.Request.Update` (struct)
+- `OpenAIContracts2.Organization.WebhookEventTypes` (struct)
+- `OpenAIContracts2.Organization.WebhookEventTypes.Interface` (protocol)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Interface` (protocol)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Create` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Create.AttributeMatchers` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Create.AttributeMatchers.Any` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Create.Permissions` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.ListQuery` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Update` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Update.AttributeMatchers` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Update.AttributeMatchers.Any` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Update.Permissions` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Interface` (protocol)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request.Create` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request.Create.TypeValue` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request.Create.Verification` (enum)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request.ListQuery` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request.Update` (struct)
+- `OpenAIContracts2.Organization.WorkloadIdentityProviders.Request.Update.Verification` (enum)
+- `OpenAIContracts2.Responses` (struct)
+- `OpenAIContracts2.Responses.Compact` (struct)
+- `OpenAIContracts2.Responses.Compact.Interface` (protocol)
+- `OpenAIContracts2.Responses.Compact.Request` (enum)
+- `OpenAIContracts2.Responses.Compact.Request.Create` (struct)
+- `OpenAIContracts2.Responses.Compact.Request.Create.PromptCacheRetention` (enum)
+- `OpenAIContracts2.Responses.Compact.Request.Create.ServiceTier` (enum)
+- `OpenAIContracts2.Responses.Compact.Request.CreateBeta` (struct)
+- `OpenAIContracts2.Responses.Compact.Request.CreateBeta.PromptCacheRetention` (enum)
+- `OpenAIContracts2.Responses.Compact.Request.CreateBeta.ServiceTier` (enum)
+- `OpenAIContracts2.Responses.Compact.Request.CreateBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.Compact.Request.CreateBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.CreateBetaStream.Part` (typealias)
+- `OpenAIContracts2.Responses.CreateStream.Part` (typealias)
+- `OpenAIContracts2.Responses.GetBetaStream.Part` (typealias)
+- `OpenAIContracts2.Responses.GetStream.Part` (typealias)
+- `OpenAIContracts2.Responses.InputItems` (struct)
+- `OpenAIContracts2.Responses.InputItems.Interface` (protocol)
+- `OpenAIContracts2.Responses.InputItems.Request` (enum)
+- `OpenAIContracts2.Responses.InputItems.Request.ListBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.InputItems.Request.ListBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery` (struct)
+- `OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery.Include` (enum)
+- `OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery.Order` (enum)
+- `OpenAIContracts2.Responses.InputItems.Request.ListQuery` (struct)
+- `OpenAIContracts2.Responses.InputItems.Request.ListQuery.Include` (enum)
+- `OpenAIContracts2.Responses.InputItems.Request.ListQuery.Order` (enum)
+- `OpenAIContracts2.Responses.InputTokens` (struct)
+- `OpenAIContracts2.Responses.InputTokens.Interface` (protocol)
+- `OpenAIContracts2.Responses.InputTokens.Request` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.Create` (struct)
+- `OpenAIContracts2.Responses.InputTokens.Request.Create.Input` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.Create.Input.List` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.Create.Truncation` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.CreateBeta` (struct)
+- `OpenAIContracts2.Responses.InputTokens.Request.CreateBeta.Input` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.CreateBeta.Input.List` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.CreateBeta.Truncation` (enum)
+- `OpenAIContracts2.Responses.InputTokens.Request.CreateBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.InputTokens.Request.CreateBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.Interface` (protocol)
+- `OpenAIContracts2.Responses.Reply` (enum)
+- `OpenAIContracts2.Responses.Reply.Delete` (struct)
+- `OpenAIContracts2.Responses.Reply.Delete.Object` (enum)
+- `OpenAIContracts2.Responses.Reply.DeleteBeta` (struct)
+- `OpenAIContracts2.Responses.Reply.DeleteBeta.Object` (enum)
+- `OpenAIContracts2.Responses.Request` (enum)
+- `OpenAIContracts2.Responses.Request.CancelBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.Request.CancelBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.Request.Create` (struct)
+- `OpenAIContracts2.Responses.Request.Create.Include` (enum)
+- `OpenAIContracts2.Responses.Request.Create.Prompt` (struct)
+- `OpenAIContracts2.Responses.Request.Create.Prompt.Variables` (enum)
+- `OpenAIContracts2.Responses.Request.Create.PromptCacheRetention` (enum)
+- `OpenAIContracts2.Responses.Request.Create.ServiceTier` (enum)
+- `OpenAIContracts2.Responses.Request.Create.StreamOptions` (struct)
+- `OpenAIContracts2.Responses.Request.Create.Truncation` (enum)
+- `OpenAIContracts2.Responses.Request.CreateBeta` (struct)
+- `OpenAIContracts2.Responses.Request.CreateBeta.Include` (enum)
+- `OpenAIContracts2.Responses.Request.CreateBeta.Prompt` (struct)
+- `OpenAIContracts2.Responses.Request.CreateBeta.Prompt.Variables` (enum)
+- `OpenAIContracts2.Responses.Request.CreateBeta.PromptCacheRetention` (enum)
+- `OpenAIContracts2.Responses.Request.CreateBeta.ServiceTier` (enum)
+- `OpenAIContracts2.Responses.Request.CreateBeta.StreamOptions` (struct)
+- `OpenAIContracts2.Responses.Request.CreateBeta.Truncation` (enum)
+- `OpenAIContracts2.Responses.Request.CreateBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.Request.CreateBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.Request.DeleteBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.Request.DeleteBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.Request.GetBetaHeaders` (struct)
+- `OpenAIContracts2.Responses.Request.GetBetaHeaders.Values` (struct)
+- `OpenAIContracts2.Responses.Request.GetBetaQuery` (struct)
+- `OpenAIContracts2.Responses.Request.GetBetaQuery.Include` (enum)
+- `OpenAIContracts2.Responses.Request.GetQuery` (struct)
+- `OpenAIContracts2.Responses.Request.GetQuery.Include` (enum)
+
+### OpenAI_Contracts_3
+
+- `OpenAIContracts3` (enum)
+- `OpenAIContracts3.Evals` (struct)
+- `OpenAIContracts3.Evals.Interface` (protocol)
+- `OpenAIContracts3.Evals.Reply` (enum)
+- `OpenAIContracts3.Evals.Reply.Delete` (struct)
+- `OpenAIContracts3.Evals.Request` (enum)
+- `OpenAIContracts3.Evals.Request.Create` (struct)
+- `OpenAIContracts3.Evals.Request.Create.DataSourceConfig` (enum)
+- `OpenAIContracts3.Evals.Request.Create.TestingCriteria` (enum)
+- `OpenAIContracts3.Evals.Request.ListQuery` (struct)
+- `OpenAIContracts3.Evals.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Evals.Request.ListQuery.OrderBy` (enum)
+- `OpenAIContracts3.Evals.Request.Update` (struct)
+- `OpenAIContracts3.Evals.Runs` (struct)
+- `OpenAIContracts3.Evals.Runs.Interface` (protocol)
+- `OpenAIContracts3.Evals.Runs.OutputItems` (struct)
+- `OpenAIContracts3.Evals.Runs.OutputItems.Interface` (protocol)
+- `OpenAIContracts3.Evals.Runs.OutputItems.Request` (enum)
+- `OpenAIContracts3.Evals.Runs.OutputItems.Request.ListQuery` (struct)
+- `OpenAIContracts3.Evals.Runs.OutputItems.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Evals.Runs.OutputItems.Request.ListQuery.Status` (enum)
+- `OpenAIContracts3.Evals.Runs.Reply` (enum)
+- `OpenAIContracts3.Evals.Runs.Reply.Delete` (struct)
+- `OpenAIContracts3.Evals.Runs.Request` (enum)
+- `OpenAIContracts3.Evals.Runs.Request.Create` (struct)
+- `OpenAIContracts3.Evals.Runs.Request.Create.DataSource` (enum)
+- `OpenAIContracts3.Evals.Runs.Request.ListQuery` (struct)
+- `OpenAIContracts3.Evals.Runs.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Evals.Runs.Request.ListQuery.Status` (enum)
+- `OpenAIContracts3.Files` (struct)
+- `OpenAIContracts3.Files.Content` (struct)
+- `OpenAIContracts3.Files.Content.Interface` (protocol)
+- `OpenAIContracts3.Files.Interface` (protocol)
+- `OpenAIContracts3.Files.Request` (enum)
+- `OpenAIContracts3.Files.Request.Create` (struct)
+- `OpenAIContracts3.Files.Request.Create.Values` (struct)
+- `OpenAIContracts3.Files.Request.Create.Values.Purpose` (enum)
+- `OpenAIContracts3.Files.Request.GetQuery` (struct)
+- `OpenAIContracts3.Files.Request.GetQuery.Order` (enum)
+- `OpenAIContracts3.FineTuning` (struct)
+- `OpenAIContracts3.FineTuning.Alpha` (struct)
+- `OpenAIContracts3.FineTuning.Alpha.Graders` (struct)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Run` (struct)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Run.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Run.Request` (enum)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Run.Request.Create` (struct)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Run.Request.Create.Grader` (enum)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Validate` (struct)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Validate.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Validate.Request` (enum)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Validate.Request.Create` (struct)
+- `OpenAIContracts3.FineTuning.Alpha.Graders.Validate.Request.Create.Grader` (enum)
+- `OpenAIContracts3.FineTuning.Alpha.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Checkpoints` (struct)
+- `OpenAIContracts3.FineTuning.Checkpoints.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Checkpoints.Permissions` (struct)
+- `OpenAIContracts3.FineTuning.Checkpoints.Permissions.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Checkpoints.Permissions.Request` (enum)
+- `OpenAIContracts3.FineTuning.Checkpoints.Permissions.Request.Create` (struct)
+- `OpenAIContracts3.FineTuning.Checkpoints.Permissions.Request.ListQuery` (struct)
+- `OpenAIContracts3.FineTuning.Checkpoints.Permissions.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.FineTuning.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Jobs` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Checkpoints` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Checkpoints.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Jobs.Checkpoints.Request` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Checkpoints.Request.ListQuery` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Events` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Events.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Jobs.Events.Request` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Events.Request.ListQuery` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Interface` (protocol)
+- `OpenAIContracts3.FineTuning.Jobs.Request` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Hyperparameters` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Hyperparameters.BatchSize` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Hyperparameters.LearningRateMultiplier` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Hyperparameters.NEpochs` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Integrations` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Integrations.Wandb` (struct)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Model` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts3.FineTuning.Jobs.Request.ListQuery` (struct)
+- `OpenAIContracts3.Images` (struct)
+- `OpenAIContracts3.Images.Edits` (struct)
+- `OpenAIContracts3.Images.Edits.CreateStream.Part` (typealias)
+- `OpenAIContracts3.Images.Edits.Interface` (protocol)
+- `OpenAIContracts3.Images.Edits.Request` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create` (struct)
+- `OpenAIContracts3.Images.Edits.Request.Create.Background` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Complexity` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.InputFidelity` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Model` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Moderation` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.OutputFormat` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Quality` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Size` (enum)
+- `OpenAIContracts3.Images.Edits.Request.Create.Size.Choice` (enum)
+- `OpenAIContracts3.Images.Generations` (struct)
+- `OpenAIContracts3.Images.Generations.CreateStream.Part` (typealias)
+- `OpenAIContracts3.Images.Generations.Interface` (protocol)
+- `OpenAIContracts3.Images.Generations.Request` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create` (struct)
+- `OpenAIContracts3.Images.Generations.Request.Create.Background` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Complexity` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Model` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Moderation` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.OutputFormat` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Quality` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.ResponseFormat` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Size` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Size.Choice` (enum)
+- `OpenAIContracts3.Images.Generations.Request.Create.Style` (enum)
+- `OpenAIContracts3.Images.Interface` (protocol)
+- `OpenAIContracts3.Images.Variations` (struct)
+- `OpenAIContracts3.Images.Variations.Interface` (protocol)
+- `OpenAIContracts3.Images.Variations.Request` (enum)
+- `OpenAIContracts3.Images.Variations.Request.Create` (struct)
+- `OpenAIContracts3.Images.Variations.Request.Create.Values` (struct)
+- `OpenAIContracts3.Images.Variations.Request.Create.Values.ResponseFormat` (enum)
+- `OpenAIContracts3.Images.Variations.Request.Create.Values.Size` (enum)
+- `OpenAIContracts3.Live` (struct)
+- `OpenAIContracts3.Live.Interface` (protocol)
+- `OpenAIContracts3.Live.Sessions` (struct)
+- `OpenAIContracts3.Live.Sessions.Content` (struct)
+- `OpenAIContracts3.Live.Sessions.Content.Interface` (protocol)
+- `OpenAIContracts3.Live.Sessions.Interface` (protocol)
+- `OpenAIContracts3.Live.Sessions.Request` (enum)
+- `OpenAIContracts3.Live.Sessions.Request.Accept` (struct)
+- `OpenAIContracts3.Live.Sessions.Request.Create` (struct)
+- `OpenAIContracts3.Live.Sessions.Request.Create.Transport` (enum)
+- `OpenAIContracts3.Live.Sessions.Request.Fork` (struct)
+- `OpenAIContracts3.Live.Sessions.Request.Refer` (struct)
+- `OpenAIContracts3.Live.Sessions.Request.Reject` (struct)
+- `OpenAIContracts3.Models` (struct)
+- `OpenAIContracts3.Models.Interface` (protocol)
+- `OpenAIContracts3.Models.Request` (enum)
+- `OpenAIContracts3.Models.Request.ListQuery` (struct)
+- `OpenAIContracts3.Models.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Moderations` (struct)
+- `OpenAIContracts3.Moderations.Interface` (protocol)
+- `OpenAIContracts3.Moderations.Reply` (enum)
+- `OpenAIContracts3.Moderations.Reply.Create` (enum)
+- `OpenAIContracts3.Moderations.Request` (enum)
+- `OpenAIContracts3.Moderations.Request.Create` (struct)
+- `OpenAIContracts3.Moderations.Request.Create.Input` (enum)
+- `OpenAIContracts3.Moderations.Request.Create.Input.AnyList` (enum)
+- `OpenAIContracts3.Moderations.Request.Create.Input.AnyList.ImageUrl` (struct)
+- `OpenAIContracts3.Moderations.Request.Create.Input.AnyList.ImageUrl.ImageUrlValue` (struct)
+- `OpenAIContracts3.Moderations.Request.Create.Input.AnyList.ImageUrl.TypeValue` (enum)
+- `OpenAIContracts3.Moderations.Request.Create.Input.AnyList.Text` (struct)
+- `OpenAIContracts3.Moderations.Request.Create.Input.AnyList.Text.TypeValue` (enum)
+- `OpenAIContracts3.Moderations.Request.Create.Model` (enum)
+- `OpenAIContracts3.Moderations.Request.Create.Model.Choice` (enum)
+- `OpenAIContracts3.Projects` (struct)
+- `OpenAIContracts3.Projects.Groups` (struct)
+- `OpenAIContracts3.Projects.Groups.Interface` (protocol)
+- `OpenAIContracts3.Projects.Groups.Roles` (struct)
+- `OpenAIContracts3.Projects.Groups.Roles.Interface` (protocol)
+- `OpenAIContracts3.Projects.Groups.Roles.Request` (enum)
+- `OpenAIContracts3.Projects.Groups.Roles.Request.Create` (struct)
+- `OpenAIContracts3.Projects.Groups.Roles.Request.ListQuery` (struct)
+- `OpenAIContracts3.Projects.Groups.Roles.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Projects.Interface` (protocol)
+- `OpenAIContracts3.Projects.Roles` (struct)
+- `OpenAIContracts3.Projects.Roles.Interface` (protocol)
+- `OpenAIContracts3.Projects.Roles.Request` (enum)
+- `OpenAIContracts3.Projects.Roles.Request.Create` (struct)
+- `OpenAIContracts3.Projects.Roles.Request.ListQuery` (struct)
+- `OpenAIContracts3.Projects.Roles.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Projects.Roles.Request.Update` (struct)
+- `OpenAIContracts3.Projects.Users` (struct)
+- `OpenAIContracts3.Projects.Users.Interface` (protocol)
+- `OpenAIContracts3.Projects.Users.Roles` (struct)
+- `OpenAIContracts3.Projects.Users.Roles.Interface` (protocol)
+- `OpenAIContracts3.Projects.Users.Roles.Request` (enum)
+- `OpenAIContracts3.Projects.Users.Roles.Request.Create` (struct)
+- `OpenAIContracts3.Projects.Users.Roles.Request.ListQuery` (struct)
+- `OpenAIContracts3.Projects.Users.Roles.Request.ListQuery.Order` (enum)
+- `OpenAIContracts3.Realtime` (struct)
+- `OpenAIContracts3.Realtime.Calls` (struct)
+- `OpenAIContracts3.Realtime.Calls.Interface` (protocol)
+- `OpenAIContracts3.Realtime.Calls.Reply` (enum)
+- `OpenAIContracts3.Realtime.Calls.Reply.CreateHeaders` (struct)
+- `OpenAIContracts3.Realtime.Calls.Reply.CreateHeaders.Values` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.NoiseReduction` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.TurnDetection` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.TurnDetection.SemanticVad` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.TurnDetection.SemanticVad.Eagerness` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.TurnDetection.SemanticVad.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.TurnDetection.ServerVad` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Input.TurnDetection.ServerVad.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Audio.Output` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.MaxOutputTokens` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Model` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Model.Choice` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.OutputModalities` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Prompt` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Prompt.Variables` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.ToolChoice` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.ToolChoice.Choice` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Tools` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Tracing` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.Tracing.TracingConfiguration` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Accept.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.NoiseReduction` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad.Eagerness` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.ServerVad` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.ServerVad.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Audio.Output` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.MaxOutputTokens` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Model` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Model.Choice` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.OutputModalities` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Prompt` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Prompt.Variables` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.ToolChoice` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.ToolChoice.Choice` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Tools` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Tracing` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.Tracing.TracingConfiguration` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Create.Values.Session.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.Calls.Request.Refer` (struct)
+- `OpenAIContracts3.Realtime.Calls.Request.Reject` (struct)
+- `OpenAIContracts3.Realtime.ClientSecrets` (struct)
+- `OpenAIContracts3.Realtime.ClientSecrets.Interface` (protocol)
+- `OpenAIContracts3.Realtime.ClientSecrets.Request` (enum)
+- `OpenAIContracts3.Realtime.ClientSecrets.Request.Create` (struct)
+- `OpenAIContracts3.Realtime.ClientSecrets.Request.Create.ExpiresAfter` (struct)
+- `OpenAIContracts3.Realtime.ClientSecrets.Request.Create.ExpiresAfter.Anchor` (enum)
+- `OpenAIContracts3.Realtime.ClientSecrets.Request.Create.Session` (enum)
+- `OpenAIContracts3.Realtime.Interface` (protocol)
+- `OpenAIContracts3.Realtime.Sessions` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Interface` (protocol)
+- `OpenAIContracts3.Realtime.Sessions.Request` (enum)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.ClientSecret` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.InputAudioTranscription` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.MaxResponseOutputTokens` (enum)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.Modalities` (enum)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.Prompt` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.Prompt.Variables` (enum)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.Tools` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.Tracing` (enum)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.Tracing.TracingConfiguration` (struct)
+- `OpenAIContracts3.Realtime.Sessions.Request.Create.TurnDetection` (struct)
+- `OpenAIContracts3.Realtime.TranscriptionSessions` (struct)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Interface` (protocol)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Request` (enum)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Request.Create` (struct)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Request.Create.InputAudioFormat` (enum)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Request.Create.InputAudioNoiseReduction` (struct)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Request.Create.InputAudioNoiseReduction.TypeValue` (enum)
+- `OpenAIContracts3.Realtime.TranscriptionSessions.Request.Create.TurnDetection` (struct)
+- `OpenAIContracts3.Realtime.Translations` (struct)
+- `OpenAIContracts3.Realtime.Translations.ClientSecrets` (struct)
+- `OpenAIContracts3.Realtime.Translations.ClientSecrets.Interface` (protocol)
+- `OpenAIContracts3.Realtime.Translations.ClientSecrets.Request` (enum)
+- `OpenAIContracts3.Realtime.Translations.ClientSecrets.Request.Create` (struct)
+- `OpenAIContracts3.Realtime.Translations.ClientSecrets.Request.Create.ExpiresAfter` (struct)
+- `OpenAIContracts3.Realtime.Translations.ClientSecrets.Request.Create.ExpiresAfter.Anchor` (enum)
+- `OpenAIContracts3.Realtime.Translations.Interface` (protocol)
+- `OpenAIContracts3.Threads` (struct)
+- `OpenAIContracts3.Threads.Interface` (protocol)
+- `OpenAIContracts3.Threads.Messages` (struct)
+- `OpenAIContracts3.Threads.Messages.Interface` (protocol)
+- `OpenAIContracts3.Threads.Messages.Request` (enum)
+- `OpenAIContracts3.Threads.Messages.Request.Create` (struct)
+- `OpenAIContracts3.Threads.Messages.Request.Create.Attachments` (struct)
+- `OpenAIContracts3.Threads.Messages.Request.Create.Attachments.Tools` (enum)
+- `OpenAIContracts3.Threads.Messages.Request.Create.Content` (enum)
+- `OpenAIContracts3.Threads.Messages.Request.Create.Content.List` (enum)
+- `OpenAIContracts3.Threads.Messages.Request.Create.Role` (enum)
+- `OpenAIContracts3.Threads.Messages.Request.GetThreadIdQuery` (struct)
+- `OpenAIContracts3.Threads.Messages.Request.GetThreadIdQuery.Order` (enum)
+- `OpenAIContracts3.Threads.Messages.Request.Update` (struct)
+- `OpenAIContracts3.Threads.Request` (enum)
+- `OpenAIContracts3.Threads.Request.Create` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.CodeInterpreter` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy` (enum)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.AutoChunkingStrategy` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.AutoChunkingStrategy.TypeValue` (enum)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy.Static` (struct)
+- `OpenAIContracts3.Threads.Request.Create.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy.TypeValue` (enum)
+- `OpenAIContracts3.Threads.Request.Update` (struct)
+- `OpenAIContracts3.Threads.Request.Update.ToolResources` (struct)
+- `OpenAIContracts3.Threads.Request.Update.ToolResources.CodeInterpreter` (struct)
+- `OpenAIContracts3.Threads.Request.Update.ToolResources.FileSearch` (struct)
+- `OpenAIContracts3.Threads.Runs` (struct)
+- `OpenAIContracts3.Threads.Runs.CreateStreamRequest.Part` (typealias)
+- `OpenAIContracts3.Threads.Runs.CreateStreamThreadId.Part` (typealias)
+- `OpenAIContracts3.Threads.Runs.Interface` (protocol)
+- `OpenAIContracts3.Threads.Runs.Request` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.Model` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.Model.Choice` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolChoice` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolChoice.Choice` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolResources` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolResources.CodeInterpreter` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolResources.FileSearch` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.Tools` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.TruncationStrategy` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateRequest.TruncationStrategy.TypeValue` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.Model` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.Model.Choice` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.ReasoningEffort` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.ToolChoice` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.ToolChoice.Choice` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.Tools` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.TruncationStrategy` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadId.TruncationStrategy.TypeValue` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.CreateThreadIdQuery` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.GetThreadIdQuery` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.GetThreadIdQuery.Order` (enum)
+- `OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs.ToolOutputs` (struct)
+- `OpenAIContracts3.Threads.Runs.Request.Update` (struct)
+- `OpenAIContracts3.Threads.Runs.Steps` (struct)
+- `OpenAIContracts3.Threads.Runs.Steps.Interface` (protocol)
+- `OpenAIContracts3.Threads.Runs.Steps.Request` (enum)
+- `OpenAIContracts3.Threads.Runs.Steps.Request.GetThreadIdRunIdQuery` (struct)
+- `OpenAIContracts3.Threads.Runs.Steps.Request.GetThreadIdRunIdQuery.Order` (enum)
+- `OpenAIContracts3.Threads.Runs.Steps.Request.GetThreadIdRunIdStepIdQuery` (struct)
+- `OpenAIContracts3.Threads.Runs.SubmitToolOutputsStream.Part` (typealias)
+- `OpenAIContracts3.Uploads` (struct)
+- `OpenAIContracts3.Uploads.Interface` (protocol)
+- `OpenAIContracts3.Uploads.Request` (enum)
+- `OpenAIContracts3.Uploads.Request.Complete` (struct)
+- `OpenAIContracts3.Uploads.Request.Create` (struct)
+- `OpenAIContracts3.Uploads.Request.Create.Purpose` (enum)
+- `OpenAIContracts3.Uploads.Request.Parts` (struct)
+- `OpenAIContracts3.Uploads.Request.Parts.Values` (struct)
+- `OpenAIContracts3.VectorStores` (struct)
+- `OpenAIContracts3.VectorStores.FileBatches` (struct)
+- `OpenAIContracts3.VectorStores.FileBatches.Files` (struct)
+- `OpenAIContracts3.VectorStores.FileBatches.Files.Interface` (protocol)
+- `OpenAIContracts3.VectorStores.FileBatches.Files.Request` (enum)
+- `OpenAIContracts3.VectorStores.FileBatches.Files.Request.GetQuery` (struct)
+- `OpenAIContracts3.VectorStores.FileBatches.Files.Request.GetQuery.Filter` (enum)
+- `OpenAIContracts3.VectorStores.FileBatches.Files.Request.GetQuery.Order` (enum)
+- `OpenAIContracts3.VectorStores.FileBatches.Interface` (protocol)
+- `OpenAIContracts3.VectorStores.FileBatches.Request` (enum)
+- `OpenAIContracts3.VectorStores.FileBatches.Request.Create` (struct)
+- `OpenAIContracts3.VectorStores.FileBatches.Request.Create.Attributes` (enum)
+- `OpenAIContracts3.VectorStores.Files` (struct)
+- `OpenAIContracts3.VectorStores.Files.Content` (struct)
+- `OpenAIContracts3.VectorStores.Files.Content.Interface` (protocol)
+- `OpenAIContracts3.VectorStores.Files.Interface` (protocol)
+- `OpenAIContracts3.VectorStores.Files.Request` (enum)
+- `OpenAIContracts3.VectorStores.Files.Request.Create` (struct)
+- `OpenAIContracts3.VectorStores.Files.Request.Create.Attributes` (enum)
+- `OpenAIContracts3.VectorStores.Files.Request.GetVectorStoreIdQuery` (struct)
+- `OpenAIContracts3.VectorStores.Files.Request.GetVectorStoreIdQuery.Filter` (enum)
+- `OpenAIContracts3.VectorStores.Files.Request.GetVectorStoreIdQuery.Order` (enum)
+- `OpenAIContracts3.VectorStores.Files.Request.Update` (struct)
+- `OpenAIContracts3.VectorStores.Files.Request.Update.Attributes` (enum)
+- `OpenAIContracts3.VectorStores.Interface` (protocol)
+- `OpenAIContracts3.VectorStores.Request` (enum)
+- `OpenAIContracts3.VectorStores.Request.Create` (struct)
+- `OpenAIContracts3.VectorStores.Request.Create.ChunkingStrategy` (enum)
+- `OpenAIContracts3.VectorStores.Request.GetQuery` (struct)
+- `OpenAIContracts3.VectorStores.Request.GetQuery.Order` (enum)
+- `OpenAIContracts3.VectorStores.Request.Search` (struct)
+- `OpenAIContracts3.VectorStores.Request.Search.Filters` (enum)
+- `OpenAIContracts3.VectorStores.Request.Search.Query` (enum)
+- `OpenAIContracts3.VectorStores.Request.Search.RankingOptions` (struct)
+- `OpenAIContracts3.VectorStores.Request.Search.RankingOptions.Ranker` (enum)
+- `OpenAIContracts3.VectorStores.Request.Update` (struct)
+- `OpenAIContracts3.VectorStores.Request.Update.ExpiresAfter` (struct)
+- `OpenAIContracts3.VectorStores.Request.Update.ExpiresAfter.Anchor` (enum)
+
+### OpenAI_Contracts_4
+
+- `OpenAIContracts4` (enum)
+- `OpenAIContracts4.Agents` (struct)
+- `OpenAIContracts4.Agents.Automations` (struct)
+- `OpenAIContracts4.Agents.Automations.Interface` (protocol)
+- `OpenAIContracts4.Agents.Automations.Invocations` (struct)
+- `OpenAIContracts4.Agents.Automations.Invocations.Interface` (protocol)
+- `OpenAIContracts4.Agents.Automations.Invocations.Reply` (enum)
+- `OpenAIContracts4.Agents.Automations.Invocations.Reply.List` (struct)
+- `OpenAIContracts4.Agents.Automations.Invocations.Reply.List.Object` (enum)
+- `OpenAIContracts4.Agents.Automations.Invocations.Request` (enum)
+- `OpenAIContracts4.Agents.Automations.Invocations.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Automations.Invocations.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Automations.Reply` (enum)
+- `OpenAIContracts4.Agents.Automations.Reply.List` (struct)
+- `OpenAIContracts4.Agents.Automations.Reply.List.Object` (enum)
+- `OpenAIContracts4.Agents.Automations.Request` (enum)
+- `OpenAIContracts4.Agents.Automations.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Automations.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Automations.Request.Update` (struct)
+- `OpenAIContracts4.Agents.Environments` (struct)
+- `OpenAIContracts4.Agents.Environments.Files` (struct)
+- `OpenAIContracts4.Agents.Environments.Files.Interface` (protocol)
+- `OpenAIContracts4.Agents.Environments.Files.Request` (enum)
+- `OpenAIContracts4.Agents.Environments.Files.Request.GetQuery` (struct)
+- `OpenAIContracts4.Agents.Environments.Files.Request.GetQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Environments.Interface` (protocol)
+- `OpenAIContracts4.Agents.Environments.Request` (enum)
+- `OpenAIContracts4.Agents.Environments.Request.Create` (struct)
+- `OpenAIContracts4.Agents.Environments.Request.CreateHeaders` (struct)
+- `OpenAIContracts4.Agents.Environments.Request.CreateHeaders.Values` (struct)
+- `OpenAIContracts4.Agents.Environments.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Environments.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Environments.Templates` (struct)
+- `OpenAIContracts4.Agents.Environments.Templates.Interface` (protocol)
+- `OpenAIContracts4.Agents.Environments.Templates.Request` (enum)
+- `OpenAIContracts4.Agents.Environments.Templates.Request.Create` (struct)
+- `OpenAIContracts4.Agents.Environments.Templates.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Environments.Templates.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Environments.Templates.Request.Update` (struct)
+- `OpenAIContracts4.Agents.HistoryStores` (struct)
+- `OpenAIContracts4.Agents.HistoryStores.Interface` (protocol)
+- `OpenAIContracts4.Agents.HistoryStores.Request` (enum)
+- `OpenAIContracts4.Agents.HistoryStores.Request.Create` (struct)
+- `OpenAIContracts4.Agents.HistoryStores.Request.GetQuery` (struct)
+- `OpenAIContracts4.Agents.HistoryStores.Request.Update` (struct)
+- `OpenAIContracts4.Agents.HistoryStores.Sessions` (struct)
+- `OpenAIContracts4.Agents.HistoryStores.Sessions.Interface` (protocol)
+- `OpenAIContracts4.Agents.HistoryStores.Sessions.Request` (enum)
+- `OpenAIContracts4.Agents.HistoryStores.Sessions.Request.GetQuery` (struct)
+- `OpenAIContracts4.Agents.Interface` (protocol)
+- `OpenAIContracts4.Agents.MemoryStores` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Interface` (protocol)
+- `OpenAIContracts4.Agents.MemoryStores.Notes` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Notes.Interface` (protocol)
+- `OpenAIContracts4.Agents.MemoryStores.Notes.Request` (enum)
+- `OpenAIContracts4.Agents.MemoryStores.Notes.Request.Create` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Notes.Request.DeleteQuery` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Notes.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Notes.Request.Update` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Request` (enum)
+- `OpenAIContracts4.Agents.MemoryStores.Request.Create` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Request.GetQuery` (struct)
+- `OpenAIContracts4.Agents.MemoryStores.Request.Update` (struct)
+- `OpenAIContracts4.Agents.Request` (enum)
+- `OpenAIContracts4.Agents.Request.Create` (struct)
+- `OpenAIContracts4.Agents.Request.Create.ServiceTier` (enum)
+- `OpenAIContracts4.Agents.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Request.Update` (struct)
+- `OpenAIContracts4.Agents.Request.Update.ServiceTier` (enum)
+- `OpenAIContracts4.Agents.Sessions` (struct)
+- `OpenAIContracts4.Agents.Sessions.Artifacts` (struct)
+- `OpenAIContracts4.Agents.Sessions.Artifacts.Content` (struct)
+- `OpenAIContracts4.Agents.Sessions.Artifacts.Content.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Artifacts.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Artifacts.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Artifacts.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Artifacts.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.CreateStream.Part` (typealias)
+- `OpenAIContracts4.Agents.Sessions.Events` (struct)
+- `OpenAIContracts4.Agents.Sessions.Events.Get.Part` (typealias)
+- `OpenAIContracts4.Agents.Sessions.Events.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Events.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Events.Request.GetQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Events.Request.Update` (struct)
+- `OpenAIContracts4.Agents.Sessions.Events.Request.UpdateHeaders` (struct)
+- `OpenAIContracts4.Agents.Sessions.Events.Request.UpdateHeaders.Values` (struct)
+- `OpenAIContracts4.Agents.Sessions.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Items` (struct)
+- `OpenAIContracts4.Agents.Sessions.Items.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Items.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Items.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Items.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Outcomes` (struct)
+- `OpenAIContracts4.Agents.Sessions.Outcomes.Evaluations` (struct)
+- `OpenAIContracts4.Agents.Sessions.Outcomes.Evaluations.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Outcomes.Evaluations.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Outcomes.Evaluations.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Outcomes.Evaluations.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Outcomes.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Request.Create` (struct)
+- `OpenAIContracts4.Agents.Sessions.Request.Create.Review` (enum)
+- `OpenAIContracts4.Agents.Sessions.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Request.Update` (struct)
+- `OpenAIContracts4.Agents.Sessions.Request.Update.Review` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Items` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Items.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Items.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Items.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Items.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Reply` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Reply.List` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Reply.List.Object` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Items` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Items.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Items.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Items.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Items.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Traces` (struct)
+- `OpenAIContracts4.Agents.Sessions.Traces.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Traces.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Traces.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Traces.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Turns` (struct)
+- `OpenAIContracts4.Agents.Sessions.Turns.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Turns.Items` (struct)
+- `OpenAIContracts4.Agents.Sessions.Turns.Items.Interface` (protocol)
+- `OpenAIContracts4.Agents.Sessions.Turns.Items.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Turns.Items.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Turns.Items.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Agents.Sessions.Turns.Request` (enum)
+- `OpenAIContracts4.Agents.Sessions.Turns.Request.ListQuery` (struct)
+- `OpenAIContracts4.Agents.Sessions.Turns.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Chatkit` (struct)
+- `OpenAIContracts4.Chatkit.Interface` (protocol)
+- `OpenAIContracts4.Chatkit.Sessions` (struct)
+- `OpenAIContracts4.Chatkit.Sessions.Interface` (protocol)
+- `OpenAIContracts4.Chatkit.Sessions.Request` (enum)
+- `OpenAIContracts4.Chatkit.Sessions.Request.Create` (struct)
+- `OpenAIContracts4.Chatkit.Threads` (struct)
+- `OpenAIContracts4.Chatkit.Threads.Interface` (protocol)
+- `OpenAIContracts4.Chatkit.Threads.Items` (struct)
+- `OpenAIContracts4.Chatkit.Threads.Items.Interface` (protocol)
+- `OpenAIContracts4.Chatkit.Threads.Items.Request` (enum)
+- `OpenAIContracts4.Chatkit.Threads.Items.Request.ListQuery` (struct)
+- `OpenAIContracts4.Chatkit.Threads.Items.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Chatkit.Threads.Request` (enum)
+- `OpenAIContracts4.Chatkit.Threads.Request.ListQuery` (struct)
+- `OpenAIContracts4.Chatkit.Threads.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.ContentProvenanceChecks` (struct)
+- `OpenAIContracts4.ContentProvenanceChecks.Interface` (protocol)
+- `OpenAIContracts4.ContentProvenanceChecks.Request` (enum)
+- `OpenAIContracts4.ContentProvenanceChecks.Request.Create` (struct)
+- `OpenAIContracts4.ContentProvenanceChecks.Request.Create.Values` (struct)
+- `OpenAIContracts4.Decisions` (struct)
+- `OpenAIContracts4.Decisions.Interface` (protocol)
+- `OpenAIContracts4.Decisions.Request` (enum)
+- `OpenAIContracts4.Decisions.Request.Create` (struct)
+- `OpenAIContracts4.Decisions.Request.Create.PromptCacheOptions` (struct)
+- `OpenAIContracts4.Decisions.Request.Create.PromptCacheOptions.Mode` (enum)
+- `OpenAIContracts4.Decisions.Request.Create.PromptCacheOptions.Ttl` (enum)
+- `OpenAIContracts4.Safety` (struct)
+- `OpenAIContracts4.Safety.Alerts` (struct)
+- `OpenAIContracts4.Safety.Alerts.Interface` (protocol)
+- `OpenAIContracts4.Safety.CasesValue` (struct)
+- `OpenAIContracts4.Safety.CasesValue.Interface` (protocol)
+- `OpenAIContracts4.Safety.Interface` (protocol)
+- `OpenAIContracts4.Skills` (struct)
+- `OpenAIContracts4.Skills.Content` (struct)
+- `OpenAIContracts4.Skills.Content.Interface` (protocol)
+- `OpenAIContracts4.Skills.Interface` (protocol)
+- `OpenAIContracts4.Skills.Request` (enum)
+- `OpenAIContracts4.Skills.Request.Create` (struct)
+- `OpenAIContracts4.Skills.Request.Create.Files` (enum)
+- `OpenAIContracts4.Skills.Request.ListQuery` (struct)
+- `OpenAIContracts4.Skills.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Skills.Request.Update` (struct)
+- `OpenAIContracts4.Skills.Versions` (struct)
+- `OpenAIContracts4.Skills.Versions.Content` (struct)
+- `OpenAIContracts4.Skills.Versions.Content.Interface` (protocol)
+- `OpenAIContracts4.Skills.Versions.Interface` (protocol)
+- `OpenAIContracts4.Skills.Versions.Request` (enum)
+- `OpenAIContracts4.Skills.Versions.Request.Create` (struct)
+- `OpenAIContracts4.Skills.Versions.Request.Create.Files` (enum)
+- `OpenAIContracts4.Skills.Versions.Request.ListQuery` (struct)
+- `OpenAIContracts4.Skills.Versions.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Vaults` (struct)
+- `OpenAIContracts4.Vaults.Credentials` (struct)
+- `OpenAIContracts4.Vaults.Credentials.Interface` (protocol)
+- `OpenAIContracts4.Vaults.Credentials.Request` (enum)
+- `OpenAIContracts4.Vaults.Credentials.Request.Create` (struct)
+- `OpenAIContracts4.Vaults.Credentials.Request.ListQuery` (struct)
+- `OpenAIContracts4.Vaults.Credentials.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Vaults.Credentials.Request.Update` (struct)
+- `OpenAIContracts4.Vaults.Interface` (protocol)
+- `OpenAIContracts4.Vaults.Request` (enum)
+- `OpenAIContracts4.Vaults.Request.Create` (struct)
+- `OpenAIContracts4.Vaults.Request.ListQuery` (struct)
+- `OpenAIContracts4.Vaults.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Vaults.Request.Update` (struct)
+- `OpenAIContracts4.Videos` (struct)
+- `OpenAIContracts4.Videos.Characters` (struct)
+- `OpenAIContracts4.Videos.Characters.Interface` (protocol)
+- `OpenAIContracts4.Videos.Characters.Request` (enum)
+- `OpenAIContracts4.Videos.Characters.Request.Create` (struct)
+- `OpenAIContracts4.Videos.Characters.Request.Create.Values` (struct)
+- `OpenAIContracts4.Videos.Content` (struct)
+- `OpenAIContracts4.Videos.Content.Interface` (protocol)
+- `OpenAIContracts4.Videos.Content.Request` (enum)
+- `OpenAIContracts4.Videos.Content.Request.GetQuery` (struct)
+- `OpenAIContracts4.Videos.Content.Request.GetQuery.Variant` (enum)
+- `OpenAIContracts4.Videos.Edits` (struct)
+- `OpenAIContracts4.Videos.Edits.Interface` (protocol)
+- `OpenAIContracts4.Videos.Edits.Request` (enum)
+- `OpenAIContracts4.Videos.Edits.Request.Create` (struct)
+- `OpenAIContracts4.Videos.Extensions` (struct)
+- `OpenAIContracts4.Videos.Extensions.Interface` (protocol)
+- `OpenAIContracts4.Videos.Extensions.Request` (enum)
+- `OpenAIContracts4.Videos.Extensions.Request.Create` (struct)
+- `OpenAIContracts4.Videos.Extensions.Request.Create.Seconds` (enum)
+- `OpenAIContracts4.Videos.Interface` (protocol)
+- `OpenAIContracts4.Videos.Request` (enum)
+- `OpenAIContracts4.Videos.Request.Create` (struct)
+- `OpenAIContracts4.Videos.Request.Create.Seconds` (enum)
+- `OpenAIContracts4.Videos.Request.Create.Size` (enum)
+- `OpenAIContracts4.Videos.Request.ListQuery` (struct)
+- `OpenAIContracts4.Videos.Request.ListQuery.Order` (enum)
+- `OpenAIContracts4.Videos.Request.Remix` (struct)
+- `OpenAIContracts4.WebhookEndpoints` (struct)
+- `OpenAIContracts4.WebhookEndpoints.Interface` (protocol)
+- `OpenAIContracts4.WebhookEndpoints.Request` (enum)
+- `OpenAIContracts4.WebhookEndpoints.Request.Create` (struct)
+- `OpenAIContracts4.WebhookEndpoints.Request.Create.EventTypes` (enum)
+- `OpenAIContracts4.WebhookEndpoints.Request.ListQuery` (struct)
+- `OpenAIContracts4.WebhookEndpoints.Request.RotateSecret` (struct)
+- `OpenAIContracts4.WebhookEndpoints.Request.Test` (struct)
+- `OpenAIContracts4.WebhookEndpoints.Request.Test.EventType` (enum)
+- `OpenAIContracts4.WebhookEndpoints.Request.Update` (struct)
+- `OpenAIContracts4.WebhookEndpoints.Request.Update.EventTypes` (enum)
+- `OpenAIContracts4.WebhookEventTypes` (struct)
+- `OpenAIContracts4.WebhookEventTypes.Interface` (protocol)
+
+### OpenAI_Contracts_5
+
+- `OpenAIContracts5` (enum)
+- `OpenAIContracts5.Organization` (struct)
+- `OpenAIContracts5.Organization.AdminApiKeys` (typealias)
+- `OpenAIContracts5.Organization.ApiKeyExpiryPolicy` (typealias)
+- `OpenAIContracts5.Organization.ApiKeySettings` (typealias)
+- `OpenAIContracts5.Organization.AuditLogs` (typealias)
+- `OpenAIContracts5.Organization.Certificates` (typealias)
+- `OpenAIContracts5.Organization.Costs` (typealias)
+- `OpenAIContracts5.Organization.DataRetention` (typealias)
+- `OpenAIContracts5.Organization.ExternalKeys` (typealias)
+- `OpenAIContracts5.Organization.ExternalStorage` (typealias)
+- `OpenAIContracts5.Organization.Groups` (typealias)
+- `OpenAIContracts5.Organization.Health` (typealias)
+- `OpenAIContracts5.Organization.Interface` (protocol)
+- `OpenAIContracts5.Organization.Invites` (typealias)
+- `OpenAIContracts5.Organization.Projects` (typealias)
+- `OpenAIContracts5.Organization.Request` (enum)
+- `OpenAIContracts5.Organization.Request.Update` (struct)
+- `OpenAIContracts5.Organization.Roles` (typealias)
+- `OpenAIContracts5.Organization.ServiceTierSettings` (typealias)
+- `OpenAIContracts5.Organization.SpendAlerts` (typealias)
+- `OpenAIContracts5.Organization.SpendLimit` (typealias)
+- `OpenAIContracts5.Organization.TextWatermarking` (typealias)
+- `OpenAIContracts5.Organization.Usage` (typealias)
+- `OpenAIContracts5.Organization.Users` (typealias)
+- `OpenAIContracts5.Organization.WebhookEndpoints` (typealias)
+- `OpenAIContracts5.Organization.WebhookEventTypes` (typealias)
+- `OpenAIContracts5.Organization.WorkloadIdentityProviders` (typealias)
+
 ### OpenAI_Language_Model
 
 - `OpenAIContracts2.Chat.Completions.Settings` (struct)
+
+### OpenAI_Test_Support
+
+- `OpenAIContracts.API.Laws` (enum)
+
+### OpenAI_Types
+
+- `OpenAI.AdditionalTools` (struct)
+- `OpenAI.AdditionalTools.Role` (enum)
+- `OpenAI.AdditionalTools.TypeValue` (enum)
+- `OpenAI.AdditionalToolsItemParam` (struct)
+- `OpenAI.AdditionalToolsItemParam.Role` (enum)
+- `OpenAI.AdditionalToolsItemParam.TypeValue` (enum)
+- `OpenAI.AgentListResource` (struct)
+- `OpenAI.AgentListResource.Object` (enum)
+- `OpenAI.AssistantStreamEvent` (enum)
+- `OpenAI.AssistantStreamEvent.ThreadStreamEvent` (struct)
+- `OpenAI.AssistantStreamEvent.ThreadStreamEvent.Event` (enum)
+- `OpenAI.AutomationInvocationResource` (struct)
+- `OpenAI.AutomationInvocationResource.Object` (enum)
+- `OpenAI.AutomationInvocationResource.Status` (enum)
+- `OpenAI.AutomationInvocationSourceResource` (enum)
+- `OpenAI.AutomationInvocationSourceResourceAutomation` (struct)
+- `OpenAI.AutomationInvocationSourceResourceAutomation.TypeValue` (enum)
+- `OpenAI.AutomationResource` (enum)
+- `OpenAI.AutomationResourceOnce` (struct)
+- `OpenAI.AutomationResourceOnce.Object` (enum)
+- `OpenAI.AutomationResourceOnce.Status` (enum)
+- `OpenAI.AutomationResourceOnce.TypeValue` (enum)
+- `OpenAI.AutomationResourcePeriodic` (struct)
+- `OpenAI.AutomationResourcePeriodic.Object` (enum)
+- `OpenAI.AutomationResourcePeriodic.Status` (enum)
+- `OpenAI.AutomationResourcePeriodic.TypeValue` (enum)
+- `OpenAI.AutomationTargetParam` (enum)
+- `OpenAI.AutomationTargetParamNewSession` (struct)
+- `OpenAI.AutomationTargetParamNewSession.TypeValue` (enum)
+- `OpenAI.AutomationTargetResource` (enum)
+- `OpenAI.AutomationTargetResourceNewSession` (struct)
+- `OpenAI.AutomationTargetResourceNewSession.TypeValue` (enum)
+- `OpenAI.BetaAdditionalTools` (struct)
+- `OpenAI.BetaAdditionalTools.Role` (enum)
+- `OpenAI.BetaAdditionalTools.TypeValue` (enum)
+- `OpenAI.BetaAdditionalToolsItemParam` (struct)
+- `OpenAI.BetaAdditionalToolsItemParam.Role` (enum)
+- `OpenAI.BetaAdditionalToolsItemParam.TypeValue` (enum)
+- `OpenAI.BetaCompactResource` (struct)
+- `OpenAI.BetaCompactResource.Object` (enum)
+- `OpenAI.BetaConfigurationToolEntry` (enum)
+- `OpenAI.BetaConfigurationToolUpdate` (enum)
+- `OpenAI.BetaIncrementalToolUpdateParam` (struct)
+- `OpenAI.BetaInputItem` (enum)
+- `OpenAI.BetaInputParam` (enum)
+- `OpenAI.BetaItem` (enum)
+- `OpenAI.BetaItem.CustomToolCallOutput` (struct)
+- `OpenAI.BetaItem.CustomToolCallOutput.Output` (enum)
+- `OpenAI.BetaItem.CustomToolCallOutput.TypeValue` (enum)
+- `OpenAI.BetaItemField` (enum)
+- `OpenAI.BetaItemResource` (enum)
+- `OpenAI.BetaOutputItem` (enum)
+- `OpenAI.BetaReplaceToolUpdateParam` (struct)
+- `OpenAI.BetaResponse` (struct)
+- `OpenAI.BetaResponse.Error` (struct)
+- `OpenAI.BetaResponse.Error.Code` (enum)
+- `OpenAI.BetaResponse.IncompleteDetails` (struct)
+- `OpenAI.BetaResponse.IncompleteDetails.Reason` (enum)
+- `OpenAI.BetaResponse.Instructions` (enum)
+- `OpenAI.BetaResponse.Object` (enum)
+- `OpenAI.BetaResponse.Prompt` (struct)
+- `OpenAI.BetaResponse.Prompt.Variables` (enum)
+- `OpenAI.BetaResponse.PromptCacheRetention` (enum)
+- `OpenAI.BetaResponse.ServiceTier` (enum)
+- `OpenAI.BetaResponse.Status` (enum)
+- `OpenAI.BetaResponse.Truncation` (enum)
+- `OpenAI.BetaResponseCompletedEvent` (struct)
+- `OpenAI.BetaResponseCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseConfigurationUpdate` (struct)
+- `OpenAI.BetaResponseConfigurationUpdate.Reasoning` (struct)
+- `OpenAI.BetaResponseConfigurationUpdate.Reasoning.Effort` (enum)
+- `OpenAI.BetaResponseConfigurationUpdate.Text` (struct)
+- `OpenAI.BetaResponseConfigurationUpdate.Text.Format` (enum)
+- `OpenAI.BetaResponseConfigurationUpdate.TypeValue` (enum)
+- `OpenAI.BetaResponseConfigurationUpdateItemParam` (struct)
+- `OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning` (struct)
+- `OpenAI.BetaResponseConfigurationUpdateItemParam.Reasoning.Effort` (enum)
+- `OpenAI.BetaResponseConfigurationUpdateItemParam.Text` (struct)
+- `OpenAI.BetaResponseConfigurationUpdateItemParam.Text.Format` (enum)
+- `OpenAI.BetaResponseConfigurationUpdateItemParam.TypeValue` (enum)
+- `OpenAI.BetaResponseCreatedEvent` (struct)
+- `OpenAI.BetaResponseCreatedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseFailedEvent` (struct)
+- `OpenAI.BetaResponseFailedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseInProgressEvent` (struct)
+- `OpenAI.BetaResponseInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseIncompleteEvent` (struct)
+- `OpenAI.BetaResponseIncompleteEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseItemList` (struct)
+- `OpenAI.BetaResponseItemList.Object` (enum)
+- `OpenAI.BetaResponseOutputItemAddedEvent` (struct)
+- `OpenAI.BetaResponseOutputItemAddedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseOutputItemDoneEvent` (struct)
+- `OpenAI.BetaResponseOutputItemDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseQueuedEvent` (struct)
+- `OpenAI.BetaResponseQueuedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseStreamEvent` (enum)
+- `OpenAI.BetaResponsesAudioInputItem` (enum)
+- `OpenAI.BetaResponsesAudioInputItem.BetaInputItem` (enum)
+- `OpenAI.BetaResponsesAudioUserMessage` (struct)
+- `OpenAI.BetaResponsesAudioUserMessage.Role` (enum)
+- `OpenAI.BetaSessionAgentParam` (struct)
+- `OpenAI.BetaSessionAgentParam.MultiAgent` (enum)
+- `OpenAI.BetaSessionAgentParam.ServiceTier` (enum)
+- `OpenAI.BetaToolDefinitionEntryParam` (struct)
+- `OpenAI.BetaToolSearchOutput` (struct)
+- `OpenAI.BetaToolSearchOutput.Execution` (enum)
+- `OpenAI.BetaToolSearchOutput.Status` (enum)
+- `OpenAI.BetaToolSearchOutput.TypeValue` (enum)
+- `OpenAI.BetaToolSearchOutputItemParam` (struct)
+- `OpenAI.BetaToolSearchOutputItemParam.Execution` (enum)
+- `OpenAI.BetaToolSearchOutputItemParam.Status` (enum)
+- `OpenAI.BetaToolSearchOutputItemParam.TypeValue` (enum)
+- `OpenAI.CompactResource` (struct)
+- `OpenAI.CompactResource.Object` (enum)
+- `OpenAI.ConfigurationToolEntry` (enum)
+- `OpenAI.ConfigurationToolUpdate` (enum)
+- `OpenAI.ConversationInputItem` (enum)
+- `OpenAI.ConversationInputItem.CustomToolCallOutput` (struct)
+- `OpenAI.ConversationInputItem.CustomToolCallOutput.Output` (enum)
+- `OpenAI.ConversationInputItem.CustomToolCallOutput.TypeValue` (enum)
+- `OpenAI.ConversationItem` (enum)
+- `OpenAI.ConversationItemList` (struct)
+- `OpenAI.ConversationItemList.Object` (enum)
+- `OpenAI.CreateAutomationParams` (enum)
+- `OpenAI.CreateAutomationParamsOnce` (struct)
+- `OpenAI.CreateAutomationParamsOnce.TypeValue` (enum)
+- `OpenAI.CreateAutomationParamsPeriodic` (struct)
+- `OpenAI.CreateAutomationParamsPeriodic.TypeValue` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource` (struct)
+- `OpenAI.CreateEvalCompletionsRunDataSource.InputMessages` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.InputMessages.ItemReferenceInputMessages` (struct)
+- `OpenAI.CreateEvalCompletionsRunDataSource.InputMessages.ItemReferenceInputMessages.TypeValue` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.InputMessages.TemplateInputMessages` (struct)
+- `OpenAI.CreateEvalCompletionsRunDataSource.InputMessages.TemplateInputMessages.Template` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.InputMessages.TemplateInputMessages.TypeValue` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.SamplingParams` (struct)
+- `OpenAI.CreateEvalCompletionsRunDataSource.SamplingParams.ReasoningEffort` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.SamplingParams.ResponseFormat` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.Source` (enum)
+- `OpenAI.CreateEvalCompletionsRunDataSource.TypeValue` (enum)
+- `OpenAI.CreateEvalItem` (enum)
+- `OpenAI.CreateEvalItem.SimpleInputMessage` (struct)
+- `OpenAI.CreateEvalLabelModelGrader` (struct)
+- `OpenAI.CreateEvalLabelModelGrader.TypeValue` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource` (struct)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages.InputMessagesItemReference` (struct)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages.InputMessagesItemReference.TypeValue` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages.InputMessagesTemplate` (struct)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages.InputMessagesTemplate.Template` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages.InputMessagesTemplate.Template.ChatMessage` (struct)
+- `OpenAI.CreateEvalResponsesRunDataSource.InputMessages.InputMessagesTemplate.TypeValue` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource.SamplingParams` (struct)
+- `OpenAI.CreateEvalResponsesRunDataSource.SamplingParams.ReasoningEffort` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource.SamplingParams.Text` (struct)
+- `OpenAI.CreateEvalResponsesRunDataSource.Source` (enum)
+- `OpenAI.CreateEvalResponsesRunDataSource.TypeValue` (enum)
+- `OpenAI.CreateSessionInputParam` (enum)
+- `OpenAI.CreateSessionItemParam` (enum)
+- `OpenAI.DecisionResponse` (struct)
+- `OpenAI.EnvironmentParam` (enum)
+- `OpenAI.Eval` (struct)
+- `OpenAI.Eval.DataSourceConfig` (enum)
+- `OpenAI.Eval.Object` (enum)
+- `OpenAI.Eval.TestingCriteria` (enum)
+- `OpenAI.EvalGraderLabelModel` (struct)
+- `OpenAI.EvalGraderLabelModel.TypeValue` (enum)
+- `OpenAI.EvalGraderScoreModel` (struct)
+- `OpenAI.EvalGraderScoreModel.SamplingParams` (struct)
+- `OpenAI.EvalGraderScoreModel.SamplingParams.ReasoningEffort` (enum)
+- `OpenAI.EvalGraderScoreModel.TypeValue` (enum)
+- `OpenAI.EvalItem` (struct)
+- `OpenAI.EvalItem.Role` (enum)
+- `OpenAI.EvalList` (struct)
+- `OpenAI.EvalList.Object` (enum)
+- `OpenAI.EvalRun` (struct)
+- `OpenAI.EvalRun.DataSource` (enum)
+- `OpenAI.EvalRun.Object` (enum)
+- `OpenAI.EvalRun.PerModelUsage` (struct)
+- `OpenAI.EvalRun.PerTestingCriteriaResults` (struct)
+- `OpenAI.EvalRun.ResultCounts` (struct)
+- `OpenAI.EvalRunList` (struct)
+- `OpenAI.EvalRunList.Object` (enum)
+- `OpenAI.Failure` (enum)
+- `OpenAI.Failure.Refusal` (struct)
+- `OpenAI.Failure.Refusal.Body` (typealias)
+- `OpenAI.Failure.Refusal.Buffer` (typealias)
+- `OpenAI.Failure.Refusal.Failure` (typealias)
+- `OpenAI.Failure.Refusal.Input` (typealias)
+- `OpenAI.Failure.Refusal.Output` (typealias)
+- `OpenAI.FineTuneMethod` (struct)
+- `OpenAI.FineTuneMethod.TypeValue` (enum)
+- `OpenAI.FineTuneReinforcementMethod` (struct)
+- `OpenAI.FineTuneReinforcementMethod.Grader` (enum)
+- `OpenAI.FineTuningJob` (struct)
+- `OpenAI.FineTuningJob.Error` (enum)
+- `OpenAI.FineTuningJob.Error.Code` (struct)
+- `OpenAI.FineTuningJob.Hyperparameters` (struct)
+- `OpenAI.FineTuningJob.Hyperparameters.BatchSize` (enum)
+- `OpenAI.FineTuningJob.Hyperparameters.LearningRateMultiplier` (enum)
+- `OpenAI.FineTuningJob.Hyperparameters.NEpochs` (enum)
+- `OpenAI.FineTuningJob.Object` (enum)
+- `OpenAI.FineTuningJob.Status` (enum)
+- `OpenAI.GraderLabelModel` (struct)
+- `OpenAI.GraderLabelModel.TypeValue` (enum)
+- `OpenAI.GraderMulti` (struct)
+- `OpenAI.GraderMulti.Graders` (enum)
+- `OpenAI.GraderMulti.TypeValue` (enum)
+- `OpenAI.GraderScoreModel` (struct)
+- `OpenAI.GraderScoreModel.SamplingParams` (struct)
+- `OpenAI.GraderScoreModel.SamplingParams.ReasoningEffort` (enum)
+- `OpenAI.GraderScoreModel.TypeValue` (enum)
+- `OpenAI.HistoryStoreSessionList` (struct)
+- `OpenAI.HistoryStoreSessionList.Object` (enum)
+- `OpenAI.IncrementalToolUpdateParam` (struct)
+- `OpenAI.InputItem` (enum)
+- `OpenAI.InputParam` (enum)
+- `OpenAI.Item` (enum)
+- `OpenAI.Item.CustomToolCallOutput` (struct)
+- `OpenAI.Item.CustomToolCallOutput.Output` (enum)
+- `OpenAI.Item.CustomToolCallOutput.TypeValue` (enum)
+- `OpenAI.ItemField` (enum)
+- `OpenAI.ItemResource` (enum)
+- `OpenAI.ListAuditLogsResponse` (struct)
+- `OpenAI.ListAuditLogsResponse.Object` (enum)
+- `OpenAI.ListPaginatedFineTuningJobsResponse` (struct)
+- `OpenAI.ListPaginatedFineTuningJobsResponse.Object` (enum)
+- `OpenAI.ListRunStepsResponse` (struct)
+- `OpenAI.LiveCallAcceptSession` (struct)
+- `OpenAI.LiveCallAcceptSession.Delegation` (enum)
+- `OpenAI.LiveCallAcceptSession.SpeechEagerness` (enum)
+- `OpenAI.LiveCallAcceptSession.TypeValue` (enum)
+- `OpenAI.LiveDecisionTriggerInputParam` (struct)
+- `OpenAI.LiveDecisionTriggerInputParam.EventType` (enum)
+- `OpenAI.LiveDecisionTriggerInputParam.TypeValue` (enum)
+- `OpenAI.LiveDecisionsDelegationParam` (struct)
+- `OpenAI.LiveDecisionsDelegationParam.TypeValue` (enum)
+- `OpenAI.LiveMediaSessionCreateParams` (struct)
+- `OpenAI.LiveMediaSessionCreateParams.Delegation` (enum)
+- `OpenAI.LiveMediaSessionCreateParams.SpeechEagerness` (enum)
+- `OpenAI.LiveMediaSessionForkParams` (struct)
+- `OpenAI.LiveResponsesDelegationParam` (struct)
+- `OpenAI.LiveResponsesDelegationParam.TypeValue` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsInputParam` (struct)
+- `OpenAI.LiveResponsesDelegationSettingsInputParam.ServiceTier` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice.Any` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice.Choice` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsInputParam.Tools` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsUpdateInputParam` (struct)
+- `OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.ServiceTier` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.ToolChoice` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.ToolChoice.Any` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.ToolChoice.Choice` (enum)
+- `OpenAI.LiveResponsesDelegationSettingsUpdateInputParam.Tools` (enum)
+- `OpenAI.LiveResponsesDelegationUpdateParam` (struct)
+- `OpenAI.LiveResponsesDelegationUpdateParam.TypeValue` (enum)
+- `OpenAI.OutputItem` (enum)
+- `OpenAI.OutputMessage` (struct)
+- `OpenAI.OutputMessage.Phase` (enum)
+- `OpenAI.OutputMessage.Role` (enum)
+- `OpenAI.OutputMessage.Status` (enum)
+- `OpenAI.OutputMessage.TypeValue` (enum)
+- `OpenAI.ReplaceToolUpdateParam` (struct)
+- `OpenAI.ReplayTool` (enum)
+- `OpenAI.Response` (struct)
+- `OpenAI.Response.Error` (struct)
+- `OpenAI.Response.Error.Code` (enum)
+- `OpenAI.Response.IncompleteDetails` (struct)
+- `OpenAI.Response.IncompleteDetails.Reason` (enum)
+- `OpenAI.Response.Instructions` (enum)
+- `OpenAI.Response.Object` (enum)
+- `OpenAI.Response.Prompt` (struct)
+- `OpenAI.Response.Prompt.Variables` (enum)
+- `OpenAI.Response.PromptCacheRetention` (enum)
+- `OpenAI.Response.ServiceTier` (enum)
+- `OpenAI.Response.Status` (enum)
+- `OpenAI.Response.Truncation` (enum)
+- `OpenAI.ResponseCompletedEvent` (struct)
+- `OpenAI.ResponseCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseConfigurationUpdate` (struct)
+- `OpenAI.ResponseConfigurationUpdate.Reasoning` (struct)
+- `OpenAI.ResponseConfigurationUpdate.Reasoning.Effort` (enum)
+- `OpenAI.ResponseConfigurationUpdate.Text` (struct)
+- `OpenAI.ResponseConfigurationUpdate.Text.Format` (enum)
+- `OpenAI.ResponseConfigurationUpdate.TypeValue` (enum)
+- `OpenAI.ResponseConfigurationUpdateItemParam` (struct)
+- `OpenAI.ResponseConfigurationUpdateItemParam.Reasoning` (struct)
+- `OpenAI.ResponseConfigurationUpdateItemParam.Reasoning.Effort` (enum)
+- `OpenAI.ResponseConfigurationUpdateItemParam.Text` (struct)
+- `OpenAI.ResponseConfigurationUpdateItemParam.Text.Format` (enum)
+- `OpenAI.ResponseConfigurationUpdateItemParam.TypeValue` (enum)
+- `OpenAI.ResponseContentPartAddedEvent` (struct)
+- `OpenAI.ResponseContentPartAddedEvent.TypeValue` (enum)
+- `OpenAI.ResponseContentPartDoneEvent` (struct)
+- `OpenAI.ResponseContentPartDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseContextTool` (enum)
+- `OpenAI.ResponseCreatedEvent` (struct)
+- `OpenAI.ResponseCreatedEvent.TypeValue` (enum)
+- `OpenAI.ResponseFailedEvent` (struct)
+- `OpenAI.ResponseFailedEvent.TypeValue` (enum)
+- `OpenAI.ResponseInProgressEvent` (struct)
+- `OpenAI.ResponseInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponseIncompleteEvent` (struct)
+- `OpenAI.ResponseIncompleteEvent.TypeValue` (enum)
+- `OpenAI.ResponseItemList` (struct)
+- `OpenAI.ResponseItemList.Object` (enum)
+- `OpenAI.ResponseOutputItemAddedEvent` (struct)
+- `OpenAI.ResponseOutputItemAddedEvent.TypeValue` (enum)
+- `OpenAI.ResponseOutputItemDoneEvent` (struct)
+- `OpenAI.ResponseOutputItemDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseQueuedEvent` (struct)
+- `OpenAI.ResponseQueuedEvent.TypeValue` (enum)
+- `OpenAI.ResponseStreamEvent` (enum)
+- `OpenAI.ResponsesAudioInputItem` (enum)
+- `OpenAI.ResponsesAudioInputItem.InputItem` (enum)
+- `OpenAI.ResponsesAudioUserMessage` (struct)
+- `OpenAI.ResponsesAudioUserMessage.Role` (enum)
+- `OpenAI.ResponsesUserInputContent` (enum)
+- `OpenAI.RotateVaultCredentialAuthParam` (enum)
+- `OpenAI.RunStepStreamEvent` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepCancelled` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepCancelled.Event` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepCompleted` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepCompleted.Event` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepCreated` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepCreated.Event` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepDelta` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepDelta.Event` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepExpired` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepExpired.Event` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepFailed` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepFailed.Event` (enum)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepInProgress` (struct)
+- `OpenAI.RunStepStreamEvent.ThreadRunStepInProgress.Event` (enum)
+- `OpenAI.SessionAgentConfigParam` (struct)
+- `OpenAI.SessionAgentConfigParam.ServiceTier` (enum)
+- `OpenAI.SessionAgentResource` (struct)
+- `OpenAI.SessionAgentResource.ServiceTier` (enum)
+- `OpenAI.SessionEvent` (enum)
+- `OpenAI.SessionEventAgentSessionBudgetReached` (struct)
+- `OpenAI.SessionEventAgentSessionBudgetReached.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionCreated` (struct)
+- `OpenAI.SessionEventAgentSessionCreated.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionExpired` (struct)
+- `OpenAI.SessionEventAgentSessionExpired.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionFailed` (struct)
+- `OpenAI.SessionEventAgentSessionFailed.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionIdle` (struct)
+- `OpenAI.SessionEventAgentSessionIdle.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionInProgress` (struct)
+- `OpenAI.SessionEventAgentSessionInProgress.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionRequiresAction` (struct)
+- `OpenAI.SessionEventAgentSessionRequiresAction.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnItemAdded` (struct)
+- `OpenAI.SessionEventAgentSessionTurnItemAdded.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnItemDone` (struct)
+- `OpenAI.SessionEventAgentSessionTurnItemDone.TypeValue` (enum)
+- `OpenAI.SessionInputParam` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputSetOutcome` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputSetOutcome.TypeValue` (enum)
+- `OpenAI.SessionItemListResource` (struct)
+- `OpenAI.SessionItemListResource.Object` (enum)
+- `OpenAI.SessionListResource` (struct)
+- `OpenAI.SessionListResource.Object` (enum)
+- `OpenAI.SessionMessageParam` (enum)
+- `OpenAI.SessionRequiredActionResource` (enum)
+- `OpenAI.SessionResource` (struct)
+- `OpenAI.SessionResource.Object` (enum)
+- `OpenAI.SessionResource.Review` (enum)
+- `OpenAI.SessionResource.Status` (enum)
+- `OpenAI.SessionTurnItemResource` (enum)
+- `OpenAI.ThreadItem` (enum)
+- `OpenAI.ThreadItemListResource` (struct)
+- `OpenAI.ThreadItemListResource.Object` (enum)
+- `OpenAI.Tool` (enum)
+- `OpenAI.ToolDefinitionEntryParam` (struct)
+- `OpenAI.ToolSearchOutput` (struct)
+- `OpenAI.ToolSearchOutput.Execution` (enum)
+- `OpenAI.ToolSearchOutput.Status` (enum)
+- `OpenAI.ToolSearchOutput.TypeValue` (enum)
+- `OpenAI.ToolSearchOutputItemParam` (struct)
+- `OpenAI.ToolSearchOutputItemParam.Execution` (enum)
+- `OpenAI.ToolSearchOutputItemParam.Status` (enum)
+- `OpenAI.ToolSearchOutputItemParam.TypeValue` (enum)
+- `OpenAI.ToolSearchOutputTool` (enum)
+- `OpenAI.UpdateSessionAgentParam` (struct)
+- `OpenAI.UpdateSessionAgentParam.ServiceTier` (enum)
+- `OpenAI.ValidateGraderResponse` (struct)
+- `OpenAI.ValidateGraderResponse.Grader` (enum)
+- `OpenAI.VaultCredentialAuthResource` (enum)
+- `OpenAI.VaultCredentialListResource` (struct)
+- `OpenAI.VaultCredentialListResource.Object` (enum)
+- `OpenAI.VaultCredentialResource` (struct)
+- `OpenAI.VaultCredentialResource.Object` (enum)
+- `OpenAI.VideoListResource` (struct)
+- `OpenAI.VideoListResource.Object` (enum)
+
+### OpenAI_Types_1
+
+- `OpenAI` (enum)
+- `OpenAI.AccessProgramsBody` (struct)
+- `OpenAI.AccessProgramsBody.Cyber` (enum)
+- `OpenAI.AccessProgramsParam` (struct)
+- `OpenAI.AccessProgramsParam.Cyber` (enum)
+- `OpenAI.AccessProgramsParam2` (struct)
+- `OpenAI.AccessProgramsParam2.Cyber` (enum)
+- `OpenAI.AccessProgramsResource` (struct)
+- `OpenAI.AccessProgramsResource.Cyber` (enum)
+- `OpenAI.AccessProgramsUpdateParam` (struct)
+- `OpenAI.AccessProgramsUpdateParam.Cyber` (enum)
+- `OpenAI.ActiveStatus` (struct)
+- `OpenAI.ActiveStatus.TypeValue` (enum)
+- `OpenAI.AdminApiKey` (struct)
+- `OpenAI.AdminApiKey.Object` (enum)
+- `OpenAI.AdminApiKey.Owner` (struct)
+- `OpenAI.AdminApiKeyCreateResponse` (struct)
+- `OpenAI.AdminApiKeyCreateResponse.Object` (enum)
+- `OpenAI.AdminApiKeyCreateResponse.Owner` (struct)
+- `OpenAI.AgentEnvironmentParamNone` (struct)
+- `OpenAI.AgentEnvironmentParamNone.TypeValue` (enum)
+- `OpenAI.AgentEnvironmentResourceNone` (struct)
+- `OpenAI.AgentEnvironmentResourceNone.TypeValue` (enum)
+- `OpenAI.AgentEnvironmentSkillResourceSkillReference` (struct)
+- `OpenAI.AgentEnvironmentSkillResourceSkillReference.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamAutomations` (struct)
+- `OpenAI.AgentToolConfigParamAutomations.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamComputerUse` (struct)
+- `OpenAI.AgentToolConfigParamComputerUse.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamFunction` (struct)
+- `OpenAI.AgentToolConfigParamFunction.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamHistory` (struct)
+- `OpenAI.AgentToolConfigParamHistory.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamMemory` (struct)
+- `OpenAI.AgentToolConfigParamMemory.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamProgrammaticToolCalling` (struct)
+- `OpenAI.AgentToolConfigParamProgrammaticToolCalling.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamToolSearch` (struct)
+- `OpenAI.AgentToolConfigParamToolSearch.TypeValue` (enum)
+- `OpenAI.AgentToolResourceAutomations` (struct)
+- `OpenAI.AgentToolResourceAutomations.TypeValue` (enum)
+- `OpenAI.AgentToolResourceComputerUse` (struct)
+- `OpenAI.AgentToolResourceComputerUse.TypeValue` (enum)
+- `OpenAI.AgentToolResourceFunction` (struct)
+- `OpenAI.AgentToolResourceFunction.TypeValue` (enum)
+- `OpenAI.AgentToolResourceHistory` (struct)
+- `OpenAI.AgentToolResourceHistory.TypeValue` (enum)
+- `OpenAI.AgentToolResourceMemory` (struct)
+- `OpenAI.AgentToolResourceMemory.TypeValue` (enum)
+- `OpenAI.AgentToolResourceProgrammaticToolCalling` (struct)
+- `OpenAI.AgentToolResourceProgrammaticToolCalling.TypeValue` (enum)
+- `OpenAI.AlertDimensions` (struct)
+- `OpenAI.AlertRuleFilters` (struct)
+- `OpenAI.AlertRuleFilters.ServiceTiers` (enum)
+- `OpenAI.AlertRuleFiltersParams` (struct)
+- `OpenAI.AlertRuleFiltersParams.ServiceTiers` (enum)
+- `OpenAI.AlertWindow` (struct)
+- `OpenAI.Alternatives` (struct)
+- `OpenAI.Alternatives.Buffer` (typealias)
+- `OpenAI.Alternatives.Failure` (typealias)
+- `OpenAI.Alternatives.Input` (typealias)
+- `OpenAI.AnswerResourcePredicate` (struct)
+- `OpenAI.AnswerResourcePredicate.TypeValue` (enum)
+- `OpenAI.AnswerResourceRefusal` (struct)
+- `OpenAI.AnswerResourceRefusal.TypeValue` (enum)
+- `OpenAI.ApiKeyCreationAllowance` (struct)
+- `OpenAI.ApiKeyCreationAllowanceInputParam` (struct)
+- `OpenAI.ApiKeySpendLimitEnforcementBody` (struct)
+- `OpenAI.ApiKeySpendLimitEnforcementBody.Status` (enum)
+- `OpenAI.ApplyPatchCreateFileOperation` (struct)
+- `OpenAI.ApplyPatchCreateFileOperation.TypeValue` (enum)
+- `OpenAI.ApplyPatchCreateFileOperationParam` (struct)
+- `OpenAI.ApplyPatchCreateFileOperationParam.TypeValue` (enum)
+- `OpenAI.ApplyPatchDeleteFileOperation` (struct)
+- `OpenAI.ApplyPatchDeleteFileOperation.TypeValue` (enum)
+- `OpenAI.ApplyPatchDeleteFileOperationParam` (struct)
+- `OpenAI.ApplyPatchDeleteFileOperationParam.TypeValue` (enum)
+- `OpenAI.ApplyPatchToolParam` (struct)
+- `OpenAI.ApplyPatchToolParam.AllowedCallers` (enum)
+- `OpenAI.ApplyPatchToolParam.TypeValue` (enum)
+- `OpenAI.ApplyPatchUpdateFileOperation` (struct)
+- `OpenAI.ApplyPatchUpdateFileOperation.TypeValue` (enum)
+- `OpenAI.ApplyPatchUpdateFileOperationParam` (struct)
+- `OpenAI.ApplyPatchUpdateFileOperationParam.TypeValue` (enum)
+- `OpenAI.ApproximateLocation` (struct)
+- `OpenAI.ApproximateLocation.TypeValue` (enum)
+- `OpenAI.AssignedRoleDetails` (struct)
+- `OpenAI.AssignedRoleDetails.AssignmentSources` (struct)
+- `OpenAI.AssistantToolsCode` (struct)
+- `OpenAI.AssistantToolsCode.TypeValue` (enum)
+- `OpenAI.AssistantToolsFileSearchTypeOnly` (struct)
+- `OpenAI.AssistantToolsFileSearchTypeOnly.TypeValue` (enum)
+- `OpenAI.AssistantsNamedToolChoice` (struct)
+- `OpenAI.AssistantsNamedToolChoice.Function` (struct)
+- `OpenAI.AssistantsNamedToolChoice.TypeValue` (enum)
+- `OpenAI.Attachment` (struct)
+- `OpenAI.Attachment.TypeValue` (enum)
+- `OpenAI.AudioTranscription` (struct)
+- `OpenAI.AudioTranscription.Delay` (enum)
+- `OpenAI.AudioTranscription.Model` (enum)
+- `OpenAI.AudioTranscription.Model.Choice` (enum)
+- `OpenAI.AudioTranscriptionResponse` (struct)
+- `OpenAI.AudioTranscriptionResponse.Model` (enum)
+- `OpenAI.AudioTranscriptionResponse.Model.Choice` (enum)
+- `OpenAI.AuditLogActorServiceAccount` (struct)
+- `OpenAI.AuditLogActorUser` (struct)
+- `OpenAI.AutoChunkingStrategyRequestParam` (struct)
+- `OpenAI.AutoChunkingStrategyRequestParam.TypeValue` (enum)
+- `OpenAI.AutomaticThreadTitlingParam` (struct)
+- `OpenAI.AutomationCreatedByResourceAgent` (struct)
+- `OpenAI.AutomationCreatedByResourceAgent.TypeValue` (enum)
+- `OpenAI.AutomationCreatedByResourceDeveloper` (struct)
+- `OpenAI.AutomationCreatedByResourceDeveloper.TypeValue` (enum)
+- `OpenAI.AutomationEnvironmentResourceNone` (struct)
+- `OpenAI.AutomationEnvironmentResourceNone.TypeValue` (enum)
+- `OpenAI.AutomationEnvironmentResourceSelfHosted` (struct)
+- `OpenAI.AutomationEnvironmentResourceSelfHosted.TypeValue` (enum)
+- `OpenAI.AutomationInvocationErrorResource` (struct)
+- `OpenAI.AutomationInvocationSourceResourceManual` (struct)
+- `OpenAI.AutomationInvocationSourceResourceManual.TypeValue` (enum)
+- `OpenAI.AutomationTargetParamExistingSession` (struct)
+- `OpenAI.AutomationTargetParamExistingSession.TypeValue` (enum)
+- `OpenAI.AutomationTargetResourceExistingSession` (struct)
+- `OpenAI.AutomationTargetResourceExistingSession.TypeValue` (enum)
+- `OpenAI.AwsExternalKeyParams` (struct)
+- `OpenAI.AwsExternalKeyParams.Purpose` (enum)
+- `OpenAI.AwsExternalKeyParams.TypeValue` (enum)
+- `OpenAI.AwsExternalStorageProviderParams` (struct)
+- `OpenAI.AwsExternalStorageProviderParams.TypeValue` (enum)
+- `OpenAI.AwsExternalStorageProviderResponse` (struct)
+- `OpenAI.AwsExternalStorageProviderResponse.TypeValue` (enum)
+- `OpenAI.AzureExternalKeyParams` (struct)
+- `OpenAI.AzureExternalKeyParams.Purpose` (enum)
+- `OpenAI.AzureExternalKeyParams.TypeValue` (enum)
+- `OpenAI.AzureExternalStorageProviderParams` (struct)
+- `OpenAI.AzureExternalStorageProviderParams.TypeValue` (enum)
+- `OpenAI.AzureExternalStorageProviderResponse` (struct)
+- `OpenAI.AzureExternalStorageProviderResponse.TypeValue` (enum)
+- `OpenAI.BackgroundOptionsParam` (struct)
+- `OpenAI.BackgroundOptionsParam.CompletionWindow` (enum)
+- `OpenAI.BatchError` (struct)
+- `OpenAI.BatchFileExpirationAfter` (struct)
+- `OpenAI.BatchFileExpirationAfter.Anchor` (enum)
+- `OpenAI.BatchRequestCounts` (struct)
+- `OpenAI.BetaAccessProgramsBody` (struct)
+- `OpenAI.BetaAccessProgramsBody.Cyber` (enum)
+- `OpenAI.BetaAccessProgramsParam` (struct)
+- `OpenAI.BetaAccessProgramsParam.Cyber` (enum)
+- `OpenAI.BetaAgentTag` (struct)
+- `OpenAI.BetaAgentTagParam` (struct)
+- `OpenAI.BetaApplyPatchCreateFileOperation` (struct)
+- `OpenAI.BetaApplyPatchCreateFileOperation.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchCreateFileOperationParam` (struct)
+- `OpenAI.BetaApplyPatchCreateFileOperationParam.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchDeleteFileOperation` (struct)
+- `OpenAI.BetaApplyPatchDeleteFileOperation.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchDeleteFileOperationParam` (struct)
+- `OpenAI.BetaApplyPatchDeleteFileOperationParam.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchToolParam` (struct)
+- `OpenAI.BetaApplyPatchToolParam.AllowedCallers` (enum)
+- `OpenAI.BetaApplyPatchToolParam.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchUpdateFileOperation` (struct)
+- `OpenAI.BetaApplyPatchUpdateFileOperation.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchUpdateFileOperationParam` (struct)
+- `OpenAI.BetaApplyPatchUpdateFileOperationParam.TypeValue` (enum)
+- `OpenAI.BetaApproximateLocation` (struct)
+- `OpenAI.BetaApproximateLocation.TypeValue` (enum)
+- `OpenAI.BetaBackgroundOptionsParam` (struct)
+- `OpenAI.BetaBackgroundOptionsParam.CompletionWindow` (enum)
+- `OpenAI.BetaCacheWriteTokensDetails` (struct)
+- `OpenAI.BetaCachedUsageDetails` (struct)
+- `OpenAI.BetaClickParam` (struct)
+- `OpenAI.BetaClickParam.Button` (enum)
+- `OpenAI.BetaClickParam.TypeValue` (enum)
+- `OpenAI.BetaClockCallItemParam` (struct)
+- `OpenAI.BetaClockCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaClockCallOutputItemParam` (struct)
+- `OpenAI.BetaClockCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaClockToolParam` (struct)
+- `OpenAI.BetaClockToolParam.TypeValue` (enum)
+- `OpenAI.BetaCodeInterpreterOutputImage` (struct)
+- `OpenAI.BetaCodeInterpreterOutputImage.TypeValue` (enum)
+- `OpenAI.BetaCodeInterpreterOutputLogs` (struct)
+- `OpenAI.BetaCodeInterpreterOutputLogs.TypeValue` (enum)
+- `OpenAI.BetaComparisonFilter` (struct)
+- `OpenAI.BetaComparisonFilter.TypeValue` (enum)
+- `OpenAI.BetaComparisonFilter.Value` (enum)
+- `OpenAI.BetaComparisonFilter.Value.List` (enum)
+- `OpenAI.BetaComputerCallSafetyCheckParam` (struct)
+- `OpenAI.BetaComputerScreenshotImage` (struct)
+- `OpenAI.BetaComputerScreenshotImage.TypeValue` (enum)
+- `OpenAI.BetaComputerTool` (struct)
+- `OpenAI.BetaComputerTool.TypeValue` (enum)
+- `OpenAI.BetaComputerUsePreviewTool` (struct)
+- `OpenAI.BetaComputerUsePreviewTool.Environment` (enum)
+- `OpenAI.BetaComputerUsePreviewTool.TypeValue` (enum)
+- `OpenAI.BetaContainerFileCitationBody` (struct)
+- `OpenAI.BetaContainerFileCitationBody.TypeValue` (enum)
+- `OpenAI.BetaContainerFileCitationParam` (struct)
+- `OpenAI.BetaContainerFileCitationParam.TypeValue` (enum)
+- `OpenAI.BetaContainerNetworkPolicyDisabledParam` (struct)
+- `OpenAI.BetaContainerNetworkPolicyDisabledParam.TypeValue` (enum)
+- `OpenAI.BetaContainerNetworkPolicyDomainSecretParam` (struct)
+- `OpenAI.BetaContainerReferenceParam` (struct)
+- `OpenAI.BetaContainerReferenceParam.TypeValue` (enum)
+- `OpenAI.BetaContainerReferenceResource` (struct)
+- `OpenAI.BetaContainerReferenceResource.TypeValue` (enum)
+- `OpenAI.BetaContextManagementParam` (struct)
+- `OpenAI.BetaConversationParam2` (struct)
+- `OpenAI.BetaCoordParam` (struct)
+- `OpenAI.BetaCurrentTimeReminderItemParam` (struct)
+- `OpenAI.BetaCurrentTimeReminderItemParam.TypeValue` (enum)
+- `OpenAI.BetaCustomGrammarFormatParam` (struct)
+- `OpenAI.BetaCustomGrammarFormatParam.Syntax` (enum)
+- `OpenAI.BetaCustomGrammarFormatParam.TypeValue` (enum)
+- `OpenAI.BetaCustomTextFormatParam` (struct)
+- `OpenAI.BetaCustomTextFormatParam.TypeValue` (enum)
+- `OpenAI.BetaCustomToolRefParam` (struct)
+- `OpenAI.BetaCustomToolRefParam.TypeValue` (enum)
+- `OpenAI.BetaDirectToolCallCaller` (struct)
+- `OpenAI.BetaDirectToolCallCaller.TypeValue` (enum)
+- `OpenAI.BetaDirectToolCallCallerParam` (struct)
+- `OpenAI.BetaDirectToolCallCallerParam.TypeValue` (enum)
+- `OpenAI.BetaDoubleClickAction` (struct)
+- `OpenAI.BetaDoubleClickAction.TypeValue` (enum)
+- `OpenAI.BetaEncodedAudioFormatParam` (struct)
+- `OpenAI.BetaEncodedAudioFormatParam.TypeValue` (enum)
+- `OpenAI.BetaEncryptedContent` (struct)
+- `OpenAI.BetaEncryptedContent.TypeValue` (enum)
+- `OpenAI.BetaEncryptedContentParam` (struct)
+- `OpenAI.BetaEncryptedContentParam.TypeValue` (enum)
+- `OpenAI.BetaFileCitationBody` (struct)
+- `OpenAI.BetaFileCitationBody.TypeValue` (enum)
+- `OpenAI.BetaFileCitationParam` (struct)
+- `OpenAI.BetaFileCitationParam.TypeValue` (enum)
+- `OpenAI.BetaFilePath` (struct)
+- `OpenAI.BetaFilePath.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellAction` (struct)
+- `OpenAI.BetaFunctionShellActionParam` (struct)
+- `OpenAI.BetaFunctionShellCallOutputExitOutcome` (struct)
+- `OpenAI.BetaFunctionShellCallOutputExitOutcome.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutputExitOutcomeParam` (struct)
+- `OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutputTimeoutOutcome` (struct)
+- `OpenAI.BetaFunctionShellCallOutputTimeoutOutcome.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam` (struct)
+- `OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionTool` (struct)
+- `OpenAI.BetaFunctionTool.AllowedCallers` (enum)
+- `OpenAI.BetaFunctionTool.TypeValue` (enum)
+- `OpenAI.BetaFunctionToolParam` (struct)
+- `OpenAI.BetaFunctionToolParam.AllowedCallers` (enum)
+- `OpenAI.BetaFunctionToolParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionToolRefParam` (struct)
+- `OpenAI.BetaFunctionToolRefParam.TypeValue` (enum)
+- `OpenAI.BetaHTTPError` (struct)
+- `OpenAI.BetaHTTPError.TypeValue` (enum)
+- `OpenAI.BetaHostedToolRefParam` (struct)
+- `OpenAI.BetaHostedToolRefParam.TypeValue` (enum)
+- `OpenAI.BetaHybridSearchOptions` (struct)
+- `OpenAI.BetaImageGenInputUsageDetails` (struct)
+- `OpenAI.BetaImageGenOutputTokensDetails` (struct)
+- `OpenAI.BetaImageGenToolCallModerationDetails` (struct)
+- `OpenAI.BetaImageGenToolCallModerationDetails.ModerationStage` (enum)
+- `OpenAI.BetaImageOptionsParam` (struct)
+- `OpenAI.BetaImageOptionsParam.ContextCompression` (enum)
+- `OpenAI.BetaInlineSkillSourceParam` (struct)
+- `OpenAI.BetaInlineSkillSourceParam.MediaType` (enum)
+- `OpenAI.BetaInlineSkillSourceParam.TypeValue` (enum)
+- `OpenAI.BetaKeyPressAction` (struct)
+- `OpenAI.BetaKeyPressAction.TypeValue` (enum)
+- `OpenAI.BetaLocalEnvironmentResource` (struct)
+- `OpenAI.BetaLocalEnvironmentResource.TypeValue` (enum)
+- `OpenAI.BetaLocalSkillParam` (struct)
+- `OpenAI.BetaMCPListToolsTool` (struct)
+- `OpenAI.BetaMCPProtocolError` (struct)
+- `OpenAI.BetaMCPProtocolError.TypeValue` (enum)
+- `OpenAI.BetaMCPToolExecutionError` (struct)
+- `OpenAI.BetaMCPToolExecutionError.TypeValue` (enum)
+- `OpenAI.BetaMCPToolFilter` (struct)
+- `OpenAI.BetaMcpToolRefParam` (struct)
+- `OpenAI.BetaMcpToolRefParam.TypeValue` (enum)
+- `OpenAI.BetaMisalignmentErrorType` (enum)
+- `OpenAI.BetaMisalignmentErrorType.Choice` (enum)
+- `OpenAI.BetaMisalignmentSteer` (struct)
+- `OpenAI.BetaModelIdsShared` (enum)
+- `OpenAI.BetaModelIdsShared.Choice` (enum)
+- `OpenAI.BetaModerationConfigParam` (struct)
+- `OpenAI.BetaModerationConfigParam.Mode` (enum)
+- `OpenAI.BetaModerationErrorBody` (struct)
+- `OpenAI.BetaModerationErrorBody.TypeValue` (enum)
+- `OpenAI.BetaModerationResultBody` (struct)
+- `OpenAI.BetaModerationResultBody.CategoryAppliedInputTypes` (enum)
+- `OpenAI.BetaModerationResultBody.TypeValue` (enum)
+- `OpenAI.BetaMoveParam` (struct)
+- `OpenAI.BetaMoveParam.TypeValue` (enum)
+- `OpenAI.BetaMultiAgentParam` (struct)
+- `OpenAI.BetaNamespaceToolRefParam` (struct)
+- `OpenAI.BetaNamespaceToolRefParam.TypeValue` (enum)
+- `OpenAI.BetaPersistentReasoning` (struct)
+- `OpenAI.BetaPersistentReasoning.Deadline` (enum)
+- `OpenAI.BetaPersistentReasoningParam` (struct)
+- `OpenAI.BetaPersistentReasoningParam.Deadline` (enum)
+- `OpenAI.BetaPersonalityEnum` (enum)
+- `OpenAI.BetaPersonalityEnum.Choice` (enum)
+- `OpenAI.BetaProgramToolCallCaller` (struct)
+- `OpenAI.BetaProgramToolCallCaller.TypeValue` (enum)
+- `OpenAI.BetaProgramToolCallCallerParam` (struct)
+- `OpenAI.BetaProgramToolCallCallerParam.TypeValue` (enum)
+- `OpenAI.BetaProgrammaticToolCallingParam` (struct)
+- `OpenAI.BetaProgrammaticToolCallingParam.TypeValue` (enum)
+- `OpenAI.BetaPromptCacheBreakpointConfig` (struct)
+- `OpenAI.BetaPromptCacheBreakpointConfig.Mode` (enum)
+- `OpenAI.BetaPromptCacheBreakpointConfig.Ttl` (enum)
+- `OpenAI.BetaPromptCacheBreakpointParam` (struct)
+- `OpenAI.BetaPromptCacheBreakpointParam.Mode` (enum)
+- `OpenAI.BetaPromptCacheBreakpointParam.Ttl` (enum)
+- `OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody` (struct)
+- `OpenAI.BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.BetaPromptCacheHitDiagnosticsBody` (struct)
+- `OpenAI.BetaPromptCacheHitDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.BetaPromptCacheMissDiagnosticsBody` (struct)
+- `OpenAI.BetaPromptCacheMissDiagnosticsBody.Reason` (enum)
+- `OpenAI.BetaPromptCacheMissDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.BetaPromptCacheOptions` (struct)
+- `OpenAI.BetaPromptCacheOptions.Mode` (enum)
+- `OpenAI.BetaPromptCacheOptions.Ttl` (enum)
+- `OpenAI.BetaPromptCacheOptionsParam` (struct)
+- `OpenAI.BetaPromptCacheOptionsParam.Mode` (enum)
+- `OpenAI.BetaPromptCacheUnavailableDiagnosticsBody` (struct)
+- `OpenAI.BetaPromptCacheUnavailableDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.BetaRawAudioFormatParam` (struct)
+- `OpenAI.BetaRawAudioFormatParam.TypeValue` (enum)
+- `OpenAI.BetaReasoningDeadlineItemParam` (struct)
+- `OpenAI.BetaReasoningDeadlineItemParam.Reason` (enum)
+- `OpenAI.BetaReasoningDeadlineItemParam.TypeValue` (enum)
+- `OpenAI.BetaReasoningInputTransformation` (struct)
+- `OpenAI.BetaReasoningInputTransformation.Action` (enum)
+- `OpenAI.BetaReasoningInputTransformation.Reason` (enum)
+- `OpenAI.BetaReasoningInputTransformation.TypeValue` (enum)
+- `OpenAI.BetaReasoningModeEnum` (enum)
+- `OpenAI.BetaReasoningModeEnum.Choice` (enum)
+- `OpenAI.BetaReasoningTextContent` (struct)
+- `OpenAI.BetaReasoningTextContent.TypeValue` (enum)
+- `OpenAI.BetaRefusalContent` (struct)
+- `OpenAI.BetaRefusalContent.TypeValue` (enum)
+- `OpenAI.BetaResolvedImageOptions` (struct)
+- `OpenAI.BetaResolvedImageOptions.ContextCompression` (enum)
+- `OpenAI.BetaResponseConversation` (struct)
+- `OpenAI.BetaResponseFormatJsonObject` (struct)
+- `OpenAI.BetaResponseFormatJsonObject.TypeValue` (enum)
+- `OpenAI.BetaResponseFormatText` (struct)
+- `OpenAI.BetaResponseFormatText.TypeValue` (enum)
+- `OpenAI.BetaResponseLogProb` (struct)
+- `OpenAI.BetaResponseLogProb.TopLogprobs` (struct)
+- `OpenAI.BetaResponsePromptCacheOptionsParam` (struct)
+- `OpenAI.BetaResponsePromptCacheOptionsParam.Mode` (enum)
+- `OpenAI.BetaResponsePromptCacheOptionsParam.Ttl` (enum)
+- `OpenAI.BetaResponseVideoReadTool` (struct)
+- `OpenAI.BetaResponseVideoReadTool.Execution` (enum)
+- `OpenAI.BetaResponseVideoReadTool.TypeValue` (enum)
+- `OpenAI.BetaReturnedInputAudioFormat` (struct)
+- `OpenAI.BetaScreenshotParam` (struct)
+- `OpenAI.BetaScreenshotParam.TypeValue` (enum)
+- `OpenAI.BetaScrollParam` (struct)
+- `OpenAI.BetaScrollParam.TypeValue` (enum)
+- `OpenAI.BetaShellCallOutputDelta` (struct)
+- `OpenAI.BetaSkillReferenceParam` (struct)
+- `OpenAI.BetaSkillReferenceParam.TypeValue` (enum)
+- `OpenAI.BetaSpecificApplyPatchParam` (struct)
+- `OpenAI.BetaSpecificApplyPatchParam.TypeValue` (enum)
+- `OpenAI.BetaSpecificFunctionShellParam` (struct)
+- `OpenAI.BetaSpecificFunctionShellParam.TypeValue` (enum)
+- `OpenAI.BetaSpecificProgrammaticToolCallingParam` (struct)
+- `OpenAI.BetaSpecificProgrammaticToolCallingParam.TypeValue` (enum)
+- `OpenAI.BetaStorageRoutingParam` (struct)
+- `OpenAI.BetaSummaryTextContent` (struct)
+- `OpenAI.BetaSummaryTextContent.TypeValue` (enum)
+- `OpenAI.BetaSvgReasoningParam` (struct)
+- `OpenAI.BetaSvgReasoningParam.Effort` (enum)
+- `OpenAI.BetaSvgUsage` (struct)
+- `OpenAI.BetaTextContent` (struct)
+- `OpenAI.BetaTextContent.TypeValue` (enum)
+- `OpenAI.BetaTextResponseFormatJsonSchema` (struct)
+- `OpenAI.BetaTextResponseFormatJsonSchema.TypeValue` (enum)
+- `OpenAI.BetaTokenCountAccessProgramsParam` (struct)
+- `OpenAI.BetaTokenCountAccessProgramsParam.Cyber` (enum)
+- `OpenAI.BetaTokenCountsResource` (struct)
+- `OpenAI.BetaTokenCountsResource.Object` (enum)
+- `OpenAI.BetaToolChoiceAllowed` (struct)
+- `OpenAI.BetaToolChoiceAllowed.Mode` (enum)
+- `OpenAI.BetaToolChoiceAllowed.TypeValue` (enum)
+- `OpenAI.BetaToolChoiceCustom` (struct)
+- `OpenAI.BetaToolChoiceCustom.TypeValue` (enum)
+- `OpenAI.BetaToolChoiceFunction` (struct)
+- `OpenAI.BetaToolChoiceFunction.TypeValue` (enum)
+- `OpenAI.BetaToolChoiceMCP` (struct)
+- `OpenAI.BetaToolChoiceMCP.TypeValue` (enum)
+- `OpenAI.BetaToolChoiceTypes` (struct)
+- `OpenAI.BetaToolChoiceTypes.TypeValue` (enum)
+- `OpenAI.BetaToolSearchOutputFunctionToolParam` (struct)
+- `OpenAI.BetaToolSearchOutputFunctionToolParam.AllowedCallers` (enum)
+- `OpenAI.BetaToolSearchOutputFunctionToolParam.TypeValue` (enum)
+- `OpenAI.BetaToolSearchToolParam` (struct)
+- `OpenAI.BetaToolSearchToolParam.Execution` (enum)
+- `OpenAI.BetaToolSearchToolParam.TypeValue` (enum)
+- `OpenAI.BetaTopLogProb` (struct)
+- `OpenAI.BetaTypeParam` (struct)
+- `OpenAI.BetaTypeParam.TypeValue` (enum)
+- `OpenAI.BetaUrlCitationBody` (struct)
+- `OpenAI.BetaUrlCitationBody.TypeValue` (enum)
+- `OpenAI.BetaUrlCitationParam` (struct)
+- `OpenAI.BetaUrlCitationParam.TypeValue` (enum)
+- `OpenAI.BetaVideoAudio` (struct)
+- `OpenAI.BetaVideoAudioParam` (struct)
+- `OpenAI.BetaVideoCrop` (struct)
+- `OpenAI.BetaVideoCropParam` (struct)
+- `OpenAI.BetaVideoDimensions` (struct)
+- `OpenAI.BetaVideoDimensionsParam` (struct)
+- `OpenAI.BetaVideoFrame` (struct)
+- `OpenAI.BetaVideoFrameParam` (struct)
+- `OpenAI.BetaVideoMetadata` (struct)
+- `OpenAI.BetaVideoMetadataParam` (struct)
+- `OpenAI.BetaWaitParam` (struct)
+- `OpenAI.BetaWaitParam.TypeValue` (enum)
+- `OpenAI.BetaWebSearchActionFind` (struct)
+- `OpenAI.BetaWebSearchActionFind.TypeValue` (enum)
+- `OpenAI.BetaWebSearchActionOpenPage` (struct)
+- `OpenAI.BetaWebSearchActionOpenPage.TypeValue` (enum)
+- `OpenAI.BetaWebSearchActionSearch` (struct)
+- `OpenAI.BetaWebSearchActionSearch.Sources` (struct)
+- `OpenAI.BetaWebSearchActionSearch.Sources.TypeValue` (enum)
+- `OpenAI.BetaWebSearchActionSearch.TypeValue` (enum)
+- `OpenAI.BetaWebSearchImageResult` (struct)
+- `OpenAI.BetaWebSearchImageResult.TypeValue` (enum)
+- `OpenAI.BetaWebSearchImageSettingsParam` (struct)
+- `OpenAI.BetaWebSearchUsage` (struct)
+- `OpenAI.BrowserAuthenticationFieldResource` (struct)
+- `OpenAI.BrowserAuthenticationFieldValueParam` (struct)
+- `OpenAI.BrowserAuthenticationOptionResource` (struct)
+- `OpenAI.C2PAProvenanceResult` (struct)
+- `OpenAI.C2PAProvenanceResult.Outcome` (enum)
+- `OpenAI.C2PAProvenanceResult.TypeValue` (enum)
+- `OpenAI.C2PAProvenanceResult.ValidationState` (enum)
+- `OpenAI.CSAMCategoryAppliedInputTypes` (struct)
+- `OpenAI.CSAMCategoryFlags` (struct)
+- `OpenAI.CSAMCategoryScores` (struct)
+- `OpenAI.CacheWriteTokensDetails` (struct)
+- `OpenAI.CachedUsageDetails` (struct)
+- `OpenAI.Certificate` (struct)
+- `OpenAI.Certificate.CertificateDetails` (struct)
+- `OpenAI.Certificate.Object` (enum)
+- `OpenAI.ChatCompletionAllowedTools` (struct)
+- `OpenAI.ChatCompletionAllowedTools.Mode` (enum)
+- `OpenAI.ChatCompletionDeleted` (struct)
+- `OpenAI.ChatCompletionDeleted.Object` (enum)
+- `OpenAI.ChatCompletionFunctionCallOption` (struct)
+- `OpenAI.ChatCompletionFunctions` (struct)
+- `OpenAI.ChatCompletionMessageCustomToolCall` (struct)
+- `OpenAI.ChatCompletionMessageCustomToolCall.Custom` (struct)
+- `OpenAI.ChatCompletionMessageCustomToolCall.TypeValue` (enum)
+- `OpenAI.ChatCompletionMessageList` (struct)
+- `OpenAI.ChatCompletionMessageList.Data` (struct)
+- `OpenAI.ChatCompletionMessageList.Data.ContentParts` (struct)
+- `OpenAI.ChatCompletionMessageList.Data.ContentParts.File` (struct)
+- `OpenAI.ChatCompletionMessageList.Data.ContentParts.ImageUrl` (struct)
+- `OpenAI.ChatCompletionMessageList.Data.ContentParts.InputAudio` (struct)
+- `OpenAI.ChatCompletionMessageList.Data.ContentParts.TypeValue` (enum)
+- `OpenAI.ChatCompletionMessageList.Data.Role` (enum)
+- `OpenAI.ChatCompletionMessageList.Object` (enum)
+- `OpenAI.ChatCompletionMessageToolCall` (struct)
+- `OpenAI.ChatCompletionMessageToolCall.Function` (struct)
+- `OpenAI.ChatCompletionMessageToolCall.TypeValue` (enum)
+- `OpenAI.ChatCompletionMessageToolCallChunk` (struct)
+- `OpenAI.ChatCompletionMessageToolCallChunk.Function` (struct)
+- `OpenAI.ChatCompletionModerationError` (struct)
+- `OpenAI.ChatCompletionModerationError.TypeValue` (enum)
+- `OpenAI.ChatCompletionNamedToolChoice` (struct)
+- `OpenAI.ChatCompletionNamedToolChoice.Function` (struct)
+- `OpenAI.ChatCompletionNamedToolChoice.TypeValue` (enum)
+- `OpenAI.ChatCompletionNamedToolChoiceCustom` (struct)
+- `OpenAI.ChatCompletionNamedToolChoiceCustom.Custom` (struct)
+- `OpenAI.ChatCompletionNamedToolChoiceCustom.TypeValue` (enum)
+- `OpenAI.ChatCompletionRequestFunctionMessage` (struct)
+- `OpenAI.ChatCompletionRequestFunctionMessage.Role` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartRefusal` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartRefusal.TypeValue` (enum)
+- `OpenAI.ChatCompletionTokenLogprob` (struct)
+- `OpenAI.ChatCompletionTokenLogprob.TopLogprobs` (struct)
+- `OpenAI.ChatSessionAutomaticThreadTitling` (struct)
+- `OpenAI.ChatSessionFileUpload` (struct)
+- `OpenAI.ChatSessionHistory` (struct)
+- `OpenAI.ChatSessionRateLimits` (struct)
+- `OpenAI.ChatkitWorkflowTracing` (struct)
+- `OpenAI.ChoiceValueParam` (enum)
+- `OpenAI.ChoiceValueResource` (enum)
+- `OpenAI.Choices` (struct)
+- `OpenAI.Choices.Buffer` (typealias)
+- `OpenAI.Choices.Failure` (typealias)
+- `OpenAI.Choices.Input` (typealias)
+- `OpenAI.ClickParam` (struct)
+- `OpenAI.ClickParam.Button` (enum)
+- `OpenAI.ClickParam.TypeValue` (enum)
+- `OpenAI.ClientToolCallItem` (struct)
+- `OpenAI.ClientToolCallItem.Object` (enum)
+- `OpenAI.ClientToolCallItem.Status` (enum)
+- `OpenAI.ClientToolCallItem.TypeValue` (enum)
+- `OpenAI.ClockCall` (struct)
+- `OpenAI.ClockCall.TypeValue` (enum)
+- `OpenAI.ClockCallItemParam` (struct)
+- `OpenAI.ClockCallItemParam.TypeValue` (enum)
+- `OpenAI.ClockCallOutput` (struct)
+- `OpenAI.ClockCallOutput.TypeValue` (enum)
+- `OpenAI.ClockCallOutputItemParam` (struct)
+- `OpenAI.ClockCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.ClockToolParam` (struct)
+- `OpenAI.ClockToolParam.TypeValue` (enum)
+- `OpenAI.CloseSubagentCallItemResource` (struct)
+- `OpenAI.CloseSubagentCallItemResource.Status` (enum)
+- `OpenAI.CloseSubagentCallItemResource.TypeValue` (enum)
+- `OpenAI.ClosedStatus` (struct)
+- `OpenAI.ClosedStatus.TypeValue` (enum)
+- `OpenAI.CodeInterpreterOutputImage` (struct)
+- `OpenAI.CodeInterpreterOutputImage.TypeValue` (enum)
+- `OpenAI.CodeInterpreterOutputLogs` (struct)
+- `OpenAI.CodeInterpreterOutputLogs.TypeValue` (enum)
+- `OpenAI.CommandExecutionItemResource` (struct)
+- `OpenAI.CommandExecutionItemResource.Status` (enum)
+- `OpenAI.CommandExecutionItemResource.TypeValue` (enum)
+- `OpenAI.CompactionBody` (struct)
+- `OpenAI.CompactionBody.TypeValue` (enum)
+- `OpenAI.CompactionParam` (struct)
+- `OpenAI.CompactionResource` (struct)
+- `OpenAI.CompactionSummaryItemParam` (struct)
+- `OpenAI.CompactionSummaryItemParam.TypeValue` (enum)
+- `OpenAI.CompactionTriggerItemParam` (struct)
+- `OpenAI.CompactionTriggerItemParam.TypeValue` (enum)
+- `OpenAI.ComparisonFilter` (struct)
+- `OpenAI.ComparisonFilter.TypeValue` (enum)
+- `OpenAI.ComparisonFilter.Value` (enum)
+- `OpenAI.ComparisonFilter.Value.List` (enum)
+- `OpenAI.CompletionUsage` (struct)
+- `OpenAI.CompletionUsage.CompletionTokensDetails` (struct)
+- `OpenAI.CompletionUsage.PromptTokensDetails` (struct)
+- `OpenAI.ComputerCallSafetyCheckParam` (struct)
+- `OpenAI.ComputerScreenshotImage` (struct)
+- `OpenAI.ComputerScreenshotImage.TypeValue` (enum)
+- `OpenAI.ComputerScreenshotResource` (struct)
+- `OpenAI.ComputerScreenshotResource.TypeValue` (enum)
+- `OpenAI.ComputerTool` (struct)
+- `OpenAI.ComputerTool.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess` (struct)
+- `OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource` (struct)
+- `OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.Action` (enum)
+- `OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource` (struct)
+- `OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action` (enum)
+- `OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParam` (struct)
+- `OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParam.Decision` (enum)
+- `OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParam.TypeValue` (enum)
+- `OpenAI.ComputerUsePreviewTool` (struct)
+- `OpenAI.ComputerUsePreviewTool.Environment` (enum)
+- `OpenAI.ComputerUsePreviewTool.TypeValue` (enum)
+- `OpenAI.ContainerFileCitationBody` (struct)
+- `OpenAI.ContainerFileCitationBody.TypeValue` (enum)
+- `OpenAI.ContainerFileResource` (struct)
+- `OpenAI.ContainerNetworkPolicyDisabledParam` (struct)
+- `OpenAI.ContainerNetworkPolicyDisabledParam.TypeValue` (enum)
+- `OpenAI.ContainerNetworkPolicyDomainSecretParam` (struct)
+- `OpenAI.ContainerReferenceParam` (struct)
+- `OpenAI.ContainerReferenceParam.TypeValue` (enum)
+- `OpenAI.ContainerReferenceResource` (struct)
+- `OpenAI.ContainerReferenceResource.TypeValue` (enum)
+- `OpenAI.ContainerResource` (struct)
+- `OpenAI.ContainerResource.ExpiresAfter` (struct)
+- `OpenAI.ContainerResource.MemoryLimit` (enum)
+- `OpenAI.ContainerResource.NetworkPolicy` (struct)
+- `OpenAI.ContainerResource.NetworkPolicy.TypeValue` (enum)
+- `OpenAI.ContextManagementParam` (struct)
+- `OpenAI.ConversationParam2` (struct)
+- `OpenAI.ConversationResource` (struct)
+- `OpenAI.ConversationResource.Object` (enum)
+- `OpenAI.CoordParam` (struct)
+- `OpenAI.CostsResult` (struct)
+- `OpenAI.CostsResult.Amount` (struct)
+- `OpenAI.CostsResult.ApiSource` (enum)
+- `OpenAI.CostsResult.Object` (enum)
+- `OpenAI.CostsResult.QuantityUnit` (enum)
+- `OpenAI.CostsResult.QuantityUnit.Choice` (enum)
+- `OpenAI.CreateEvalCustomDataSourceConfig` (struct)
+- `OpenAI.CreateEvalCustomDataSourceConfig.TypeValue` (enum)
+- `OpenAI.CreateEvalLogsDataSourceConfig` (struct)
+- `OpenAI.CreateEvalLogsDataSourceConfig.TypeValue` (enum)
+- `OpenAI.CreateEvalStoredCompletionsDataSourceConfig` (struct)
+- `OpenAI.CreateEvalStoredCompletionsDataSourceConfig.TypeValue` (enum)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasic` (struct)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue` (enum)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost` (struct)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue` (enum)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParamNone` (struct)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParamNone.TypeValue` (enum)
+- `OpenAI.CreateModerationResponse` (struct)
+- `OpenAI.CreateModerationResponse.Results` (struct)
+- `OpenAI.CreateModerationResponse.Results.Categories` (struct)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes` (struct)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes.SelfHarm` (enum)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes.SelfHarmInstructions` (enum)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes.SelfHarmIntent` (enum)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes.Sexual` (enum)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes.Violence` (enum)
+- `OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes.ViolenceGraphic` (enum)
+- `OpenAI.CreateModerationResponse.Results.CategoryScores` (struct)
+- `OpenAI.CreateSpendLimitParams` (struct)
+- `OpenAI.CreateSpendLimitParams.Currency` (enum)
+- `OpenAI.CreateSpendLimitParams.Interval` (enum)
+- `OpenAI.CreateTranslationResponseJson` (struct)
+- `OpenAI.CreateVaultCredentialAuthParamStaticBearer` (struct)
+- `OpenAI.CreateVaultCredentialAuthParamStaticBearer.TypeValue` (enum)
+- `OpenAI.CreatedCustomEndpointProviderResponse` (struct)
+- `OpenAI.CreatedCustomEndpointProviderResponse.TypeValue` (enum)
+- `OpenAI.CurrentTimeReminder` (struct)
+- `OpenAI.CurrentTimeReminder.TypeValue` (enum)
+- `OpenAI.CurrentTimeReminderItemParam` (struct)
+- `OpenAI.CurrentTimeReminderItemParam.TypeValue` (enum)
+- `OpenAI.CustomEndpointProviderParams` (struct)
+- `OpenAI.CustomEndpointProviderParams.TypeValue` (enum)
+- `OpenAI.CustomEndpointProviderResponse` (struct)
+- `OpenAI.CustomEndpointProviderResponse.TypeValue` (enum)
+- `OpenAI.CustomGrammarFormatParam` (struct)
+- `OpenAI.CustomGrammarFormatParam.Syntax` (enum)
+- `OpenAI.CustomGrammarFormatParam.TypeValue` (enum)
+- `OpenAI.CustomTextFormatParam` (struct)
+- `OpenAI.CustomTextFormatParam.TypeValue` (enum)
+- `OpenAI.CustomToolChatCompletions` (struct)
+- `OpenAI.CustomToolChatCompletions.Custom` (struct)
+- `OpenAI.CustomToolChatCompletions.Custom.Format` (enum)
+- `OpenAI.CustomToolChatCompletions.Custom.Format.GrammarFormat` (struct)
+- `OpenAI.CustomToolChatCompletions.Custom.Format.GrammarFormat.Grammar` (struct)
+- `OpenAI.CustomToolChatCompletions.Custom.Format.GrammarFormat.Grammar.Syntax` (enum)
+- `OpenAI.CustomToolChatCompletions.Custom.Format.GrammarFormat.TypeValue` (enum)
+- `OpenAI.CustomToolChatCompletions.Custom.Format.TextFormat` (struct)
+- `OpenAI.CustomToolChatCompletions.Custom.Format.TextFormat.TypeValue` (enum)
+- `OpenAI.CustomToolChatCompletions.TypeValue` (enum)
+- `OpenAI.CustomToolRefParam` (struct)
+- `OpenAI.CustomToolRefParam.TypeValue` (enum)
+- `OpenAI.DecisionInputCustomToolCall` (struct)
+- `OpenAI.DecisionInputCustomToolCall.Status` (enum)
+- `OpenAI.DecisionInputCustomToolCall.TypeValue` (enum)
+- `OpenAI.DecisionInputFunctionCall` (struct)
+- `OpenAI.DecisionInputFunctionCall.Status` (enum)
+- `OpenAI.DecisionInputFunctionCall.TypeValue` (enum)
+- `OpenAI.DecisionInputImage` (struct)
+- `OpenAI.DecisionInputImage.Detail` (enum)
+- `OpenAI.DecisionInputImage.PromptCacheBreakpoint` (struct)
+- `OpenAI.DecisionInputImage.PromptCacheBreakpoint.Mode` (enum)
+- `OpenAI.DecisionInputImage.TypeValue` (enum)
+- `OpenAI.DecisionInputJson` (struct)
+- `OpenAI.DecisionInputJson.Data` (enum)
+- `OpenAI.DecisionInputJson.TypeValue` (enum)
+- `OpenAI.DecisionInputOutputText` (struct)
+- `OpenAI.DecisionInputOutputText.TypeValue` (enum)
+- `OpenAI.DecisionInputRefusal` (struct)
+- `OpenAI.DecisionInputRefusal.TypeValue` (enum)
+- `OpenAI.DecisionInputText` (struct)
+- `OpenAI.DecisionInputText.PromptCacheBreakpoint` (struct)
+- `OpenAI.DecisionInputText.PromptCacheBreakpoint.Mode` (enum)
+- `OpenAI.DecisionInputText.TypeValue` (enum)
+- `OpenAI.DecisionQuestionInputImage` (struct)
+- `OpenAI.DecisionQuestionInputImage.Detail` (enum)
+- `OpenAI.DecisionQuestionInputImage.TypeValue` (enum)
+- `OpenAI.DecisionQuestionInputText` (struct)
+- `OpenAI.DecisionQuestionInputText.TypeValue` (enum)
+- `OpenAI.DecisionsUsageResult` (struct)
+- `OpenAI.DecisionsUsageResult.ApiSource` (enum)
+- `OpenAI.DecisionsUsageResult.Object` (enum)
+- `OpenAI.DefaultPermissions` (struct)
+- `OpenAI.DefaultPermissions.TypeValue` (enum)
+- `OpenAI.DefaultPermissionsParam` (struct)
+- `OpenAI.DefaultPermissionsParam.TypeValue` (enum)
+- `OpenAI.DeleteAssistantResponse` (struct)
+- `OpenAI.DeleteAssistantResponse.Object` (enum)
+- `OpenAI.DeleteCertificateResponse` (struct)
+- `OpenAI.DeleteCertificateResponse.Object` (enum)
+- `OpenAI.DeleteFileResponse` (struct)
+- `OpenAI.DeleteFileResponse.Object` (enum)
+- `OpenAI.DeleteFineTuningCheckpointPermissionResponse` (struct)
+- `OpenAI.DeleteFineTuningCheckpointPermissionResponse.Object` (enum)
+- `OpenAI.DeleteMessageResponse` (struct)
+- `OpenAI.DeleteMessageResponse.Object` (enum)
+- `OpenAI.DeleteModelResponse` (struct)
+- `OpenAI.DeleteThreadResponse` (struct)
+- `OpenAI.DeleteThreadResponse.Object` (enum)
+- `OpenAI.DeleteVectorStoreFileResponse` (struct)
+- `OpenAI.DeleteVectorStoreFileResponse.Object` (enum)
+- `OpenAI.DeleteVectorStoreResponse` (struct)
+- `OpenAI.DeleteVectorStoreResponse.Object` (enum)
+- `OpenAI.DeletedAgentResource` (struct)
+- `OpenAI.DeletedAgentResource.Object` (enum)
+- `OpenAI.DeletedAutomationResource` (struct)
+- `OpenAI.DeletedAutomationResource.Object` (enum)
+- `OpenAI.DeletedConversationResource` (struct)
+- `OpenAI.DeletedConversationResource.Object` (enum)
+- `OpenAI.DeletedEnvironmentTemplateResource` (struct)
+- `OpenAI.DeletedEnvironmentTemplateResource.Object` (enum)
+- `OpenAI.DeletedHealthAlertRuleResource` (struct)
+- `OpenAI.DeletedHealthAlertRuleResource.Object` (enum)
+- `OpenAI.DeletedHistoryStoreResource` (struct)
+- `OpenAI.DeletedMemoryResource` (struct)
+- `OpenAI.DeletedRoleAssignmentResource` (struct)
+- `OpenAI.DeletedSessionArtifactResource` (struct)
+- `OpenAI.DeletedSessionArtifactResource.Object` (enum)
+- `OpenAI.DeletedSessionResource` (struct)
+- `OpenAI.DeletedSessionResource.Object` (enum)
+- `OpenAI.DeletedSkillResource` (struct)
+- `OpenAI.DeletedSkillResource.Object` (enum)
+- `OpenAI.DeletedSkillVersionResource` (struct)
+- `OpenAI.DeletedSkillVersionResource.Object` (enum)
+- `OpenAI.DeletedThreadResource` (struct)
+- `OpenAI.DeletedThreadResource.Object` (enum)
+- `OpenAI.DeletedVaultCredentialResource` (struct)
+- `OpenAI.DeletedVaultCredentialResource.Object` (enum)
+- `OpenAI.DeletedVaultResource` (struct)
+- `OpenAI.DeletedVaultResource.Object` (enum)
+- `OpenAI.DeletedVideoResource` (struct)
+- `OpenAI.DeletedVideoResource.Object` (enum)
+- `OpenAI.DeletedWebhookEndpointResource` (struct)
+- `OpenAI.DeletedWebhookEndpointResource.Object` (enum)
+- `OpenAI.DesktopParam` (struct)
+- `OpenAI.DesktopResource` (struct)
+- `OpenAI.DirectToolCallCaller` (struct)
+- `OpenAI.DirectToolCallCaller.TypeValue` (enum)
+- `OpenAI.DirectToolCallCallerParam` (struct)
+- `OpenAI.DirectToolCallCallerParam.TypeValue` (enum)
+- `OpenAI.DiscoveryVerification` (struct)
+- `OpenAI.DiscoveryVerification.TypeValue` (enum)
+- `OpenAI.DiscoveryVerificationParam` (struct)
+- `OpenAI.DiscoveryVerificationParam.TypeValue` (enum)
+- `OpenAI.DoneEvent` (struct)
+- `OpenAI.DoneEvent.Data` (enum)
+- `OpenAI.DoneEvent.Event` (enum)
+- `OpenAI.DoubleClickAction` (struct)
+- `OpenAI.DoubleClickAction.TypeValue` (enum)
+- `OpenAI.EffectiveApiKeyExpiryLimit` (struct)
+- `OpenAI.EffectiveApiKeyExpiryLimit.Source` (enum)
+- `OpenAI.Email` (struct)
+- `OpenAI.EmailNotificationChannel` (struct)
+- `OpenAI.EmailNotificationChannel.TypeValue` (enum)
+- `OpenAI.EmailParams` (struct)
+- `OpenAI.Embedding` (struct)
+- `OpenAI.Embedding.EmbeddingValue` (enum)
+- `OpenAI.Embedding.Object` (enum)
+- `OpenAI.Encoded` (struct)
+- `OpenAI.Encoded.Fields` (struct)
+- `OpenAI.Encoded.Fields.Buffer` (typealias)
+- `OpenAI.Encoded.Fields.Failure` (typealias)
+- `OpenAI.Encoded.Fields.Input` (typealias)
+- `OpenAI.Encoded.Fields.Output` (typealias)
+- `OpenAI.EncodedAudioFormatParam` (struct)
+- `OpenAI.EncodedAudioFormatParam.TypeValue` (enum)
+- `OpenAI.EncryptedContentResource` (struct)
+- `OpenAI.EncryptedContentResource.TypeValue` (enum)
+- `OpenAI.EnvironmentFileResource` (struct)
+- `OpenAI.EnvironmentFileResource.Object` (enum)
+- `OpenAI.EnvironmentPackagesParam` (struct)
+- `OpenAI.EnvironmentPackagesResource` (struct)
+- `OpenAI.EnvironmentParamNone` (struct)
+- `OpenAI.EnvironmentParamNone.TypeValue` (enum)
+- `OpenAI.EnvironmentParamSelfHosted` (struct)
+- `OpenAI.EnvironmentParamSelfHosted.TypeValue` (enum)
+- `OpenAI.EnvironmentResourceNone` (struct)
+- `OpenAI.EnvironmentResourceNone.TypeValue` (enum)
+- `OpenAI.EnvironmentResourceSelfHosted` (struct)
+- `OpenAI.EnvironmentResourceSelfHosted.TypeValue` (enum)
+- `OpenAI.ErrorRateCondition` (struct)
+- `OpenAI.ErrorRateCondition.StatusClass` (enum)
+- `OpenAI.ErrorRateCondition.TypeValue` (enum)
+- `OpenAI.ErrorRateConditionParams` (struct)
+- `OpenAI.ErrorRateConditionParams.StatusClass` (enum)
+- `OpenAI.ErrorRateConditionParams.TypeValue` (enum)
+- `OpenAI.ErrorRateMeasurement` (struct)
+- `OpenAI.ErrorRateMeasurement.TypeValue` (enum)
+- `OpenAI.EvalApiError` (struct)
+- `OpenAI.EvalCustomDataSourceConfig` (struct)
+- `OpenAI.EvalCustomDataSourceConfig.TypeValue` (enum)
+- `OpenAI.EvalGraderPython` (struct)
+- `OpenAI.EvalGraderPython.TypeValue` (enum)
+- `OpenAI.EvalGraderStringCheck` (struct)
+- `OpenAI.EvalGraderStringCheck.Operation` (enum)
+- `OpenAI.EvalGraderStringCheck.TypeValue` (enum)
+- `OpenAI.EvalGraderTextSimilarity` (struct)
+- `OpenAI.EvalGraderTextSimilarity.EvaluationMetric` (enum)
+- `OpenAI.EvalGraderTextSimilarity.TypeValue` (enum)
+- `OpenAI.EvalItemContentOutputText` (struct)
+- `OpenAI.EvalItemContentOutputText.TypeValue` (enum)
+- `OpenAI.EvalItemInputImage` (struct)
+- `OpenAI.EvalItemInputImage.TypeValue` (enum)
+- `OpenAI.EvalJsonlFileContentSource` (struct)
+- `OpenAI.EvalJsonlFileContentSource.Content` (struct)
+- `OpenAI.EvalJsonlFileContentSource.TypeValue` (enum)
+- `OpenAI.EvalJsonlFileIdSource` (struct)
+- `OpenAI.EvalJsonlFileIdSource.TypeValue` (enum)
+- `OpenAI.EvalLogsDataSourceConfig` (struct)
+- `OpenAI.EvalLogsDataSourceConfig.TypeValue` (enum)
+- `OpenAI.EvalResponsesSource` (struct)
+- `OpenAI.EvalResponsesSource.ReasoningEffort` (enum)
+- `OpenAI.EvalResponsesSource.TypeValue` (enum)
+- `OpenAI.EvalRunOutputItemResult` (struct)
+- `OpenAI.EvalStoredCompletionsDataSourceConfig` (struct)
+- `OpenAI.EvalStoredCompletionsDataSourceConfig.TypeValue` (enum)
+- `OpenAI.EvalStoredCompletionsSource` (struct)
+- `OpenAI.EvalStoredCompletionsSource.TypeValue` (enum)
+- `OpenAI.EvaluationErrorResource` (struct)
+- `OpenAI.ExperimentalConfigOverridesParam` (struct)
+- `OpenAI.ExperimentalConfigParam` (struct)
+- `OpenAI.ExperimentalConfigResource` (struct)
+- `OpenAI.ExpiresAfterParam` (struct)
+- `OpenAI.ExpiresAfterParam.Anchor` (enum)
+- `OpenAI.ExternalKeyResource` (struct)
+- `OpenAI.ExternalKeyResource.Purpose` (enum)
+- `OpenAI.ExternalStorageDeletedResource` (struct)
+- `OpenAI.ExternalStorageDeletedResource.Object` (enum)
+- `OpenAI.FileAnnotationSource` (struct)
+- `OpenAI.FileAnnotationSource.TypeValue` (enum)
+- `OpenAI.FileCitationBody` (struct)
+- `OpenAI.FileCitationBody.TypeValue` (enum)
+- `OpenAI.FileExpirationAfter` (struct)
+- `OpenAI.FileExpirationAfter.Anchor` (enum)
+- `OpenAI.FileExpirationAfterForm` (struct)
+- `OpenAI.FileExpirationAfterForm.Anchor` (enum)
+- `OpenAI.FilePath` (struct)
+- `OpenAI.FilePath.TypeValue` (enum)
+- `OpenAI.FileSearchRankingOptions` (struct)
+- `OpenAI.FileSearchRankingOptions.Ranker` (enum)
+- `OpenAI.FileSearchToolCall` (struct)
+- `OpenAI.FileSearchToolCall.Results` (struct)
+- `OpenAI.FileSearchToolCall.Results.Attributes` (enum)
+- `OpenAI.FileSearchToolCall.Status` (enum)
+- `OpenAI.FileSearchToolCall.TypeValue` (enum)
+- `OpenAI.FileUploadParam` (struct)
+- `OpenAI.FineTuneDPOHyperparameters` (struct)
+- `OpenAI.FineTuneDPOHyperparameters.BatchSize` (enum)
+- `OpenAI.FineTuneDPOHyperparameters.Beta` (enum)
+- `OpenAI.FineTuneDPOHyperparameters.LearningRateMultiplier` (enum)
+- `OpenAI.FineTuneDPOHyperparameters.NEpochs` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters` (struct)
+- `OpenAI.FineTuneReinforcementHyperparameters.BatchSize` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters.ComputeMultiplier` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters.EvalInterval` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters.EvalSamples` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters.LearningRateMultiplier` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters.NEpochs` (enum)
+- `OpenAI.FineTuneReinforcementHyperparameters.ReasoningEffort` (enum)
+- `OpenAI.FineTuneSupervisedHyperparameters` (struct)
+- `OpenAI.FineTuneSupervisedHyperparameters.BatchSize` (enum)
+- `OpenAI.FineTuneSupervisedHyperparameters.LearningRateMultiplier` (enum)
+- `OpenAI.FineTuneSupervisedHyperparameters.NEpochs` (enum)
+- `OpenAI.FineTuningCheckpointPermission` (struct)
+- `OpenAI.FineTuningCheckpointPermission.Object` (enum)
+- `OpenAI.FineTuningIntegration` (struct)
+- `OpenAI.FineTuningIntegration.TypeValue` (enum)
+- `OpenAI.FineTuningIntegration.Wandb` (struct)
+- `OpenAI.FineTuningJobCheckpoint` (struct)
+- `OpenAI.FineTuningJobCheckpoint.Metrics` (struct)
+- `OpenAI.FineTuningJobCheckpoint.Object` (enum)
+- `OpenAI.FineTuningJobEvent` (struct)
+- `OpenAI.FineTuningJobEvent.Level` (enum)
+- `OpenAI.FineTuningJobEvent.Object` (enum)
+- `OpenAI.FineTuningJobEvent.TypeValue` (enum)
+- `OpenAI.FunctionCallItemResource` (struct)
+- `OpenAI.FunctionCallItemResource.Status` (enum)
+- `OpenAI.FunctionCallItemResource.TypeValue` (enum)
+- `OpenAI.FunctionObject` (struct)
+- `OpenAI.FunctionShellAction` (struct)
+- `OpenAI.FunctionShellActionParam` (struct)
+- `OpenAI.FunctionShellCallOutputExitOutcome` (struct)
+- `OpenAI.FunctionShellCallOutputExitOutcome.TypeValue` (enum)
+- `OpenAI.FunctionShellCallOutputExitOutcomeParam` (struct)
+- `OpenAI.FunctionShellCallOutputExitOutcomeParam.TypeValue` (enum)
+- `OpenAI.FunctionShellCallOutputTimeoutOutcome` (struct)
+- `OpenAI.FunctionShellCallOutputTimeoutOutcome.TypeValue` (enum)
+- `OpenAI.FunctionShellCallOutputTimeoutOutcomeParam` (struct)
+- `OpenAI.FunctionShellCallOutputTimeoutOutcomeParam.TypeValue` (enum)
+- `OpenAI.FunctionTool` (struct)
+- `OpenAI.FunctionTool.AllowedCallers` (enum)
+- `OpenAI.FunctionTool.TypeValue` (enum)
+- `OpenAI.FunctionToolParam` (struct)
+- `OpenAI.FunctionToolParam.AllowedCallers` (enum)
+- `OpenAI.FunctionToolParam.TypeValue` (enum)
+- `OpenAI.FunctionToolRefParam` (struct)
+- `OpenAI.FunctionToolRefParam.TypeValue` (enum)
+- `OpenAI.GcpExternalKeyParams` (struct)
+- `OpenAI.GcpExternalKeyParams.Purpose` (enum)
+- `OpenAI.GcpExternalKeyParams.TypeValue` (enum)
+- `OpenAI.GcpExternalStorageProviderParams` (struct)
+- `OpenAI.GcpExternalStorageProviderParams.TypeValue` (enum)
+- `OpenAI.GcpExternalStorageProviderResponse` (struct)
+- `OpenAI.GcpExternalStorageProviderResponse.TypeValue` (enum)
+- `OpenAI.GraderPython` (struct)
+- `OpenAI.GraderPython.TypeValue` (enum)
+- `OpenAI.GraderStringCheck` (struct)
+- `OpenAI.GraderStringCheck.Operation` (enum)
+- `OpenAI.GraderStringCheck.TypeValue` (enum)
+- `OpenAI.GraderTextSimilarity` (struct)
+- `OpenAI.GraderTextSimilarity.EvaluationMetric` (enum)
+- `OpenAI.GraderTextSimilarity.TypeValue` (enum)
+- `OpenAI.Group` (struct)
+- `OpenAI.Group.Object` (enum)
+- `OpenAI.GroupDeletedResource` (struct)
+- `OpenAI.GroupDeletedResource.Object` (enum)
+- `OpenAI.GroupMemberUser` (struct)
+- `OpenAI.GroupMemberUser.UserType` (enum)
+- `OpenAI.GroupResourceWithSuccess` (struct)
+- `OpenAI.GroupResponse` (struct)
+- `OpenAI.GroupResponse.GroupType` (enum)
+- `OpenAI.GroupUser` (struct)
+- `OpenAI.GroupUserAssignment` (struct)
+- `OpenAI.GroupUserAssignment.Object` (enum)
+- `OpenAI.GroupUserDeletedResource` (struct)
+- `OpenAI.GroupUserDeletedResource.Object` (enum)
+- `OpenAI.HTTPError` (struct)
+- `OpenAI.HTTPError.TypeValue` (enum)
+- `OpenAI.HistoryParam` (struct)
+- `OpenAI.HistoryStoreResource` (struct)
+- `OpenAI.HostedEnvironmentFileParamFileId` (struct)
+- `OpenAI.HostedEnvironmentFileParamFileId.TypeValue` (enum)
+- `OpenAI.HostedEnvironmentFileParamInline` (struct)
+- `OpenAI.HostedEnvironmentFileParamInline.TypeValue` (enum)
+- `OpenAI.HostedEnvironmentFileResourceFileId` (struct)
+- `OpenAI.HostedEnvironmentFileResourceFileId.TypeValue` (enum)
+- `OpenAI.HostedEnvironmentFileResourceInline` (struct)
+- `OpenAI.HostedEnvironmentFileResourceInline.TypeValue` (enum)
+- `OpenAI.HostedPluginResourceInline` (struct)
+- `OpenAI.HostedPluginResourceInline.TypeValue` (enum)
+- `OpenAI.HostedSkillParamSkillReference` (struct)
+- `OpenAI.HostedSkillParamSkillReference.TypeValue` (enum)
+- `OpenAI.HostedSkillResourceInline` (struct)
+- `OpenAI.HostedSkillResourceInline.TypeValue` (enum)
+- `OpenAI.HostedSkillResourceSkillReference` (struct)
+- `OpenAI.HostedSkillResourceSkillReference.TypeValue` (enum)
+- `OpenAI.HostedTemplateFileResourceFileId` (struct)
+- `OpenAI.HostedTemplateFileResourceFileId.TypeValue` (enum)
+- `OpenAI.HostedTemplateFileResourceInline` (struct)
+- `OpenAI.HostedTemplateFileResourceInline.TypeValue` (enum)
+- `OpenAI.HostedTemplateSkillResourceInline` (struct)
+- `OpenAI.HostedTemplateSkillResourceInline.TypeValue` (enum)
+- `OpenAI.HostedTemplateSkillResourceSkillReference` (struct)
+- `OpenAI.HostedTemplateSkillResourceSkillReference.TypeValue` (enum)
+- `OpenAI.HostedToolPermission` (struct)
+- `OpenAI.HostedToolPermissionUpdate` (struct)
+- `OpenAI.HostedToolRefParam` (struct)
+- `OpenAI.HostedToolRefParam.TypeValue` (enum)
+- `OpenAI.HybridSearchOptions` (struct)
+- `OpenAI.Image` (struct)
+- `OpenAI.ImageEditPartialImageEvent` (struct)
+- `OpenAI.ImageEditPartialImageEvent.Background` (enum)
+- `OpenAI.ImageEditPartialImageEvent.OutputFormat` (enum)
+- `OpenAI.ImageEditPartialImageEvent.Quality` (enum)
+- `OpenAI.ImageEditPartialImageEvent.Size` (enum)
+- `OpenAI.ImageEditPartialImageEvent.Size.Choice` (enum)
+- `OpenAI.ImageEditPartialImageEvent.TypeValue` (enum)
+- `OpenAI.ImageGenInputUsageDetails` (struct)
+- `OpenAI.ImageGenOutputTokensDetails` (struct)
+- `OpenAI.ImageGenPartialImageEvent` (struct)
+- `OpenAI.ImageGenPartialImageEvent.Background` (enum)
+- `OpenAI.ImageGenPartialImageEvent.OutputFormat` (enum)
+- `OpenAI.ImageGenPartialImageEvent.Quality` (enum)
+- `OpenAI.ImageGenPartialImageEvent.Size` (enum)
+- `OpenAI.ImageGenPartialImageEvent.Size.Choice` (enum)
+- `OpenAI.ImageGenPartialImageEvent.TypeValue` (enum)
+- `OpenAI.ImageGenToolCallModerationDetails` (struct)
+- `OpenAI.ImageGenToolCallModerationDetails.ModerationStage` (enum)
+- `OpenAI.ImageOptionsParam` (struct)
+- `OpenAI.ImageOptionsParam.ContextCompression` (enum)
+- `OpenAI.ImageRefParam` (struct)
+- `OpenAI.ImageRefParam2` (struct)
+- `OpenAI.ImagesUsage` (struct)
+- `OpenAI.ImagesUsage.InputTokensDetails` (struct)
+- `OpenAI.InlineCapabilitySourceParamBase64` (struct)
+- `OpenAI.InlineCapabilitySourceParamBase64.MediaType` (enum)
+- `OpenAI.InlineCapabilitySourceParamBase64.TypeValue` (enum)
+- `OpenAI.InlineSkillSourceParam` (struct)
+- `OpenAI.InlineSkillSourceParam.MediaType` (enum)
+- `OpenAI.InlineSkillSourceParam.TypeValue` (enum)
+- `OpenAI.InputAudio` (struct)
+- `OpenAI.InputAudio.InputAudioValue` (struct)
+- `OpenAI.InputAudio.InputAudioValue.Format` (enum)
+- `OpenAI.InputAudio.TypeValue` (enum)
+- `OpenAI.InputContentParamInputImage` (struct)
+- `OpenAI.InputContentParamInputImage.TypeValue` (enum)
+- `OpenAI.InputContentParamInputText` (struct)
+- `OpenAI.InputContentParamInputText.TypeValue` (enum)
+- `OpenAI.InputContentResourceInputImage` (struct)
+- `OpenAI.InputContentResourceInputImage.TypeValue` (enum)
+- `OpenAI.InputContentResourceInputText` (struct)
+- `OpenAI.InputContentResourceInputText.TypeValue` (enum)
+
+### OpenAI_Types_2
+
+- `OpenAI.InputTokensDetailsResource` (struct)
+- `OpenAI.InputTokensDetailsResource2` (struct)
+- `OpenAI.InterruptSubagentCallItemResource` (struct)
+- `OpenAI.InterruptSubagentCallItemResource.Status` (enum)
+- `OpenAI.InterruptSubagentCallItemResource.TypeValue` (enum)
+- `OpenAI.Invite` (struct)
+- `OpenAI.Invite.Object` (enum)
+- `OpenAI.Invite.Projects` (struct)
+- `OpenAI.Invite.Projects.Role` (enum)
+- `OpenAI.Invite.Role` (enum)
+- `OpenAI.Invite.Status` (enum)
+- `OpenAI.InviteDeleteResponse` (struct)
+- `OpenAI.InviteDeleteResponse.Object` (enum)
+- `OpenAI.ItemReferenceParam` (struct)
+- `OpenAI.KeyPressAction` (struct)
+- `OpenAI.KeyPressAction.TypeValue` (enum)
+- `OpenAI.LiveAllowedServerEventParam` (struct)
+- `OpenAI.LiveApplyPatchToolInputParam` (struct)
+- `OpenAI.LiveApplyPatchToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveClientDelegationParam` (struct)
+- `OpenAI.LiveClientDelegationParam.TypeValue` (enum)
+- `OpenAI.LiveCodeInterpreterToolInputParam` (struct)
+- `OpenAI.LiveCodeInterpreterToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveComputerToolInputParam` (struct)
+- `OpenAI.LiveComputerToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveContainerNetworkPolicyDisabledParam` (struct)
+- `OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue` (enum)
+- `OpenAI.LiveContainerReferenceParam` (struct)
+- `OpenAI.LiveContainerReferenceParam.TypeValue` (enum)
+- `OpenAI.LiveCustomToolInputParam` (struct)
+- `OpenAI.LiveCustomToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveCustomVoiceParam` (struct)
+- `OpenAI.LiveDecisionChoiceParam` (struct)
+- `OpenAI.LiveDecisionChoiceParam.Value` (enum)
+- `OpenAI.LiveDecisionInputImageParam` (struct)
+- `OpenAI.LiveDecisionInputImageParam.Detail` (enum)
+- `OpenAI.LiveDecisionInputImageParam.TypeValue` (enum)
+- `OpenAI.LiveDecisionInputJsonParam` (struct)
+- `OpenAI.LiveDecisionInputJsonParam.Data` (enum)
+- `OpenAI.LiveDecisionInputJsonParam.TypeValue` (enum)
+- `OpenAI.LiveDecisionInputTextParam` (struct)
+- `OpenAI.LiveDecisionInputTextParam.TypeValue` (enum)
+- `OpenAI.LiveDecisionScoreLevelParam` (struct)
+- `OpenAI.LiveDelegationReasoningInputParam` (struct)
+- `OpenAI.LiveDelegationReasoningInputParam.Effort` (enum)
+- `OpenAI.LiveDelegationReasoningInputParam.Summary` (enum)
+- `OpenAI.LiveDelegationTextInputParam` (struct)
+- `OpenAI.LiveDelegationTextInputParam.Verbosity` (enum)
+- `OpenAI.LiveFileSearchToolInputParam` (struct)
+- `OpenAI.LiveFileSearchToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveFunctionToolChoiceParam` (struct)
+- `OpenAI.LiveFunctionToolChoiceParam.TypeValue` (enum)
+- `OpenAI.LiveFunctionToolInputParam` (struct)
+- `OpenAI.LiveFunctionToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveHostedShellNetworkPolicyAllowlistParam` (struct)
+- `OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue` (enum)
+- `OpenAI.LiveImageGenerationToolInputParam` (struct)
+- `OpenAI.LiveImageGenerationToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveInitialInputTextContentPartParam` (struct)
+- `OpenAI.LiveInitialInputTextContentPartParam.TypeValue` (enum)
+- `OpenAI.LiveInitialOutputTextContentPartParam` (struct)
+- `OpenAI.LiveInitialOutputTextContentPartParam.TypeValue` (enum)
+- `OpenAI.LiveInitialTextContentPartParam` (struct)
+- `OpenAI.LiveInitialTextContentPartParam.TypeValue` (enum)
+- `OpenAI.LiveInlineSkillSourceParam` (struct)
+- `OpenAI.LiveInlineSkillSourceParam.MediaType` (enum)
+- `OpenAI.LiveInlineSkillSourceParam.TypeValue` (enum)
+- `OpenAI.LiveLocalSkillParam` (struct)
+- `OpenAI.LiveMCPToolChoiceParam` (struct)
+- `OpenAI.LiveMCPToolChoiceParam.TypeValue` (enum)
+- `OpenAI.LiveMCPToolFilterParam` (struct)
+- `OpenAI.LiveNamespaceToolInputParam` (struct)
+- `OpenAI.LiveNamespaceToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveProgrammaticToolInputParam` (struct)
+- `OpenAI.LiveProgrammaticToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveSIPTrunkAuth` (struct)
+- `OpenAI.LiveSIPTrunkAuth.TypeValue` (enum)
+- `OpenAI.LiveSkillReferenceParam` (struct)
+- `OpenAI.LiveSkillReferenceParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificApplyPatchParam` (struct)
+- `OpenAI.LiveSpecificApplyPatchParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificCodeInterpreterParam` (struct)
+- `OpenAI.LiveSpecificCodeInterpreterParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificComputerParam` (struct)
+- `OpenAI.LiveSpecificComputerParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificCustomToolParam` (struct)
+- `OpenAI.LiveSpecificCustomToolParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificFileSearchParam` (struct)
+- `OpenAI.LiveSpecificFileSearchParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificFunctionShellParam` (struct)
+- `OpenAI.LiveSpecificFunctionShellParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificImageGenParam` (struct)
+- `OpenAI.LiveSpecificImageGenParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificProgrammaticToolCallingParam` (struct)
+- `OpenAI.LiveSpecificProgrammaticToolCallingParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificWebSearchParam` (struct)
+- `OpenAI.LiveSpecificWebSearchParam.TypeValue` (enum)
+- `OpenAI.LiveSpecificWebSearchPreviewParam` (struct)
+- `OpenAI.LiveSpecificWebSearchPreviewParam.TypeValue` (enum)
+- `OpenAI.LiveSpeechWakePolicyParam` (struct)
+- `OpenAI.LiveSpeechWakePolicyParam.TypeValue` (enum)
+- `OpenAI.LiveToolSearchToolInputParam` (struct)
+- `OpenAI.LiveToolSearchToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveWebRTCTransport` (struct)
+- `OpenAI.LiveWebRTCTransport.TypeValue` (enum)
+- `OpenAI.LiveWebSearchToolInputParam` (struct)
+- `OpenAI.LiveWebSearchToolInputParam.TypeValue` (enum)
+- `OpenAI.LocalEnvironmentResource` (struct)
+- `OpenAI.LocalEnvironmentResource.TypeValue` (enum)
+- `OpenAI.LocalSkillParam` (struct)
+- `OpenAI.LockedStatus` (struct)
+- `OpenAI.LockedStatus.TypeValue` (enum)
+- `OpenAI.MCPApprovalRequest` (struct)
+- `OpenAI.MCPApprovalRequest.TypeValue` (enum)
+- `OpenAI.MCPApprovalResponse` (struct)
+- `OpenAI.MCPApprovalResponse.TypeValue` (enum)
+- `OpenAI.MCPApprovalResponseResource` (struct)
+- `OpenAI.MCPApprovalResponseResource.TypeValue` (enum)
+- `OpenAI.MCPListToolsTool` (struct)
+- `OpenAI.MCPProtocolError` (struct)
+- `OpenAI.MCPProtocolError.TypeValue` (enum)
+- `OpenAI.MCPToolExecutionError` (struct)
+- `OpenAI.MCPToolExecutionError.TypeValue` (enum)
+- `OpenAI.MCPToolFilter` (struct)
+- `OpenAI.McpApprovalRequestResourceMcpToolCall` (struct)
+- `OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue` (enum)
+- `OpenAI.McpApprovalResponseParamMcpToolCall` (struct)
+- `OpenAI.McpApprovalResponseParamMcpToolCall.Decision` (enum)
+- `OpenAI.McpApprovalResponseParamMcpToolCall.TypeValue` (enum)
+- `OpenAI.McpCallItemResource` (struct)
+- `OpenAI.McpCallItemResource.Status` (enum)
+- `OpenAI.McpCallItemResource.TypeValue` (enum)
+- `OpenAI.McpOauthTokenEndpointAuthResourceClientSecretBasic` (struct)
+- `OpenAI.McpOauthTokenEndpointAuthResourceClientSecretBasic.TypeValue` (enum)
+- `OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost` (struct)
+- `OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue` (enum)
+- `OpenAI.McpOauthTokenEndpointAuthResourceNone` (struct)
+- `OpenAI.McpOauthTokenEndpointAuthResourceNone.TypeValue` (enum)
+- `OpenAI.McpToolRefParam` (struct)
+- `OpenAI.McpToolRefParam.TypeValue` (enum)
+- `OpenAI.McpTransportConfigParamHttp` (struct)
+- `OpenAI.McpTransportConfigParamHttp.TypeValue` (enum)
+- `OpenAI.McpTransportConfigParamStdio` (struct)
+- `OpenAI.McpTransportConfigParamStdio.TypeValue` (enum)
+- `OpenAI.McpTransportResourceHttp` (struct)
+- `OpenAI.McpTransportResourceHttp.TypeValue` (enum)
+- `OpenAI.McpTransportResourceStdio` (struct)
+- `OpenAI.McpTransportResourceStdio.TypeValue` (enum)
+- `OpenAI.MemoryNoteMetadataResource` (struct)
+- `OpenAI.MemoryNoteResource` (struct)
+- `OpenAI.MemoryStoreResource` (struct)
+- `OpenAI.MessageContentImageFileObject` (struct)
+- `OpenAI.MessageContentImageFileObject.ImageFile` (struct)
+- `OpenAI.MessageContentImageFileObject.ImageFile.Detail` (enum)
+- `OpenAI.MessageContentImageFileObject.TypeValue` (enum)
+- `OpenAI.MessageContentImageUrlObject` (struct)
+- `OpenAI.MessageContentImageUrlObject.ImageUrl` (struct)
+- `OpenAI.MessageContentImageUrlObject.ImageUrl.Detail` (enum)
+- `OpenAI.MessageContentImageUrlObject.TypeValue` (enum)
+- `OpenAI.MessageContentRefusalObject` (struct)
+- `OpenAI.MessageContentRefusalObject.TypeValue` (enum)
+- `OpenAI.MessageContentResourceInputImage` (struct)
+- `OpenAI.MessageContentResourceInputImage.TypeValue` (enum)
+- `OpenAI.MessageContentResourceInputText` (struct)
+- `OpenAI.MessageContentResourceInputText.TypeValue` (enum)
+- `OpenAI.MessageContentResourceOutputText` (struct)
+- `OpenAI.MessageContentResourceOutputText.TypeValue` (enum)
+- `OpenAI.MessageContentTextAnnotationsFileCitationObject` (struct)
+- `OpenAI.MessageContentTextAnnotationsFileCitationObject.FileCitation` (struct)
+- `OpenAI.MessageContentTextAnnotationsFileCitationObject.TypeValue` (enum)
+- `OpenAI.MessageContentTextAnnotationsFilePathObject` (struct)
+- `OpenAI.MessageContentTextAnnotationsFilePathObject.FilePath` (struct)
+- `OpenAI.MessageContentTextAnnotationsFilePathObject.TypeValue` (enum)
+- `OpenAI.MessageDeltaContentImageFileObject` (struct)
+- `OpenAI.MessageDeltaContentImageFileObject.ImageFile` (struct)
+- `OpenAI.MessageDeltaContentImageFileObject.ImageFile.Detail` (enum)
+- `OpenAI.MessageDeltaContentImageFileObject.TypeValue` (enum)
+- `OpenAI.MessageDeltaContentImageUrlObject` (struct)
+- `OpenAI.MessageDeltaContentImageUrlObject.ImageUrl` (struct)
+- `OpenAI.MessageDeltaContentImageUrlObject.ImageUrl.Detail` (enum)
+- `OpenAI.MessageDeltaContentImageUrlObject.TypeValue` (enum)
+- `OpenAI.MessageDeltaContentRefusalObject` (struct)
+- `OpenAI.MessageDeltaContentRefusalObject.TypeValue` (enum)
+- `OpenAI.MessageDeltaContentTextAnnotationsFileCitationObject` (struct)
+- `OpenAI.MessageDeltaContentTextAnnotationsFileCitationObject.FileCitation` (struct)
+- `OpenAI.MessageDeltaContentTextAnnotationsFileCitationObject.TypeValue` (enum)
+- `OpenAI.MessageDeltaContentTextAnnotationsFilePathObject` (struct)
+- `OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.FilePath` (struct)
+- `OpenAI.MessageDeltaContentTextAnnotationsFilePathObject.TypeValue` (enum)
+- `OpenAI.MessageRequestContentTextObject` (struct)
+- `OpenAI.MessageRequestContentTextObject.TypeValue` (enum)
+- `OpenAI.MisalignmentErrorType` (enum)
+- `OpenAI.MisalignmentErrorType.Choice` (enum)
+- `OpenAI.MisalignmentSteer` (struct)
+- `OpenAI.Model` (struct)
+- `OpenAI.Model.Object` (enum)
+- `OpenAI.ModelIdsLive` (enum)
+- `OpenAI.ModelIdsLive.Choice` (enum)
+- `OpenAI.ModelIdsShared` (enum)
+- `OpenAI.ModelIdsShared.Choice` (enum)
+- `OpenAI.ModerationConfigParam` (struct)
+- `OpenAI.ModerationConfigParam.Mode` (enum)
+- `OpenAI.ModerationErrorBody` (struct)
+- `OpenAI.ModerationErrorBody.TypeValue` (enum)
+- `OpenAI.ModerationResultBody` (struct)
+- `OpenAI.ModerationResultBody.CategoryAppliedInputTypes` (enum)
+- `OpenAI.ModerationResultBody.TypeValue` (enum)
+- `OpenAI.MoveParam` (struct)
+- `OpenAI.MoveParam.TypeValue` (enum)
+- `OpenAI.MultiAgentConfigCurrentParam` (struct)
+- `OpenAI.MultiAgentConfigResource` (struct)
+- `OpenAI.NamespaceToolRefParam` (struct)
+- `OpenAI.NamespaceToolRefParam.TypeValue` (enum)
+- `OpenAI.NetworkPolicyParam` (struct)
+- `OpenAI.NetworkPolicyParam.Access` (enum)
+- `OpenAI.NetworkPolicyResource` (struct)
+- `OpenAI.NetworkPolicyResource.Access` (enum)
+- `OpenAI.OciExternalKeyParams` (struct)
+- `OpenAI.OciExternalKeyParams.Purpose` (enum)
+- `OpenAI.OciExternalKeyParams.TypeValue` (enum)
+- `OpenAI.OciExternalStorageProviderParams` (struct)
+- `OpenAI.OciExternalStorageProviderParams.TypeValue` (enum)
+- `OpenAI.OciExternalStorageProviderResponse` (struct)
+- `OpenAI.OciExternalStorageProviderResponse.TypeValue` (enum)
+- `OpenAI.OpenAIFile` (struct)
+- `OpenAI.OpenAIFile.Object` (enum)
+- `OpenAI.OpenAIFile.Purpose` (enum)
+- `OpenAI.OpenAIFile.Status` (enum)
+- `OpenAI.OrganizationApiKeyExpiryPolicyResource` (struct)
+- `OpenAI.OrganizationApiKeyExpiryPolicyResource.Object` (enum)
+- `OpenAI.OrganizationCertificate` (struct)
+- `OpenAI.OrganizationCertificate.CertificateDetails` (struct)
+- `OpenAI.OrganizationCertificate.Object` (enum)
+- `OpenAI.OrganizationCostAmountModel` (struct)
+- `OpenAI.OrganizationCostQuantityUnit` (enum)
+- `OpenAI.OrganizationCostQuantityUnit.Choice` (enum)
+- `OpenAI.OrganizationDataRetention` (struct)
+- `OpenAI.OrganizationDataRetention.Object` (enum)
+- `OpenAI.OrganizationDataRetention.TypeValue` (enum)
+- `OpenAI.OrganizationDeletedWebhookEndpointResource` (struct)
+- `OpenAI.OrganizationDeletedWebhookEndpointResource.Deleted` (enum)
+- `OpenAI.OrganizationDeletedWebhookEndpointResource.Object` (enum)
+- `OpenAI.OrganizationProjectCertificate` (struct)
+- `OpenAI.OrganizationProjectCertificate.CertificateDetails` (struct)
+- `OpenAI.OrganizationProjectCertificate.Object` (enum)
+- `OpenAI.OrganizationServiceTierSettingsResource` (struct)
+- `OpenAI.OrganizationServiceTierSettingsResource.EnabledTiers` (enum)
+- `OpenAI.OrganizationServiceTierSettingsResource.EnabledTiers.List` (enum)
+- `OpenAI.OrganizationServiceTierSettingsResource.Object` (enum)
+- `OpenAI.OrganizationSpendAlertDeletedResource` (struct)
+- `OpenAI.OrganizationSpendAlertDeletedResource.Object` (enum)
+- `OpenAI.OrganizationSpendLimitDeletedResource` (struct)
+- `OpenAI.OrganizationSpendLimitDeletedResource.Object` (enum)
+- `OpenAI.OrganizationTextWatermarkingResource` (struct)
+- `OpenAI.OrganizationTextWatermarkingResource.Object` (enum)
+- `OpenAI.OrganizationWebhookEndpointBody` (struct)
+- `OpenAI.OrganizationWebhookEndpointBody.Object` (enum)
+- `OpenAI.OrganizationWebhookEndpointTestResultResource` (struct)
+- `OpenAI.OrganizationWebhookEndpointTestResultResource.Object` (enum)
+- `OpenAI.OrganizationWebhookEndpointTestResultResource.Success` (enum)
+- `OpenAI.OrganizationWebhookEndpointWithSecretResource` (struct)
+- `OpenAI.OrganizationWebhookEndpointWithSecretResource.Object` (enum)
+- `OpenAI.OrganizationWebhookEventTypeListResource` (struct)
+- `OpenAI.OrganizationWebhookEventTypeListResource.Object` (enum)
+- `OpenAI.OtherChunkingStrategyResponseParam` (struct)
+- `OpenAI.OtherChunkingStrategyResponseParam.TypeValue` (enum)
+- `OpenAI.OutputTextResource` (struct)
+- `OpenAI.OutputTextResource.TypeValue` (enum)
+- `OpenAI.OutputTokensDetailsResource` (struct)
+- `OpenAI.OutputTokensDetailsResource2` (struct)
+- `OpenAI.PersistedAgentToolConfigParamAutomations` (struct)
+- `OpenAI.PersistedAgentToolConfigParamAutomations.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamComputerUse` (struct)
+- `OpenAI.PersistedAgentToolConfigParamComputerUse.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamFunction` (struct)
+- `OpenAI.PersistedAgentToolConfigParamFunction.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamHistory` (struct)
+- `OpenAI.PersistedAgentToolConfigParamHistory.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamMemory` (struct)
+- `OpenAI.PersistedAgentToolConfigParamMemory.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamProgrammaticToolCalling` (struct)
+- `OpenAI.PersistedAgentToolConfigParamProgrammaticToolCalling.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamToolSearch` (struct)
+- `OpenAI.PersistedAgentToolConfigParamToolSearch.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceAutomations` (struct)
+- `OpenAI.PersistedAgentToolResourceAutomations.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceComputerUse` (struct)
+- `OpenAI.PersistedAgentToolResourceComputerUse.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceFunction` (struct)
+- `OpenAI.PersistedAgentToolResourceFunction.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceHistory` (struct)
+- `OpenAI.PersistedAgentToolResourceHistory.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceMemory` (struct)
+- `OpenAI.PersistedAgentToolResourceMemory.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceProgrammaticToolCalling` (struct)
+- `OpenAI.PersistedAgentToolResourceProgrammaticToolCalling.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceToolSearch` (struct)
+- `OpenAI.PersistedAgentToolResourceToolSearch.TypeValue` (enum)
+- `OpenAI.PersistedMcpTransportConfigParamHttp` (struct)
+- `OpenAI.PersistedMcpTransportConfigParamHttp.TypeValue` (enum)
+- `OpenAI.PersistedMcpTransportConfigParamStdio` (struct)
+- `OpenAI.PersistedMcpTransportConfigParamStdio.TypeValue` (enum)
+- `OpenAI.PersistedMcpTransportResourceHttp` (struct)
+- `OpenAI.PersistedMcpTransportResourceHttp.TypeValue` (enum)
+- `OpenAI.PersistedMcpTransportResourceStdio` (struct)
+- `OpenAI.PersistedMcpTransportResourceStdio.TypeValue` (enum)
+- `OpenAI.PersistentReasoning` (struct)
+- `OpenAI.PersistentReasoning.Deadline` (enum)
+- `OpenAI.PersistentReasoningParam` (struct)
+- `OpenAI.PersistentReasoningParam.Deadline` (enum)
+- `OpenAI.PersonalityEnum` (enum)
+- `OpenAI.PersonalityEnum.Choice` (enum)
+- `OpenAI.PlatformFederationRuleDeletedResource` (struct)
+- `OpenAI.PlatformFederationRuleDeletedResource.Object` (enum)
+- `OpenAI.PlatformProviderDeletedResource` (struct)
+- `OpenAI.PlatformProviderDeletedResource.Object` (enum)
+- `OpenAI.Program` (struct)
+- `OpenAI.Program.TypeValue` (enum)
+- `OpenAI.ProgramItemParam` (struct)
+- `OpenAI.ProgramItemParam.TypeValue` (enum)
+- `OpenAI.ProgramOutput` (struct)
+- `OpenAI.ProgramOutput.Status` (enum)
+- `OpenAI.ProgramOutput.TypeValue` (enum)
+- `OpenAI.ProgramOutputItemParam` (struct)
+- `OpenAI.ProgramOutputItemParam.Status` (enum)
+- `OpenAI.ProgramOutputItemParam.TypeValue` (enum)
+- `OpenAI.ProgramToolCallCaller` (struct)
+- `OpenAI.ProgramToolCallCaller.TypeValue` (enum)
+- `OpenAI.ProgramToolCallCallerParam` (struct)
+- `OpenAI.ProgramToolCallCallerParam.TypeValue` (enum)
+- `OpenAI.ProgrammaticToolCallingParam` (struct)
+- `OpenAI.ProgrammaticToolCallingParam.TypeValue` (enum)
+- `OpenAI.ProjectApiKeyDeleteResponse` (struct)
+- `OpenAI.ProjectApiKeyDeleteResponse.Object` (enum)
+- `OpenAI.ProjectApiKeyOwnerServiceAccount` (struct)
+- `OpenAI.ProjectApiKeyOwnerUser` (struct)
+- `OpenAI.ProjectDataRetention` (struct)
+- `OpenAI.ProjectDataRetention.Object` (enum)
+- `OpenAI.ProjectDataRetention.TypeValue` (enum)
+- `OpenAI.ProjectGroup` (struct)
+- `OpenAI.ProjectGroup.GroupType` (enum)
+- `OpenAI.ProjectGroup.Object` (enum)
+- `OpenAI.ProjectGroupDeletedResource` (struct)
+- `OpenAI.ProjectGroupDeletedResource.Object` (enum)
+- `OpenAI.ProjectModelPermissions` (struct)
+- `OpenAI.ProjectModelPermissions.Mode` (enum)
+- `OpenAI.ProjectModelPermissions.Object` (enum)
+- `OpenAI.ProjectModelPermissionsDeleteResponse` (struct)
+- `OpenAI.ProjectModelPermissionsDeleteResponse.Object` (enum)
+- `OpenAI.ProjectRateLimit` (struct)
+- `OpenAI.ProjectRateLimit.Object` (enum)
+- `OpenAI.ProjectServiceAccount` (struct)
+- `OpenAI.ProjectServiceAccount.Object` (enum)
+- `OpenAI.ProjectServiceAccount.Role` (enum)
+- `OpenAI.ProjectServiceAccountDeleteResponse` (struct)
+- `OpenAI.ProjectServiceAccountDeleteResponse.Object` (enum)
+- `OpenAI.ProjectServiceTierSettingsResource` (struct)
+- `OpenAI.ProjectServiceTierSettingsResource.Default` (enum)
+- `OpenAI.ProjectServiceTierSettingsResource.EnabledTiers` (enum)
+- `OpenAI.ProjectServiceTierSettingsResource.EnabledTiers.List` (enum)
+- `OpenAI.ProjectServiceTierSettingsResource.Object` (enum)
+- `OpenAI.ProjectSpendAlertDeletedResource` (struct)
+- `OpenAI.ProjectSpendAlertDeletedResource.Object` (enum)
+- `OpenAI.ProjectSpendLimitDeletedResource` (struct)
+- `OpenAI.ProjectSpendLimitDeletedResource.Object` (enum)
+- `OpenAI.ProjectTextWatermarkingResource` (struct)
+- `OpenAI.ProjectTextWatermarkingResource.Object` (enum)
+- `OpenAI.ProjectTextWatermarkingResource.Source` (enum)
+- `OpenAI.ProjectUser` (struct)
+- `OpenAI.ProjectUser.Object` (enum)
+- `OpenAI.ProjectUserDeleteResponse` (struct)
+- `OpenAI.ProjectUserDeleteResponse.Object` (enum)
+- `OpenAI.PromptCacheBreakpointConfig` (struct)
+- `OpenAI.PromptCacheBreakpointConfig.Mode` (enum)
+- `OpenAI.PromptCacheBreakpointConfig.Ttl` (enum)
+- `OpenAI.PromptCacheBreakpointParam` (struct)
+- `OpenAI.PromptCacheBreakpointParam.Mode` (enum)
+- `OpenAI.PromptCacheBreakpointParam.Ttl` (enum)
+- `OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody` (struct)
+- `OpenAI.PromptCacheComparisonResponseNotFoundDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.PromptCacheHitDiagnosticsBody` (struct)
+- `OpenAI.PromptCacheHitDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.PromptCacheHitRateCondition` (struct)
+- `OpenAI.PromptCacheHitRateCondition.TypeValue` (enum)
+- `OpenAI.PromptCacheHitRateConditionParams` (struct)
+- `OpenAI.PromptCacheHitRateConditionParams.TypeValue` (enum)
+- `OpenAI.PromptCacheHitRateMeasurement` (struct)
+- `OpenAI.PromptCacheHitRateMeasurement.TypeValue` (enum)
+- `OpenAI.PromptCacheMissDiagnosticsBody` (struct)
+- `OpenAI.PromptCacheMissDiagnosticsBody.Reason` (enum)
+- `OpenAI.PromptCacheMissDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.PromptCacheOptions` (struct)
+- `OpenAI.PromptCacheOptions.Mode` (enum)
+- `OpenAI.PromptCacheOptions.Ttl` (enum)
+- `OpenAI.PromptCacheOptionsParam` (struct)
+- `OpenAI.PromptCacheOptionsParam.Mode` (enum)
+- `OpenAI.PromptCacheOptionsParam2` (struct)
+- `OpenAI.PromptCacheOptionsParam2.Ttl` (enum)
+- `OpenAI.PromptCacheOptionsResource` (struct)
+- `OpenAI.PromptCacheOptionsResource.Ttl` (enum)
+- `OpenAI.PromptCacheUnavailableDiagnosticsBody` (struct)
+- `OpenAI.PromptCacheUnavailableDiagnosticsBody.TypeValue` (enum)
+- `OpenAI.PublicProjectAccessPrograms` (struct)
+- `OpenAI.PublicProjectAccessPrograms.Cyber` (enum)
+- `OpenAI.RateLimitUtilizationCondition` (struct)
+- `OpenAI.RateLimitUtilizationCondition.Metric` (enum)
+- `OpenAI.RateLimitUtilizationCondition.TypeValue` (enum)
+- `OpenAI.RateLimitUtilizationConditionParams` (struct)
+- `OpenAI.RateLimitUtilizationConditionParams.Metric` (enum)
+- `OpenAI.RateLimitUtilizationConditionParams.TypeValue` (enum)
+- `OpenAI.RateLimitUtilizationMeasurement` (struct)
+- `OpenAI.RateLimitUtilizationMeasurement.Metric` (enum)
+- `OpenAI.RateLimitUtilizationMeasurement.TypeValue` (enum)
+- `OpenAI.RateLimitsParam` (struct)
+- `OpenAI.RawAudioFormatParam` (struct)
+- `OpenAI.RawAudioFormatParam.TypeValue` (enum)
+- `OpenAI.RealtimeAudioFormats` (enum)
+- `OpenAI.RealtimeAudioFormats.PcmAudioFormat` (struct)
+- `OpenAI.RealtimeAudioFormats.PcmaAudioFormat` (struct)
+- `OpenAI.RealtimeAudioFormats.PcmuAudioFormat` (struct)
+- `OpenAI.RealtimeFunctionTool` (struct)
+- `OpenAI.RealtimeReasoning` (struct)
+- `OpenAI.RealtimeReasoning.Effort` (enum)
+- `OpenAI.RealtimeTranslationSession` (struct)
+- `OpenAI.RealtimeTranslationSession.Audio` (struct)
+- `OpenAI.RealtimeTranslationSession.Audio.Input` (struct)
+- `OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeTranslationSession.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeTranslationSession.Audio.Input.Transcription` (struct)
+- `OpenAI.RealtimeTranslationSession.Audio.Output` (struct)
+- `OpenAI.RealtimeTranslationSession.TypeValue` (enum)
+- `OpenAI.RealtimeTranslationSessionCreateRequest` (struct)
+- `OpenAI.RealtimeTranslationSessionCreateRequest.Audio` (struct)
+- `OpenAI.RealtimeTranslationSessionCreateRequest.Audio.Input` (struct)
+- `OpenAI.RealtimeTranslationSessionCreateRequest.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeTranslationSessionCreateRequest.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeTranslationSessionCreateRequest.Audio.Input.Transcription` (struct)
+- `OpenAI.RealtimeTranslationSessionCreateRequest.Audio.Output` (struct)
+- `OpenAI.RealtimeTruncation` (enum)
+- `OpenAI.RealtimeTruncation.Choice` (enum)
+- `OpenAI.RealtimeTruncation.RetentionRatioTruncation` (struct)
+- `OpenAI.RealtimeTruncation.RetentionRatioTruncation.TokenLimits` (struct)
+- `OpenAI.RealtimeTruncation.RetentionRatioTruncation.TypeValue` (enum)
+- `OpenAI.ReasoningDeadline` (struct)
+- `OpenAI.ReasoningDeadline.Reason` (enum)
+- `OpenAI.ReasoningDeadline.TypeValue` (enum)
+- `OpenAI.ReasoningDeadlineItemParam` (struct)
+- `OpenAI.ReasoningDeadlineItemParam.Reason` (enum)
+- `OpenAI.ReasoningDeadlineItemParam.TypeValue` (enum)
+- `OpenAI.ReasoningInputTransformation` (struct)
+- `OpenAI.ReasoningInputTransformation.Action` (enum)
+- `OpenAI.ReasoningInputTransformation.Reason` (enum)
+- `OpenAI.ReasoningInputTransformation.TypeValue` (enum)
+- `OpenAI.ReasoningModeEnum` (enum)
+- `OpenAI.ReasoningModeEnum.Choice` (enum)
+- `OpenAI.ReasoningParam` (struct)
+- `OpenAI.ReasoningParam.Effort` (enum)
+- `OpenAI.ReasoningParam.Summary` (enum)
+- `OpenAI.ReasoningResource` (struct)
+- `OpenAI.ReasoningResource.Effort` (enum)
+- `OpenAI.ReasoningResource.Summary` (enum)
+- `OpenAI.ReasoningTextContent` (struct)
+- `OpenAI.ReasoningTextContent.TypeValue` (enum)
+- `OpenAI.RefusalContent` (struct)
+- `OpenAI.RefusalContent.TypeValue` (enum)
+- `OpenAI.ResolvedImageOptions` (struct)
+- `OpenAI.ResolvedImageOptions.ContextCompression` (enum)
+- `OpenAI.ResponseAudioDeltaEvent` (struct)
+- `OpenAI.ResponseAudioDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseAudioDoneEvent` (struct)
+- `OpenAI.ResponseAudioDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseAudioTranscriptDeltaEvent` (struct)
+- `OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseAudioTranscriptDoneEvent` (struct)
+- `OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent` (struct)
+- `OpenAI.ResponseCodeInterpreterCallCodeDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseCodeInterpreterCallCodeDoneEvent` (struct)
+- `OpenAI.ResponseCodeInterpreterCallCodeDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseCodeInterpreterCallCompletedEvent` (struct)
+- `OpenAI.ResponseCodeInterpreterCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseCodeInterpreterCallInProgressEvent` (struct)
+- `OpenAI.ResponseCodeInterpreterCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponseCodeInterpreterCallInterpretingEvent` (struct)
+- `OpenAI.ResponseCodeInterpreterCallInterpretingEvent.TypeValue` (enum)
+- `OpenAI.ResponseCompactionCompactingStreamingEvent` (struct)
+- `OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue` (enum)
+- `OpenAI.ResponseConversation` (struct)
+- `OpenAI.ResponseCustomToolCallInputDeltaEvent` (struct)
+- `OpenAI.ResponseCustomToolCallInputDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseCustomToolCallInputDoneEvent` (struct)
+- `OpenAI.ResponseCustomToolCallInputDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseErrorEvent` (struct)
+- `OpenAI.ResponseErrorEvent.TypeValue` (enum)
+- `OpenAI.ResponseFileSearchCallCompletedEvent` (struct)
+- `OpenAI.ResponseFileSearchCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseFileSearchCallInProgressEvent` (struct)
+- `OpenAI.ResponseFileSearchCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponseFileSearchCallSearchingEvent` (struct)
+- `OpenAI.ResponseFileSearchCallSearchingEvent.TypeValue` (enum)
+- `OpenAI.ResponseFormatJsonObject` (struct)
+- `OpenAI.ResponseFormatJsonObject.TypeValue` (enum)
+- `OpenAI.ResponseFormatJsonSchema` (struct)
+- `OpenAI.ResponseFormatJsonSchema.JsonSchema` (struct)
+- `OpenAI.ResponseFormatJsonSchema.TypeValue` (enum)
+- `OpenAI.ResponseFormatText` (struct)
+- `OpenAI.ResponseFormatText.TypeValue` (enum)
+- `OpenAI.ResponseFunctionCallArgumentsDeltaEvent` (struct)
+- `OpenAI.ResponseFunctionCallArgumentsDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseFunctionCallArgumentsDoneEvent` (struct)
+- `OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseImageGenCallCompletedEvent` (struct)
+- `OpenAI.ResponseImageGenCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseImageGenCallGeneratingEvent` (struct)
+- `OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue` (enum)
+- `OpenAI.ResponseImageGenCallInProgressEvent` (struct)
+- `OpenAI.ResponseImageGenCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponseImageGenCallPartialImageEvent` (struct)
+- `OpenAI.ResponseImageGenCallPartialImageEvent.TypeValue` (enum)
+- `OpenAI.ResponseLogProb` (struct)
+- `OpenAI.ResponseLogProb.TopLogprobs` (struct)
+- `OpenAI.ResponseMCPCallArgumentsDeltaEvent` (struct)
+- `OpenAI.ResponseMCPCallArgumentsDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPCallArgumentsDoneEvent` (struct)
+- `OpenAI.ResponseMCPCallArgumentsDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPCallCompletedEvent` (struct)
+- `OpenAI.ResponseMCPCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPCallFailedEvent` (struct)
+- `OpenAI.ResponseMCPCallFailedEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPCallInProgressEvent` (struct)
+- `OpenAI.ResponseMCPCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPListToolsCompletedEvent` (struct)
+- `OpenAI.ResponseMCPListToolsCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPListToolsFailedEvent` (struct)
+- `OpenAI.ResponseMCPListToolsFailedEvent.TypeValue` (enum)
+- `OpenAI.ResponseMCPListToolsInProgressEvent` (struct)
+- `OpenAI.ResponseMCPListToolsInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponsePromptCacheOptionsParam` (struct)
+- `OpenAI.ResponsePromptCacheOptionsParam.Mode` (enum)
+- `OpenAI.ResponsePromptCacheOptionsParam.Ttl` (enum)
+- `OpenAI.ResponseReasoningSummaryPartAddedEvent` (struct)
+- `OpenAI.ResponseReasoningSummaryPartAddedEvent.Part` (struct)
+- `OpenAI.ResponseReasoningSummaryPartAddedEvent.Part.TypeValue` (enum)
+- `OpenAI.ResponseReasoningSummaryPartAddedEvent.TypeValue` (enum)
+- `OpenAI.ResponseReasoningSummaryPartDoneEvent` (struct)
+- `OpenAI.ResponseReasoningSummaryPartDoneEvent.Part` (struct)
+- `OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue` (enum)
+- `OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseReasoningSummaryTextDeltaEvent` (struct)
+- `OpenAI.ResponseReasoningSummaryTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseReasoningSummaryTextDoneEvent` (struct)
+- `OpenAI.ResponseReasoningSummaryTextDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseReasoningTextDeltaEvent` (struct)
+- `OpenAI.ResponseReasoningTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseReasoningTextDoneEvent` (struct)
+- `OpenAI.ResponseReasoningTextDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseRefusalDeltaEvent` (struct)
+- `OpenAI.ResponseRefusalDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseRefusalDoneEvent` (struct)
+- `OpenAI.ResponseRefusalDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseShellCallCommandAddedStreamingEvent` (struct)
+- `OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue` (enum)
+- `OpenAI.ResponseShellCallCommandDeltaStreamingEvent` (struct)
+- `OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue` (enum)
+- `OpenAI.ResponseShellCallCommandDoneStreamingEvent` (struct)
+- `OpenAI.ResponseShellCallCommandDoneStreamingEvent.TypeValue` (enum)
+- `OpenAI.ResponseVideoReadTool` (struct)
+- `OpenAI.ResponseVideoReadTool.Execution` (enum)
+- `OpenAI.ResponseVideoReadTool.TypeValue` (enum)
+- `OpenAI.ResponseWebSearchCallCompletedEvent` (struct)
+- `OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.ResponseWebSearchCallInProgressEvent` (struct)
+- `OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.ResponseWebSearchCallSearchingEvent` (struct)
+- `OpenAI.ResponseWebSearchCallSearchingEvent.TypeValue` (enum)
+- `OpenAI.RestrictedPermissions` (struct)
+- `OpenAI.RestrictedPermissions.TypeValue` (enum)
+- `OpenAI.RestrictedPermissionsParam` (struct)
+- `OpenAI.RestrictedPermissionsParam.TypeValue` (enum)
+- `OpenAI.ResumeSubagentCallItemResource` (struct)
+- `OpenAI.ResumeSubagentCallItemResource.Status` (enum)
+- `OpenAI.ResumeSubagentCallItemResource.TypeValue` (enum)
+- `OpenAI.ReturnedInputAudioFormat` (struct)
+- `OpenAI.Role` (struct)
+- `OpenAI.Role.Object` (enum)
+- `OpenAI.RoleDeletedResource` (struct)
+- `OpenAI.RoleDeletedResource.Object` (enum)
+- `OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic` (struct)
+- `OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue` (enum)
+- `OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretPost` (struct)
+- `OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue` (enum)
+- `OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable` (struct)
+- `OpenAI.RotateVaultCredentialAuthParamEnvironmentVariable.TypeValue` (enum)
+- `OpenAI.RotateVaultCredentialAuthParamStaticBearer` (struct)
+- `OpenAI.RotateVaultCredentialAuthParamStaticBearer.TypeValue` (enum)
+- `OpenAI.RunGraderResponse` (struct)
+- `OpenAI.RunGraderResponse.Metadata` (struct)
+- `OpenAI.RunGraderResponse.Metadata.Errors` (struct)
+- `OpenAI.RunGraderResponse.Metadata.TokenUsage` (struct)
+- `OpenAI.RunStepDeltaStepDetailsMessageCreationObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsMessageCreationObject.MessageCreation` (struct)
+- `OpenAI.RunStepDeltaStepDetailsMessageCreationObject.TypeValue` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject.TypeValue` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsFileSearchObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsFileSearchObject.TypeValue` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.Function` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsFunctionObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsMessageCreationObject` (struct)
+- `OpenAI.RunStepDetailsMessageCreationObject.MessageCreation` (struct)
+- `OpenAI.RunStepDetailsMessageCreationObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsToolCallsCodeOutputImageObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.Image` (struct)
+- `OpenAI.RunStepDetailsToolCallsCodeOutputImageObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsToolCallsCodeOutputLogsObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsCodeOutputLogsObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsToolCallsFileSearchRankingOptionsObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsFileSearchRankingOptionsObject.Ranker` (enum)
+- `OpenAI.RunStepDetailsToolCallsFileSearchResultObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsFileSearchResultObject.Content` (struct)
+- `OpenAI.RunStepDetailsToolCallsFunctionObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsFunctionObject.Function` (struct)
+- `OpenAI.RunStepDetailsToolCallsFunctionObject.TypeValue` (enum)
+- `OpenAI.RunToolCallObject` (struct)
+- `OpenAI.RunToolCallObject.Function` (struct)
+- `OpenAI.RunToolCallObject.TypeValue` (enum)
+- `OpenAI.SafetyAlertResource` (struct)
+- `OpenAI.SafetyAlertResource.ErrorType` (enum)
+- `OpenAI.SafetyAlertResource.Object` (enum)
+- `OpenAI.SafetyCaseNotice` (struct)
+- `OpenAI.SafetyCaseNotice.TypeValue` (enum)
+- `OpenAI.ScoreLevelParam` (struct)
+- `OpenAI.ScoreProbabilityResource` (struct)
+- `OpenAI.ScreenshotParam` (struct)
+- `OpenAI.ScreenshotParam.TypeValue` (enum)
+- `OpenAI.ScrollParam` (struct)
+- `OpenAI.ScrollParam.TypeValue` (enum)
+- `OpenAI.ServiceTierFallbackCondition` (struct)
+- `OpenAI.ServiceTierFallbackCondition.SourceTier` (enum)
+- `OpenAI.ServiceTierFallbackCondition.TypeValue` (enum)
+- `OpenAI.ServiceTierFallbackConditionParams` (struct)
+- `OpenAI.ServiceTierFallbackConditionParams.TypeValue` (enum)
+- `OpenAI.ServiceTierFallbackRateMeasurement` (struct)
+- `OpenAI.ServiceTierFallbackRateMeasurement.SourceTier` (enum)
+- `OpenAI.ServiceTierFallbackRateMeasurement.TypeValue` (enum)
+- `OpenAI.Session` (struct)
+- `OpenAI.SessionArtifactResource` (struct)
+- `OpenAI.SessionArtifactResource.Object` (enum)
+- `OpenAI.SessionBudgetControlParams` (struct)
+- `OpenAI.SessionBudgetControlResource` (struct)
+- `OpenAI.SessionBudgetPercentageSpendControlResource` (struct)
+- `OpenAI.SessionBudgetPercentageSpendControlResource.Currency` (enum)
+- `OpenAI.SessionEnvironmentErrorResource` (struct)
+- `OpenAI.SessionErrorResource` (struct)
+- `OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta` (struct)
+- `OpenAI.SessionEventAgentOutputCommandExecutionOutputDelta.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentReset` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentReset.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeCleared` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeCleared.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeSet` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeSet.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnOutputTextDelta` (struct)
+- `OpenAI.SessionEventAgentSessionTurnOutputTextDelta.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnOutputTextDone` (struct)
+- `OpenAI.SessionEventAgentSessionTurnOutputTextDone.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta` (struct)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDelta.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDone` (struct)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryTextDone.TypeValue` (enum)
+- `OpenAI.SessionExpirationParam` (struct)
+- `OpenAI.SessionExpirationParam.Anchor` (enum)
+- `OpenAI.SessionExpirationResource` (struct)
+- `OpenAI.SessionExpirationResource.Anchor` (enum)
+- `OpenAI.SessionFunctionParamFunctionCall` (struct)
+- `OpenAI.SessionFunctionParamFunctionCall.TypeValue` (enum)
+- `OpenAI.SessionFunctionParamFunctionCallOutput` (struct)
+- `OpenAI.SessionFunctionParamFunctionCallOutput.TypeValue` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputCancel` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputCancel.TypeValue` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputClearOutcome` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputClearOutcome.TypeValue` (enum)
+- `OpenAI.SessionInputTextParamInputText` (struct)
+- `OpenAI.SessionInputTextParamInputText.TypeValue` (enum)
+- `OpenAI.SessionOutputTextParamOutputText` (struct)
+- `OpenAI.SessionOutputTextParamOutputText.TypeValue` (enum)
+- `OpenAI.SessionRequiredActionResourceEnvironmentConnection` (struct)
+- `OpenAI.SessionRequiredActionResourceEnvironmentConnection.TypeValue` (enum)
+- `OpenAI.SessionRequiredActionResourceFunctionCall` (struct)
+- `OpenAI.SessionRequiredActionResourceFunctionCall.TypeValue` (enum)
+- `OpenAI.SessionStreamOptionsParam` (struct)
+- `OpenAI.SessionTurnErrorResource` (struct)
+- `OpenAI.SessionTurnErrorResource.Code` (enum)
+- `OpenAI.SessionTurnTraceResource` (struct)
+- `OpenAI.SessionTurnTraceResource.Object` (enum)
+- `OpenAI.SetupCommandParam` (struct)
+- `OpenAI.SetupCommandResource` (struct)
+- `OpenAI.ShellCallOutputDelta` (struct)
+- `OpenAI.SkillReferenceParam` (struct)
+- `OpenAI.SkillReferenceParam.TypeValue` (enum)
+- `OpenAI.SkillResource` (struct)
+- `OpenAI.SkillResource.Object` (enum)
+- `OpenAI.SkillVersionResource` (struct)
+- `OpenAI.SkillVersionResource.Object` (enum)
+- `OpenAI.SpecificApplyPatchParam` (struct)
+- `OpenAI.SpecificApplyPatchParam.TypeValue` (enum)
+- `OpenAI.SpecificFunctionShellParam` (struct)
+- `OpenAI.SpecificFunctionShellParam.TypeValue` (enum)
+- `OpenAI.SpecificProgrammaticToolCallingParam` (struct)
+- `OpenAI.SpecificProgrammaticToolCallingParam.TypeValue` (enum)
+- `OpenAI.SpeechAudioDeltaEvent` (struct)
+- `OpenAI.SpeechAudioDeltaEvent.TypeValue` (enum)
+- `OpenAI.SpeechAudioDoneEvent` (struct)
+- `OpenAI.SpeechAudioDoneEvent.TypeValue` (enum)
+- `OpenAI.SpeechAudioDoneEvent.Usage` (struct)
+- `OpenAI.SpendAlertNotificationChannel` (struct)
+- `OpenAI.SpendAlertNotificationChannel.TypeValue` (enum)
+- `OpenAI.SpendLimitCurrency` (enum)
+- `OpenAI.SpendLimitEmailNotificationChannelParams` (struct)
+- `OpenAI.SpendLimitEmailNotificationChannelParams.TypeValue` (enum)
+- `OpenAI.SpendLimitEnforcementStatus` (enum)
+- `OpenAI.SpendLimitEnforcementStatus.Choice` (enum)
+- `OpenAI.SpendLimitInterval` (enum)
+- `OpenAI.StaticChunkingStrategy` (struct)
+- `OpenAI.StopConfiguration` (enum)
+- `OpenAI.StorageRoutingParam` (struct)
+- `OpenAI.SummaryTextContent` (struct)
+- `OpenAI.SummaryTextContent.TypeValue` (enum)
+- `OpenAI.SummaryTextResource` (struct)
+- `OpenAI.SummaryTextResource.TypeValue` (enum)
+- `OpenAI.Svg` (struct)
+- `OpenAI.Svg.Reasoning` (struct)
+- `OpenAI.Svg.Reasoning.Effort` (enum)
+- `OpenAI.SvgReasoningParam` (struct)
+- `OpenAI.SvgReasoningParam.Effort` (enum)
+- `OpenAI.SvgUsage` (struct)
+- `OpenAI.SynthIDProvenanceResult` (struct)
+- `OpenAI.SynthIDProvenanceResult.Outcome` (enum)
+- `OpenAI.SynthIDProvenanceResult.TypeValue` (enum)
+- `OpenAI.TaskGroupTask` (struct)
+- `OpenAI.TaskGroupTask.TypeValue` (enum)
+- `OpenAI.TaskItem` (struct)
+- `OpenAI.TaskItem.Object` (enum)
+- `OpenAI.TaskItem.TaskType` (enum)
+- `OpenAI.TaskItem.TypeValue` (enum)
+- `OpenAI.TextContent` (struct)
+- `OpenAI.TextContent.TypeValue` (enum)
+- `OpenAI.TextFormatParamJsonSchema` (struct)
+- `OpenAI.TextFormatParamJsonSchema.TypeValue` (enum)
+- `OpenAI.TextFormatParamText` (struct)
+- `OpenAI.TextFormatParamText.TypeValue` (enum)
+- `OpenAI.TextFormatResourceJsonSchema` (struct)
+- `OpenAI.TextFormatResourceJsonSchema.TypeValue` (enum)
+- `OpenAI.TextFormatResourceText` (struct)
+- `OpenAI.TextFormatResourceText.TypeValue` (enum)
+- `OpenAI.TextResponseFormatJsonSchema` (struct)
+- `OpenAI.TextResponseFormatJsonSchema.TypeValue` (enum)
+- `OpenAI.ThreadObject` (struct)
+- `OpenAI.ThreadObject.Object` (enum)
+- `OpenAI.ThreadObject.ToolResources` (struct)
+- `OpenAI.ThreadObject.ToolResources.CodeInterpreter` (struct)
+- `OpenAI.ThreadObject.ToolResources.FileSearch` (struct)
+- `OpenAI.TokenCountAccessProgramsParam` (struct)
+- `OpenAI.TokenCountAccessProgramsParam.Cyber` (enum)
+- `OpenAI.TokenCountsResource` (struct)
+- `OpenAI.TokenCountsResource.Object` (enum)
+- `OpenAI.ToolChoice` (struct)
+- `OpenAI.ToolChoiceAllowed` (struct)
+- `OpenAI.ToolChoiceAllowed.Mode` (enum)
+- `OpenAI.ToolChoiceAllowed.TypeValue` (enum)
+- `OpenAI.ToolChoiceCustom` (struct)
+- `OpenAI.ToolChoiceCustom.TypeValue` (enum)
+- `OpenAI.ToolChoiceFunction` (struct)
+- `OpenAI.ToolChoiceFunction.TypeValue` (enum)
+- `OpenAI.ToolChoiceMCP` (struct)
+- `OpenAI.ToolChoiceMCP.TypeValue` (enum)
+- `OpenAI.ToolChoiceTypes` (struct)
+- `OpenAI.ToolChoiceTypes.TypeValue` (enum)
+- `OpenAI.ToolSearchCall` (struct)
+- `OpenAI.ToolSearchCall.Execution` (enum)
+- `OpenAI.ToolSearchCall.Status` (enum)
+- `OpenAI.ToolSearchCall.TypeValue` (enum)
+- `OpenAI.ToolSearchCallItemParam` (struct)
+- `OpenAI.ToolSearchCallItemParam.Execution` (enum)
+- `OpenAI.ToolSearchCallItemParam.Status` (enum)
+- `OpenAI.ToolSearchCallItemParam.TypeValue` (enum)
+- `OpenAI.ToolSearchOutputFunctionToolParam` (struct)
+- `OpenAI.ToolSearchOutputFunctionToolParam.AllowedCallers` (enum)
+- `OpenAI.ToolSearchOutputFunctionToolParam.TypeValue` (enum)
+- `OpenAI.ToolSearchToolParam` (struct)
+- `OpenAI.ToolSearchToolParam.Execution` (enum)
+- `OpenAI.ToolSearchToolParam.TypeValue` (enum)
+- `OpenAI.TopLogProb` (struct)
+- `OpenAI.TranscriptTextDeltaEvent` (struct)
+- `OpenAI.TranscriptTextDeltaEvent.Logprobs` (struct)
+- `OpenAI.TranscriptTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.TranscriptTextSegmentEvent` (struct)
+- `OpenAI.TranscriptTextSegmentEvent.TypeValue` (enum)
+- `OpenAI.TranscriptTextUsageDuration` (struct)
+- `OpenAI.TranscriptTextUsageDuration.TypeValue` (enum)
+- `OpenAI.TranscriptTextUsageTokens` (struct)
+- `OpenAI.TranscriptTextUsageTokens.InputTokenDetails` (struct)
+- `OpenAI.TranscriptTextUsageTokens.TypeValue` (enum)
+- `OpenAI.TranscriptionDiarizedSegment` (struct)
+- `OpenAI.TranscriptionDiarizedSegment.TypeValue` (enum)
+- `OpenAI.TranscriptionLanguage` (struct)
+- `OpenAI.TranscriptionSegment` (struct)
+- `OpenAI.TranscriptionWord` (struct)
+- `OpenAI.Transformation` (struct)
+- `OpenAI.TransformationParam` (struct)
+- `OpenAI.TruncationObject` (struct)
+- `OpenAI.TruncationObject.TypeValue` (enum)
+- `OpenAI.TypeParam` (struct)
+- `OpenAI.TypeParam.TypeValue` (enum)
+- `OpenAI.TypedOrganizationResource` (struct)
+- `OpenAI.TypedOrganizationResource.Object` (enum)
+- `OpenAI.UpdateEmailParams` (struct)
+- `OpenAI.UpdateProjectAccessProgramsParam` (struct)
+- `OpenAI.UpdateProjectAccessProgramsParam.Cyber` (enum)
+- `OpenAI.UpdateProjectKeySpendLimitParams` (struct)
+- `OpenAI.UpdateProjectKeySpendLimitParams.Currency` (enum)
+- `OpenAI.UpdateProjectKeySpendLimitParams.Interval` (enum)
+- `OpenAI.UpdateSessionReasoningParam` (struct)
+- `OpenAI.UpdateSessionReasoningParam.Effort` (enum)
+- `OpenAI.UpdateWebhookParams` (struct)
+- `OpenAI.UploadPart` (struct)
+- `OpenAI.UploadPart.Object` (enum)
+- `OpenAI.UploadedJwksVerification` (struct)
+- `OpenAI.UploadedJwksVerification.TypeValue` (enum)
+- `OpenAI.UploadedJwksVerificationParam` (struct)
+- `OpenAI.UploadedJwksVerificationParam.TypeValue` (enum)
+- `OpenAI.UrlAnnotationSource` (struct)
+- `OpenAI.UrlAnnotationSource.TypeValue` (enum)
+- `OpenAI.UrlCitationBody` (struct)
+- `OpenAI.UrlCitationBody.TypeValue` (enum)
+- `OpenAI.UsageAudioSpeechesResult` (struct)
+- `OpenAI.UsageAudioSpeechesResult.Object` (enum)
+- `OpenAI.UsageAudioTranscriptionsResult` (struct)
+- `OpenAI.UsageAudioTranscriptionsResult.Object` (enum)
+- `OpenAI.UsageCodeInterpreterSessionsResult` (struct)
+- `OpenAI.UsageCodeInterpreterSessionsResult.Object` (enum)
+- `OpenAI.UsageCompletionsResult` (struct)
+- `OpenAI.UsageCompletionsResult.ApiSource` (enum)
+- `OpenAI.UsageCompletionsResult.CompletionWindow` (enum)
+- `OpenAI.UsageCompletionsResult.Object` (enum)
+- `OpenAI.UsageEmbeddingsResult` (struct)
+- `OpenAI.UsageEmbeddingsResult.Object` (enum)
+- `OpenAI.UsageFileSearchCallsResult` (struct)
+- `OpenAI.UsageFileSearchCallsResult.Object` (enum)
+- `OpenAI.UsageImagesResult` (struct)
+- `OpenAI.UsageImagesResult.Object` (enum)
+- `OpenAI.UsageModerationsResult` (struct)
+- `OpenAI.UsageModerationsResult.Object` (enum)
+- `OpenAI.UsageVectorStoresResult` (struct)
+- `OpenAI.UsageVectorStoresResult.Object` (enum)
+- `OpenAI.UsageWebSearchCallsResult` (struct)
+- `OpenAI.UsageWebSearchCallsResult.ApiSource` (enum)
+- `OpenAI.UsageWebSearchCallsResult.Object` (enum)
+- `OpenAI.User` (struct)
+- `OpenAI.User.Object` (enum)
+- `OpenAI.User.Projects` (struct)
+- `OpenAI.User.Projects.Data` (struct)
+- `OpenAI.User.Projects.Object` (enum)
+- `OpenAI.User.UserValue` (struct)
+- `OpenAI.User.UserValue.Object` (enum)
+- `OpenAI.UserDeleteResponse` (struct)
+- `OpenAI.UserDeleteResponse.Object` (enum)
+- `OpenAI.UserMessageInputText` (struct)
+- `OpenAI.UserMessageInputText.TypeValue` (enum)
+- `OpenAI.UserMessageQuotedText` (struct)
+- `OpenAI.UserMessageQuotedText.TypeValue` (enum)
+- `OpenAI.VadConfigForm` (struct)
+- `OpenAI.VadConfigForm.TypeValue` (enum)
+- `OpenAI.ValidateExternalKeyResource` (struct)
+- `OpenAI.VaultCredentialAuthResourceStaticBearer` (struct)
+- `OpenAI.VaultCredentialAuthResourceStaticBearer.TypeValue` (enum)
+- `OpenAI.VaultCredentialNetworkingParamLimited` (struct)
+- `OpenAI.VaultCredentialNetworkingParamLimited.TypeValue` (enum)
+- `OpenAI.VaultCredentialNetworkingParamUnrestricted` (struct)
+- `OpenAI.VaultCredentialNetworkingParamUnrestricted.TypeValue` (enum)
+- `OpenAI.VaultCredentialNetworkingResourceLimited` (struct)
+- `OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue` (enum)
+- `OpenAI.VaultCredentialNetworkingResourceUnrestricted` (struct)
+- `OpenAI.VaultCredentialNetworkingResourceUnrestricted.TypeValue` (enum)
+- `OpenAI.VaultResource` (struct)
+- `OpenAI.VaultResource.Object` (enum)
+- `OpenAI.VaultStatusFilterParamIndexedForm` (enum)
+- `OpenAI.VaultStatusFilterParamIndexedForm.Choice` (enum)
+- `OpenAI.VaultStatusFilterParamIndexedForm.List` (enum)
+- `OpenAI.VectorStoreExpirationAfter` (struct)
+- `OpenAI.VectorStoreExpirationAfter.Anchor` (enum)
+- `OpenAI.VectorStoreFileBatchObject` (struct)
+- `OpenAI.VectorStoreFileBatchObject.FileCounts` (struct)
+- `OpenAI.VectorStoreFileBatchObject.Object` (enum)
+- `OpenAI.VectorStoreFileBatchObject.Status` (enum)
+- `OpenAI.VectorStoreFileContentResponse` (struct)
+- `OpenAI.VectorStoreFileContentResponse.Data` (struct)
+- `OpenAI.VectorStoreFileContentResponse.Object` (enum)
+- `OpenAI.VectorStoreSearchResultContentObject` (struct)
+- `OpenAI.VectorStoreSearchResultContentObject.TypeValue` (enum)
+- `OpenAI.VideoAudio` (struct)
+- `OpenAI.VideoAudioParam` (struct)
+- `OpenAI.VideoCharacterResource` (struct)
+- `OpenAI.VideoCrop` (struct)
+- `OpenAI.VideoCropParam` (struct)
+- `OpenAI.VideoDimensions` (struct)
+- `OpenAI.VideoDimensionsParam` (struct)
+- `OpenAI.VideoFrame` (struct)
+- `OpenAI.VideoFrameParam` (struct)
+- `OpenAI.VideoMetadata` (struct)
+- `OpenAI.VideoMetadataCall` (struct)
+- `OpenAI.VideoMetadataCall.Execution` (enum)
+- `OpenAI.VideoMetadataCall.TypeValue` (enum)
+- `OpenAI.VideoMetadataCallItemParam` (struct)
+- `OpenAI.VideoMetadataCallItemParam.Execution` (enum)
+- `OpenAI.VideoMetadataCallItemParam.TypeValue` (enum)
+- `OpenAI.VideoMetadataParam` (struct)
+- `OpenAI.VideoModel` (enum)
+- `OpenAI.VideoModel.Choice` (enum)
+- `OpenAI.VideoReferenceInputParam` (struct)
+- `OpenAI.VoiceConsentDeletedResource` (struct)
+- `OpenAI.VoiceConsentDeletedResource.Object` (enum)
+- `OpenAI.VoiceConsentResource` (struct)
+- `OpenAI.VoiceConsentResource.Object` (enum)
+- `OpenAI.VoiceDeletedResource` (struct)
+- `OpenAI.VoiceDeletedResource.Object` (enum)
+- `OpenAI.VoiceIdsShared` (enum)
+- `OpenAI.VoiceIdsShared.Choice` (enum)
+- `OpenAI.VoiceResource` (struct)
+- `OpenAI.VoiceResource.Object` (enum)
+- `OpenAI.VoiceResource.TypeValue` (enum)
+- `OpenAI.WaitForSubagentsCallItemResource` (struct)
+- `OpenAI.WaitForSubagentsCallItemResource.Status` (enum)
+- `OpenAI.WaitForSubagentsCallItemResource.TypeValue` (enum)
+- `OpenAI.WaitParam` (struct)
+- `OpenAI.WaitParam.TypeValue` (enum)
+- `OpenAI.WebSearchActionFind` (struct)
+- `OpenAI.WebSearchActionFind.TypeValue` (enum)
+- `OpenAI.WebSearchActionOpenPage` (struct)
+- `OpenAI.WebSearchActionOpenPage.TypeValue` (enum)
+- `OpenAI.WebSearchActionResourceFindInPage` (struct)
+- `OpenAI.WebSearchActionResourceFindInPage.TypeValue` (enum)
+- `OpenAI.WebSearchActionResourceOpenPage` (struct)
+- `OpenAI.WebSearchActionResourceOpenPage.TypeValue` (enum)
+- `OpenAI.WebSearchActionResourceOther` (struct)
+- `OpenAI.WebSearchActionResourceOther.TypeValue` (enum)
+- `OpenAI.WebSearchActionResourceSearch` (struct)
+- `OpenAI.WebSearchActionResourceSearch.TypeValue` (enum)
+- `OpenAI.WebSearchActionSearch` (struct)
+- `OpenAI.WebSearchActionSearch.Sources` (struct)
+- `OpenAI.WebSearchActionSearch.Sources.TypeValue` (enum)
+- `OpenAI.WebSearchActionSearch.TypeValue` (enum)
+- `OpenAI.WebSearchImageResult` (struct)
+- `OpenAI.WebSearchImageResult.TypeValue` (enum)
+- `OpenAI.WebSearchImageSettingsParam` (struct)
+- `OpenAI.WebSearchLocation` (struct)
+- `OpenAI.WebSearchLocationParam` (struct)
+- `OpenAI.WebSearchLocationResource` (struct)
+- `OpenAI.WebSearchUsage` (struct)
+- `OpenAI.Webhook` (struct)
+- `OpenAI.WebhookEndpointBody` (struct)
+- `OpenAI.WebhookEndpointBody.Object` (enum)
+
+### OpenAI_Types_3
+
+- `OpenAI.AgentContentResource` (enum)
+- `OpenAI.AgentEnvironmentResourceOpenaiHosted` (struct)
+- `OpenAI.AgentEnvironmentResourceOpenaiHosted.ContainerSize` (enum)
+- `OpenAI.AgentEnvironmentResourceOpenaiHosted.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamWebSearch` (struct)
+- `OpenAI.AgentToolConfigParamWebSearch.ContextSize` (enum)
+- `OpenAI.AgentToolConfigParamWebSearch.Mode` (enum)
+- `OpenAI.AgentToolConfigParamWebSearch.TypeValue` (enum)
+- `OpenAI.AgentToolResourceWebSearch` (struct)
+- `OpenAI.AgentToolResourceWebSearch.ContextSize` (enum)
+- `OpenAI.AgentToolResourceWebSearch.Mode` (enum)
+- `OpenAI.AgentToolResourceWebSearch.TypeValue` (enum)
+- `OpenAI.AlertRuleNotifications` (struct)
+- `OpenAI.AlertRuleNotificationsParams` (struct)
+- `OpenAI.Annotation` (enum)
+- `OpenAI.AnswerResourceScore` (struct)
+- `OpenAI.AnswerResourceScore.TypeValue` (enum)
+- `OpenAI.ApiKeyCreationSettings` (struct)
+- `OpenAI.ApiKeyCreationSettingsInputParam` (struct)
+- `OpenAI.ApiKeyList` (struct)
+- `OpenAI.ApiKeyList.Object` (enum)
+- `OpenAI.ApiKeySpendLimitBody` (struct)
+- `OpenAI.ApiKeySpendLimitBody.Currency` (enum)
+- `OpenAI.ApiKeySpendLimitBody.Interval` (enum)
+- `OpenAI.ApplyPatchOperationParam` (enum)
+- `OpenAI.AssistantMessageItemResource` (struct)
+- `OpenAI.AssistantMessageItemResource.Phase` (enum)
+- `OpenAI.AssistantMessageItemResource.Role` (enum)
+- `OpenAI.AssistantMessageItemResource.Status` (enum)
+- `OpenAI.AssistantMessageItemResource.TypeValue` (enum)
+- `OpenAI.AssistantToolsFileSearch` (struct)
+- `OpenAI.AssistantToolsFileSearch.FileSearch` (struct)
+- `OpenAI.AssistantToolsFileSearch.TypeValue` (enum)
+- `OpenAI.AssistantToolsFunction` (struct)
+- `OpenAI.AssistantToolsFunction.TypeValue` (enum)
+- `OpenAI.AssistantsApiResponseFormatOption` (enum)
+- `OpenAI.AssistantsApiToolChoiceOption` (enum)
+- `OpenAI.AssistantsApiToolChoiceOption.Choice` (enum)
+- `OpenAI.AuditLogActorApiKey` (struct)
+- `OpenAI.AuditLogActorApiKey.TypeValue` (enum)
+- `OpenAI.AuditLogActorSession` (struct)
+- `OpenAI.AutomationCreatedByResource` (enum)
+- `OpenAI.Batch` (struct)
+- `OpenAI.Batch.Errors` (struct)
+- `OpenAI.Batch.Object` (enum)
+- `OpenAI.Batch.Status` (enum)
+- `OpenAI.Batch.Usage` (struct)
+- `OpenAI.Batch.Usage.InputTokensDetails` (struct)
+- `OpenAI.Batch.Usage.OutputTokensDetails` (struct)
+- `OpenAI.BetaAnnotation` (enum)
+- `OpenAI.BetaApplyPatchOperationParam` (enum)
+- `OpenAI.BetaClientVideoReferenceParam` (struct)
+- `OpenAI.BetaClientVideoReferenceParam.Execution` (enum)
+- `OpenAI.BetaClientVideoReferenceParam.TypeValue` (enum)
+- `OpenAI.BetaClockCall` (struct)
+- `OpenAI.BetaClockCall.TypeValue` (enum)
+- `OpenAI.BetaClockCallOutput` (struct)
+- `OpenAI.BetaClockCallOutput.TypeValue` (enum)
+- `OpenAI.BetaCodeInterpreterToolCall` (struct)
+- `OpenAI.BetaCodeInterpreterToolCall.Outputs` (enum)
+- `OpenAI.BetaCodeInterpreterToolCall.Status` (enum)
+- `OpenAI.BetaCodeInterpreterToolCall.TypeValue` (enum)
+- `OpenAI.BetaCompactionBody` (struct)
+- `OpenAI.BetaCompactionBody.TypeValue` (enum)
+- `OpenAI.BetaCompactionSummaryItemParam` (struct)
+- `OpenAI.BetaCompactionSummaryItemParam.TypeValue` (enum)
+- `OpenAI.BetaCompactionTriggerItemParam` (struct)
+- `OpenAI.BetaCompactionTriggerItemParam.TypeValue` (enum)
+- `OpenAI.BetaCompoundFilter` (struct)
+- `OpenAI.BetaCompoundFilter.Filters` (enum)
+- `OpenAI.BetaCompoundFilter.TypeValue` (enum)
+- `OpenAI.BetaComputerCallOutputItemParam` (struct)
+- `OpenAI.BetaComputerCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaComputerCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaComputerScreenshotContent` (struct)
+- `OpenAI.BetaComputerScreenshotContent.Detail` (enum)
+- `OpenAI.BetaComputerScreenshotContent.TypeValue` (enum)
+- `OpenAI.BetaComputerToolCallOutputResource` (struct)
+- `OpenAI.BetaComputerToolCallOutputResource.Status` (enum)
+- `OpenAI.BetaComputerToolCallOutputResource.TypeValue` (enum)
+- `OpenAI.BetaConfigurationToolRef` (enum)
+- `OpenAI.BetaContainerNetworkPolicyAllowlistParam` (struct)
+- `OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue` (enum)
+- `OpenAI.BetaConversationParam` (enum)
+- `OpenAI.BetaCurrentTimeReminder` (struct)
+- `OpenAI.BetaCurrentTimeReminder.TypeValue` (enum)
+- `OpenAI.BetaCustomToolParam` (struct)
+- `OpenAI.BetaCustomToolParam.AllowedCallers` (enum)
+- `OpenAI.BetaCustomToolParam.Format` (enum)
+- `OpenAI.BetaCustomToolParam.TypeValue` (enum)
+- `OpenAI.BetaDragParam` (struct)
+- `OpenAI.BetaDragParam.TypeValue` (enum)
+- `OpenAI.BetaExperimentalReasoning` (struct)
+- `OpenAI.BetaExperimentalReasoningParam` (struct)
+- `OpenAI.BetaFileSearchToolCall` (struct)
+- `OpenAI.BetaFileSearchToolCall.Results` (struct)
+- `OpenAI.BetaFileSearchToolCall.Results.Attributes` (enum)
+- `OpenAI.BetaFileSearchToolCall.Status` (enum)
+- `OpenAI.BetaFileSearchToolCall.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutputContent` (struct)
+- `OpenAI.BetaFunctionShellCallOutputContent.Outcome` (enum)
+- `OpenAI.BetaFunctionShellCallOutputOutcomeParam` (enum)
+- `OpenAI.BetaHostedVideoReferenceParam` (struct)
+- `OpenAI.BetaHostedVideoReferenceParam.Execution` (enum)
+- `OpenAI.BetaHostedVideoReferenceParam.TypeValue` (enum)
+- `OpenAI.BetaImageGenToolCallError` (struct)
+- `OpenAI.BetaImageGenToolUsage` (struct)
+- `OpenAI.BetaInlineSkillParam` (struct)
+- `OpenAI.BetaInlineSkillParam.TypeValue` (enum)
+- `OpenAI.BetaInputAudioContent` (struct)
+- `OpenAI.BetaInputAudioContent.TypeValue` (enum)
+- `OpenAI.BetaInputAudioFormat` (enum)
+- `OpenAI.BetaInputFileContent` (struct)
+- `OpenAI.BetaInputFileContent.Detail` (enum)
+- `OpenAI.BetaInputFileContent.TypeValue` (enum)
+- `OpenAI.BetaInputFileContentParam` (struct)
+- `OpenAI.BetaInputFileContentParam.Detail` (enum)
+- `OpenAI.BetaInputFileContentParam.TypeValue` (enum)
+- `OpenAI.BetaInputImageContent` (struct)
+- `OpenAI.BetaInputImageContent.Detail` (enum)
+- `OpenAI.BetaInputImageContent.TypeValue` (enum)
+- `OpenAI.BetaInputImageContentParamAutoParam` (struct)
+- `OpenAI.BetaInputImageContentParamAutoParam.Detail` (enum)
+- `OpenAI.BetaInputImageContentParamAutoParam.TypeValue` (enum)
+- `OpenAI.BetaInputTextContent` (struct)
+- `OpenAI.BetaInputTextContent.TypeValue` (enum)
+- `OpenAI.BetaInputTextContentParam` (struct)
+- `OpenAI.BetaInputTextContentParam.TypeValue` (enum)
+- `OpenAI.BetaInputVideoReference` (struct)
+- `OpenAI.BetaInputVideoReference.Execution` (enum)
+- `OpenAI.BetaInputVideoReference.TypeValue` (enum)
+- `OpenAI.BetaItemReferenceParam` (struct)
+- `OpenAI.BetaLocalEnvironmentParam` (struct)
+- `OpenAI.BetaLocalEnvironmentParam.TypeValue` (enum)
+- `OpenAI.BetaLogProb` (struct)
+- `OpenAI.BetaMCPApprovalRequest` (struct)
+- `OpenAI.BetaMCPApprovalRequest.TypeValue` (enum)
+- `OpenAI.BetaMCPApprovalResponse` (struct)
+- `OpenAI.BetaMCPApprovalResponse.TypeValue` (enum)
+- `OpenAI.BetaMCPApprovalResponseResource` (struct)
+- `OpenAI.BetaMCPApprovalResponseResource.TypeValue` (enum)
+- `OpenAI.BetaMCPListTools` (struct)
+- `OpenAI.BetaMCPListTools.TypeValue` (enum)
+- `OpenAI.BetaMCPTool` (struct)
+- `OpenAI.BetaMCPTool.AllowedCallers` (enum)
+- `OpenAI.BetaMCPTool.AllowedTools` (enum)
+- `OpenAI.BetaMCPTool.ConnectorId` (enum)
+- `OpenAI.BetaMCPTool.RequireApproval` (enum)
+- `OpenAI.BetaMCPTool.RequireApproval.Choice` (enum)
+- `OpenAI.BetaMCPTool.RequireApproval.McpToolApprovalFilter` (struct)
+- `OpenAI.BetaMCPTool.TypeValue` (enum)
+- `OpenAI.BetaMCPToolCallError` (enum)
+- `OpenAI.BetaMisalignmentErrorDetailsResource` (struct)
+- `OpenAI.BetaModelIdsResponses` (enum)
+- `OpenAI.BetaModelIdsResponses.Choice` (enum)
+- `OpenAI.BetaModeration` (struct)
+- `OpenAI.BetaModeration.Input` (enum)
+- `OpenAI.BetaModeration.Output` (enum)
+- `OpenAI.BetaModerationPolicyParam` (struct)
+- `OpenAI.BetaMultiAgentCall` (struct)
+- `OpenAI.BetaMultiAgentCall.Action` (enum)
+- `OpenAI.BetaMultiAgentCall.TypeValue` (enum)
+- `OpenAI.BetaMultiAgentCallItemParam` (struct)
+- `OpenAI.BetaMultiAgentCallItemParam.Action` (enum)
+- `OpenAI.BetaMultiAgentCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaOutputTextContentParam` (struct)
+- `OpenAI.BetaOutputTextContentParam.Annotations` (enum)
+- `OpenAI.BetaOutputTextContentParam.TypeValue` (enum)
+- `OpenAI.BetaProgram` (struct)
+- `OpenAI.BetaProgram.TypeValue` (enum)
+- `OpenAI.BetaProgramItemParam` (struct)
+- `OpenAI.BetaProgramItemParam.TypeValue` (enum)
+- `OpenAI.BetaProgramOutput` (struct)
+- `OpenAI.BetaProgramOutput.Status` (enum)
+- `OpenAI.BetaProgramOutput.TypeValue` (enum)
+- `OpenAI.BetaProgramOutputItemParam` (struct)
+- `OpenAI.BetaProgramOutputItemParam.Status` (enum)
+- `OpenAI.BetaProgramOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaPromptCacheDiagnostics` (enum)
+- `OpenAI.BetaRankingOptions` (struct)
+- `OpenAI.BetaRankingOptions.Ranker` (enum)
+- `OpenAI.BetaReasoningDeadline` (struct)
+- `OpenAI.BetaReasoningDeadline.Reason` (enum)
+- `OpenAI.BetaReasoningDeadline.TypeValue` (enum)
+- `OpenAI.BetaReasoningItem` (struct)
+- `OpenAI.BetaReasoningItem.Status` (enum)
+- `OpenAI.BetaReasoningItem.TypeValue` (enum)
+- `OpenAI.BetaResponseAudioDeltaEvent` (struct)
+- `OpenAI.BetaResponseAudioDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseAudioDoneEvent` (struct)
+- `OpenAI.BetaResponseAudioDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseAudioTranscriptDeltaEvent` (struct)
+- `OpenAI.BetaResponseAudioTranscriptDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseAudioTranscriptDoneEvent` (struct)
+- `OpenAI.BetaResponseAudioTranscriptDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCodeInterpreterCallCodeDeltaEvent` (struct)
+- `OpenAI.BetaResponseCodeInterpreterCallCodeDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent` (struct)
+- `OpenAI.BetaResponseCodeInterpreterCallCodeDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCodeInterpreterCallCompletedEvent` (struct)
+- `OpenAI.BetaResponseCodeInterpreterCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCodeInterpreterCallInProgressEvent` (struct)
+- `OpenAI.BetaResponseCodeInterpreterCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCodeInterpreterCallInterpretingEvent` (struct)
+- `OpenAI.BetaResponseCodeInterpreterCallInterpretingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCompactionCompactingStreamingEvent` (struct)
+- `OpenAI.BetaResponseCompactionCompactingStreamingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCustomToolCallInputDeltaEvent` (struct)
+- `OpenAI.BetaResponseCustomToolCallInputDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseCustomToolCallInputDoneEvent` (struct)
+- `OpenAI.BetaResponseCustomToolCallInputDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseErrorEvent` (struct)
+- `OpenAI.BetaResponseErrorEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseFileSearchCallCompletedEvent` (struct)
+- `OpenAI.BetaResponseFileSearchCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseFileSearchCallInProgressEvent` (struct)
+- `OpenAI.BetaResponseFileSearchCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseFileSearchCallSearchingEvent` (struct)
+- `OpenAI.BetaResponseFileSearchCallSearchingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseFunctionCallArgumentsDeltaEvent` (struct)
+- `OpenAI.BetaResponseFunctionCallArgumentsDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseFunctionCallArgumentsDoneEvent` (struct)
+- `OpenAI.BetaResponseFunctionCallArgumentsDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseImageGenCallCompletedEvent` (struct)
+- `OpenAI.BetaResponseImageGenCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseImageGenCallGeneratingEvent` (struct)
+- `OpenAI.BetaResponseImageGenCallGeneratingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseImageGenCallInProgressEvent` (struct)
+- `OpenAI.BetaResponseImageGenCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseImageGenCallPartialImageEvent` (struct)
+- `OpenAI.BetaResponseImageGenCallPartialImageEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPCallArgumentsDeltaEvent` (struct)
+- `OpenAI.BetaResponseMCPCallArgumentsDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPCallArgumentsDoneEvent` (struct)
+- `OpenAI.BetaResponseMCPCallArgumentsDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPCallCompletedEvent` (struct)
+- `OpenAI.BetaResponseMCPCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPCallFailedEvent` (struct)
+- `OpenAI.BetaResponseMCPCallFailedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPCallInProgressEvent` (struct)
+- `OpenAI.BetaResponseMCPCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPListToolsCompletedEvent` (struct)
+- `OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPListToolsFailedEvent` (struct)
+- `OpenAI.BetaResponseMCPListToolsFailedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseMCPListToolsInProgressEvent` (struct)
+- `OpenAI.BetaResponseMCPListToolsInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningSummaryPartAddedEvent` (struct)
+- `OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part` (struct)
+- `OpenAI.BetaResponseReasoningSummaryPartAddedEvent.Part.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningSummaryPartAddedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningSummaryPartDoneEvent` (struct)
+- `OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part` (struct)
+- `OpenAI.BetaResponseReasoningSummaryPartDoneEvent.Part.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningSummaryPartDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningSummaryTextDeltaEvent` (struct)
+- `OpenAI.BetaResponseReasoningSummaryTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningSummaryTextDoneEvent` (struct)
+- `OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningTextDeltaEvent` (struct)
+- `OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseReasoningTextDoneEvent` (struct)
+- `OpenAI.BetaResponseReasoningTextDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseRefusalDeltaEvent` (struct)
+- `OpenAI.BetaResponseRefusalDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseRefusalDoneEvent` (struct)
+- `OpenAI.BetaResponseRefusalDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseShellCallCommandAddedStreamingEvent` (struct)
+- `OpenAI.BetaResponseShellCallCommandAddedStreamingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent` (struct)
+- `OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseShellCallCommandDoneStreamingEvent` (struct)
+- `OpenAI.BetaResponseShellCallCommandDoneStreamingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseShellCallOutputContentDeltaStreamingEvent` (struct)
+- `OpenAI.BetaResponseShellCallOutputContentDeltaStreamingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseTextDeltaEvent` (struct)
+- `OpenAI.BetaResponseTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseTextDoneEvent` (struct)
+- `OpenAI.BetaResponseTextDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseUsage` (struct)
+- `OpenAI.BetaResponseUsage.InputTokensDetails` (struct)
+- `OpenAI.BetaResponseUsage.OutputTokensDetails` (struct)
+- `OpenAI.BetaResponseWebSearchCallCompletedEvent` (struct)
+- `OpenAI.BetaResponseWebSearchCallCompletedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseWebSearchCallInProgressEvent` (struct)
+- `OpenAI.BetaResponseWebSearchCallInProgressEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseWebSearchCallSearchingEvent` (struct)
+- `OpenAI.BetaResponseWebSearchCallSearchingEvent.TypeValue` (enum)
+- `OpenAI.BetaSvgParam` (struct)
+- `OpenAI.BetaTextResponseFormatConfiguration` (enum)
+- `OpenAI.BetaToolAudioContent` (struct)
+- `OpenAI.BetaToolAudioContent.TypeValue` (enum)
+- `OpenAI.BetaToolCallCaller` (enum)
+- `OpenAI.BetaToolCallCallerParam` (enum)
+- `OpenAI.BetaToolChoiceParam` (enum)
+- `OpenAI.BetaToolChoiceParam.Choice` (enum)
+- `OpenAI.BetaToolSearchCall` (struct)
+- `OpenAI.BetaToolSearchCall.Execution` (enum)
+- `OpenAI.BetaToolSearchCall.Status` (enum)
+- `OpenAI.BetaToolSearchCall.TypeValue` (enum)
+- `OpenAI.BetaToolSearchCallItemParam` (struct)
+- `OpenAI.BetaToolSearchCallItemParam.Execution` (enum)
+- `OpenAI.BetaToolSearchCallItemParam.Status` (enum)
+- `OpenAI.BetaToolSearchCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaVideoFrameOptions` (struct)
+- `OpenAI.BetaVideoFrameOptionsParam` (struct)
+- `OpenAI.BetaVideoMedia` (struct)
+- `OpenAI.BetaVideoMediaParam` (struct)
+- `OpenAI.BetaVideoMetadataCall` (struct)
+- `OpenAI.BetaVideoMetadataCall.Execution` (enum)
+- `OpenAI.BetaVideoMetadataCall.TypeValue` (enum)
+- `OpenAI.BetaVideoMetadataCallItemParam` (struct)
+- `OpenAI.BetaVideoMetadataCallItemParam.Execution` (enum)
+- `OpenAI.BetaVideoMetadataCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaVideoMetadataCallOutput` (struct)
+- `OpenAI.BetaVideoMetadataCallOutput.Execution` (enum)
+- `OpenAI.BetaVideoMetadataCallOutput.Output` (enum)
+- `OpenAI.BetaVideoMetadataCallOutput.TypeValue` (enum)
+- `OpenAI.BetaVideoMetadataCallOutputItemParam` (struct)
+- `OpenAI.BetaVideoMetadataCallOutputItemParam.Execution` (enum)
+- `OpenAI.BetaVideoMetadataCallOutputItemParam.Output` (enum)
+- `OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaWebSearchPreviewTool` (struct)
+- `OpenAI.BetaWebSearchPreviewTool.SearchContentTypes` (enum)
+- `OpenAI.BetaWebSearchPreviewTool.SearchContextSize` (enum)
+- `OpenAI.BetaWebSearchPreviewTool.TypeValue` (enum)
+- `OpenAI.BetaWebSearchResult` (enum)
+- `OpenAI.BetaWebSearchResult.TextResult` (struct)
+- `OpenAI.BetaWebSearchResult.TextResult.TypeValue` (enum)
+- `OpenAI.BetaWebSearchTool` (struct)
+- `OpenAI.BetaWebSearchTool.Filters` (struct)
+- `OpenAI.BetaWebSearchTool.SearchContentTypes` (enum)
+- `OpenAI.BetaWebSearchTool.SearchContextSize` (enum)
+- `OpenAI.BetaWebSearchTool.TypeValue` (enum)
+- `OpenAI.BetaWebSearchTool.UserLocation` (struct)
+- `OpenAI.BetaWebSearchTool.UserLocation.TypeValue` (enum)
+- `OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication` (struct)
+- `OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue` (enum)
+- `OpenAI.CSAMModerationResult` (struct)
+- `OpenAI.ChatCompletionAllowedToolsChoice` (struct)
+- `OpenAI.ChatCompletionAllowedToolsChoice.TypeValue` (enum)
+- `OpenAI.ChatCompletionModerationResults` (struct)
+- `OpenAI.ChatCompletionModerationResults.TypeValue` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartAudio` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartFile` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartFile.File` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartImage` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue` (enum)
+- `OpenAI.ChatCompletionRequestMessageContentPartText` (struct)
+- `OpenAI.ChatCompletionRequestMessageContentPartText.TypeValue` (enum)
+- `OpenAI.ChatCompletionResponseMessage` (struct)
+- `OpenAI.ChatCompletionResponseMessage.Annotations` (struct)
+- `OpenAI.ChatCompletionResponseMessage.Annotations.TypeValue` (enum)
+- `OpenAI.ChatCompletionResponseMessage.Annotations.UrlCitation` (struct)
+- `OpenAI.ChatCompletionResponseMessage.Audio` (struct)
+- `OpenAI.ChatCompletionResponseMessage.FunctionCall` (struct)
+- `OpenAI.ChatCompletionResponseMessage.Role` (enum)
+- `OpenAI.ChatCompletionResponseMessage.ToolCalls` (enum)
+- `OpenAI.ChatCompletionStreamResponseDelta` (struct)
+- `OpenAI.ChatCompletionStreamResponseDelta.Audio` (struct)
+- `OpenAI.ChatCompletionStreamResponseDelta.FunctionCall` (struct)
+- `OpenAI.ChatCompletionStreamResponseDelta.Role` (enum)
+- `OpenAI.ChatCompletionTool` (struct)
+- `OpenAI.ChatCompletionTool.TypeValue` (enum)
+- `OpenAI.ChatSessionChatkitConfiguration` (struct)
+- `OpenAI.ChatkitConfigurationParam` (struct)
+- `OpenAI.ChatkitWorkflow` (struct)
+- `OpenAI.ChatkitWorkflow.StateVariables` (enum)
+- `OpenAI.ChoiceOptionParam` (struct)
+- `OpenAI.ChoiceProbabilityResource` (struct)
+- `OpenAI.ClientVideoReferenceParam` (struct)
+- `OpenAI.ClientVideoReferenceParam.Execution` (enum)
+- `OpenAI.ClientVideoReferenceParam.TypeValue` (enum)
+- `OpenAI.CodeInterpreterToolCall` (struct)
+- `OpenAI.CodeInterpreterToolCall.Outputs` (enum)
+- `OpenAI.CodeInterpreterToolCall.Status` (enum)
+- `OpenAI.CodeInterpreterToolCall.TypeValue` (enum)
+- `OpenAI.CompoundFilter` (struct)
+- `OpenAI.CompoundFilter.Filters` (enum)
+- `OpenAI.CompoundFilter.TypeValue` (enum)
+- `OpenAI.ComputerCallOutputItemParam` (struct)
+- `OpenAI.ComputerCallOutputItemParam.Status` (enum)
+- `OpenAI.ComputerCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.ComputerScreenshotContent` (struct)
+- `OpenAI.ComputerScreenshotContent.Detail` (enum)
+- `OpenAI.ComputerScreenshotContent.TypeValue` (enum)
+- `OpenAI.ComputerToolCallOutputResource` (struct)
+- `OpenAI.ComputerToolCallOutputResource.Status` (enum)
+- `OpenAI.ComputerToolCallOutputResource.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication` (struct)
+- `OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalResponseKindResource` (enum)
+- `OpenAI.ComputerUseApprovalResponseParamBrowserAuthentication` (struct)
+- `OpenAI.ComputerUseApprovalResponseParamBrowserAuthentication.Action` (enum)
+- `OpenAI.ComputerUseApprovalResponseParamBrowserAuthentication.TypeValue` (enum)
+- `OpenAI.ComputerUseCallItemResource` (struct)
+- `OpenAI.ComputerUseCallItemResource.Status` (enum)
+- `OpenAI.ComputerUseCallItemResource.TypeValue` (enum)
+- `OpenAI.ConfigurationToolRef` (enum)
+- `OpenAI.ContainerFileListResource` (struct)
+- `OpenAI.ContainerFileListResource.Object` (enum)
+- `OpenAI.ContainerListResource` (struct)
+- `OpenAI.ContainerListResource.Object` (enum)
+- `OpenAI.ContainerNetworkPolicyAllowlistParam` (struct)
+- `OpenAI.ContainerNetworkPolicyAllowlistParam.TypeValue` (enum)
+- `OpenAI.ConversationParam` (enum)
+- `OpenAI.CreateCompletionResponse` (struct)
+- `OpenAI.CreateCompletionResponse.Choices` (struct)
+- `OpenAI.CreateCompletionResponse.Choices.FinishReason` (enum)
+- `OpenAI.CreateCompletionResponse.Choices.Logprobs` (struct)
+- `OpenAI.CreateCompletionResponse.Object` (enum)
+- `OpenAI.CreateEmbeddingResponse` (struct)
+- `OpenAI.CreateEmbeddingResponse.Object` (enum)
+- `OpenAI.CreateEmbeddingResponse.Usage` (struct)
+- `OpenAI.CreateEvalJsonlRunDataSource` (struct)
+- `OpenAI.CreateEvalJsonlRunDataSource.Source` (enum)
+- `OpenAI.CreateEvalJsonlRunDataSource.TypeValue` (enum)
+- `OpenAI.CreateMcpOauthTokenEndpointAuthParam` (enum)
+- `OpenAI.CreateMessageRequest` (struct)
+- `OpenAI.CreateMessageRequest.Attachments` (struct)
+- `OpenAI.CreateMessageRequest.Attachments.Tools` (enum)
+- `OpenAI.CreateMessageRequest.Content` (enum)
+- `OpenAI.CreateMessageRequest.Content.List` (enum)
+- `OpenAI.CreateMessageRequest.Role` (enum)
+- `OpenAI.CreateSpeechResponseStreamEvent` (enum)
+- `OpenAI.CreateTranscriptionResponseDiarizedJson` (struct)
+- `OpenAI.CreateTranscriptionResponseDiarizedJson.Task` (enum)
+- `OpenAI.CreateTranscriptionResponseDiarizedJson.Usage` (enum)
+- `OpenAI.CreateTranscriptionResponseJson` (struct)
+- `OpenAI.CreateTranscriptionResponseJson.Logprobs` (struct)
+- `OpenAI.CreateTranscriptionResponseJson.Usage` (enum)
+- `OpenAI.CreateTranscriptionResponseVerboseJson` (struct)
+- `OpenAI.CreateTranslationResponseVerboseJson` (struct)
+- `OpenAI.CustomToolParam` (struct)
+- `OpenAI.CustomToolParam.AllowedCallers` (enum)
+- `OpenAI.CustomToolParam.Format` (enum)
+- `OpenAI.CustomToolParam.TypeValue` (enum)
+- `OpenAI.DecisionInputAssistantContent` (enum)
+- `OpenAI.DecisionInputAssistantContent.List` (enum)
+- `OpenAI.DecisionInputContent` (enum)
+- `OpenAI.DecisionInputContent.List` (enum)
+- `OpenAI.DecisionInputDeveloperContent` (enum)
+- `OpenAI.DecisionInputToolOutputContent` (enum)
+- `OpenAI.DecisionInputToolOutputContent.List` (enum)
+- `OpenAI.DecisionQuestionInputPart` (enum)
+- `OpenAI.DecisionsUsageBucket` (struct)
+- `OpenAI.DecisionsUsageBucket.Object` (enum)
+- `OpenAI.DragParam` (struct)
+- `OpenAI.DragParam.TypeValue` (enum)
+- `OpenAI.EnvironmentFileListResource` (struct)
+- `OpenAI.EnvironmentFileListResource.Object` (enum)
+- `OpenAI.EvalRunOutputItem` (struct)
+- `OpenAI.EvalRunOutputItem.Object` (enum)
+- `OpenAI.EvalRunOutputItem.Sample` (struct)
+- `OpenAI.EvalRunOutputItem.Sample.Input` (struct)
+- `OpenAI.EvalRunOutputItem.Sample.Output` (struct)
+- `OpenAI.EvalRunOutputItem.Sample.Usage` (struct)
+- `OpenAI.ExperimentalReasoning` (struct)
+- `OpenAI.ExperimentalReasoningParam` (struct)
+- `OpenAI.ExternalStorageCreateResource` (struct)
+- `OpenAI.ExternalStorageCreateResource.Object` (enum)
+- `OpenAI.ExternalStorageCreateResource.Provider` (enum)
+- `OpenAI.ExternalStorageCreateResource.Status` (enum)
+- `OpenAI.ExternalStorageResponse` (struct)
+- `OpenAI.ExternalStorageResponse.Object` (enum)
+- `OpenAI.ExternalStorageResponse.Provider` (enum)
+- `OpenAI.ExternalStorageResponse.Status` (enum)
+- `OpenAI.FileAnnotation` (struct)
+- `OpenAI.FileAnnotation.TypeValue` (enum)
+- `OpenAI.FineTuneDPOMethod` (struct)
+- `OpenAI.FineTuneSupervisedMethod` (struct)
+- `OpenAI.FunctionShellCallOutputContent` (struct)
+- `OpenAI.FunctionShellCallOutputContent.Outcome` (enum)
+- `OpenAI.FunctionShellCallOutputOutcomeParam` (enum)
+- `OpenAI.GroupListResource` (struct)
+- `OpenAI.GroupListResource.Object` (enum)
+- `OpenAI.GroupRoleAssignment` (struct)
+- `OpenAI.GroupRoleAssignment.Object` (enum)
+- `OpenAI.HealthAlertResource` (struct)
+- `OpenAI.HealthAlertResource.Measurement` (enum)
+- `OpenAI.HealthAlertResource.Object` (enum)
+- `OpenAI.HealthAlertResource.TypeValue` (enum)
+- `OpenAI.HistoryStoreList` (struct)
+- `OpenAI.HistoryStoreList.Object` (enum)
+- `OpenAI.HostedEnvironmentFileParam` (enum)
+- `OpenAI.HostedEnvironmentFileResource` (enum)
+- `OpenAI.HostedPluginParamInline` (struct)
+- `OpenAI.HostedPluginParamInline.TypeValue` (enum)
+- `OpenAI.HostedSkillParamInline` (struct)
+- `OpenAI.HostedSkillParamInline.TypeValue` (enum)
+- `OpenAI.HostedSkillResource` (enum)
+- `OpenAI.HostedTemplateFileResource` (enum)
+- `OpenAI.HostedTemplateSkillResource` (enum)
+- `OpenAI.HostedVideoReferenceParam` (struct)
+- `OpenAI.HostedVideoReferenceParam.Execution` (enum)
+- `OpenAI.HostedVideoReferenceParam.TypeValue` (enum)
+- `OpenAI.ImageEditCompletedEvent` (struct)
+- `OpenAI.ImageEditCompletedEvent.Background` (enum)
+- `OpenAI.ImageEditCompletedEvent.OutputFormat` (enum)
+- `OpenAI.ImageEditCompletedEvent.Quality` (enum)
+- `OpenAI.ImageEditCompletedEvent.Size` (enum)
+- `OpenAI.ImageEditCompletedEvent.Size.Choice` (enum)
+- `OpenAI.ImageEditCompletedEvent.TypeValue` (enum)
+- `OpenAI.ImageGenCompletedEvent` (struct)
+- `OpenAI.ImageGenCompletedEvent.Background` (enum)
+- `OpenAI.ImageGenCompletedEvent.OutputFormat` (enum)
+- `OpenAI.ImageGenCompletedEvent.Quality` (enum)
+- `OpenAI.ImageGenCompletedEvent.Size` (enum)
+- `OpenAI.ImageGenCompletedEvent.Size.Choice` (enum)
+- `OpenAI.ImageGenCompletedEvent.TypeValue` (enum)
+- `OpenAI.ImageGenToolCallError` (struct)
+- `OpenAI.ImageGenToolUsage` (struct)
+- `OpenAI.ImageGenUsage` (struct)
+- `OpenAI.InferenceOptions` (struct)
+- `OpenAI.InlineSkillParam` (struct)
+- `OpenAI.InlineSkillParam.TypeValue` (enum)
+- `OpenAI.InputAudioContent` (struct)
+- `OpenAI.InputAudioContent.TypeValue` (enum)
+- `OpenAI.InputAudioFormat` (enum)
+- `OpenAI.InputContentParam` (enum)
+- `OpenAI.InputContentResource` (enum)
+- `OpenAI.InputFileContent` (struct)
+- `OpenAI.InputFileContent.Detail` (enum)
+- `OpenAI.InputFileContent.TypeValue` (enum)
+- `OpenAI.InputFileContentParam` (struct)
+- `OpenAI.InputFileContentParam.Detail` (enum)
+- `OpenAI.InputFileContentParam.TypeValue` (enum)
+- `OpenAI.InputImageContent` (struct)
+- `OpenAI.InputImageContent.Detail` (enum)
+- `OpenAI.InputImageContent.TypeValue` (enum)
+- `OpenAI.InputImageContentParamAutoParam` (struct)
+- `OpenAI.InputImageContentParamAutoParam.Detail` (enum)
+- `OpenAI.InputImageContentParamAutoParam.TypeValue` (enum)
+- `OpenAI.InputTextContent` (struct)
+- `OpenAI.InputTextContent.TypeValue` (enum)
+- `OpenAI.InputTextContentParam` (struct)
+- `OpenAI.InputTextContentParam.TypeValue` (enum)
+- `OpenAI.InputVideoReference` (struct)
+- `OpenAI.InputVideoReference.Execution` (enum)
+- `OpenAI.InputVideoReference.TypeValue` (enum)
+- `OpenAI.InviteListResponse` (struct)
+- `OpenAI.InviteListResponse.Object` (enum)
+- `OpenAI.ListCertificatesResponse` (struct)
+- `OpenAI.ListCertificatesResponse.Object` (enum)
+- `OpenAI.ListExternalKeysResource` (struct)
+- `OpenAI.ListExternalKeysResource.Object` (enum)
+- `OpenAI.ListFilesResponse` (struct)
+- `OpenAI.ListFineTuningCheckpointPermissionResponse` (struct)
+- `OpenAI.ListFineTuningCheckpointPermissionResponse.Object` (enum)
+- `OpenAI.ListFineTuningJobCheckpointsResponse` (struct)
+- `OpenAI.ListFineTuningJobCheckpointsResponse.Object` (enum)
+- `OpenAI.ListFineTuningJobEventsResponse` (struct)
+- `OpenAI.ListFineTuningJobEventsResponse.Object` (enum)
+- `OpenAI.ListModelsResponse` (struct)
+- `OpenAI.ListModelsResponse.Object` (enum)
+- `OpenAI.ListProjectCertificatesResponse` (struct)
+- `OpenAI.ListProjectCertificatesResponse.Object` (enum)
+- `OpenAI.LiveAllowedToolsChoiceParam` (struct)
+- `OpenAI.LiveAllowedToolsChoiceParam.Mode` (enum)
+- `OpenAI.LiveAllowedToolsChoiceParam.Tools` (enum)
+- `OpenAI.LiveAllowedToolsChoiceParam.TypeValue` (enum)
+- `OpenAI.LiveCreateResponse` (struct)
+- `OpenAI.LiveCreateResponse.Session` (struct)
+- `OpenAI.LiveDataChannelConfigParam` (struct)
+- `OpenAI.LiveDataChannelConfigParam.AllowedClientEvents` (enum)
+- `OpenAI.LiveDataChannelConfigParam.AllowedServerEvents` (enum)
+- `OpenAI.LiveDecisionChoiceQuestionParam` (struct)
+- `OpenAI.LiveDecisionChoiceQuestionParam.Instructions` (enum)
+- `OpenAI.LiveDecisionChoiceQuestionParam.Instructions.List` (enum)
+- `OpenAI.LiveDecisionChoiceQuestionParam.TypeValue` (enum)
+- `OpenAI.LiveDecisionPredicateQuestionParam` (struct)
+- `OpenAI.LiveDecisionPredicateQuestionParam.Instructions` (enum)
+- `OpenAI.LiveDecisionPredicateQuestionParam.Instructions.List` (enum)
+- `OpenAI.LiveDecisionPredicateQuestionParam.TypeValue` (enum)
+- `OpenAI.LiveDecisionScoreQuestionParam` (struct)
+- `OpenAI.LiveDecisionScoreQuestionParam.Instructions` (enum)
+- `OpenAI.LiveDecisionScoreQuestionParam.Instructions.List` (enum)
+- `OpenAI.LiveDecisionScoreQuestionParam.TypeValue` (enum)
+- `OpenAI.LiveInitialAssistantMessageItemParam` (struct)
+- `OpenAI.LiveInitialAssistantMessageItemParam.Content` (enum)
+- `OpenAI.LiveInitialAssistantMessageItemParam.Role` (enum)
+- `OpenAI.LiveInitialAssistantMessageItemParam.Status` (enum)
+- `OpenAI.LiveInitialAssistantMessageItemParam.TypeValue` (enum)
+- `OpenAI.LiveInitialDeveloperMessageItemParam` (struct)
+- `OpenAI.LiveInitialDeveloperMessageItemParam.Role` (enum)
+- `OpenAI.LiveInitialDeveloperMessageItemParam.Status` (enum)
+- `OpenAI.LiveInitialDeveloperMessageItemParam.TypeValue` (enum)
+- `OpenAI.LiveInitialSessionAudioOutputParam` (struct)
+- `OpenAI.LiveInitialSessionAudioOutputParam.Voice` (enum)
+- `OpenAI.LiveInitialSessionAudioOutputParam.Voice.Any` (enum)
+- `OpenAI.LiveInitialSessionAudioOutputParam.Voice.Any.Choice` (enum)
+- `OpenAI.LiveInitialUserMessageItemParam` (struct)
+- `OpenAI.LiveInitialUserMessageItemParam.Role` (enum)
+- `OpenAI.LiveInitialUserMessageItemParam.Status` (enum)
+- `OpenAI.LiveInitialUserMessageItemParam.TypeValue` (enum)
+- `OpenAI.LiveInlineSkillParam` (struct)
+- `OpenAI.LiveInlineSkillParam.TypeValue` (enum)
+- `OpenAI.LiveLocalEnvironmentParam` (struct)
+- `OpenAI.LiveLocalEnvironmentParam.TypeValue` (enum)
+- `OpenAI.LiveMCPRequireApprovalFilterParam` (struct)
+- `OpenAI.LiveSIPTrunk` (struct)
+- `OpenAI.LiveSessionCreateResponse` (struct)
+- `OpenAI.LiveSessionCreateResponse.Transport` (enum)
+- `OpenAI.LiveSessionCreateResponse.Transport.Sip` (struct)
+- `OpenAI.LiveSessionCreateResponse.Transport.Sip.TypeValue` (enum)
+- `OpenAI.LocalEnvironmentParam` (struct)
+- `OpenAI.LocalEnvironmentParam.TypeValue` (enum)
+- `OpenAI.LogProb` (struct)
+- `OpenAI.MCPListTools` (struct)
+- `OpenAI.MCPListTools.TypeValue` (enum)
+- `OpenAI.MCPTool` (struct)
+- `OpenAI.MCPTool.AllowedCallers` (enum)
+- `OpenAI.MCPTool.AllowedTools` (enum)
+- `OpenAI.MCPTool.ConnectorId` (enum)
+- `OpenAI.MCPTool.RequireApproval` (enum)
+- `OpenAI.MCPTool.RequireApproval.Choice` (enum)
+- `OpenAI.MCPTool.RequireApproval.McpToolApprovalFilter` (struct)
+- `OpenAI.MCPTool.TypeValue` (enum)
+- `OpenAI.MCPToolCallError` (enum)
+- `OpenAI.McpOauthTokenEndpointAuthResource` (enum)
+- `OpenAI.McpTransportConfigParam` (enum)
+- `OpenAI.McpTransportResource` (enum)
+- `OpenAI.MemoryNoteList` (struct)
+- `OpenAI.MemoryNoteList.Object` (enum)
+- `OpenAI.MemoryStoreList` (struct)
+- `OpenAI.MemoryStoreList.Object` (enum)
+- `OpenAI.MessageContentResource` (enum)
+- `OpenAI.MessageContentTextObject` (struct)
+- `OpenAI.MessageContentTextObject.Text` (struct)
+- `OpenAI.MessageContentTextObject.Text.Annotations` (enum)
+- `OpenAI.MessageContentTextObject.TypeValue` (enum)
+- `OpenAI.MessageDeltaContentTextObject` (struct)
+- `OpenAI.MessageDeltaContentTextObject.Text` (struct)
+- `OpenAI.MessageDeltaContentTextObject.Text.Annotations` (enum)
+- `OpenAI.MessageDeltaContentTextObject.TypeValue` (enum)
+- `OpenAI.MisalignmentErrorDetailsResource` (struct)
+- `OpenAI.ModelIdsResponses` (enum)
+- `OpenAI.ModelIdsResponses.Choice` (enum)
+- `OpenAI.Moderation` (struct)
+- `OpenAI.Moderation.Input` (enum)
+- `OpenAI.Moderation.Output` (enum)
+- `OpenAI.ModerationPolicyParam` (struct)
+- `OpenAI.OrganizationCertificateActivationResponse` (struct)
+- `OpenAI.OrganizationCertificateActivationResponse.Object` (enum)
+- `OpenAI.OrganizationCertificateDeactivationResponse` (struct)
+- `OpenAI.OrganizationCertificateDeactivationResponse.Object` (enum)
+- `OpenAI.OrganizationProjectCertificateActivationResponse` (struct)
+- `OpenAI.OrganizationProjectCertificateActivationResponse.Object` (enum)
+- `OpenAI.OrganizationProjectCertificateDeactivationResponse` (struct)
+- `OpenAI.OrganizationProjectCertificateDeactivationResponse.Object` (enum)
+- `OpenAI.OrganizationSpendAlert` (struct)
+- `OpenAI.OrganizationSpendAlert.Currency` (enum)
+- `OpenAI.OrganizationSpendAlert.Interval` (enum)
+- `OpenAI.OrganizationSpendAlert.Object` (enum)
+- `OpenAI.OrganizationWebhookEndpointListResource` (struct)
+- `OpenAI.OrganizationWebhookEndpointListResource.Object` (enum)
+- `OpenAI.PersistedAgentToolConfigParamWebSearch` (struct)
+- `OpenAI.PersistedAgentToolConfigParamWebSearch.ContextSize` (enum)
+- `OpenAI.PersistedAgentToolConfigParamWebSearch.Mode` (enum)
+- `OpenAI.PersistedAgentToolConfigParamWebSearch.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceWebSearch` (struct)
+- `OpenAI.PersistedAgentToolResourceWebSearch.ContextSize` (enum)
+- `OpenAI.PersistedAgentToolResourceWebSearch.Mode` (enum)
+- `OpenAI.PersistedAgentToolResourceWebSearch.TypeValue` (enum)
+- `OpenAI.PersistedMcpTransportConfigParam` (enum)
+- `OpenAI.PersistedMcpTransportResource` (enum)
+- `OpenAI.PlatformFederationRule` (struct)
+- `OpenAI.PlatformFederationRule.AttributeMatchers` (enum)
+- `OpenAI.PlatformFederationRule.AttributeMatchers.Any` (enum)
+- `OpenAI.PlatformFederationRule.Object` (enum)
+- `OpenAI.PlatformFederationRule.Permissions` (enum)
+- `OpenAI.PlatformProvider` (struct)
+- `OpenAI.PlatformProvider.Object` (enum)
+- `OpenAI.PlatformProvider.TypeValue` (enum)
+- `OpenAI.PlatformProvider.Verification` (enum)
+- `OpenAI.Project` (struct)
+- `OpenAI.Project.Object` (enum)
+- `OpenAI.Project.Residency` (enum)
+- `OpenAI.WebhookEndpointTestResultResource` (struct)
+- `OpenAI.WebhookEndpointTestResultResource.Object` (enum)
+- `OpenAI.WebhookEndpointTestResultResource.Success` (enum)
+- `OpenAI.WebhookEndpointWithSecretResource` (struct)
+- `OpenAI.WebhookEndpointWithSecretResource.Object` (enum)
+- `OpenAI.WebhookEventTypeListResource` (struct)
+- `OpenAI.WebhookEventTypeListResource.Object` (enum)
+- `OpenAI.WebhookParams` (struct)
+- `OpenAI.WidgetMessageItem` (struct)
+- `OpenAI.WidgetMessageItem.Object` (enum)
+- `OpenAI.WidgetMessageItem.TypeValue` (enum)
+- `OpenAI.WorkflowTracingParam` (struct)
+
+### OpenAI_Types_4
+
+- `OpenAI.AgentEnvironmentResource` (enum)
+- `OpenAI.AgentMessageItemResource` (struct)
+- `OpenAI.AgentMessageItemResource.TypeValue` (enum)
+- `OpenAI.AgentToolConfigParamMcp` (struct)
+- `OpenAI.AgentToolConfigParamMcp.ConnectionOrigin` (enum)
+- `OpenAI.AgentToolConfigParamMcp.TypeValue` (enum)
+- `OpenAI.AgentToolResourceMcp` (struct)
+- `OpenAI.AgentToolResourceMcp.ConnectionOrigin` (enum)
+- `OpenAI.AgentToolResourceMcp.TypeValue` (enum)
+- `OpenAI.AnswerResourceChoice` (struct)
+- `OpenAI.AnswerResourceChoice.TypeValue` (enum)
+- `OpenAI.ApplyPatchToolCall` (struct)
+- `OpenAI.ApplyPatchToolCall.Operation` (enum)
+- `OpenAI.ApplyPatchToolCall.Status` (enum)
+- `OpenAI.ApplyPatchToolCall.TypeValue` (enum)
+- `OpenAI.ApplyPatchToolCallItemParam` (struct)
+- `OpenAI.ApplyPatchToolCallItemParam.Status` (enum)
+- `OpenAI.ApplyPatchToolCallItemParam.TypeValue` (enum)
+- `OpenAI.ApplyPatchToolCallOutput` (struct)
+- `OpenAI.ApplyPatchToolCallOutput.Status` (enum)
+- `OpenAI.ApplyPatchToolCallOutput.TypeValue` (enum)
+- `OpenAI.ApplyPatchToolCallOutputItemParam` (struct)
+- `OpenAI.ApplyPatchToolCallOutputItemParam.Status` (enum)
+- `OpenAI.ApplyPatchToolCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.AssistantObject` (struct)
+- `OpenAI.AssistantObject.Object` (enum)
+- `OpenAI.AssistantObject.ToolResources` (struct)
+- `OpenAI.AssistantObject.ToolResources.CodeInterpreter` (struct)
+- `OpenAI.AssistantObject.ToolResources.FileSearch` (struct)
+- `OpenAI.AssistantObject.Tools` (enum)
+- `OpenAI.AssistantTextParam` (enum)
+- `OpenAI.AuditLogActor` (struct)
+- `OpenAI.AuditLogActor.TypeValue` (enum)
+- `OpenAI.AutoCodeInterpreterToolParam` (struct)
+- `OpenAI.AutoCodeInterpreterToolParam.MemoryLimit` (enum)
+- `OpenAI.AutoCodeInterpreterToolParam.NetworkPolicy` (enum)
+- `OpenAI.AutoCodeInterpreterToolParam.TypeValue` (enum)
+- `OpenAI.AutomationEnvironmentResourceOpenaiHosted` (struct)
+- `OpenAI.AutomationEnvironmentResourceOpenaiHosted.ContainerSize` (enum)
+- `OpenAI.AutomationEnvironmentResourceOpenaiHosted.TypeValue` (enum)
+- `OpenAI.BetaAgentMessageItemParam` (struct)
+- `OpenAI.BetaAgentMessageItemParam.Content` (enum)
+- `OpenAI.BetaAgentMessageItemParam.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchToolCall` (struct)
+- `OpenAI.BetaApplyPatchToolCall.Operation` (enum)
+- `OpenAI.BetaApplyPatchToolCall.Status` (enum)
+- `OpenAI.BetaApplyPatchToolCall.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchToolCallItemParam` (struct)
+- `OpenAI.BetaApplyPatchToolCallItemParam.Status` (enum)
+- `OpenAI.BetaApplyPatchToolCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchToolCallOutput` (struct)
+- `OpenAI.BetaApplyPatchToolCallOutput.Status` (enum)
+- `OpenAI.BetaApplyPatchToolCallOutput.TypeValue` (enum)
+- `OpenAI.BetaApplyPatchToolCallOutputItemParam` (struct)
+- `OpenAI.BetaApplyPatchToolCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaApplyPatchToolCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaAutoCodeInterpreterToolParam` (struct)
+- `OpenAI.BetaAutoCodeInterpreterToolParam.MemoryLimit` (enum)
+- `OpenAI.BetaAutoCodeInterpreterToolParam.NetworkPolicy` (enum)
+- `OpenAI.BetaAutoCodeInterpreterToolParam.TypeValue` (enum)
+- `OpenAI.BetaComputerAction` (enum)
+- `OpenAI.BetaContainerAutoParam` (struct)
+- `OpenAI.BetaContainerAutoParam.MemoryLimit` (enum)
+- `OpenAI.BetaContainerAutoParam.NetworkPolicy` (enum)
+- `OpenAI.BetaContainerAutoParam.Skills` (enum)
+- `OpenAI.BetaContainerAutoParam.TypeValue` (enum)
+- `OpenAI.BetaCustomToolCall` (struct)
+- `OpenAI.BetaCustomToolCall.TypeValue` (enum)
+- `OpenAI.BetaCustomToolCallResource` (struct)
+- `OpenAI.BetaCustomToolCallResource.Status` (enum)
+- `OpenAI.BetaCustomToolCallResource.TypeValue` (enum)
+- `OpenAI.BetaFilters` (enum)
+- `OpenAI.BetaFunctionAndCustomToolCallOutput` (enum)
+- `OpenAI.BetaFunctionCallOutputItemParam` (struct)
+- `OpenAI.BetaFunctionCallOutputItemParam.Output` (enum)
+- `OpenAI.BetaFunctionCallOutputItemParam.Output.List` (enum)
+- `OpenAI.BetaFunctionCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaFunctionCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCall` (struct)
+- `OpenAI.BetaFunctionShellCall.Environment` (enum)
+- `OpenAI.BetaFunctionShellCall.Status` (enum)
+- `OpenAI.BetaFunctionShellCall.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallItemParam` (struct)
+- `OpenAI.BetaFunctionShellCallItemParam.Environment` (enum)
+- `OpenAI.BetaFunctionShellCallItemParam.Status` (enum)
+- `OpenAI.BetaFunctionShellCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutput` (struct)
+- `OpenAI.BetaFunctionShellCallOutput.Status` (enum)
+- `OpenAI.BetaFunctionShellCallOutput.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutputContentParam` (struct)
+- `OpenAI.BetaFunctionToolCall` (struct)
+- `OpenAI.BetaFunctionToolCall.Status` (enum)
+- `OpenAI.BetaFunctionToolCall.TypeValue` (enum)
+- `OpenAI.BetaFunctionToolCallResource` (struct)
+- `OpenAI.BetaFunctionToolCallResource.Status` (enum)
+- `OpenAI.BetaFunctionToolCallResource.TypeValue` (enum)
+- `OpenAI.BetaImageGenTool` (struct)
+- `OpenAI.BetaImageGenTool.Action` (enum)
+- `OpenAI.BetaImageGenTool.Background` (enum)
+- `OpenAI.BetaImageGenTool.Complexity` (enum)
+- `OpenAI.BetaImageGenTool.InputFidelity` (enum)
+- `OpenAI.BetaImageGenTool.InputImageMask` (struct)
+- `OpenAI.BetaImageGenTool.Model` (enum)
+- `OpenAI.BetaImageGenTool.Model.Choice` (enum)
+- `OpenAI.BetaImageGenTool.Moderation` (enum)
+- `OpenAI.BetaImageGenTool.OutputFormat` (enum)
+- `OpenAI.BetaImageGenTool.Quality` (enum)
+- `OpenAI.BetaImageGenTool.Size` (enum)
+- `OpenAI.BetaImageGenTool.Size.Choice` (enum)
+- `OpenAI.BetaImageGenTool.TypeValue` (enum)
+- `OpenAI.BetaImageGenToolCall` (struct)
+- `OpenAI.BetaImageGenToolCall.Action` (enum)
+- `OpenAI.BetaImageGenToolCall.Background` (enum)
+- `OpenAI.BetaImageGenToolCall.OutputFormat` (enum)
+- `OpenAI.BetaImageGenToolCall.Quality` (enum)
+- `OpenAI.BetaImageGenToolCall.Size` (enum)
+- `OpenAI.BetaImageGenToolCall.Size.Choice` (enum)
+- `OpenAI.BetaImageGenToolCall.Status` (enum)
+- `OpenAI.BetaImageGenToolCall.TypeValue` (enum)
+- `OpenAI.BetaInputAudioFileParam` (struct)
+- `OpenAI.BetaInputAudioFileParam.TypeValue` (enum)
+- `OpenAI.BetaInputAudioUrlParam` (struct)
+- `OpenAI.BetaInputAudioUrlParam.TypeValue` (enum)
+- `OpenAI.BetaInputContent` (enum)
+- `OpenAI.BetaMCPToolCall` (struct)
+- `OpenAI.BetaMCPToolCall.Status` (enum)
+- `OpenAI.BetaMCPToolCall.TypeValue` (enum)
+- `OpenAI.BetaModelIdsCompaction` (enum)
+- `OpenAI.BetaModerationParam` (struct)
+- `OpenAI.BetaMultiAgentCallOutputItemParam` (struct)
+- `OpenAI.BetaMultiAgentCallOutputItemParam.Action` (enum)
+- `OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaNamespaceToolParam` (struct)
+- `OpenAI.BetaNamespaceToolParam.Tools` (enum)
+- `OpenAI.BetaNamespaceToolParam.TypeValue` (enum)
+- `OpenAI.BetaOutputTextContent` (struct)
+- `OpenAI.BetaOutputTextContent.TypeValue` (enum)
+- `OpenAI.BetaReasoning` (struct)
+- `OpenAI.BetaReasoning.Context` (enum)
+- `OpenAI.BetaReasoning.Effort` (enum)
+- `OpenAI.BetaReasoning.GenerateSummary` (enum)
+- `OpenAI.BetaReasoning.Summary` (enum)
+- `OpenAI.BetaResolvedReasoning` (struct)
+- `OpenAI.BetaResolvedReasoning.Context` (enum)
+- `OpenAI.BetaResolvedReasoning.Effort` (enum)
+- `OpenAI.BetaResolvedReasoning.GenerateSummary` (enum)
+- `OpenAI.BetaResolvedReasoning.Summary` (enum)
+- `OpenAI.BetaResponseOutputTextAnnotationAddedEvent` (struct)
+- `OpenAI.BetaResponseOutputTextAnnotationAddedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseShellCallOutputContentDoneStreamingEvent` (struct)
+- `OpenAI.BetaResponseShellCallOutputContentDoneStreamingEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseTextParam` (struct)
+- `OpenAI.BetaResponseTextParam.Verbosity` (enum)
+- `OpenAI.BetaResponseToolUsage` (struct)
+- `OpenAI.BetaResponsesCustomToolCallOutputItemParam` (struct)
+- `OpenAI.BetaResponsesCustomToolCallOutputItemParam.Output` (enum)
+- `OpenAI.BetaResponsesCustomToolCallOutputItemParam.Output.InputAudio` (struct)
+- `OpenAI.BetaResponsesCustomToolCallOutputItemParam.Output.InputAudio.TypeValue` (enum)
+- `OpenAI.BetaResponsesCustomToolCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaResponsesCustomToolCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaResponsesFunctionCallOutputItemParam` (struct)
+- `OpenAI.BetaResponsesFunctionCallOutputItemParam.Output` (enum)
+- `OpenAI.BetaResponsesFunctionCallOutputItemParam.Output.InputAudio` (struct)
+- `OpenAI.BetaResponsesFunctionCallOutputItemParam.Output.InputAudio.TypeValue` (enum)
+- `OpenAI.BetaResponsesFunctionCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaResponsesFunctionCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaReturnedInputContent` (enum)
+- `OpenAI.BetaToolReferenceEntryParam` (struct)
+- `OpenAI.BetaToolSearchOutputNamespaceToolParam` (struct)
+- `OpenAI.BetaToolSearchOutputNamespaceToolParam.Tools` (enum)
+- `OpenAI.BetaToolSearchOutputNamespaceToolParam.TypeValue` (enum)
+- `OpenAI.BetaVideoReadCall` (struct)
+- `OpenAI.BetaVideoReadCall.Execution` (enum)
+- `OpenAI.BetaVideoReadCall.Modalities` (enum)
+- `OpenAI.BetaVideoReadCall.Status` (enum)
+- `OpenAI.BetaVideoReadCall.TypeValue` (enum)
+- `OpenAI.BetaVideoReadCallItemParam` (struct)
+- `OpenAI.BetaVideoReadCallItemParam.Execution` (enum)
+- `OpenAI.BetaVideoReadCallItemParam.Modalities` (enum)
+- `OpenAI.BetaVideoReadCallItemParam.Status` (enum)
+- `OpenAI.BetaVideoReadCallItemParam.TypeValue` (enum)
+- `OpenAI.BetaVideoReadCallOutput` (struct)
+- `OpenAI.BetaVideoReadCallOutput.Execution` (enum)
+- `OpenAI.BetaVideoReadCallOutput.Output` (enum)
+- `OpenAI.BetaVideoReadCallOutput.Status` (enum)
+- `OpenAI.BetaVideoReadCallOutput.TypeValue` (enum)
+- `OpenAI.BetaVideoReadCallOutputItemParam` (struct)
+- `OpenAI.BetaVideoReadCallOutputItemParam.Execution` (enum)
+- `OpenAI.BetaVideoReadCallOutputItemParam.Output` (enum)
+- `OpenAI.BetaVideoReadCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaVideoReadCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaVideoReferenceParam` (enum)
+- `OpenAI.BetaWebSearchToolCall` (struct)
+- `OpenAI.BetaWebSearchToolCall.Action` (enum)
+- `OpenAI.BetaWebSearchToolCall.Status` (enum)
+- `OpenAI.BetaWebSearchToolCall.TypeValue` (enum)
+- `OpenAI.BrowserAuthenticationRequestItemResource` (struct)
+- `OpenAI.BrowserAuthenticationRequestItemResource.TypeValue` (enum)
+- `OpenAI.ChatCompletionModeration` (struct)
+- `OpenAI.ChatCompletionModeration.Input` (enum)
+- `OpenAI.ChatCompletionModeration.Output` (enum)
+- `OpenAI.ChatCompletionRequestAssistantMessageContentPart` (enum)
+- `OpenAI.ChatCompletionRequestDeveloperMessage` (struct)
+- `OpenAI.ChatCompletionRequestDeveloperMessage.Content` (enum)
+- `OpenAI.ChatCompletionRequestDeveloperMessage.Role` (enum)
+- `OpenAI.ChatCompletionRequestSystemMessage` (struct)
+- `OpenAI.ChatCompletionRequestSystemMessage.Content` (enum)
+- `OpenAI.ChatCompletionRequestSystemMessage.Role` (enum)
+- `OpenAI.ChatCompletionRequestToolMessage` (struct)
+- `OpenAI.ChatCompletionRequestToolMessage.Content` (enum)
+- `OpenAI.ChatCompletionRequestToolMessage.Role` (enum)
+- `OpenAI.ChatCompletionRequestUserMessageContentPart` (enum)
+- `OpenAI.ChatCompletionToolChoiceOption` (enum)
+- `OpenAI.ChatCompletionToolChoiceOption.Choice` (enum)
+- `OpenAI.ChatSessionResource` (struct)
+- `OpenAI.ChatSessionResource.Object` (enum)
+- `OpenAI.ChatSessionResource.Status` (enum)
+- `OpenAI.ChunkingStrategyRequestParam` (enum)
+- `OpenAI.ComputerAction` (enum)
+- `OpenAI.ComputerUseApprovalRequestKindResource` (enum)
+- `OpenAI.ComputerUseApprovalRequestResultItemResource` (struct)
+- `OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue` (enum)
+- `OpenAI.ComputerUseApprovalResponseParam` (enum)
+- `OpenAI.ContainerAutoParam` (struct)
+- `OpenAI.ContainerAutoParam.MemoryLimit` (enum)
+- `OpenAI.ContainerAutoParam.NetworkPolicy` (enum)
+- `OpenAI.ContainerAutoParam.Skills` (enum)
+- `OpenAI.ContainerAutoParam.TypeValue` (enum)
+- `OpenAI.CreateCSAMModerationResponse` (struct)
+- `OpenAI.CreateCSAMModerationResponse.Model` (enum)
+- `OpenAI.CreateMcpOauthRefreshParam` (struct)
+- `OpenAI.CreateSubagentCallItemResource` (struct)
+- `OpenAI.CreateSubagentCallItemResource.Status` (enum)
+- `OpenAI.CreateSubagentCallItemResource.TypeValue` (enum)
+- `OpenAI.CreateThreadRequest` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.CodeInterpreter` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores.ChunkingStrategy` (enum)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores.ChunkingStrategy.AutoChunkingStrategy` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores.ChunkingStrategy.AutoChunkingStrategy.TypeValue` (enum)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy.Static` (struct)
+- `OpenAI.CreateThreadRequest.ToolResources.FileSearch.VectorStores.ChunkingStrategy.StaticChunkingStrategy.TypeValue` (enum)
+- `OpenAI.CreateTranscriptionResponseStreamEvent` (enum)
+- `OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable` (struct)
+- `OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable.TypeValue` (enum)
+- `OpenAI.CustomToolCall` (struct)
+- `OpenAI.CustomToolCall.TypeValue` (enum)
+- `OpenAI.CustomToolCallResource` (struct)
+- `OpenAI.CustomToolCallResource.Status` (enum)
+- `OpenAI.CustomToolCallResource.TypeValue` (enum)
+- `OpenAI.DecisionInputAssistantMessage` (struct)
+- `OpenAI.DecisionInputAssistantMessage.Phase` (enum)
+- `OpenAI.DecisionInputAssistantMessage.Role` (enum)
+- `OpenAI.DecisionInputAssistantMessage.TypeValue` (enum)
+- `OpenAI.DecisionInputCustomToolCallOutput` (struct)
+- `OpenAI.DecisionInputCustomToolCallOutput.Status` (enum)
+- `OpenAI.DecisionInputCustomToolCallOutput.TypeValue` (enum)
+- `OpenAI.DecisionInputDeveloperMessage` (struct)
+- `OpenAI.DecisionInputDeveloperMessage.Role` (enum)
+- `OpenAI.DecisionInputDeveloperMessage.TypeValue` (enum)
+- `OpenAI.DecisionInputFunctionCallOutput` (struct)
+- `OpenAI.DecisionInputFunctionCallOutput.Status` (enum)
+- `OpenAI.DecisionInputFunctionCallOutput.TypeValue` (enum)
+- `OpenAI.DecisionInputSystemMessage` (struct)
+- `OpenAI.DecisionInputSystemMessage.Role` (enum)
+- `OpenAI.DecisionInputSystemMessage.TypeValue` (enum)
+- `OpenAI.DecisionInputUserMessage` (struct)
+- `OpenAI.DecisionInputUserMessage.Role` (enum)
+- `OpenAI.DecisionInputUserMessage.TypeValue` (enum)
+- `OpenAI.EnvironmentResourceOpenaiHosted` (struct)
+- `OpenAI.EnvironmentResourceOpenaiHosted.ContainerSize` (enum)
+- `OpenAI.EnvironmentResourceOpenaiHosted.TypeValue` (enum)
+- `OpenAI.EnvironmentTemplateResource` (struct)
+- `OpenAI.EnvironmentTemplateResource.Object` (enum)
+- `OpenAI.ErrorDetail` (struct)
+- `OpenAI.EvalItemContentItem` (enum)
+- `OpenAI.EvalRunOutputItemList` (struct)
+- `OpenAI.EvalRunOutputItemList.Object` (enum)
+- `OpenAI.ExternalStorageListResource` (struct)
+- `OpenAI.ExternalStorageListResource.Object` (enum)
+- `OpenAI.Filters` (enum)
+- `OpenAI.FunctionAndCustomToolCallOutput` (enum)
+- `OpenAI.FunctionCallOutputItemParam` (struct)
+- `OpenAI.FunctionCallOutputItemParam.Output` (enum)
+- `OpenAI.FunctionCallOutputItemParam.Output.List` (enum)
+- `OpenAI.FunctionCallOutputItemParam.Status` (enum)
+- `OpenAI.FunctionCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.FunctionCallOutputParam` (enum)
+- `OpenAI.FunctionCallOutputResource` (enum)
+- `OpenAI.FunctionShellCall` (struct)
+- `OpenAI.FunctionShellCall.Environment` (enum)
+- `OpenAI.FunctionShellCall.Status` (enum)
+- `OpenAI.FunctionShellCall.TypeValue` (enum)
+- `OpenAI.FunctionShellCallItemParam` (struct)
+- `OpenAI.FunctionShellCallItemParam.Environment` (enum)
+- `OpenAI.FunctionShellCallItemParam.Status` (enum)
+- `OpenAI.FunctionShellCallItemParam.TypeValue` (enum)
+- `OpenAI.FunctionShellCallOutput` (struct)
+- `OpenAI.FunctionShellCallOutput.Status` (enum)
+- `OpenAI.FunctionShellCallOutput.TypeValue` (enum)
+- `OpenAI.FunctionShellCallOutputContentParam` (struct)
+- `OpenAI.FunctionToolCall` (struct)
+- `OpenAI.FunctionToolCall.Status` (enum)
+- `OpenAI.FunctionToolCall.TypeValue` (enum)
+- `OpenAI.FunctionToolCallResource` (struct)
+- `OpenAI.FunctionToolCallResource.Status` (enum)
+- `OpenAI.FunctionToolCallResource.TypeValue` (enum)
+- `OpenAI.HealthAlertRuleResource` (struct)
+- `OpenAI.HealthAlertRuleResource.Condition` (enum)
+- `OpenAI.HealthAlertRuleResource.Object` (enum)
+- `OpenAI.HostedSkillParam` (enum)
+- `OpenAI.ImageEditStreamEvent` (enum)
+- `OpenAI.ImageGenStreamEvent` (enum)
+- `OpenAI.ImageGenTool` (struct)
+- `OpenAI.ImageGenTool.Action` (enum)
+- `OpenAI.ImageGenTool.Background` (enum)
+- `OpenAI.ImageGenTool.Complexity` (enum)
+- `OpenAI.ImageGenTool.InputFidelity` (enum)
+- `OpenAI.ImageGenTool.InputImageMask` (struct)
+- `OpenAI.ImageGenTool.Model` (enum)
+- `OpenAI.ImageGenTool.Model.Choice` (enum)
+- `OpenAI.ImageGenTool.Moderation` (enum)
+- `OpenAI.ImageGenTool.OutputFormat` (enum)
+- `OpenAI.ImageGenTool.Quality` (enum)
+- `OpenAI.ImageGenTool.Size` (enum)
+- `OpenAI.ImageGenTool.Size.Choice` (enum)
+- `OpenAI.ImageGenTool.TypeValue` (enum)
+- `OpenAI.ImageGenToolCall` (struct)
+- `OpenAI.ImageGenToolCall.Action` (enum)
+- `OpenAI.ImageGenToolCall.Background` (enum)
+- `OpenAI.ImageGenToolCall.OutputFormat` (enum)
+- `OpenAI.ImageGenToolCall.Quality` (enum)
+- `OpenAI.ImageGenToolCall.Size` (enum)
+- `OpenAI.ImageGenToolCall.Size.Choice` (enum)
+- `OpenAI.ImageGenToolCall.Status` (enum)
+- `OpenAI.ImageGenToolCall.TypeValue` (enum)
+- `OpenAI.ImagesResponse` (struct)
+- `OpenAI.ImagesResponse.Background` (enum)
+- `OpenAI.ImagesResponse.OutputFormat` (enum)
+- `OpenAI.ImagesResponse.Quality` (enum)
+- `OpenAI.ImagesResponse.Size` (enum)
+- `OpenAI.ImagesResponse.Size.Choice` (enum)
+- `OpenAI.InputAudioFileParam` (struct)
+- `OpenAI.InputAudioFileParam.TypeValue` (enum)
+- `OpenAI.InputAudioUrlParam` (struct)
+- `OpenAI.InputAudioUrlParam.TypeValue` (enum)
+- `OpenAI.InputContent` (enum)
+- `OpenAI.InputMessageParam` (struct)
+- `OpenAI.InputMessageParam.Role` (enum)
+- `OpenAI.InputMessageParam.TypeValue` (enum)
+- `OpenAI.InputMessageResource2` (struct)
+- `OpenAI.InputMessageResource2.Role` (enum)
+- `OpenAI.InputMessageResource2.TypeValue` (enum)
+- `OpenAI.ListBatchesResponse` (struct)
+- `OpenAI.ListBatchesResponse.Object` (enum)
+- `OpenAI.ListVectorStoresResponse` (struct)
+- `OpenAI.LiveClientConfigParam` (struct)
+- `OpenAI.LiveDecisionQuestion` (enum)
+- `OpenAI.LiveHostedShellContainerAutoParam` (struct)
+- `OpenAI.LiveHostedShellContainerAutoParam.MemoryLimit` (enum)
+- `OpenAI.LiveHostedShellContainerAutoParam.NetworkPolicy` (enum)
+- `OpenAI.LiveHostedShellContainerAutoParam.Skills` (enum)
+- `OpenAI.LiveHostedShellContainerAutoParam.TypeValue` (enum)
+- `OpenAI.LiveInitialItem` (enum)
+- `OpenAI.LiveMCPToolInputParam` (struct)
+- `OpenAI.LiveMCPToolInputParam.AllowedCallers` (enum)
+- `OpenAI.LiveMCPToolInputParam.AllowedTools` (enum)
+- `OpenAI.LiveMCPToolInputParam.RequireApproval` (enum)
+- `OpenAI.LiveMCPToolInputParam.RequireApproval.Choice` (enum)
+- `OpenAI.LiveMCPToolInputParam.TypeValue` (enum)
+- `OpenAI.LiveMediaSessionAudioParam` (struct)
+- `OpenAI.LiveSIPTransport` (struct)
+- `OpenAI.LiveSIPTransport.TypeValue` (enum)
+- `OpenAI.MCPToolCall` (struct)
+- `OpenAI.MCPToolCall.Status` (enum)
+- `OpenAI.MCPToolCall.TypeValue` (enum)
+- `OpenAI.McpOauthRefreshResource` (struct)
+- `OpenAI.MessageDeltaObject` (struct)
+- `OpenAI.MessageDeltaObject.Delta` (struct)
+- `OpenAI.MessageDeltaObject.Delta.Content` (enum)
+- `OpenAI.MessageDeltaObject.Delta.Role` (enum)
+- `OpenAI.MessageDeltaObject.Object` (enum)
+- `OpenAI.MessageItemResource` (struct)
+- `OpenAI.MessageItemResource.Phase` (enum)
+- `OpenAI.MessageItemResource.Role` (enum)
+- `OpenAI.MessageItemResource.Status` (enum)
+- `OpenAI.MessageItemResource.TypeValue` (enum)
+- `OpenAI.MessageObject` (struct)
+- `OpenAI.MessageObject.Attachments` (struct)
+- `OpenAI.MessageObject.Attachments.Tools` (enum)
+- `OpenAI.MessageObject.Content` (enum)
+- `OpenAI.MessageObject.IncompleteDetails` (struct)
+- `OpenAI.MessageObject.IncompleteDetails.Reason` (enum)
+- `OpenAI.MessageObject.Object` (enum)
+- `OpenAI.MessageObject.Role` (enum)
+- `OpenAI.MessageObject.Status` (enum)
+- `OpenAI.ModelIdsCompaction` (enum)
+- `OpenAI.ModerationParam` (struct)
+- `OpenAI.NamespaceToolParam` (struct)
+- `OpenAI.NamespaceToolParam.Tools` (enum)
+- `OpenAI.NamespaceToolParam.TypeValue` (enum)
+- `OpenAI.OrganizationApiKeySettingsResource` (struct)
+- `OpenAI.OrganizationApiKeySettingsResource.Object` (enum)
+- `OpenAI.OrganizationSpendAlertListResource` (struct)
+- `OpenAI.OrganizationSpendAlertListResource.Object` (enum)
+- `OpenAI.OrganizationSpendLimitResource` (struct)
+- `OpenAI.OrganizationSpendLimitResource.Object` (enum)
+- `OpenAI.OutcomeEvaluationResource` (struct)
+- `OpenAI.OutcomeEvaluationResource.Status` (enum)
+- `OpenAI.OutcomeEvaluationResource.Verdict` (enum)
+- `OpenAI.OutcomeInput` (enum)
+- `OpenAI.OutcomeInputResource` (enum)
+- `OpenAI.OutputTextContent` (struct)
+- `OpenAI.OutputTextContent.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolConfigParamMcp` (struct)
+- `OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin` (enum)
+- `OpenAI.PersistedAgentToolConfigParamMcp.TypeValue` (enum)
+- `OpenAI.PersistedAgentToolResourceMcp` (struct)
+- `OpenAI.PersistedAgentToolResourceMcp.ConnectionOrigin` (enum)
+- `OpenAI.PersistedAgentToolResourceMcp.TypeValue` (enum)
+- `OpenAI.PlatformFederationRuleListResource` (struct)
+- `OpenAI.PlatformFederationRuleListResource.Object` (enum)
+- `OpenAI.PlatformProviderListResource` (struct)
+- `OpenAI.PlatformProviderListResource.Object` (enum)
+- `OpenAI.PredictionContent` (struct)
+- `OpenAI.PredictionContent.Content` (enum)
+- `OpenAI.PredictionContent.TypeValue` (enum)
+- `OpenAI.ProjectApiKey` (struct)
+- `OpenAI.ProjectApiKey.Object` (enum)
+- `OpenAI.ProjectApiKey.Owner` (struct)
+- `OpenAI.ProjectApiKey.Owner.TypeValue` (enum)
+- `OpenAI.ProjectApiKey.OwnerProjectAccess` (enum)
+- `OpenAI.ProjectApiKey.Status` (enum)
+- `OpenAI.ProjectApiKeyExpiryPolicyResource` (struct)
+- `OpenAI.ProjectApiKeyExpiryPolicyResource.Object` (enum)
+- `OpenAI.ProjectGroupListResource` (struct)
+- `OpenAI.ProjectGroupListResource.Object` (enum)
+- `OpenAI.ProjectHostedToolPermissions` (struct)
+- `OpenAI.ProjectListResponse` (struct)
+- `OpenAI.ProjectListResponse.Object` (enum)
+- `OpenAI.ProjectRateLimitListResponse` (struct)
+- `OpenAI.ProjectRateLimitListResponse.Object` (enum)
+- `OpenAI.ProjectServiceAccountApiKey` (struct)
+- `OpenAI.ProjectServiceAccountApiKey.Object` (enum)
+- `OpenAI.ProjectServiceAccountListResponse` (struct)
+- `OpenAI.ProjectServiceAccountListResponse.Object` (enum)
+- `OpenAI.ProjectSpendAlert` (struct)
+- `OpenAI.ProjectSpendAlert.Currency` (enum)
+- `OpenAI.ProjectSpendAlert.Interval` (enum)
+- `OpenAI.ProjectSpendAlert.Object` (enum)
+- `OpenAI.ProjectSpendAlertListResource` (struct)
+- `OpenAI.ProjectSpendAlertListResource.Object` (enum)
+- `OpenAI.ProjectSpendLimitResource` (struct)
+- `OpenAI.ProjectSpendLimitResource.Object` (enum)
+- `OpenAI.ProjectUserListResponse` (struct)
+- `OpenAI.PromptCacheDiagnostics` (enum)
+- `OpenAI.ProvenanceResource` (struct)
+- `OpenAI.ProvenanceResource.Object` (enum)
+- `OpenAI.ProvenanceResource.Results` (enum)
+- `OpenAI.PublicDecisionsUsageResponseResource` (struct)
+- `OpenAI.PublicDecisionsUsageResponseResource.Object` (enum)
+- `OpenAI.PublicEnvironmentResource` (struct)
+- `OpenAI.PublicEnvironmentResource.Object` (enum)
+- `OpenAI.PublicEnvironmentResource.Status` (enum)
+- `OpenAI.PublicEnvironmentResource.TypeValue` (enum)
+- `OpenAI.PublicOrganizationCostBucketModel` (struct)
+- `OpenAI.PublicOrganizationCostBucketModel.Object` (enum)
+- `OpenAI.PublicOrganizationCostResultModel` (struct)
+- `OpenAI.PublicOrganizationCostResultModel.CompletionWindow` (enum)
+- `OpenAI.PublicOrganizationCostResultModel.Object` (enum)
+- `OpenAI.PublicRoleListResource` (struct)
+- `OpenAI.PublicRoleListResource.Object` (enum)
+- `OpenAI.RankingOptions` (struct)
+- `OpenAI.RankingOptions.Ranker` (enum)
+- `OpenAI.RealtimeSessionCreateResponse` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.Audio` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.Audio.Input` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateResponse.Audio.Input.TurnDetection` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.Audio.Output` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.MaxOutputTokens` (enum)
+- `OpenAI.RealtimeSessionCreateResponse.Tracing` (enum)
+- `OpenAI.RealtimeSessionCreateResponse.Tracing.TracingConfiguration` (struct)
+- `OpenAI.RealtimeSessionCreateResponse.TurnDetection` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.TurnDetection` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.TurnDetection.SemanticVad` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.TurnDetection.SemanticVad.Eagerness` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.TurnDetection.SemanticVad.TypeValue` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.TurnDetection.ServerVad` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.Audio.Input.TurnDetection.ServerVad.TypeValue` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateRequestGA.TypeValue` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponse` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponse.ClientSecret` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponse.TurnDetection` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.TurnDetection` (struct)
+- `OpenAI.RealtimeTranscriptionSessionCreateResponseGA.TypeValue` (enum)
+- `OpenAI.RealtimeTranslationClientSecretCreateResponse` (struct)
+- `OpenAI.ReasoningItem` (struct)
+- `OpenAI.ReasoningItem.Status` (enum)
+- `OpenAI.ReasoningItem.TypeValue` (enum)
+- `OpenAI.ReasoningItemResource` (struct)
+- `OpenAI.ReasoningItemResource.Status` (enum)
+- `OpenAI.ReasoningItemResource.TypeValue` (enum)
+- `OpenAI.ResponseShellCallOutputContentDeltaStreamingEvent` (struct)
+- `OpenAI.ResponseShellCallOutputContentDeltaStreamingEvent.TypeValue` (enum)
+- `OpenAI.ResponseTextDeltaEvent` (struct)
+- `OpenAI.ResponseTextDeltaEvent.TypeValue` (enum)
+- `OpenAI.ResponseTextDoneEvent` (struct)
+- `OpenAI.ResponseTextDoneEvent.TypeValue` (enum)
+- `OpenAI.ResponseUsage` (struct)
+- `OpenAI.ResponseUsage.InputTokensDetails` (struct)
+- `OpenAI.ResponseUsage.OutputTokensDetails` (struct)
+- `OpenAI.ResponseUsageResource` (struct)
+- `OpenAI.RoleListResource` (struct)
+- `OpenAI.RoleListResource.Object` (enum)
+- `OpenAI.RotateMcpOauthTokenEndpointAuthParam` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeObject.CodeInterpreter` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeObject.CodeInterpreter.Outputs` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsCodeObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsToolCallsCodeObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsCodeObject.CodeInterpreter` (struct)
+- `OpenAI.RunStepDetailsToolCallsCodeObject.CodeInterpreter.Outputs` (enum)
+- `OpenAI.RunStepDetailsToolCallsCodeObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsToolCallsFileSearchObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsFileSearchObject.FileSearch` (struct)
+- `OpenAI.RunStepDetailsToolCallsFileSearchObject.TypeValue` (enum)
+- `OpenAI.SafetyCaseResource` (struct)
+- `OpenAI.SafetyCaseResource.Object` (enum)
+- `OpenAI.SessionArtifactListResource` (struct)
+- `OpenAI.SessionArtifactListResource.Object` (enum)
+- `OpenAI.SessionEnvironmentStateResource` (struct)
+- `OpenAI.SessionEnvironmentStateResource.Status` (enum)
+- `OpenAI.SessionEventAgentSessionBudgetConsumedPercentage` (struct)
+- `OpenAI.SessionEventAgentSessionBudgetConsumedPercentage.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnContentPartAdded` (struct)
+- `OpenAI.SessionEventAgentSessionTurnContentPartAdded.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnContentPartDone` (struct)
+- `OpenAI.SessionEventAgentSessionTurnContentPartDone.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAdded` (struct)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartAdded.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDone` (struct)
+- `OpenAI.SessionEventAgentSessionTurnReasoningSummaryPartDone.TypeValue` (enum)
+- `OpenAI.SessionEventError` (struct)
+- `OpenAI.SessionEventError.TypeValue` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue` (enum)
+- `OpenAI.SessionRequiredActionResourceMcpApprovalRequest` (struct)
+- `OpenAI.SessionRequiredActionResourceMcpApprovalRequest.TypeValue` (enum)
+- `OpenAI.SessionTextParam` (enum)
+- `OpenAI.SessionTraceListResource` (struct)
+- `OpenAI.SessionTraceListResource.Object` (enum)
+- `OpenAI.SkillListResource` (struct)
+- `OpenAI.SkillListResource.Object` (enum)
+- `OpenAI.SkillVersionListResource` (struct)
+- `OpenAI.SkillVersionListResource.Object` (enum)
+- `OpenAI.SpendLimitEnforcement` (struct)
+- `OpenAI.StaticChunkingStrategyRequestParam` (struct)
+- `OpenAI.StaticChunkingStrategyRequestParam.TypeValue` (enum)
+- `OpenAI.StaticChunkingStrategyResponseParam` (struct)
+- `OpenAI.StaticChunkingStrategyResponseParam.TypeValue` (enum)
+- `OpenAI.SvgParam` (struct)
+- `OpenAI.TaskGroupItem` (struct)
+- `OpenAI.TaskGroupItem.Object` (enum)
+- `OpenAI.TaskGroupItem.TypeValue` (enum)
+- `OpenAI.TextFormatParam` (enum)
+- `OpenAI.TextFormatResource` (enum)
+- `OpenAI.TextResponseFormatConfiguration` (enum)
+- `OpenAI.ThreadResource` (struct)
+- `OpenAI.ThreadResource.Object` (enum)
+- `OpenAI.ThreadResource.Status` (enum)
+- `OpenAI.TokenUsageResource` (struct)
+- `OpenAI.ToolAudioContent` (struct)
+- `OpenAI.ToolAudioContent.TypeValue` (enum)
+- `OpenAI.ToolCallCaller` (enum)
+- `OpenAI.ToolCallCallerParam` (enum)
+- `OpenAI.ToolChoiceParam` (enum)
+- `OpenAI.ToolChoiceParam.Choice` (enum)
+- `OpenAI.TranscriptTextDoneEvent` (struct)
+- `OpenAI.TranscriptTextDoneEvent.Logprobs` (struct)
+- `OpenAI.TranscriptTextDoneEvent.TypeValue` (enum)
+- `OpenAI.UpdateAlertRuleNotificationsParams` (struct)
+- `OpenAI.Upload` (struct)
+- `OpenAI.Upload.Status` (enum)
+- `OpenAI.UrlAnnotation` (struct)
+- `OpenAI.UrlAnnotation.TypeValue` (enum)
+- `OpenAI.UsageTimeBucket` (struct)
+- `OpenAI.UsageTimeBucket.Object` (enum)
+- `OpenAI.UsageTimeBucket.Results` (enum)
+- `OpenAI.UserListResource` (struct)
+- `OpenAI.UserListResource.Object` (enum)
+- `OpenAI.UserListResponse` (struct)
+- `OpenAI.UserListResponse.Object` (enum)
+- `OpenAI.UserRoleAssignment` (struct)
+- `OpenAI.UserRoleAssignment.Object` (enum)
+- `OpenAI.V1OrganizationExternalKeysPostRequest` (enum)
+- `OpenAI.VaultCredentialNetworkingParam` (enum)
+- `OpenAI.VaultCredentialNetworkingResource` (enum)
+- `OpenAI.VaultListResource` (struct)
+- `OpenAI.VaultListResource.Object` (enum)
+- `OpenAI.VectorStoreObject` (struct)
+- `OpenAI.VectorStoreObject.FileCounts` (struct)
+- `OpenAI.VectorStoreObject.Object` (enum)
+- `OpenAI.VectorStoreObject.Status` (enum)
+- `OpenAI.VectorStoreSearchResultItem` (struct)
+- `OpenAI.VectorStoreSearchResultItem.Attributes` (enum)
+- `OpenAI.VideoFrameOptions` (struct)
+- `OpenAI.VideoFrameOptionsParam` (struct)
+- `OpenAI.VideoMedia` (struct)
+- `OpenAI.VideoMediaParam` (struct)
+- `OpenAI.VideoMetadataCallOutput` (struct)
+- `OpenAI.VideoMetadataCallOutput.Execution` (enum)
+- `OpenAI.VideoMetadataCallOutput.Output` (enum)
+- `OpenAI.VideoMetadataCallOutput.TypeValue` (enum)
+- `OpenAI.VideoMetadataCallOutputItemParam` (struct)
+- `OpenAI.VideoMetadataCallOutputItemParam.Execution` (enum)
+- `OpenAI.VideoMetadataCallOutputItemParam.Output` (enum)
+- `OpenAI.VideoMetadataCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.VoiceConsentListResource` (struct)
+- `OpenAI.VoiceConsentListResource.Object` (enum)
+- `OpenAI.VoiceIdsOrCustomVoice` (enum)
+- `OpenAI.VoiceIdsOrCustomVoice.Object` (struct)
+- `OpenAI.WebSearchActionResource` (enum)
+- `OpenAI.WebSearchPreviewTool` (struct)
+- `OpenAI.WebSearchPreviewTool.SearchContentTypes` (enum)
+- `OpenAI.WebSearchPreviewTool.SearchContextSize` (enum)
+- `OpenAI.WebSearchPreviewTool.TypeValue` (enum)
+- `OpenAI.WebSearchResult` (enum)
+- `OpenAI.WebSearchResult.TextResult` (struct)
+- `OpenAI.WebSearchResult.TextResult.TypeValue` (enum)
+- `OpenAI.WebSearchTool` (struct)
+- `OpenAI.WebSearchTool.Filters` (struct)
+- `OpenAI.WebSearchTool.SearchContentTypes` (enum)
+- `OpenAI.WebSearchTool.SearchContextSize` (enum)
+- `OpenAI.WebSearchTool.TypeValue` (enum)
+- `OpenAI.WebSearchTool.UserLocation` (struct)
+- `OpenAI.WebSearchTool.UserLocation.TypeValue` (enum)
+- `OpenAI.WebhookEndpointListResource` (struct)
+- `OpenAI.WebhookEndpointListResource.Object` (enum)
+- `OpenAI.WorkflowParam` (struct)
+- `OpenAI.WorkflowParam.StateVariables` (enum)
+
+### OpenAI_Types_5
+
+- `OpenAI.AgentEnvironmentListResource` (struct)
+- `OpenAI.AgentEnvironmentListResource.Object` (enum)
+- `OpenAI.AgentEnvironmentParam` (enum)
+- `OpenAI.AgentEnvironmentParamOpenaiHosted` (struct)
+- `OpenAI.AgentEnvironmentParamOpenaiHosted.ContainerSize` (enum)
+- `OpenAI.AgentEnvironmentParamOpenaiHosted.TypeValue` (enum)
+- `OpenAI.AgentOutputItemResource` (enum)
+- `OpenAI.AgentResource` (struct)
+- `OpenAI.AgentResource.Object` (enum)
+- `OpenAI.AgentResource.ServiceTier` (enum)
+- `OpenAI.AgentToolConfigParam` (enum)
+- `OpenAI.AgentToolResource` (enum)
+- `OpenAI.AnswerResource` (enum)
+- `OpenAI.AssistantMessageItem` (struct)
+- `OpenAI.AssistantMessageItem.Object` (enum)
+- `OpenAI.AssistantMessageItem.TypeValue` (enum)
+- `OpenAI.AuditLog` (struct)
+- `OpenAI.AuditLog.ApiKeyCreated` (struct)
+- `OpenAI.AuditLog.ApiKeyCreated.Data` (struct)
+- `OpenAI.AuditLog.ApiKeyDeleted` (struct)
+- `OpenAI.AuditLog.ApiKeyUpdated` (struct)
+- `OpenAI.AuditLog.ApiKeyUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.CertificateCreated` (struct)
+- `OpenAI.AuditLog.CertificateDeleted` (struct)
+- `OpenAI.AuditLog.CertificateUpdated` (struct)
+- `OpenAI.AuditLog.CertificatesActivated` (struct)
+- `OpenAI.AuditLog.CertificatesActivated.Certificates` (struct)
+- `OpenAI.AuditLog.CertificatesDeactivated` (struct)
+- `OpenAI.AuditLog.CertificatesDeactivated.Certificates` (struct)
+- `OpenAI.AuditLog.CheckpointPermissionCreated` (struct)
+- `OpenAI.AuditLog.CheckpointPermissionCreated.Data` (struct)
+- `OpenAI.AuditLog.CheckpointPermissionDeleted` (struct)
+- `OpenAI.AuditLog.ExternalKeyRegistered` (struct)
+- `OpenAI.AuditLog.ExternalKeyRemoved` (struct)
+- `OpenAI.AuditLog.ExternalStorageRegistered` (struct)
+- `OpenAI.AuditLog.ExternalStorageRegistered.Data` (struct)
+- `OpenAI.AuditLog.ExternalStorageRegistered.Data.Provider` (enum)
+- `OpenAI.AuditLog.ExternalStorageRegistered.Data.Provider.CustomEndpoint` (struct)
+- `OpenAI.AuditLog.ExternalStorageRegistered.Data.Provider.CustomEndpoint.TypeValue` (enum)
+- `OpenAI.AuditLog.ExternalStorageRemoved` (struct)
+- `OpenAI.AuditLog.GroupCreated` (struct)
+- `OpenAI.AuditLog.GroupCreated.Data` (struct)
+- `OpenAI.AuditLog.GroupDeleted` (struct)
+- `OpenAI.AuditLog.GroupUpdated` (struct)
+- `OpenAI.AuditLog.GroupUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.InviteAccepted` (struct)
+- `OpenAI.AuditLog.InviteDeleted` (struct)
+- `OpenAI.AuditLog.InviteSent` (struct)
+- `OpenAI.AuditLog.InviteSent.Data` (struct)
+- `OpenAI.AuditLog.IpAllowlistConfigActivated` (struct)
+- `OpenAI.AuditLog.IpAllowlistConfigActivated.Configs` (struct)
+- `OpenAI.AuditLog.IpAllowlistConfigDeactivated` (struct)
+- `OpenAI.AuditLog.IpAllowlistConfigDeactivated.Configs` (struct)
+- `OpenAI.AuditLog.IpAllowlistCreated` (struct)
+- `OpenAI.AuditLog.IpAllowlistDeleted` (struct)
+- `OpenAI.AuditLog.IpAllowlistUpdated` (struct)
+- `OpenAI.AuditLog.LoginFailed` (struct)
+- `OpenAI.AuditLog.LogoutFailed` (struct)
+- `OpenAI.AuditLog.OrganizationUpdated` (struct)
+- `OpenAI.AuditLog.OrganizationUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.Project` (struct)
+- `OpenAI.AuditLog.ProjectArchived` (struct)
+- `OpenAI.AuditLog.ProjectCreated` (struct)
+- `OpenAI.AuditLog.ProjectCreated.Data` (struct)
+- `OpenAI.AuditLog.ProjectDeleted` (struct)
+- `OpenAI.AuditLog.ProjectUpdated` (struct)
+- `OpenAI.AuditLog.ProjectUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.RateLimitDeleted` (struct)
+- `OpenAI.AuditLog.RateLimitUpdated` (struct)
+- `OpenAI.AuditLog.RateLimitUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.RoleAssignmentCreated` (struct)
+- `OpenAI.AuditLog.RoleAssignmentDeleted` (struct)
+- `OpenAI.AuditLog.RoleBoundToResource` (struct)
+- `OpenAI.AuditLog.RoleBoundToResource.Source` (enum)
+- `OpenAI.AuditLog.RoleCreated` (struct)
+- `OpenAI.AuditLog.RoleDeleted` (struct)
+- `OpenAI.AuditLog.RoleUnboundFromResource` (struct)
+- `OpenAI.AuditLog.RoleUnboundFromResource.Source` (enum)
+- `OpenAI.AuditLog.RoleUpdated` (struct)
+- `OpenAI.AuditLog.RoleUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.ScimDisabled` (struct)
+- `OpenAI.AuditLog.ScimEnabled` (struct)
+- `OpenAI.AuditLog.ServiceAccountCreated` (struct)
+- `OpenAI.AuditLog.ServiceAccountCreated.Data` (struct)
+- `OpenAI.AuditLog.ServiceAccountDeleted` (struct)
+- `OpenAI.AuditLog.ServiceAccountUpdated` (struct)
+- `OpenAI.AuditLog.ServiceAccountUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.TypeValue` (enum)
+- `OpenAI.AuditLog.UserAdded` (struct)
+- `OpenAI.AuditLog.UserAdded.Data` (struct)
+- `OpenAI.AuditLog.UserDeleted` (struct)
+- `OpenAI.AuditLog.UserUpdated` (struct)
+- `OpenAI.AuditLog.UserUpdated.ChangesRequested` (struct)
+- `OpenAI.AuditLog.WorkloadIdentityProviderCreated` (struct)
+- `OpenAI.AuditLog.WorkloadIdentityProviderDeleted` (struct)
+- `OpenAI.AuditLog.WorkloadIdentityProviderMappingCreated` (struct)
+- `OpenAI.AuditLog.WorkloadIdentityProviderMappingDeleted` (struct)
+- `OpenAI.AuditLog.WorkloadIdentityProviderMappingUpdated` (struct)
+- `OpenAI.AuditLog.WorkloadIdentityProviderUpdated` (struct)
+- `OpenAI.AutomationAgentConfigResource` (struct)
+- `OpenAI.AutomationAgentConfigResource.ServiceTier` (enum)
+- `OpenAI.AutomationEnvironmentResource` (enum)
+- `OpenAI.BetaAgentMessage` (struct)
+- `OpenAI.BetaAgentMessage.Content` (enum)
+- `OpenAI.BetaAgentMessage.TypeValue` (enum)
+- `OpenAI.BetaCodeInterpreterTool` (struct)
+- `OpenAI.BetaCodeInterpreterTool.AllowedCallers` (enum)
+- `OpenAI.BetaCodeInterpreterTool.Container` (enum)
+- `OpenAI.BetaCodeInterpreterTool.TypeValue` (enum)
+- `OpenAI.BetaComputerToolCall` (struct)
+- `OpenAI.BetaComputerToolCall.Status` (enum)
+- `OpenAI.BetaComputerToolCall.TypeValue` (enum)
+- `OpenAI.BetaConfigurationToolDefinition` (enum)
+- `OpenAI.BetaCustomToolCallOutput` (struct)
+- `OpenAI.BetaCustomToolCallOutput.Output` (enum)
+- `OpenAI.BetaCustomToolCallOutput.TypeValue` (enum)
+- `OpenAI.BetaCustomToolCallOutputResource` (struct)
+- `OpenAI.BetaCustomToolCallOutputResource.Output` (enum)
+- `OpenAI.BetaCustomToolCallOutputResource.Status` (enum)
+- `OpenAI.BetaCustomToolCallOutputResource.TypeValue` (enum)
+- `OpenAI.BetaEasyInputMessage` (struct)
+- `OpenAI.BetaEasyInputMessage.Content` (enum)
+- `OpenAI.BetaEasyInputMessage.Phase` (enum)
+- `OpenAI.BetaEasyInputMessage.Role` (enum)
+- `OpenAI.BetaFileSearchTool` (struct)
+- `OpenAI.BetaFileSearchTool.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellCallOutputItemParam` (struct)
+- `OpenAI.BetaFunctionShellCallOutputItemParam.Status` (enum)
+- `OpenAI.BetaFunctionShellCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionShellToolParam` (struct)
+- `OpenAI.BetaFunctionShellToolParam.AllowedCallers` (enum)
+- `OpenAI.BetaFunctionShellToolParam.Environment` (enum)
+- `OpenAI.BetaFunctionShellToolParam.TypeValue` (enum)
+- `OpenAI.BetaFunctionToolCallOutput` (struct)
+- `OpenAI.BetaFunctionToolCallOutput.Output` (enum)
+- `OpenAI.BetaFunctionToolCallOutput.Status` (enum)
+- `OpenAI.BetaFunctionToolCallOutput.TypeValue` (enum)
+- `OpenAI.BetaFunctionToolCallOutputResource` (struct)
+- `OpenAI.BetaFunctionToolCallOutputResource.Output` (enum)
+- `OpenAI.BetaFunctionToolCallOutputResource.Status` (enum)
+- `OpenAI.BetaFunctionToolCallOutputResource.TypeValue` (enum)
+- `OpenAI.BetaInputAudioParam` (enum)
+- `OpenAI.BetaInputMessage` (struct)
+- `OpenAI.BetaInputMessage.Role` (enum)
+- `OpenAI.BetaInputMessage.Status` (enum)
+- `OpenAI.BetaInputMessageResource` (struct)
+- `OpenAI.BetaInputMessageResource.Role` (enum)
+- `OpenAI.BetaInputMessageResource.Status` (enum)
+- `OpenAI.BetaInputMessageResource.TypeValue` (enum)
+- `OpenAI.BetaMessage` (struct)
+- `OpenAI.BetaMessage.Content` (enum)
+- `OpenAI.BetaMessage.Phase` (enum)
+- `OpenAI.BetaMessage.Role` (enum)
+- `OpenAI.BetaMessage.Status` (enum)
+- `OpenAI.BetaMessage.TypeValue` (enum)
+- `OpenAI.BetaMultiAgentCallOutput` (struct)
+- `OpenAI.BetaMultiAgentCallOutput.Action` (enum)
+- `OpenAI.BetaMultiAgentCallOutput.TypeValue` (enum)
+- `OpenAI.BetaOutputContent` (enum)
+- `OpenAI.BetaOutputMessage` (struct)
+- `OpenAI.BetaOutputMessage.Phase` (enum)
+- `OpenAI.BetaOutputMessage.Role` (enum)
+- `OpenAI.BetaOutputMessage.Status` (enum)
+- `OpenAI.BetaOutputMessage.TypeValue` (enum)
+- `OpenAI.BetaOutputMessageContent` (enum)
+- `OpenAI.BetaReplayTool` (enum)
+- `OpenAI.BetaResponseContentPartAddedEvent` (struct)
+- `OpenAI.BetaResponseContentPartAddedEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseContentPartDoneEvent` (struct)
+- `OpenAI.BetaResponseContentPartDoneEvent.TypeValue` (enum)
+- `OpenAI.BetaResponseContextTool` (enum)
+- `OpenAI.BetaResponsesUserInputContent` (enum)
+- `OpenAI.BetaTool` (enum)
+- `OpenAI.BetaToolSearchOutputTool` (enum)
+- `OpenAI.BetaVideoInputItemParam` (enum)
+- `OpenAI.ChatCompletionList` (struct)
+- `OpenAI.ChatCompletionList.Object` (enum)
+- `OpenAI.ChatCompletionRequestAssistantMessage` (struct)
+- `OpenAI.ChatCompletionRequestAssistantMessage.Audio` (struct)
+- `OpenAI.ChatCompletionRequestAssistantMessage.Content` (enum)
+- `OpenAI.ChatCompletionRequestAssistantMessage.FunctionCall` (struct)
+- `OpenAI.ChatCompletionRequestAssistantMessage.Role` (enum)
+- `OpenAI.ChatCompletionRequestAssistantMessage.ToolCalls` (enum)
+- `OpenAI.ChatCompletionRequestMessage` (enum)
+- `OpenAI.ChatCompletionRequestUserMessage` (struct)
+- `OpenAI.ChatCompletionRequestUserMessage.Content` (enum)
+- `OpenAI.ChatCompletionRequestUserMessage.Role` (enum)
+- `OpenAI.CodeInterpreterTool` (struct)
+- `OpenAI.CodeInterpreterTool.AllowedCallers` (enum)
+- `OpenAI.CodeInterpreterTool.Container` (enum)
+- `OpenAI.CodeInterpreterTool.TypeValue` (enum)
+- `OpenAI.ComputerToolCall` (struct)
+- `OpenAI.ComputerToolCall.Status` (enum)
+- `OpenAI.ComputerToolCall.TypeValue` (enum)
+- `OpenAI.ConfigurationToolDefinition` (enum)
+- `OpenAI.CreateChatCompletionResponse` (struct)
+- `OpenAI.CreateChatCompletionResponse.Choices` (struct)
+- `OpenAI.CreateChatCompletionResponse.Choices.FinishReason` (enum)
+- `OpenAI.CreateChatCompletionResponse.Choices.Logprobs` (struct)
+- `OpenAI.CreateChatCompletionResponse.Object` (enum)
+- `OpenAI.CreateChatCompletionResponse.ServiceTier` (enum)
+- `OpenAI.CreateChatCompletionStreamResponse` (struct)
+- `OpenAI.CreateChatCompletionStreamResponse.Choices` (struct)
+- `OpenAI.CreateChatCompletionStreamResponse.Choices.FinishReason` (enum)
+- `OpenAI.CreateChatCompletionStreamResponse.Choices.Logprobs` (struct)
+- `OpenAI.CreateChatCompletionStreamResponse.Object` (enum)
+- `OpenAI.CreateChatCompletionStreamResponse.ServiceTier` (enum)
+- `OpenAI.CreateEnvironmentParamOpenaiHosted` (struct)
+- `OpenAI.CreateEnvironmentParamOpenaiHosted.TypeValue` (enum)
+- `OpenAI.CreateVaultCredentialAuthParam` (enum)
+- `OpenAI.CreateVaultCredentialAuthParamMcpOauth` (struct)
+- `OpenAI.CreateVaultCredentialAuthParamMcpOauth.TypeValue` (enum)
+- `OpenAI.CreateVectorStoreFileRequest` (struct)
+- `OpenAI.CreateVectorStoreFileRequest.Attributes` (enum)
+- `OpenAI.CustomToolCallOutput` (struct)
+- `OpenAI.CustomToolCallOutput.Output` (enum)
+- `OpenAI.CustomToolCallOutput.TypeValue` (enum)
+- `OpenAI.CustomToolCallOutputResource` (struct)
+- `OpenAI.CustomToolCallOutputResource.Output` (enum)
+- `OpenAI.CustomToolCallOutputResource.Status` (enum)
+- `OpenAI.CustomToolCallOutputResource.TypeValue` (enum)
+- `OpenAI.DecisionInput` (enum)
+- `OpenAI.DecisionInput.List` (enum)
+- `OpenAI.DecisionInputMessage` (enum)
+- `OpenAI.EasyInputMessage` (struct)
+- `OpenAI.EasyInputMessage.Content` (enum)
+- `OpenAI.EasyInputMessage.Phase` (enum)
+- `OpenAI.EasyInputMessage.Role` (enum)
+- `OpenAI.EnvironmentParamOpenaiHosted` (struct)
+- `OpenAI.EnvironmentParamOpenaiHosted.ContainerSize` (enum)
+- `OpenAI.EnvironmentParamOpenaiHosted.TypeValue` (enum)
+- `OpenAI.EnvironmentResource` (enum)
+- `OpenAI.EnvironmentTemplateListResource` (struct)
+- `OpenAI.EnvironmentTemplateListResource.Object` (enum)
+- `OpenAI.ErrorEvent` (struct)
+- `OpenAI.ErrorEvent.Event` (enum)
+- `OpenAI.EvalItemContent` (enum)
+- `OpenAI.FileSearchTool` (struct)
+- `OpenAI.FileSearchTool.TypeValue` (enum)
+- `OpenAI.FunctionCallOutputItemResource` (struct)
+- `OpenAI.FunctionCallOutputItemResource.Status` (enum)
+- `OpenAI.FunctionCallOutputItemResource.TypeValue` (enum)
+- `OpenAI.FunctionShellCallOutputItemParam` (struct)
+- `OpenAI.FunctionShellCallOutputItemParam.Status` (enum)
+- `OpenAI.FunctionShellCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.FunctionShellToolParam` (struct)
+- `OpenAI.FunctionShellToolParam.AllowedCallers` (enum)
+- `OpenAI.FunctionShellToolParam.Environment` (enum)
+- `OpenAI.FunctionShellToolParam.TypeValue` (enum)
+- `OpenAI.FunctionToolCallOutput` (struct)
+- `OpenAI.FunctionToolCallOutput.Output` (enum)
+- `OpenAI.FunctionToolCallOutput.Status` (enum)
+- `OpenAI.FunctionToolCallOutput.TypeValue` (enum)
+- `OpenAI.FunctionToolCallOutputResource` (struct)
+- `OpenAI.FunctionToolCallOutputResource.Output` (enum)
+- `OpenAI.FunctionToolCallOutputResource.Status` (enum)
+- `OpenAI.FunctionToolCallOutputResource.TypeValue` (enum)
+- `OpenAI.HealthAlertRulePageResource` (struct)
+- `OpenAI.HealthAlertRulePageResource.Object` (enum)
+- `OpenAI.InputAudioParam` (enum)
+- `OpenAI.InputMessage` (struct)
+- `OpenAI.InputMessage.Role` (enum)
+- `OpenAI.InputMessage.Status` (enum)
+- `OpenAI.InputMessageResource` (struct)
+- `OpenAI.InputMessageResource.Role` (enum)
+- `OpenAI.InputMessageResource.Status` (enum)
+- `OpenAI.InputMessageResource.TypeValue` (enum)
+- `OpenAI.ListAssistantsResponse` (struct)
+- `OpenAI.ListMessagesResponse` (struct)
+- `OpenAI.ListRunsResponse` (struct)
+- `OpenAI.ListVectorStoreFilesResponse` (struct)
+- `OpenAI.LiveDecisionQuestionsInputParam` (struct)
+- `OpenAI.LiveDecisionsSettingsInputParam` (struct)
+- `OpenAI.LiveHostedShellToolInputParam` (struct)
+- `OpenAI.LiveHostedShellToolInputParam.Environment` (enum)
+- `OpenAI.LiveHostedShellToolInputParam.TypeValue` (enum)
+- `OpenAI.Message` (struct)
+- `OpenAI.Message.Content` (enum)
+- `OpenAI.Message.Phase` (enum)
+- `OpenAI.Message.Role` (enum)
+- `OpenAI.Message.Status` (enum)
+- `OpenAI.Message.TypeValue` (enum)
+- `OpenAI.MessageStreamEvent` (enum)
+- `OpenAI.MessageStreamEvent.ThreadMessageCompleted` (struct)
+- `OpenAI.MessageStreamEvent.ThreadMessageCompleted.Event` (enum)
+- `OpenAI.MessageStreamEvent.ThreadMessageCreated` (struct)
+- `OpenAI.MessageStreamEvent.ThreadMessageCreated.Event` (enum)
+- `OpenAI.MessageStreamEvent.ThreadMessageDelta` (struct)
+- `OpenAI.MessageStreamEvent.ThreadMessageDelta.Event` (enum)
+- `OpenAI.MessageStreamEvent.ThreadMessageInProgress` (struct)
+- `OpenAI.MessageStreamEvent.ThreadMessageInProgress.Event` (enum)
+- `OpenAI.MessageStreamEvent.ThreadMessageIncomplete` (struct)
+- `OpenAI.MessageStreamEvent.ThreadMessageIncomplete.Event` (enum)
+- `OpenAI.OutcomeEvaluationListResource` (struct)
+- `OpenAI.OutcomeEvaluationListResource.Object` (enum)
+- `OpenAI.OutcomeParams` (struct)
+- `OpenAI.OutputContent` (enum)
+- `OpenAI.OutputMessageContent` (enum)
+- `OpenAI.PersistedAgentToolConfigParam` (enum)
+- `OpenAI.PersistedAgentToolResource` (enum)
+- `OpenAI.ProjectApiKeyListResponse` (struct)
+- `OpenAI.ProjectApiKeyListResponse.Object` (enum)
+- `OpenAI.ProjectServiceAccountCreateResponse` (struct)
+- `OpenAI.ProjectServiceAccountCreateResponse.Object` (enum)
+- `OpenAI.ProjectServiceAccountCreateResponse.Role` (enum)
+- `OpenAI.PublicOrganizationCostsResource` (struct)
+- `OpenAI.PublicOrganizationCostsResource.Object` (enum)
+- `OpenAI.QuestionParam` (enum)
+- `OpenAI.QuestionParamChoice` (struct)
+- `OpenAI.QuestionParamChoice.Instructions` (enum)
+- `OpenAI.QuestionParamChoice.TypeValue` (enum)
+- `OpenAI.QuestionParamPredicate` (struct)
+- `OpenAI.QuestionParamPredicate.Instructions` (enum)
+- `OpenAI.QuestionParamPredicate.TypeValue` (enum)
+- `OpenAI.QuestionParamScore` (struct)
+- `OpenAI.QuestionParamScore.Instructions` (enum)
+- `OpenAI.QuestionParamScore.TypeValue` (enum)
+- `OpenAI.RealtimeCreateClientSecretResponse` (struct)
+- `OpenAI.RealtimeCreateClientSecretResponse.Session` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.TurnDetection` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.TurnDetection.SemanticVad` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.TurnDetection.SemanticVad.Eagerness` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.TurnDetection.SemanticVad.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.TurnDetection.ServerVad` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Input.TurnDetection.ServerVad.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Audio.Output` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.MaxOutputTokens` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Model` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Model.Choice` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.OutputModalities` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Prompt` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.Prompt.Variables` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.ToolChoice` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.ToolChoice.Choice` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Tools` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Tracing` (enum)
+- `OpenAI.RealtimeSessionCreateRequestGA.Tracing.TracingConfiguration` (struct)
+- `OpenAI.RealtimeSessionCreateRequestGA.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.NoiseReduction` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.NoiseReduction.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.TurnDetection` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.TurnDetection.SemanticVad` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.TurnDetection.SemanticVad.Eagerness` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.TurnDetection.SemanticVad.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.TurnDetection.ServerVad` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Input.TurnDetection.ServerVad.TypeValue` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Audio.Output` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.MaxOutputTokens` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Model` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Model.Choice` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Object` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.OutputModalities` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Prompt` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.Prompt.Variables` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.ToolChoice` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.ToolChoice.Choice` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Tools` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Tracing` (enum)
+- `OpenAI.RealtimeSessionCreateResponseGA.Tracing.TracingConfiguration` (struct)
+- `OpenAI.RealtimeSessionCreateResponseGA.TypeValue` (enum)
+- `OpenAI.Reasoning` (struct)
+- `OpenAI.Reasoning.Context` (enum)
+- `OpenAI.Reasoning.Effort` (enum)
+- `OpenAI.Reasoning.GenerateSummary` (enum)
+- `OpenAI.Reasoning.Summary` (enum)
+- `OpenAI.ResolvedReasoning` (struct)
+- `OpenAI.ResolvedReasoning.Context` (enum)
+- `OpenAI.ResolvedReasoning.Effort` (enum)
+- `OpenAI.ResolvedReasoning.GenerateSummary` (enum)
+- `OpenAI.ResolvedReasoning.Summary` (enum)
+- `OpenAI.ResponseOutputText` (struct)
+- `OpenAI.ResponseOutputText.Annotations` (enum)
+- `OpenAI.ResponseOutputText.TypeValue` (enum)
+- `OpenAI.ResponseOutputTextAnnotationAddedEvent` (struct)
+- `OpenAI.ResponseOutputTextAnnotationAddedEvent.TypeValue` (enum)
+- `OpenAI.ResponseShellCallOutputContentDoneStreamingEvent` (struct)
+- `OpenAI.ResponseShellCallOutputContentDoneStreamingEvent.TypeValue` (enum)
+- `OpenAI.ResponseTextParam` (struct)
+- `OpenAI.ResponseTextParam.Verbosity` (enum)
+- `OpenAI.ResponseToolUsage` (struct)
+- `OpenAI.ResponsesCustomToolCallOutputItemParam` (struct)
+- `OpenAI.ResponsesCustomToolCallOutputItemParam.Output` (enum)
+- `OpenAI.ResponsesCustomToolCallOutputItemParam.Output.InputAudio` (struct)
+- `OpenAI.ResponsesCustomToolCallOutputItemParam.Output.InputAudio.TypeValue` (enum)
+- `OpenAI.ResponsesCustomToolCallOutputItemParam.Status` (enum)
+- `OpenAI.ResponsesCustomToolCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.ResponsesFunctionCallOutputItemParam` (struct)
+- `OpenAI.ResponsesFunctionCallOutputItemParam.Output` (enum)
+- `OpenAI.ResponsesFunctionCallOutputItemParam.Output.InputAudio` (struct)
+- `OpenAI.ResponsesFunctionCallOutputItemParam.Output.InputAudio.TypeValue` (enum)
+- `OpenAI.ResponsesFunctionCallOutputItemParam.Status` (enum)
+- `OpenAI.ResponsesFunctionCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.ReturnedInputContent` (enum)
+- `OpenAI.RotateMcpOauthRefreshParam` (struct)
+- `OpenAI.RotateVaultCredentialAuthParamMcpOauth` (struct)
+- `OpenAI.RotateVaultCredentialAuthParamMcpOauth.TypeValue` (enum)
+- `OpenAI.RunObject` (struct)
+- `OpenAI.RunObject.IncompleteDetails` (struct)
+- `OpenAI.RunObject.IncompleteDetails.Reason` (enum)
+- `OpenAI.RunObject.LastError` (struct)
+- `OpenAI.RunObject.LastError.Code` (enum)
+- `OpenAI.RunObject.Object` (enum)
+- `OpenAI.RunObject.RequiredAction` (struct)
+- `OpenAI.RunObject.RequiredAction.SubmitToolOutputs` (struct)
+- `OpenAI.RunObject.RequiredAction.TypeValue` (enum)
+- `OpenAI.RunObject.Status` (enum)
+- `OpenAI.RunObject.Tools` (enum)
+- `OpenAI.RunObject.Usage` (struct)
+- `OpenAI.RunStepDeltaObject` (struct)
+- `OpenAI.RunStepDeltaObject.Delta` (struct)
+- `OpenAI.RunStepDeltaObject.Delta.StepDetails` (enum)
+- `OpenAI.RunStepDeltaObject.Object` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsObject` (struct)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsObject.ToolCalls` (enum)
+- `OpenAI.RunStepDeltaStepDetailsToolCallsObject.TypeValue` (enum)
+- `OpenAI.RunStepDetailsToolCallsObject` (struct)
+- `OpenAI.RunStepDetailsToolCallsObject.ToolCalls` (enum)
+- `OpenAI.RunStepDetailsToolCallsObject.TypeValue` (enum)
+- `OpenAI.RunStepObject` (struct)
+- `OpenAI.RunStepObject.LastError` (struct)
+- `OpenAI.RunStepObject.LastError.Code` (enum)
+- `OpenAI.RunStepObject.Object` (enum)
+- `OpenAI.RunStepObject.Status` (enum)
+- `OpenAI.RunStepObject.StepDetails` (enum)
+- `OpenAI.RunStepObject.TypeValue` (enum)
+- `OpenAI.RunStepObject.Usage` (struct)
+- `OpenAI.RunStreamEvent` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunCancelled` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunCancelled.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunCancelling` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunCancelling.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunCompleted` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunCompleted.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunCreated` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunCreated.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunExpired` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunExpired.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunFailed` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunFailed.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunInProgress` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunInProgress.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunIncomplete` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunIncomplete.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunQueued` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunQueued.Event` (enum)
+- `OpenAI.RunStreamEvent.ThreadRunRequiresAction` (struct)
+- `OpenAI.RunStreamEvent.ThreadRunRequiresAction.Event` (enum)
+- `OpenAI.SendSubagentInputCallItemResource` (struct)
+- `OpenAI.SendSubagentInputCallItemResource.Status` (enum)
+- `OpenAI.SendSubagentInputCallItemResource.TypeValue` (enum)
+- `OpenAI.ServiceAccountApiKeyBody` (struct)
+- `OpenAI.ServiceAccountApiKeyBody.Object` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentConnected` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentConnected.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentDisconnected` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentDisconnected.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentExpired` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentExpired.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentFailed` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentFailed.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentPending` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentPending.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentReady` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentReady.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionEnvironmentSuspended` (struct)
+- `OpenAI.SessionEventAgentSessionEnvironmentSuspended.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationCompleted` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationCompleted.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationFailed` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationFailed.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationHeartbeat` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationHeartbeat.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationInterrupted` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationInterrupted.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationStarted` (struct)
+- `OpenAI.SessionEventAgentSessionOutcomeEvaluationStarted.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionSubagentActive` (struct)
+- `OpenAI.SessionEventAgentSessionSubagentActive.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionSubagentClosed` (struct)
+- `OpenAI.SessionEventAgentSessionSubagentClosed.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionSubagentCreated` (struct)
+- `OpenAI.SessionEventAgentSessionSubagentCreated.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnCancelled` (struct)
+- `OpenAI.SessionEventAgentSessionTurnCancelled.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnCompleted` (struct)
+- `OpenAI.SessionEventAgentSessionTurnCompleted.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnCreated` (struct)
+- `OpenAI.SessionEventAgentSessionTurnCreated.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnFailed` (struct)
+- `OpenAI.SessionEventAgentSessionTurnFailed.TypeValue` (enum)
+- `OpenAI.SessionEventAgentSessionTurnInProgress` (struct)
+- `OpenAI.SessionEventAgentSessionTurnInProgress.TypeValue` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResult` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputComputerUseApprovalRequestResult.TypeValue` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputMessage` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputMessage.TypeValue` (enum)
+- `OpenAI.SessionInputParamAgentSessionInputToolResult` (struct)
+- `OpenAI.SessionInputParamAgentSessionInputToolResult.TypeValue` (enum)
+- `OpenAI.SessionMessageParamAssistant` (struct)
+- `OpenAI.SessionMessageParamAssistant.Phase` (enum)
+- `OpenAI.SessionMessageParamAssistant.Role` (enum)
+- `OpenAI.SessionMessageParamAssistant.TypeValue` (enum)
+- `OpenAI.SessionMessageParamDeveloper` (struct)
+- `OpenAI.SessionMessageParamDeveloper.Role` (enum)
+- `OpenAI.SessionMessageParamDeveloper.TypeValue` (enum)
+- `OpenAI.SessionMessageParamUser` (struct)
+- `OpenAI.SessionMessageParamUser.Content` (enum)
+- `OpenAI.SessionMessageParamUser.Role` (enum)
+- `OpenAI.SessionMessageParamUser.TypeValue` (enum)
+- `OpenAI.SessionOutcomeResource` (struct)
+- `OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest` (struct)
+- `OpenAI.SessionRequiredActionResourceComputerUseApprovalRequest.TypeValue` (enum)
+- `OpenAI.SessionTurnListResource` (struct)
+- `OpenAI.SessionTurnListResource.Object` (enum)
+- `OpenAI.SubagentResource` (struct)
+- `OpenAI.SubagentResource.Object` (enum)
+- `OpenAI.SubagentResource.Status` (enum)
+- `OpenAI.TextParam` (struct)
+- `OpenAI.TextParam.Verbosity` (enum)
+- `OpenAI.TextResource` (struct)
+- `OpenAI.TextResource.Verbosity` (enum)
+- `OpenAI.ThreadListResource` (struct)
+- `OpenAI.ThreadListResource.Object` (enum)
+- `OpenAI.ToolReferenceEntryParam` (struct)
+- `OpenAI.ToolSearchOutputNamespaceToolParam` (struct)
+- `OpenAI.ToolSearchOutputNamespaceToolParam.Tools` (enum)
+- `OpenAI.ToolSearchOutputNamespaceToolParam.TypeValue` (enum)
+- `OpenAI.TurnResource` (struct)
+- `OpenAI.TurnResource.Object` (enum)
+- `OpenAI.TurnResource.Status` (enum)
+- `OpenAI.UsageResponse` (struct)
+- `OpenAI.UsageResponse.Object` (enum)
+- `OpenAI.UserMessageItem` (struct)
+- `OpenAI.UserMessageItem.Content` (enum)
+- `OpenAI.UserMessageItem.Object` (enum)
+- `OpenAI.UserMessageItem.TypeValue` (enum)
+- `OpenAI.VaultCredentialAuthResourceEnvironmentVariable` (struct)
+- `OpenAI.VaultCredentialAuthResourceEnvironmentVariable.TypeValue` (enum)
+- `OpenAI.VaultCredentialAuthResourceMcpOauth` (struct)
+- `OpenAI.VaultCredentialAuthResourceMcpOauth.TypeValue` (enum)
+- `OpenAI.VectorStoreFileObject` (struct)
+- `OpenAI.VectorStoreFileObject.Attributes` (enum)
+- `OpenAI.VectorStoreFileObject.ChunkingStrategy` (enum)
+- `OpenAI.VectorStoreFileObject.LastError` (struct)
+- `OpenAI.VectorStoreFileObject.LastError.Code` (enum)
+- `OpenAI.VectorStoreFileObject.Object` (enum)
+- `OpenAI.VectorStoreFileObject.Status` (enum)
+- `OpenAI.VectorStoreSearchResultsPage` (struct)
+- `OpenAI.VectorStoreSearchResultsPage.Object` (enum)
+- `OpenAI.VideoError` (struct)
+- `OpenAI.VideoInputItemParam` (enum)
+- `OpenAI.VideoReadCall` (struct)
+- `OpenAI.VideoReadCall.Execution` (enum)
+- `OpenAI.VideoReadCall.Modalities` (enum)
+- `OpenAI.VideoReadCall.Status` (enum)
+- `OpenAI.VideoReadCall.TypeValue` (enum)
+- `OpenAI.VideoReadCallItemParam` (struct)
+- `OpenAI.VideoReadCallItemParam.Execution` (enum)
+- `OpenAI.VideoReadCallItemParam.Modalities` (enum)
+- `OpenAI.VideoReadCallItemParam.Status` (enum)
+- `OpenAI.VideoReadCallItemParam.TypeValue` (enum)
+- `OpenAI.VideoReadCallOutput` (struct)
+- `OpenAI.VideoReadCallOutput.Execution` (enum)
+- `OpenAI.VideoReadCallOutput.Output` (enum)
+- `OpenAI.VideoReadCallOutput.Status` (enum)
+- `OpenAI.VideoReadCallOutput.TypeValue` (enum)
+- `OpenAI.VideoReadCallOutputItemParam` (struct)
+- `OpenAI.VideoReadCallOutputItemParam.Execution` (enum)
+- `OpenAI.VideoReadCallOutputItemParam.Output` (enum)
+- `OpenAI.VideoReadCallOutputItemParam.Status` (enum)
+- `OpenAI.VideoReadCallOutputItemParam.TypeValue` (enum)
+- `OpenAI.VideoReferenceParam` (enum)
+- `OpenAI.VideoResource` (struct)
+- `OpenAI.VideoResource.Object` (enum)
+- `OpenAI.VideoResource.Size` (enum)
+- `OpenAI.VideoResource.Status` (enum)
+- `OpenAI.WebSearchCallItemResource` (struct)
+- `OpenAI.WebSearchCallItemResource.Status` (enum)
+- `OpenAI.WebSearchCallItemResource.TypeValue` (enum)
+- `OpenAI.WebSearchToolCall` (struct)
+- `OpenAI.WebSearchToolCall.Action` (enum)
+- `OpenAI.WebSearchToolCall.Status` (enum)
+- `OpenAI.WebSearchToolCall.TypeValue` (enum)
 
 ## Operations
 
 ### `OpenAIContracts1.Organization.AdminApiKeys`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(keyId:)`: `GET /`
-- `delete(keyId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/admin_api_keys`
+- `create(_:)`: `POST /v1/organization/admin_api_keys`
+- `get(keyId:)`: `GET /v1/organization/admin_api_keys/{keyId}`
+- `delete(keyId:)`: `DELETE /v1/organization/admin_api_keys/{keyId}`
 
 ### `OpenAIContracts1.Organization.AuditLogs`
 
-- `list(_:)`: `GET /`
+- `list(_:)`: `GET /v1/organization/audit_logs`
 
 ### `OpenAIContracts1.Organization.Certificates`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(certificateId:_:)`: `GET /`
-- `update(certificateId:_:)`: `POST /`
-- `delete(certificateId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/certificates`
+- `create(_:)`: `POST /v1/organization/certificates`
+- `get(certificateId:_:)`: `GET /v1/organization/certificates/{certificateId}`
+- `update(certificateId:_:)`: `POST /v1/organization/certificates/{certificateId}`
+- `delete(certificateId:)`: `DELETE /v1/organization/certificates/{certificateId}`
 
 ### `OpenAIContracts1.Organization.Certificates.Activate`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/organization/certificates/activate`
 
 ### `OpenAIContracts1.Organization.Certificates.Deactivate`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/organization/certificates/deactivate`
 
 ### `OpenAIContracts1.Organization.Costs`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/costs`
 
 ### `OpenAIContracts1.Organization.DataRetention`
 
-- `get()`: `GET /`
-- `update(_:)`: `POST /`
+- `get()`: `GET /v1/organization/data_retention`
+- `update(_:)`: `POST /v1/organization/data_retention`
 
 ### `OpenAIContracts1.Organization.ExternalKeys`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(externalKeyId:)`: `GET /`
-- `delete(externalKeyId:)`: `DELETE /`
-- `validate(externalKeyId:)`: `POST /`
+- `list(_:)`: `GET /v1/organization/external_keys`
+- `create(_:)`: `POST /v1/organization/external_keys`
+- `get(externalKeyId:)`: `GET /v1/organization/external_keys/{externalKeyId}`
+- `delete(externalKeyId:)`: `DELETE /v1/organization/external_keys/{externalKeyId}`
+- `validate(externalKeyId:)`: `POST /v1/organization/external_keys/{externalKeyId}/validate`
 
 ### `OpenAIContracts1.Organization.Groups`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(groupId:)`: `GET /`
-- `update(groupId:_:)`: `POST /`
-- `delete(groupId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/groups`
+- `create(_:)`: `POST /v1/organization/groups`
+- `get(groupId:)`: `GET /v1/organization/groups/{groupId}`
+- `update(groupId:_:)`: `POST /v1/organization/groups/{groupId}`
+- `delete(groupId:)`: `DELETE /v1/organization/groups/{groupId}`
 
 ### `OpenAIContracts1.Organization.Groups.Roles`
 
-- `list(groupId:_:)`: `GET /`
-- `create(groupId:_:)`: `POST /`
-- `get(groupId:roleId:)`: `GET /`
-- `delete(groupId:roleId:)`: `DELETE /`
+- `list(groupId:_:)`: `GET /v1/organization/groups/{groupId}/roles`
+- `create(groupId:_:)`: `POST /v1/organization/groups/{groupId}/roles`
+- `get(groupId:roleId:)`: `GET /v1/organization/groups/{groupId}/roles/{roleId}`
+- `delete(groupId:roleId:)`: `DELETE /v1/organization/groups/{groupId}/roles/{roleId}`
 
 ### `OpenAIContracts1.Organization.Groups.Users`
 
-- `list(groupId:_:)`: `GET /`
-- `create(groupId:_:)`: `POST /`
-- `get(groupId:userId:)`: `GET /`
-- `delete(groupId:userId:)`: `DELETE /`
+- `list(groupId:_:)`: `GET /v1/organization/groups/{groupId}/users`
+- `create(groupId:_:)`: `POST /v1/organization/groups/{groupId}/users`
+- `get(groupId:userId:)`: `GET /v1/organization/groups/{groupId}/users/{userId}`
+- `delete(groupId:userId:)`: `DELETE /v1/organization/groups/{groupId}/users/{userId}`
 
 ### `OpenAIContracts1.Organization.Invites`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(inviteId:)`: `GET /`
-- `delete(inviteId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/invites`
+- `create(_:)`: `POST /v1/organization/invites`
+- `get(inviteId:)`: `GET /v1/organization/invites/{inviteId}`
+- `delete(inviteId:)`: `DELETE /v1/organization/invites/{inviteId}`
 
 ### `OpenAIContracts1.Organization.Projects`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
-- `archive(projectId:)`: `POST /`
+- `list(_:)`: `GET /v1/organization/projects`
+- `create(_:)`: `POST /v1/organization/projects`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}`
+- `archive(projectId:)`: `POST /v1/organization/projects/{projectId}/archive`
 
 ### `OpenAIContracts1.Organization.Projects.ApiKeyExpiryPolicy`
 
-- `get(projectId:)`: `GET /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/api_key_expiry_policy`
 
 ### `OpenAIContracts1.Organization.Projects.ApiKeys`
 
-- `list(projectId:_:)`: `GET /`
-- `get(projectId:apiKeyId:_:)`: `GET /`
-- `update(projectId:apiKeyId:_:)`: `POST /`
-- `delete(projectId:apiKeyId:)`: `DELETE /`
+- `list(projectId:_:)`: `GET /v1/organization/projects/{projectId}/api_keys`
+- `get(projectId:apiKeyId:_:)`: `GET /v1/organization/projects/{projectId}/api_keys/{apiKeyId}`
+- `update(projectId:apiKeyId:_:)`: `POST /v1/organization/projects/{projectId}/api_keys/{apiKeyId}`
+- `delete(projectId:apiKeyId:)`: `DELETE /v1/organization/projects/{projectId}/api_keys/{apiKeyId}`
 
 ### `OpenAIContracts1.Organization.Projects.Certificates`
 
-- `list(projectId:_:)`: `GET /`
+- `list(projectId:_:)`: `GET /v1/organization/projects/{projectId}/certificates`
 
 ### `OpenAIContracts1.Organization.Projects.Certificates.Activate`
 
-- `create(projectId:_:)`: `POST /`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/certificates/activate`
 
 ### `OpenAIContracts1.Organization.Projects.Certificates.Deactivate`
 
-- `create(projectId:_:)`: `POST /`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/certificates/deactivate`
 
 ### `OpenAIContracts1.Organization.Projects.DataRetention`
 
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/data_retention`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}/data_retention`
 
 ### `OpenAIContracts1.Organization.Projects.Groups`
 
-- `list(projectId:_:)`: `GET /`
-- `create(projectId:_:)`: `POST /`
-- `get(projectId:groupId:_:)`: `GET /`
-- `delete(projectId:groupId:)`: `DELETE /`
+- `list(projectId:_:)`: `GET /v1/organization/projects/{projectId}/groups`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/groups`
+- `get(projectId:groupId:_:)`: `GET /v1/organization/projects/{projectId}/groups/{groupId}`
+- `delete(projectId:groupId:)`: `DELETE /v1/organization/projects/{projectId}/groups/{groupId}`
 
 ### `OpenAIContracts1.Organization.Projects.Health.AlertRules`
 
-- `get(projectId:_:)`
-- `create(projectId:_:)`: `POST /`
-- `get(projectId:alertRuleId:)`
-- `update(projectId:alertRuleId:_:)`: `POST /`
-- `delete(projectId:alertRuleId:_:)`: `DELETE /`
+- `get(projectId:_:)`: `GET /v1/organization/projects/{projectId}/health/alert_rules`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/health/alert_rules`
+- `get(projectId:alertRuleId:)`: `GET /v1/organization/projects/{projectId}/health/alert_rules/{alertRuleId}`
+- `update(projectId:alertRuleId:_:)`: `POST /v1/organization/projects/{projectId}/health/alert_rules/{alertRuleId}`
+- `delete(projectId:alertRuleId:_:)`: `DELETE /v1/organization/projects/{projectId}/health/alert_rules/{alertRuleId}`
 
 ### `OpenAIContracts1.Organization.Projects.Health.Alerts`
 
-- `get(projectId:alertId:)`: `GET /`
+- `get(projectId:alertId:)`: `GET /v1/organization/projects/{projectId}/health/alerts/{alertId}`
 
 ### `OpenAIContracts1.Organization.Projects.HostedToolPermissions`
 
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/hosted_tool_permissions`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}/hosted_tool_permissions`
 
 ### `OpenAIContracts1.Organization.Projects.ModelPermissions`
 
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
-- `delete(projectId:)`: `DELETE /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/model_permissions`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}/model_permissions`
+- `delete(projectId:)`: `DELETE /v1/organization/projects/{projectId}/model_permissions`
 
 ### `OpenAIContracts1.Organization.Projects.RateLimits`
 
-- `list(projectId:_:)`: `GET /`
-- `update(projectId:rateLimitId:_:)`: `POST /`
+- `list(projectId:_:)`: `GET /v1/organization/projects/{projectId}/rate_limits`
+- `update(projectId:rateLimitId:_:)`: `POST /v1/organization/projects/{projectId}/rate_limits/{rateLimitId}`
 
 ### `OpenAIContracts1.Organization.Projects.ServiceAccounts`
 
-- `list(projectId:_:)`: `GET /`
-- `create(projectId:_:)`: `POST /`
-- `get(projectId:serviceAccountId:)`: `GET /`
-- `update(projectId:serviceAccountId:_:)`: `POST /`
-- `delete(projectId:serviceAccountId:)`: `DELETE /`
-- `apiKeys(projectId:serviceAccountId:_:)`: `POST /`
+- `list(projectId:_:)`: `GET /v1/organization/projects/{projectId}/service_accounts`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/service_accounts`
+- `get(projectId:serviceAccountId:)`: `GET /v1/organization/projects/{projectId}/service_accounts/{serviceAccountId}`
+- `update(projectId:serviceAccountId:_:)`: `POST /v1/organization/projects/{projectId}/service_accounts/{serviceAccountId}`
+- `delete(projectId:serviceAccountId:)`: `DELETE /v1/organization/projects/{projectId}/service_accounts/{serviceAccountId}`
+- `apiKeys(projectId:serviceAccountId:_:)`: `POST /v1/organization/projects/{projectId}/service_accounts/{serviceAccountId}/api_keys`
 
 ### `OpenAIContracts1.Organization.Projects.ServiceTierSettings`
 
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/service_tier_settings`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}/service_tier_settings`
 
 ### `OpenAIContracts1.Organization.Projects.SpendAlerts`
 
-- `list(projectId:_:)`: `GET /`
-- `create(projectId:_:)`: `POST /`
-- `get(projectId:alertId:)`: `GET /`
-- `update(projectId:alertId:_:)`: `POST /`
-- `delete(projectId:alertId:)`: `DELETE /`
+- `list(projectId:_:)`: `GET /v1/organization/projects/{projectId}/spend_alerts`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/spend_alerts`
+- `get(projectId:alertId:)`: `GET /v1/organization/projects/{projectId}/spend_alerts/{alertId}`
+- `update(projectId:alertId:_:)`: `POST /v1/organization/projects/{projectId}/spend_alerts/{alertId}`
+- `delete(projectId:alertId:)`: `DELETE /v1/organization/projects/{projectId}/spend_alerts/{alertId}`
 
 ### `OpenAIContracts1.Organization.Projects.SpendLimit`
 
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
-- `delete(projectId:)`: `DELETE /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/spend_limit`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}/spend_limit`
+- `delete(projectId:)`: `DELETE /v1/organization/projects/{projectId}/spend_limit`
 
 ### `OpenAIContracts1.Organization.Projects.TextWatermarking`
 
-- `get(projectId:)`: `GET /`
-- `update(projectId:_:)`: `POST /`
+- `get(projectId:)`: `GET /v1/organization/projects/{projectId}/text_watermarking`
+- `update(projectId:_:)`: `POST /v1/organization/projects/{projectId}/text_watermarking`
 
 ### `OpenAIContracts1.Organization.Projects.Users`
 
-- `get(projectId:_:)`
-- `create(projectId:_:)`: `POST /`
-- `get(projectId:userId:)`
-- `update(projectId:userId:_:)`: `POST /`
-- `delete(projectId:userId:)`: `DELETE /`
+- `get(projectId:_:)`: `GET /v1/organization/projects/{projectId}/users`
+- `create(projectId:_:)`: `POST /v1/organization/projects/{projectId}/users`
+- `get(projectId:userId:)`: `GET /v1/organization/projects/{projectId}/users/{userId}`
+- `update(projectId:userId:_:)`: `POST /v1/organization/projects/{projectId}/users/{userId}`
+- `delete(projectId:userId:)`: `DELETE /v1/organization/projects/{projectId}/users/{userId}`
 
 ### `OpenAIContracts1.Organization.Roles`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(roleId:)`: `GET /`
-- `update(roleId:_:)`: `POST /`
-- `delete(roleId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/roles`
+- `create(_:)`: `POST /v1/organization/roles`
+- `get(roleId:)`: `GET /v1/organization/roles/{roleId}`
+- `update(roleId:_:)`: `POST /v1/organization/roles/{roleId}`
+- `delete(roleId:)`: `DELETE /v1/organization/roles/{roleId}`
 
 ### `OpenAIContracts1.Organization.SpendAlerts`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(alertId:)`: `GET /`
-- `update(alertId:_:)`: `POST /`
-- `delete(alertId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/spend_alerts`
+- `create(_:)`: `POST /v1/organization/spend_alerts`
+- `get(alertId:)`: `GET /v1/organization/spend_alerts/{alertId}`
+- `update(alertId:_:)`: `POST /v1/organization/spend_alerts/{alertId}`
+- `delete(alertId:)`: `DELETE /v1/organization/spend_alerts/{alertId}`
 
 ### `OpenAIContracts1.Organization.Usage.AudioSpeeches`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/audio_speeches`
 
 ### `OpenAIContracts1.Organization.Usage.AudioTranscriptions`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/audio_transcriptions`
 
 ### `OpenAIContracts1.Organization.Usage.CodeInterpreterSessions`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/code_interpreter_sessions`
 
 ### `OpenAIContracts1.Organization.Usage.Completions`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/completions`
 
 ### `OpenAIContracts1.Organization.Usage.Decisions`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/decisions`
 
 ### `OpenAIContracts1.Organization.Usage.Embeddings`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/embeddings`
 
 ### `OpenAIContracts1.Organization.Usage.FileSearchCalls`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/file_search_calls`
 
 ### `OpenAIContracts1.Organization.Usage.Images`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/images`
 
 ### `OpenAIContracts1.Organization.Usage.Moderations`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/moderations`
 
 ### `OpenAIContracts1.Organization.Usage.VectorStores`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/vector_stores`
 
 ### `OpenAIContracts1.Organization.Usage.WebSearchCalls`
 
-- `get(_:)`: `GET /`
+- `get(_:)`: `GET /v1/organization/usage/web_search_calls`
 
 ### `OpenAIContracts1.Organization.Users`
 
-- `list(_:)`: `GET /`
-- `get(userId:)`: `GET /`
-- `update(userId:_:)`: `POST /`
-- `delete(userId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/users`
+- `get(userId:)`: `GET /v1/organization/users/{userId}`
+- `update(userId:_:)`: `POST /v1/organization/users/{userId}`
+- `delete(userId:)`: `DELETE /v1/organization/users/{userId}`
 
 ### `OpenAIContracts1.Organization.Users.Roles`
 
-- `list(userId:_:)`: `GET /`
-- `create(userId:_:)`: `POST /`
-- `get(userId:roleId:)`: `GET /`
-- `delete(userId:roleId:)`: `DELETE /`
+- `list(userId:_:)`: `GET /v1/organization/users/{userId}/roles`
+- `create(userId:_:)`: `POST /v1/organization/users/{userId}/roles`
+- `get(userId:roleId:)`: `GET /v1/organization/users/{userId}/roles/{roleId}`
+- `delete(userId:roleId:)`: `DELETE /v1/organization/users/{userId}/roles/{roleId}`
 
 ### `OpenAIContracts2.Assistants`
 
-- `get(_:)`
-- `create(_:)`: `POST /`
-- `get(assistantId:)`
-- `update(assistantId:_:)`: `POST /`
-- `delete(assistantId:)`: `DELETE /`
+- `get(_:)`: `GET /v1/assistants`
+- `create(_:)`: `POST /v1/assistants`
+- `get(assistantId:)`: `GET /v1/assistants/{assistantId}`
+- `update(assistantId:_:)`: `POST /v1/assistants/{assistantId}`
+- `delete(assistantId:)`: `DELETE /v1/assistants/{assistantId}`
 
 ### `OpenAIContracts2.Audio.Speech`
 
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createStream(_:)`: `POST /v1/audio/speech`
+- `create(_:)`: `POST /v1/audio/speech`
 
 ### `OpenAIContracts2.Audio.Transcriptions`
 
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createStream(_:)`: `POST /v1/audio/transcriptions`
+- `create(_:)`: `POST /v1/audio/transcriptions`
 
 ### `OpenAIContracts2.Audio.Translations`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/audio/translations`
 
 ### `OpenAIContracts2.Audio.VoiceConsents`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(consentId:)`: `GET /`
-- `update(consentId:_:)`: `POST /`
-- `delete(consentId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/audio/voice_consents`
+- `create(_:)`: `POST /v1/audio/voice_consents`
+- `get(consentId:)`: `GET /v1/audio/voice_consents/{consentId}`
+- `update(consentId:_:)`: `POST /v1/audio/voice_consents/{consentId}`
+- `delete(consentId:)`: `DELETE /v1/audio/voice_consents/{consentId}`
 
 ### `OpenAIContracts2.Audio.Voices`
 
-- `create(_:)`: `POST /`
-- `delete(voiceId:)`: `DELETE /`
+- `create(_:)`: `POST /v1/audio/voices`
+- `delete(voiceId:)`: `DELETE /v1/audio/voices/{voiceId}`
 
 ### `OpenAIContracts2.Batches`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(batchId:)`: `GET /`
-- `cancel(batchId:)`: `POST /`
+- `list(_:)`: `GET /v1/batches`
+- `create(_:)`: `POST /v1/batches`
+- `get(batchId:)`: `GET /v1/batches/{batchId}`
+- `cancel(batchId:)`: `POST /v1/batches/{batchId}/cancel`
 
 ### `OpenAIContracts2.Chat.Completions`
 
-- `list(_:)`: `GET /`
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
-- `get(completionId:)`: `GET /`
-- `update(completionId:_:)`: `POST /`
-- `delete(completionId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/chat/completions`
+- `createStream(_:)`: `POST /v1/chat/completions`
+- `create(_:)`: `POST /v1/chat/completions`
+- `get(completionId:)`: `GET /v1/chat/completions/{completionId}`
+- `update(completionId:_:)`: `POST /v1/chat/completions/{completionId}`
+- `delete(completionId:)`: `DELETE /v1/chat/completions/{completionId}`
 
 ### `OpenAIContracts2.Chat.Completions.Messages`
 
-- `list(completionId:_:)`: `GET /`
+- `list(completionId:_:)`: `GET /v1/chat/completions/{completionId}/messages`
 
 ### `OpenAIContracts2.Completions`
 
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createStream(_:)`: `POST /v1/completions`
+- `create(_:)`: `POST /v1/completions`
 
 ### `OpenAIContracts2.Containers`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(containerId:)`: `GET /`
-- `delete(containerId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/containers`
+- `create(_:)`: `POST /v1/containers`
+- `get(containerId:)`: `GET /v1/containers/{containerId}`
+- `delete(containerId:)`: `DELETE /v1/containers/{containerId}`
 
 ### `OpenAIContracts2.Containers.Files`
 
-- `list(containerId:_:)`: `GET /`
-- `create(containerId:_:)`: `POST /`
-- `get(containerId:fileId:)`: `GET /`
-- `delete(containerId:fileId:)`: `DELETE /`
+- `list(containerId:_:)`: `GET /v1/containers/{containerId}/files`
+- `create(containerId:_:)`: `POST /v1/containers/{containerId}/files`
+- `get(containerId:fileId:)`: `GET /v1/containers/{containerId}/files/{fileId}`
+- `delete(containerId:fileId:)`: `DELETE /v1/containers/{containerId}/files/{fileId}`
 
 ### `OpenAIContracts2.Containers.Files.Content`
 
-- `get(containerId:fileId:)`: `GET /`
+- `get(containerId:fileId:)`: `GET /v1/containers/{containerId}/files/{fileId}/content`
 
 ### `OpenAIContracts2.Conversations`
 
-- `create(_:)`: `POST /`
-- `get(conversationId:)`: `GET /`
-- `update(conversationId:_:)`: `POST /`
-- `delete(conversationId:)`: `DELETE /`
+- `create(_:)`: `POST /v1/conversations`
+- `get(conversationId:)`: `GET /v1/conversations/{conversationId}`
+- `update(conversationId:_:)`: `POST /v1/conversations/{conversationId}`
+- `delete(conversationId:)`: `DELETE /v1/conversations/{conversationId}`
 
 ### `OpenAIContracts2.Conversations.Items`
 
-- `list(conversationId:_:)`: `GET /`
-- `create(conversationId:_:_:)`: `POST /`
-- `get(conversationId:itemId:_:)`: `GET /`
-- `delete(conversationId:itemId:)`: `DELETE /`
+- `list(conversationId:_:)`: `GET /v1/conversations/{conversationId}/items`
+- `create(conversationId:_:_:)`: `POST /v1/conversations/{conversationId}/items`
+- `get(conversationId:itemId:_:)`: `GET /v1/conversations/{conversationId}/items/{itemId}`
+- `delete(conversationId:itemId:)`: `DELETE /v1/conversations/{conversationId}/items/{itemId}`
 
 ### `OpenAIContracts2.Embeddings`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/embeddings`
 
 ### `OpenAIContracts2.Organization.ApiKeyExpiryPolicy`
 
-- `get()`: `GET /`
+- `get()`: `GET /v1/organization/api_key_expiry_policy`
 
 ### `OpenAIContracts2.Organization.ApiKeySettings`
 
-- `get()`: `GET /`
-- `update(_:)`: `POST /`
+- `get()`: `GET /v1/organization/api_key_settings`
+- `update(_:)`: `POST /v1/organization/api_key_settings`
 
 ### `OpenAIContracts2.Organization.ExternalStorage`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(externalStorageId:)`: `GET /`
-- `delete(externalStorageId:)`: `DELETE /`
-- `validate(externalStorageId:)`: `POST /`
+- `list(_:)`: `GET /v1/organization/external_storage`
+- `create(_:)`: `POST /v1/organization/external_storage`
+- `get(externalStorageId:)`: `GET /v1/organization/external_storage/{externalStorageId}`
+- `delete(externalStorageId:)`: `DELETE /v1/organization/external_storage/{externalStorageId}`
+- `validate(externalStorageId:)`: `POST /v1/organization/external_storage/{externalStorageId}/validate`
 
 ### `OpenAIContracts2.Organization.Health.AlertRules`
 
-- `get(_:)`
-- `create(_:)`: `POST /`
-- `get(alertRuleId:)`
-- `update(alertRuleId:_:)`: `POST /`
-- `delete(alertRuleId:_:)`: `DELETE /`
+- `get(_:)`: `GET /v1/organization/health/alert_rules`
+- `create(_:)`: `POST /v1/organization/health/alert_rules`
+- `get(alertRuleId:)`: `GET /v1/organization/health/alert_rules/{alertRuleId}`
+- `update(alertRuleId:_:)`: `POST /v1/organization/health/alert_rules/{alertRuleId}`
+- `delete(alertRuleId:_:)`: `DELETE /v1/organization/health/alert_rules/{alertRuleId}`
 
 ### `OpenAIContracts2.Organization.Health.Alerts`
 
-- `get(alertId:)`: `GET /`
+- `get(alertId:)`: `GET /v1/organization/health/alerts/{alertId}`
 
 ### `OpenAIContracts2.Organization.ServiceTierSettings`
 
-- `get()`: `GET /`
-- `update(_:)`: `POST /`
+- `get()`: `GET /v1/organization/service_tier_settings`
+- `update(_:)`: `POST /v1/organization/service_tier_settings`
 
 ### `OpenAIContracts2.Organization.SpendLimit`
 
-- `get()`: `GET /`
-- `update(_:)`: `POST /`
-- `delete()`: `DELETE /`
+- `get()`: `GET /v1/organization/spend_limit`
+- `update(_:)`: `POST /v1/organization/spend_limit`
+- `delete()`: `DELETE /v1/organization/spend_limit`
 
 ### `OpenAIContracts2.Organization.TextWatermarking`
 
-- `get()`: `GET /`
-- `update(_:)`: `POST /`
+- `get()`: `GET /v1/organization/text_watermarking`
+- `update(_:)`: `POST /v1/organization/text_watermarking`
 
 ### `OpenAIContracts2.Organization.WebhookEndpoints`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(webhookEndpointId:)`: `GET /`
-- `update(webhookEndpointId:_:)`: `POST /`
-- `delete(webhookEndpointId:)`: `DELETE /`
-- `rotateSecret(webhookEndpointId:_:)`: `POST /`
-- `test(webhookEndpointId:_:)`: `POST /`
+- `list(_:)`: `GET /v1/organization/webhook_endpoints`
+- `create(_:)`: `POST /v1/organization/webhook_endpoints`
+- `get(webhookEndpointId:)`: `GET /v1/organization/webhook_endpoints/{webhookEndpointId}`
+- `update(webhookEndpointId:_:)`: `POST /v1/organization/webhook_endpoints/{webhookEndpointId}`
+- `delete(webhookEndpointId:)`: `DELETE /v1/organization/webhook_endpoints/{webhookEndpointId}`
+- `rotateSecret(webhookEndpointId:_:)`: `POST /v1/organization/webhook_endpoints/{webhookEndpointId}/rotate_secret`
+- `test(webhookEndpointId:_:)`: `POST /v1/organization/webhook_endpoints/{webhookEndpointId}/test`
 
 ### `OpenAIContracts2.Organization.WebhookEventTypes`
 
-- `list()`: `GET /`
+- `list()`: `GET /v1/organization/webhook_event_types`
 
 ### `OpenAIContracts2.Organization.WorkloadIdentityProviders`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(workloadIdentityProviderId:)`: `GET /`
-- `update(workloadIdentityProviderId:_:)`: `POST /`
-- `delete(workloadIdentityProviderId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/organization/workload_identity_providers`
+- `create(_:)`: `POST /v1/organization/workload_identity_providers`
+- `get(workloadIdentityProviderId:)`: `GET /v1/organization/workload_identity_providers/{workloadIdentityProviderId}`
+- `update(workloadIdentityProviderId:_:)`: `POST /v1/organization/workload_identity_providers/{workloadIdentityProviderId}`
+- `delete(workloadIdentityProviderId:)`: `DELETE /v1/organization/workload_identity_providers/{workloadIdentityProviderId}`
 
 ### `OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules`
 
-- `list(workloadIdentityProviderId:_:)`: `GET /`
-- `create(workloadIdentityProviderId:_:)`: `POST /`
-- `get(workloadIdentityProviderId:workloadIdentityFederationRuleId:)`: `GET /`
-- `update(workloadIdentityProviderId:workloadIdentityFederationRuleId:_:)`: `POST /`
-- `delete(workloadIdentityProviderId:workloadIdentityFederationRuleId:)`: `DELETE /`
+- `list(workloadIdentityProviderId:_:)`: `GET /v1/organization/workload_identity_providers/{workloadIdentityProviderId}/federation_rules`
+- `create(workloadIdentityProviderId:_:)`: `POST /v1/organization/workload_identity_providers/{workloadIdentityProviderId}/federation_rules`
+- `get(workloadIdentityProviderId:workloadIdentityFederationRuleId:)`: `GET /v1/organization/workload_identity_providers/{workloadIdentityProviderId}/federation_rules/{workloadIdentityFederationRuleId}`
+- `update(workloadIdentityProviderId:workloadIdentityFederationRuleId:_:)`: `POST /v1/organization/workload_identity_providers/{workloadIdentityProviderId}/federation_rules/{workloadIdentityFederationRuleId}`
+- `delete(workloadIdentityProviderId:workloadIdentityFederationRuleId:)`: `DELETE /v1/organization/workload_identity_providers/{workloadIdentityProviderId}/federation_rules/{workloadIdentityFederationRuleId}`
 
 ### `OpenAIContracts2.Responses`
 
-- `createBetaStream(_:_:)`: `POST /`
-- `createBeta(_:_:)`: `POST /`
-- `getBetaStream(responseId:_:_:)`: `GET /`
-- `getBeta(responseId:_:_:)`: `GET /`
-- `deleteBeta(responseId:_:)`: `DELETE /`
-- `cancelBeta(responseId:_:)`: `POST /`
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
-- `getStream(responseId:_:)`: `GET /`
-- `get(responseId:_:)`: `GET /`
-- `delete(responseId:)`: `DELETE /`
-- `cancel(responseId:)`: `POST /`
+- `createBetaStream(_:_:)`: `POST /v1/responses?beta=true`
+- `createBeta(_:_:)`: `POST /v1/responses?beta=true`
+- `getBetaStream(responseId:_:_:)`: `GET /v1/responses/{responseId}?beta=true&stream=true`
+- `getBeta(responseId:_:_:)`: `GET /v1/responses/{responseId}?beta=true`
+- `deleteBeta(responseId:_:)`: `DELETE /v1/responses/{responseId}?beta=true`
+- `cancelBeta(responseId:_:)`: `POST /v1/responses/{responseId}/cancel?beta=true`
+- `createStream(_:)`: `POST /v1/responses`
+- `create(_:)`: `POST /v1/responses`
+- `getStream(responseId:_:)`: `GET /v1/responses/{responseId}?stream=true`
+- `get(responseId:_:)`: `GET /v1/responses/{responseId}`
+- `delete(responseId:)`: `DELETE /v1/responses/{responseId}`
+- `cancel(responseId:)`: `POST /v1/responses/{responseId}/cancel`
 
 ### `OpenAIContracts2.Responses.Compact`
 
-- `createBeta(_:_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createBeta(_:_:)`: `POST /v1/responses/compact?beta=true`
+- `create(_:)`: `POST /v1/responses/compact`
 
 ### `OpenAIContracts2.Responses.InputItems`
 
-- `listBeta(responseId:_:_:)`: `GET /`
-- `list(responseId:_:)`: `GET /`
+- `listBeta(responseId:_:_:)`: `GET /v1/responses/{responseId}/input_items?beta=true`
+- `list(responseId:_:)`: `GET /v1/responses/{responseId}/input_items`
 
 ### `OpenAIContracts2.Responses.InputTokens`
 
-- `createBeta(_:_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createBeta(_:_:)`: `POST /v1/responses/input_tokens?beta=true`
+- `create(_:)`: `POST /v1/responses/input_tokens`
 
 ### `OpenAIContracts3.Evals`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(evalId:)`: `GET /`
-- `update(evalId:_:)`: `POST /`
-- `delete(evalId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/evals`
+- `create(_:)`: `POST /v1/evals`
+- `get(evalId:)`: `GET /v1/evals/{evalId}`
+- `update(evalId:_:)`: `POST /v1/evals/{evalId}`
+- `delete(evalId:)`: `DELETE /v1/evals/{evalId}`
 
 ### `OpenAIContracts3.Evals.Runs`
 
-- `list(evalId:_:)`: `GET /`
-- `create(evalId:_:)`: `POST /`
-- `get(evalId:runId:)`: `GET /`
-- `delete(evalId:runId:)`: `DELETE /`
-- `cancel(evalId:runId:)`: `POST /`
+- `list(evalId:_:)`: `GET /v1/evals/{evalId}/runs`
+- `create(evalId:_:)`: `POST /v1/evals/{evalId}/runs`
+- `get(evalId:runId:)`: `GET /v1/evals/{evalId}/runs/{runId}`
+- `delete(evalId:runId:)`: `DELETE /v1/evals/{evalId}/runs/{runId}`
+- `cancel(evalId:runId:)`: `POST /v1/evals/{evalId}/runs/{runId}/cancel`
 
 ### `OpenAIContracts3.Evals.Runs.OutputItems`
 
-- `list(evalId:runId:_:)`: `GET /`
-- `get(evalId:runId:outputItemId:)`: `GET /`
+- `list(evalId:runId:_:)`: `GET /v1/evals/{evalId}/runs/{runId}/output_items`
+- `get(evalId:runId:outputItemId:)`: `GET /v1/evals/{evalId}/runs/{runId}/output_items/{outputItemId}`
 
 ### `OpenAIContracts3.Files`
 
-- `get(_:)`
-- `create(_:)`: `POST /`
-- `get(fileId:)`
-- `delete(fileId:)`: `DELETE /`
+- `get(_:)`: `GET /v1/files`
+- `create(_:)`: `POST /v1/files`
+- `get(fileId:)`: `GET /v1/files/{fileId}`
+- `delete(fileId:)`: `DELETE /v1/files/{fileId}`
 
 ### `OpenAIContracts3.Files.Content`
 
-- `get(fileId:)`: `GET /`
+- `get(fileId:)`: `GET /v1/files/{fileId}/content`
 
 ### `OpenAIContracts3.FineTuning.Alpha.Graders.Run`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/fine_tuning/alpha/graders/run`
 
 ### `OpenAIContracts3.FineTuning.Alpha.Graders.Validate`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/fine_tuning/alpha/graders/validate`
 
 ### `OpenAIContracts3.FineTuning.Checkpoints.Permissions`
 
-- `list(fineTunedModelCheckpoint:_:)`: `GET /`
-- `create(fineTunedModelCheckpoint:_:)`: `POST /`
-- `delete(fineTunedModelCheckpoint:permissionId:)`: `DELETE /`
+- `list(fineTunedModelCheckpoint:_:)`: `GET /v1/fine_tuning/checkpoints/{fineTunedModelCheckpoint}/permissions`
+- `create(fineTunedModelCheckpoint:_:)`: `POST /v1/fine_tuning/checkpoints/{fineTunedModelCheckpoint}/permissions`
+- `delete(fineTunedModelCheckpoint:permissionId:)`: `DELETE /v1/fine_tuning/checkpoints/{fineTunedModelCheckpoint}/permissions/{permissionId}`
 
 ### `OpenAIContracts3.FineTuning.Jobs`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(fineTuningJobId:)`: `GET /`
-- `cancel(fineTuningJobId:)`: `POST /`
-- `pause(fineTuningJobId:)`: `POST /`
-- `resume(fineTuningJobId:)`: `POST /`
+- `list(_:)`: `GET /v1/fine_tuning/jobs`
+- `create(_:)`: `POST /v1/fine_tuning/jobs`
+- `get(fineTuningJobId:)`: `GET /v1/fine_tuning/jobs/{fineTuningJobId}`
+- `cancel(fineTuningJobId:)`: `POST /v1/fine_tuning/jobs/{fineTuningJobId}/cancel`
+- `pause(fineTuningJobId:)`: `POST /v1/fine_tuning/jobs/{fineTuningJobId}/pause`
+- `resume(fineTuningJobId:)`: `POST /v1/fine_tuning/jobs/{fineTuningJobId}/resume`
 
 ### `OpenAIContracts3.FineTuning.Jobs.Checkpoints`
 
-- `list(fineTuningJobId:_:)`: `GET /`
+- `list(fineTuningJobId:_:)`: `GET /v1/fine_tuning/jobs/{fineTuningJobId}/checkpoints`
 
 ### `OpenAIContracts3.FineTuning.Jobs.Events`
 
-- `list(fineTuningJobId:_:)`: `GET /`
+- `list(fineTuningJobId:_:)`: `GET /v1/fine_tuning/jobs/{fineTuningJobId}/events`
 
 ### `OpenAIContracts3.Images.Edits`
 
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createStream(_:)`: `POST /v1/images/edits`
+- `create(_:)`: `POST /v1/images/edits`
 
 ### `OpenAIContracts3.Images.Generations`
 
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
+- `createStream(_:)`: `POST /v1/images/generations`
+- `create(_:)`: `POST /v1/images/generations`
 
 ### `OpenAIContracts3.Images.Variations`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/images/variations`
 
 ### `OpenAIContracts3.Live.Sessions`
 
-- `create(_:)`: `POST /`
-- `accept(sessionId:_:)`: `POST /`
-- `fork(sessionId:_:)`: `POST /`
-- `hangup(sessionId:)`: `POST /`
-- `refer(sessionId:_:)`: `POST /`
-- `reject(sessionId:_:)`: `POST /`
+- `create(_:)`: `POST /v1/live/sessions`
+- `accept(sessionId:_:)`: `POST /v1/live/sessions/{sessionId}/accept`
+- `fork(sessionId:_:)`: `POST /v1/live/sessions/{sessionId}/fork`
+- `hangup(sessionId:)`: `POST /v1/live/sessions/{sessionId}/hangup`
+- `refer(sessionId:_:)`: `POST /v1/live/sessions/{sessionId}/refer`
+- `reject(sessionId:_:)`: `POST /v1/live/sessions/{sessionId}/reject`
 
 ### `OpenAIContracts3.Live.Sessions.Content`
 
-- `get(sessionId:)`: `GET /`
+- `get(sessionId:)`: `GET /v1/live/sessions/{sessionId}/content`
 
 ### `OpenAIContracts3.Models`
 
-- `list(_:)`: `GET /`
-- `get(model:)`: `GET /`
-- `delete(model:)`: `DELETE /`
+- `list(_:)`: `GET /v1/models`
+- `get(model:)`: `GET /v1/models/{model}`
+- `delete(model:)`: `DELETE /v1/models/{model}`
 
 ### `OpenAIContracts3.Moderations`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/moderations`
 
 ### `OpenAIContracts3.Projects.Groups.Roles`
 
-- `list(projectId:groupId:_:)`: `GET /`
-- `create(projectId:groupId:_:)`: `POST /`
-- `get(projectId:groupId:roleId:)`: `GET /`
-- `delete(projectId:groupId:roleId:)`: `DELETE /`
+- `list(projectId:groupId:_:)`: `GET /v1/projects/{projectId}/groups/{groupId}/roles`
+- `create(projectId:groupId:_:)`: `POST /v1/projects/{projectId}/groups/{groupId}/roles`
+- `get(projectId:groupId:roleId:)`: `GET /v1/projects/{projectId}/groups/{groupId}/roles/{roleId}`
+- `delete(projectId:groupId:roleId:)`: `DELETE /v1/projects/{projectId}/groups/{groupId}/roles/{roleId}`
 
 ### `OpenAIContracts3.Projects.Roles`
 
-- `list(projectId:_:)`: `GET /`
-- `create(projectId:_:)`: `POST /`
-- `get(projectId:roleId:)`: `GET /`
-- `update(projectId:roleId:_:)`: `POST /`
-- `delete(projectId:roleId:)`: `DELETE /`
+- `list(projectId:_:)`: `GET /v1/projects/{projectId}/roles`
+- `create(projectId:_:)`: `POST /v1/projects/{projectId}/roles`
+- `get(projectId:roleId:)`: `GET /v1/projects/{projectId}/roles/{roleId}`
+- `update(projectId:roleId:_:)`: `POST /v1/projects/{projectId}/roles/{roleId}`
+- `delete(projectId:roleId:)`: `DELETE /v1/projects/{projectId}/roles/{roleId}`
 
 ### `OpenAIContracts3.Projects.Users.Roles`
 
-- `list(projectId:userId:_:)`: `GET /`
-- `create(projectId:userId:_:)`: `POST /`
-- `get(projectId:userId:roleId:)`: `GET /`
-- `delete(projectId:userId:roleId:)`: `DELETE /`
+- `list(projectId:userId:_:)`: `GET /v1/projects/{projectId}/users/{userId}/roles`
+- `create(projectId:userId:_:)`: `POST /v1/projects/{projectId}/users/{userId}/roles`
+- `get(projectId:userId:roleId:)`: `GET /v1/projects/{projectId}/users/{userId}/roles/{roleId}`
+- `delete(projectId:userId:roleId:)`: `DELETE /v1/projects/{projectId}/users/{userId}/roles/{roleId}`
 
 ### `OpenAIContracts3.Realtime.Calls`
 
-- `create(_:)`: `POST /`
-- `accept(callId:_:)`: `POST /`
-- `hangup(callId:)`: `POST /`
-- `refer(callId:_:)`: `POST /`
-- `reject(callId:_:)`: `POST /`
+- `create(_:)`: `POST /v1/realtime/calls`
+- `accept(callId:_:)`: `POST /v1/realtime/calls/{callId}/accept`
+- `hangup(callId:)`: `POST /v1/realtime/calls/{callId}/hangup`
+- `refer(callId:_:)`: `POST /v1/realtime/calls/{callId}/refer`
+- `reject(callId:_:)`: `POST /v1/realtime/calls/{callId}/reject`
 
 ### `OpenAIContracts3.Realtime.ClientSecrets`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/realtime/client_secrets`
 
 ### `OpenAIContracts3.Realtime.Sessions`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/realtime/sessions`
 
 ### `OpenAIContracts3.Realtime.TranscriptionSessions`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/realtime/transcription_sessions`
 
 ### `OpenAIContracts3.Realtime.Translations.ClientSecrets`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/realtime/translations/client_secrets`
 
 ### `OpenAIContracts3.Threads`
 
-- `create(_:)`: `POST /`
-- `get(threadId:)`: `GET /`
-- `update(threadId:_:)`: `POST /`
-- `delete(threadId:)`: `DELETE /`
+- `create(_:)`: `POST /v1/threads`
+- `get(threadId:)`: `GET /v1/threads/{threadId}`
+- `update(threadId:_:)`: `POST /v1/threads/{threadId}`
+- `delete(threadId:)`: `DELETE /v1/threads/{threadId}`
 
 ### `OpenAIContracts3.Threads.Messages`
 
-- `get(threadId:_:)`
-- `create(threadId:_:)`: `POST /`
-- `get(threadId:messageId:)`
-- `update(threadId:messageId:_:)`: `POST /`
-- `delete(threadId:messageId:)`: `DELETE /`
+- `get(threadId:_:)`: `GET /v1/threads/{threadId}/messages`
+- `create(threadId:_:)`: `POST /v1/threads/{threadId}/messages`
+- `get(threadId:messageId:)`: `GET /v1/threads/{threadId}/messages/{messageId}`
+- `update(threadId:messageId:_:)`: `POST /v1/threads/{threadId}/messages/{messageId}`
+- `delete(threadId:messageId:)`: `DELETE /v1/threads/{threadId}/messages/{messageId}`
 
 ### `OpenAIContracts3.Threads.Runs`
 
-- `createStream(_:)`
-- `create(_:)`
-- `get(threadId:_:)`
-- `createStream(threadId:_:_:)`
-- `create(threadId:_:_:)`
-- `get(threadId:runId:)`
-- `update(threadId:runId:_:)`: `POST /`
-- `cancel(threadId:runId:)`: `POST /`
-- `submitToolOutputsStream(threadId:runId:_:)`: `POST /`
-- `submitToolOutputs(threadId:runId:_:)`: `POST /`
+- `createStream(_:)`: `POST /v1/threads/runs`
+- `create(_:)`: `POST /v1/threads/runs`
+- `get(threadId:_:)`: `GET /v1/threads/{threadId}/runs`
+- `createStream(threadId:_:_:)`: `POST /v1/threads/{threadId}/runs`
+- `create(threadId:_:_:)`: `POST /v1/threads/{threadId}/runs`
+- `get(threadId:runId:)`: `GET /v1/threads/{threadId}/runs/{runId}`
+- `update(threadId:runId:_:)`: `POST /v1/threads/{threadId}/runs/{runId}`
+- `cancel(threadId:runId:)`: `POST /v1/threads/{threadId}/runs/{runId}/cancel`
+- `submitToolOutputsStream(threadId:runId:_:)`: `POST /v1/threads/{threadId}/runs/{runId}/submit_tool_outputs`
+- `submitToolOutputs(threadId:runId:_:)`: `POST /v1/threads/{threadId}/runs/{runId}/submit_tool_outputs`
 
 ### `OpenAIContracts3.Threads.Runs.Steps`
 
-- `get(threadId:runId:_:)`
-- `get(threadId:runId:stepId:_:)`
+- `get(threadId:runId:_:)`: `GET /v1/threads/{threadId}/runs/{runId}/steps`
+- `get(threadId:runId:stepId:_:)`: `GET /v1/threads/{threadId}/runs/{runId}/steps/{stepId}`
 
 ### `OpenAIContracts3.Uploads`
 
-- `create(_:)`: `POST /`
-- `cancel(uploadId:)`: `POST /`
-- `complete(uploadId:_:)`: `POST /`
-- `parts(uploadId:_:)`: `POST /`
+- `create(_:)`: `POST /v1/uploads`
+- `cancel(uploadId:)`: `POST /v1/uploads/{uploadId}/cancel`
+- `complete(uploadId:_:)`: `POST /v1/uploads/{uploadId}/complete`
+- `parts(uploadId:_:)`: `POST /v1/uploads/{uploadId}/parts`
 
 ### `OpenAIContracts3.VectorStores`
 
-- `get(_:)`
-- `create(_:)`: `POST /`
-- `get(vectorStoreId:)`
-- `update(vectorStoreId:_:)`: `POST /`
-- `delete(vectorStoreId:)`: `DELETE /`
-- `search(vectorStoreId:_:)`: `POST /`
+- `get(_:)`: `GET /v1/vector_stores`
+- `create(_:)`: `POST /v1/vector_stores`
+- `get(vectorStoreId:)`: `GET /v1/vector_stores/{vectorStoreId}`
+- `update(vectorStoreId:_:)`: `POST /v1/vector_stores/{vectorStoreId}`
+- `delete(vectorStoreId:)`: `DELETE /v1/vector_stores/{vectorStoreId}`
+- `search(vectorStoreId:_:)`: `POST /v1/vector_stores/{vectorStoreId}/search`
 
 ### `OpenAIContracts3.VectorStores.FileBatches`
 
-- `create(vectorStoreId:_:)`: `POST /`
-- `get(vectorStoreId:batchId:)`: `GET /`
-- `cancel(vectorStoreId:batchId:)`: `POST /`
+- `create(vectorStoreId:_:)`: `POST /v1/vector_stores/{vectorStoreId}/file_batches`
+- `get(vectorStoreId:batchId:)`: `GET /v1/vector_stores/{vectorStoreId}/file_batches/{batchId}`
+- `cancel(vectorStoreId:batchId:)`: `POST /v1/vector_stores/{vectorStoreId}/file_batches/{batchId}/cancel`
 
 ### `OpenAIContracts3.VectorStores.FileBatches.Files`
 
-- `get(vectorStoreId:batchId:_:)`: `GET /`
+- `get(vectorStoreId:batchId:_:)`: `GET /v1/vector_stores/{vectorStoreId}/file_batches/{batchId}/files`
 
 ### `OpenAIContracts3.VectorStores.Files`
 
-- `get(vectorStoreId:_:)`
-- `create(vectorStoreId:_:)`: `POST /`
-- `get(vectorStoreId:fileId:)`
-- `update(vectorStoreId:fileId:_:)`: `POST /`
-- `delete(vectorStoreId:fileId:)`: `DELETE /`
+- `get(vectorStoreId:_:)`: `GET /v1/vector_stores/{vectorStoreId}/files`
+- `create(vectorStoreId:_:)`: `POST /v1/vector_stores/{vectorStoreId}/files`
+- `get(vectorStoreId:fileId:)`: `GET /v1/vector_stores/{vectorStoreId}/files/{fileId}`
+- `update(vectorStoreId:fileId:_:)`: `POST /v1/vector_stores/{vectorStoreId}/files/{fileId}`
+- `delete(vectorStoreId:fileId:)`: `DELETE /v1/vector_stores/{vectorStoreId}/files/{fileId}`
 
 ### `OpenAIContracts3.VectorStores.Files.Content`
 
-- `get(vectorStoreId:fileId:)`: `GET /`
+- `get(vectorStoreId:fileId:)`: `GET /v1/vector_stores/{vectorStoreId}/files/{fileId}/content`
 
 ### `OpenAIContracts4.Agents`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(agentId:)`: `GET /`
-- `update(agentId:_:)`: `POST /`
-- `delete(agentId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/agents`
+- `create(_:)`: `POST /v1/agents`
+- `get(agentId:)`: `GET /v1/agents/{agentId}`
+- `update(agentId:_:)`: `POST /v1/agents/{agentId}`
+- `delete(agentId:)`: `DELETE /v1/agents/{agentId}`
 
 ### `OpenAIContracts4.Agents.Automations`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(automationId:)`: `GET /`
-- `update(automationId:_:)`: `POST /`
-- `delete(automationId:)`: `DELETE /`
-- `pause(automationId:)`: `POST /`
-- `resume(automationId:)`: `POST /`
+- `list(_:)`: `GET /v1/agents/automations`
+- `create(_:)`: `POST /v1/agents/automations`
+- `get(automationId:)`: `GET /v1/agents/automations/{automationId}`
+- `update(automationId:_:)`: `POST /v1/agents/automations/{automationId}`
+- `delete(automationId:)`: `DELETE /v1/agents/automations/{automationId}`
+- `pause(automationId:)`: `POST /v1/agents/automations/{automationId}/pause`
+- `resume(automationId:)`: `POST /v1/agents/automations/{automationId}/resume`
 
 ### `OpenAIContracts4.Agents.Automations.Invocations`
 
-- `list(automationId:_:)`: `GET /`
-- `create(automationId:)`: `POST /`
-- `get(automationId:invocationId:)`: `GET /`
+- `list(automationId:_:)`: `GET /v1/agents/automations/{automationId}/invocations`
+- `create(automationId:)`: `POST /v1/agents/automations/{automationId}/invocations`
+- `get(automationId:invocationId:)`: `GET /v1/agents/automations/{automationId}/invocations/{invocationId}`
 
 ### `OpenAIContracts4.Agents.Environments`
 
-- `list(_:)`: `GET /`
-- `create(_:_:)`: `POST /`
-- `get(environmentId:)`: `GET /`
+- `list(_:)`: `GET /v1/agents/environments`
+- `create(_:_:)`: `POST /v1/agents/environments`
+- `get(environmentId:)`: `GET /v1/agents/environments/{environmentId}`
 
 ### `OpenAIContracts4.Agents.Environments.Files`
 
-- `get(environmentId:_:)`: `GET /`
-- `update(environmentId:_:)`: `POST /`
+- `get(environmentId:_:)`: `GET /v1/agents/environments/{environmentId}/files`
+- `update(environmentId:_:)`: `POST /v1/agents/environments/{environmentId}/files`
 
 ### `OpenAIContracts4.Agents.Environments.Templates`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(environmentTemplateId:)`: `GET /`
-- `update(environmentTemplateId:_:)`: `POST /`
-- `delete(environmentTemplateId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/agents/environments/templates`
+- `create(_:)`: `POST /v1/agents/environments/templates`
+- `get(environmentTemplateId:)`: `GET /v1/agents/environments/templates/{environmentTemplateId}`
+- `update(environmentTemplateId:_:)`: `POST /v1/agents/environments/templates/{environmentTemplateId}`
+- `delete(environmentTemplateId:)`: `DELETE /v1/agents/environments/templates/{environmentTemplateId}`
 
 ### `OpenAIContracts4.Agents.HistoryStores`
 
-- `get(_:)`
-- `create(_:)`: `POST /`
-- `get(storeId:)`
-- `update(storeId:_:)`: `POST /`
-- `delete(storeId:)`: `DELETE /`
+- `get(_:)`: `GET /v1/agents/history_stores`
+- `create(_:)`: `POST /v1/agents/history_stores`
+- `get(storeId:)`: `GET /v1/agents/history_stores/{storeId}`
+- `update(storeId:_:)`: `POST /v1/agents/history_stores/{storeId}`
+- `delete(storeId:)`: `DELETE /v1/agents/history_stores/{storeId}`
 
 ### `OpenAIContracts4.Agents.HistoryStores.Sessions`
 
-- `get(storeId:_:)`: `GET /`
+- `get(storeId:_:)`: `GET /v1/agents/history_stores/{storeId}/sessions`
 
 ### `OpenAIContracts4.Agents.MemoryStores`
 
-- `get(_:)`
-- `create(_:)`: `POST /`
-- `get(storeId:)`
-- `update(storeId:_:)`: `POST /`
+- `get(_:)`: `GET /v1/agents/memory_stores`
+- `create(_:)`: `POST /v1/agents/memory_stores`
+- `get(storeId:)`: `GET /v1/agents/memory_stores/{storeId}`
+- `update(storeId:_:)`: `POST /v1/agents/memory_stores/{storeId}`
 
 ### `OpenAIContracts4.Agents.MemoryStores.Notes`
 
-- `list(storeId:_:)`: `GET /`
-- `create(storeId:_:)`: `POST /`
-- `get(storeId:noteId:)`: `GET /`
-- `update(storeId:noteId:_:)`: `POST /`
-- `delete(storeId:noteId:_:)`: `DELETE /`
+- `list(storeId:_:)`: `GET /v1/agents/memory_stores/{storeId}/notes`
+- `create(storeId:_:)`: `POST /v1/agents/memory_stores/{storeId}/notes`
+- `get(storeId:noteId:)`: `GET /v1/agents/memory_stores/{storeId}/notes/{noteId}`
+- `update(storeId:noteId:_:)`: `POST /v1/agents/memory_stores/{storeId}/notes/{noteId}`
+- `delete(storeId:noteId:_:)`: `DELETE /v1/agents/memory_stores/{storeId}/notes/{noteId}`
 
 ### `OpenAIContracts4.Agents.Sessions`
 
-- `list(_:)`: `GET /`
-- `createStream(_:)`: `POST /`
-- `create(_:)`: `POST /`
-- `get(sessionId:)`: `GET /`
-- `update(sessionId:_:)`: `POST /`
-- `delete(sessionId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/agents/sessions`
+- `createStream(_:)`: `POST /v1/agents/sessions`
+- `create(_:)`: `POST /v1/agents/sessions`
+- `get(sessionId:)`: `GET /v1/agents/sessions/{sessionId}`
+- `update(sessionId:_:)`: `POST /v1/agents/sessions/{sessionId}`
+- `delete(sessionId:)`: `DELETE /v1/agents/sessions/{sessionId}`
 
 ### `OpenAIContracts4.Agents.Sessions.Artifacts`
 
-- `list(sessionId:_:)`: `GET /`
-- `get(sessionId:artifactId:)`: `GET /`
-- `delete(sessionId:artifactId:)`: `DELETE /`
+- `list(sessionId:_:)`: `GET /v1/agents/sessions/{sessionId}/artifacts`
+- `get(sessionId:artifactId:)`: `GET /v1/agents/sessions/{sessionId}/artifacts/{artifactId}`
+- `delete(sessionId:artifactId:)`: `DELETE /v1/agents/sessions/{sessionId}/artifacts/{artifactId}`
 
 ### `OpenAIContracts4.Agents.Sessions.Artifacts.Content`
 
-- `get(sessionId:artifactId:)`: `GET /`
+- `get(sessionId:artifactId:)`: `GET /v1/agents/sessions/{sessionId}/artifacts/{artifactId}/content`
 
 ### `OpenAIContracts4.Agents.Sessions.Events`
 
-- `get(sessionId:_:)`: `GET /`
-- `update(sessionId:_:_:)`: `POST /`
+- `get(sessionId:_:)`: `GET /v1/agents/sessions/{sessionId}/events`
+- `update(sessionId:_:_:)`: `POST /v1/agents/sessions/{sessionId}/events`
 
 ### `OpenAIContracts4.Agents.Sessions.Items`
 
-- `list(sessionId:_:)`: `GET /`
+- `list(sessionId:_:)`: `GET /v1/agents/sessions/{sessionId}/items`
 
 ### `OpenAIContracts4.Agents.Sessions.Outcomes.Evaluations`
 
-- `list(sessionId:outcomeId:_:)`: `GET /`
-- `get(sessionId:outcomeId:evaluationId:)`: `GET /`
+- `list(sessionId:outcomeId:_:)`: `GET /v1/agents/sessions/{sessionId}/outcomes/{outcomeId}/evaluations`
+- `get(sessionId:outcomeId:evaluationId:)`: `GET /v1/agents/sessions/{sessionId}/outcomes/{outcomeId}/evaluations/{evaluationId}`
 
 ### `OpenAIContracts4.Agents.Sessions.Subagents`
 
-- `list(sessionId:_:)`: `GET /`
-- `get(sessionId:subagentId:)`: `GET /`
+- `list(sessionId:_:)`: `GET /v1/agents/sessions/{sessionId}/subagents`
+- `get(sessionId:subagentId:)`: `GET /v1/agents/sessions/{sessionId}/subagents/{subagentId}`
 
 ### `OpenAIContracts4.Agents.Sessions.Subagents.Items`
 
-- `list(sessionId:subagentId:_:)`: `GET /`
+- `list(sessionId:subagentId:_:)`: `GET /v1/agents/sessions/{sessionId}/subagents/{subagentId}/items`
 
 ### `OpenAIContracts4.Agents.Sessions.Subagents.Turns`
 
-- `list(sessionId:subagentId:_:)`: `GET /`
-- `get(sessionId:subagentId:turnId:)`: `GET /`
+- `list(sessionId:subagentId:_:)`: `GET /v1/agents/sessions/{sessionId}/subagents/{subagentId}/turns`
+- `get(sessionId:subagentId:turnId:)`: `GET /v1/agents/sessions/{sessionId}/subagents/{subagentId}/turns/{turnId}`
 
 ### `OpenAIContracts4.Agents.Sessions.Subagents.Turns.Items`
 
-- `list(sessionId:subagentId:turnId:_:)`: `GET /`
+- `list(sessionId:subagentId:turnId:_:)`: `GET /v1/agents/sessions/{sessionId}/subagents/{subagentId}/turns/{turnId}/items`
 
 ### `OpenAIContracts4.Agents.Sessions.Traces`
 
-- `list(sessionId:_:)`: `GET /`
+- `list(sessionId:_:)`: `GET /v1/agents/sessions/{sessionId}/traces`
 
 ### `OpenAIContracts4.Agents.Sessions.Turns`
 
-- `list(sessionId:_:)`: `GET /`
-- `get(sessionId:turnId:)`: `GET /`
+- `list(sessionId:_:)`: `GET /v1/agents/sessions/{sessionId}/turns`
+- `get(sessionId:turnId:)`: `GET /v1/agents/sessions/{sessionId}/turns/{turnId}`
 
 ### `OpenAIContracts4.Agents.Sessions.Turns.Items`
 
-- `list(sessionId:turnId:_:)`: `GET /`
+- `list(sessionId:turnId:_:)`: `GET /v1/agents/sessions/{sessionId}/turns/{turnId}/items`
 
 ### `OpenAIContracts4.Chatkit.Sessions`
 
-- `cancel(sessionId:)`: `POST /`
-- `create(_:)`: `POST /`
+- `cancel(sessionId:)`: `POST /v1/chatkit/sessions/{sessionId}/cancel`
+- `create(_:)`: `POST /v1/chatkit/sessions`
 
 ### `OpenAIContracts4.Chatkit.Threads`
 
-- `get(threadId:)`: `GET /`
-- `delete(threadId:)`: `DELETE /`
-- `list(_:)`: `GET /`
+- `get(threadId:)`: `GET /v1/chatkit/threads/{threadId}`
+- `delete(threadId:)`: `DELETE /v1/chatkit/threads/{threadId}`
+- `list(_:)`: `GET /v1/chatkit/threads`
 
 ### `OpenAIContracts4.Chatkit.Threads.Items`
 
-- `list(threadId:_:)`: `GET /`
+- `list(threadId:_:)`: `GET /v1/chatkit/threads/{threadId}/items`
 
 ### `OpenAIContracts4.ContentProvenanceChecks`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/content_provenance_checks`
 
 ### `OpenAIContracts4.Decisions`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/decisions`
 
 ### `OpenAIContracts4.Safety.Alerts`
 
-- `get(id:)`: `GET /`
+- `get(id:)`: `GET /v1/safety/alerts/{id}`
 
 ### `OpenAIContracts4.Safety.CasesValue`
 
-- `get(id:)`: `GET /`
+- `get(id:)`: `GET /v1/safety/cases/{id}`
 
 ### `OpenAIContracts4.Skills`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(skillId:)`: `GET /`
-- `update(skillId:_:)`: `POST /`
-- `delete(skillId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/skills`
+- `create(_:)`: `POST /v1/skills`
+- `get(skillId:)`: `GET /v1/skills/{skillId}`
+- `update(skillId:_:)`: `POST /v1/skills/{skillId}`
+- `delete(skillId:)`: `DELETE /v1/skills/{skillId}`
 
 ### `OpenAIContracts4.Skills.Content`
 
-- `get(skillId:)`: `GET /`
+- `get(skillId:)`: `GET /v1/skills/{skillId}/content`
 
 ### `OpenAIContracts4.Skills.Versions`
 
-- `list(skillId:_:)`: `GET /`
-- `create(skillId:_:)`: `POST /`
-- `get(skillId:version:)`: `GET /`
-- `delete(skillId:version:)`: `DELETE /`
+- `list(skillId:_:)`: `GET /v1/skills/{skillId}/versions`
+- `create(skillId:_:)`: `POST /v1/skills/{skillId}/versions`
+- `get(skillId:version:)`: `GET /v1/skills/{skillId}/versions/{version}`
+- `delete(skillId:version:)`: `DELETE /v1/skills/{skillId}/versions/{version}`
 
 ### `OpenAIContracts4.Skills.Versions.Content`
 
-- `get(skillId:version:)`: `GET /`
+- `get(skillId:version:)`: `GET /v1/skills/{skillId}/versions/{version}/content`
 
 ### `OpenAIContracts4.Vaults`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(vaultId:)`: `GET /`
-- `update(vaultId:_:)`: `POST /`
-- `delete(vaultId:)`: `DELETE /`
+- `list(_:)`: `GET /v1/vaults`
+- `create(_:)`: `POST /v1/vaults`
+- `get(vaultId:)`: `GET /v1/vaults/{vaultId}`
+- `update(vaultId:_:)`: `POST /v1/vaults/{vaultId}`
+- `delete(vaultId:)`: `DELETE /v1/vaults/{vaultId}`
 
 ### `OpenAIContracts4.Vaults.Credentials`
 
-- `list(vaultId:_:)`: `GET /`
-- `create(vaultId:_:)`: `POST /`
-- `get(vaultId:credentialId:)`: `GET /`
-- `update(vaultId:credentialId:_:)`: `POST /`
-- `delete(vaultId:credentialId:)`: `DELETE /`
+- `list(vaultId:_:)`: `GET /v1/vaults/{vaultId}/credentials`
+- `create(vaultId:_:)`: `POST /v1/vaults/{vaultId}/credentials`
+- `get(vaultId:credentialId:)`: `GET /v1/vaults/{vaultId}/credentials/{credentialId}`
+- `update(vaultId:credentialId:_:)`: `POST /v1/vaults/{vaultId}/credentials/{credentialId}`
+- `delete(vaultId:credentialId:)`: `DELETE /v1/vaults/{vaultId}/credentials/{credentialId}`
 
 ### `OpenAIContracts4.Videos`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(videoId:)`: `GET /`
-- `delete(videoId:)`: `DELETE /`
-- `remix(videoId:_:)`: `POST /`
+- `list(_:)`: `GET /v1/videos`
+- `create(_:)`: `POST /v1/videos`
+- `get(videoId:)`: `GET /v1/videos/{videoId}`
+- `delete(videoId:)`: `DELETE /v1/videos/{videoId}`
+- `remix(videoId:_:)`: `POST /v1/videos/{videoId}/remix`
 
 ### `OpenAIContracts4.Videos.Characters`
 
-- `create(_:)`: `POST /`
-- `get(characterId:)`: `GET /`
+- `create(_:)`: `POST /v1/videos/characters`
+- `get(characterId:)`: `GET /v1/videos/characters/{characterId}`
 
 ### `OpenAIContracts4.Videos.Content`
 
-- `get(videoId:_:)`: `GET /`
+- `get(videoId:_:)`: `GET /v1/videos/{videoId}/content`
 
 ### `OpenAIContracts4.Videos.Edits`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/videos/edits`
 
 ### `OpenAIContracts4.Videos.Extensions`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/videos/extensions`
 
 ### `OpenAIContracts4.WebhookEndpoints`
 
-- `list(_:)`: `GET /`
-- `create(_:)`: `POST /`
-- `get(webhookEndpointId:)`: `GET /`
-- `update(webhookEndpointId:_:)`: `POST /`
-- `delete(webhookEndpointId:)`: `DELETE /`
-- `rotateSecret(webhookEndpointId:_:)`: `POST /`
-- `test(webhookEndpointId:_:)`: `POST /`
+- `list(_:)`: `GET /v1/webhook_endpoints`
+- `create(_:)`: `POST /v1/webhook_endpoints`
+- `get(webhookEndpointId:)`: `GET /v1/webhook_endpoints/{webhookEndpointId}`
+- `update(webhookEndpointId:_:)`: `POST /v1/webhook_endpoints/{webhookEndpointId}`
+- `delete(webhookEndpointId:)`: `DELETE /v1/webhook_endpoints/{webhookEndpointId}`
+- `rotateSecret(webhookEndpointId:_:)`: `POST /v1/webhook_endpoints/{webhookEndpointId}/rotate_secret`
+- `test(webhookEndpointId:_:)`: `POST /v1/webhook_endpoints/{webhookEndpointId}/test`
 
 ### `OpenAIContracts4.WebhookEventTypes`
 
-- `list()`: `GET /`
+- `list()`: `GET /v1/webhook_event_types`
 
 ### `OpenAIContracts5.Organization`
 
-- `get()`: `GET /`
-- `update(_:)`: `POST /`
+- `get()`: `GET /v1/organization`
+- `update(_:)`: `POST /v1/organization`
 
 ## Laws
 
