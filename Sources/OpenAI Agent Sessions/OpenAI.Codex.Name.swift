@@ -33,4 +33,6 @@
             self.init(id: id, title: Agent.Session.title(cleaning: row.thread_name))
         }
     }
+
+    extension OpenAI.Codex.Name: Swift.Hashable {}
 #endif
