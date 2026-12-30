@@ -18,8 +18,10 @@
     }
 
     extension OpenAI.Codex.Name {
+        static let index: File.Path = ".codex" / "session_index.jsonl"
+
         public static func index(in home: File.Directory) -> File.Path {
-            home.path / ".codex" / "session_index.jsonl"
+            home.path / index
         }
 
         public init?<Bytes: Swift.Collection<Byte>>(line: Bytes) {

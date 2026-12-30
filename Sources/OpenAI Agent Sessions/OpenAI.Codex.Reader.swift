@@ -38,11 +38,11 @@
                 }
             } catch {
             }
-            return rollouts.read(at: now).map { session in
-                var named = session
-                if let name = names[session.id] { named.title = name }
-                return named
+            var sessions = rollouts.read(at: now)
+            for place in sessions.indices {
+                if let name = names[sessions[place].id] { sessions[place].title = name }
             }
+            return sessions
         }
     }
 #endif

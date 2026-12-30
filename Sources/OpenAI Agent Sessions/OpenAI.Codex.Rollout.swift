@@ -10,8 +10,10 @@
     }
 
     extension OpenAI.Codex.Rollout {
+        static let folder: File.Path = ".codex" / "sessions"
+
         public static func folder(in home: File.Directory) -> File.Directory {
-            File.Directory(home.path / ".codex" / "sessions")
+            File.Directory(home.path / folder)
         }
 
         public static let basis = "Local turn lifecycle metadata"
