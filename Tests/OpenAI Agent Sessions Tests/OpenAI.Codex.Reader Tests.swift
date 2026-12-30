@@ -33,5 +33,23 @@
                 #expect(!Swift.String(describing: session).contains("SECRET_VALUE"))
             }
         }
+
+        @Test func `the sessions of a home are read as they are polled`() async throws {
+            try await File.Directory.temporary { home in
+                let sessions = File.Directory(OpenAI.Codex.Rollout.folder(in: home).path / "2026")
+                try sessions.create.recursive()
+                let rollout = """
+                    {"type":"session_meta","payload":{"id":"\(Self.id)","cwd":"/project"}}
+
+                    """
+                try File(sessions.path / "rollout-\(Self.id).jsonl").write.atomic([Byte](utf8: rollout).span)
+                var first: [Agent.Session] = []
+                for await read in OpenAI.Codex.sessions(home: home, clock: Swift.ContinuousClock())() {
+                    first = read
+                    break
+                }
+                #expect(first.map(\.id.description) == [Self.id])
+            }
+        }
     }
 #endif
