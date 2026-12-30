@@ -15,7 +15,7 @@
             let output = OpenAI.Encoded("a")
             var node = Form.Node.value("")
             Self.record("OpenAI.Encoded.Fields.serialize(_:into:)", expected: 1) {
-                do {
+                do throws(Form.Error) {
                     try OpenAI.Encoded<Swift.String>.fields.serialize(output, into: &node)
                 } catch {
                     Issue.record(error)

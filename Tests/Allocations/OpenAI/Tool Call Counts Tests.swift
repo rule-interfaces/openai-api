@@ -12,7 +12,7 @@
         @Test
         func `chunks are joined in one array of open calls and returned in another`() {
             Self.record("OpenAI.ChatCompletionMessageToolCallChunk.join(_:)", expected: 2) {
-                do {
+                do throws(OpenAI.Incomplete) {
                     Benchmark.consume(try OpenAI.ChatCompletionMessageToolCallChunk.join(Self.chunks))
                 } catch {
                     Issue.record(error)

@@ -2,6 +2,7 @@
     import Benchmark
     import HTTP
     import HTTP_Client
+    import IETF_RFC_9110
     import OpenAI
     import OpenAI_HTTP_Client
     import Testing
@@ -13,7 +14,7 @@
         func `a client holds its bearer field and the two steps before the one it wraps`() throws {
             let key = try OpenAI.Key("sk-test")
             Self.record("OpenAI.client(key:base:over:)", expected: 8) {
-                do {
+                do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try OpenAI.client(key: key, over: Self.network))
                 } catch {
                     Issue.record(error)
