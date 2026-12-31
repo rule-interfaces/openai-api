@@ -11,8 +11,8 @@
         @Test
         func `alternatives read a word from its tokens`() {
             let alternatives = OpenAI.Alternatives<Swift.Bool>(
-                read: { (json) throws(JSON.Error) in json.string == "on" },
-                write: { (value) throws(JSON.Error) in JSON.string(value ? "on" : "off") }
+                read: { json throws(JSON.Error) in json.string == "on" },
+                write: { value throws(JSON.Error) in JSON.string(value ? "on" : "off") }
             )
             Self.record("OpenAI.Alternatives.parse(_:)", expected: 0) {
                 let span = Self.word.span
