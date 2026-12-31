@@ -7,7 +7,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct EvalRun: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.EvalRun.Object
         public var id: String

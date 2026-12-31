@@ -21,12 +21,12 @@ extension OpenAI.BetaResponsesUserInputContent {
                 if json.isObject && json["type"] == .string("input_text") { return .betaInputTextContentParam(try OpenAI.BetaInputTextContentParam.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("input_image") { return .betaInputImageContentParamAutoParam(try OpenAI.BetaInputImageContentParamAutoParam.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("input_file") { return .betaInputFileContentParam(try OpenAI.BetaInputFileContentParam.coder.parse(json: json)) }
-                if true {
+                if json.isObject {
                     do throws(JSON.Error) {
                         return .betaInputAudioParam(try OpenAI.BetaInputAudioParam.coder.parse(json: json))
                     } catch {}
                 }
-                if true { return .betaVideoReferenceParam(try OpenAI.BetaVideoReferenceParam.coder.parse(json: json)) }
+                if json.isObject { return .betaVideoReferenceParam(try OpenAI.BetaVideoReferenceParam.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

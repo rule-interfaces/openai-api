@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SpecificApplyPatchParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SpecificApplyPatchParam.TypeValue
+    public struct SpecificFunctionShellParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SpecificFunctionShellParam.TypeValue
 
         public init() {
-            self.type = .applyPatch
+            self.type = .shell
         }
 
-        private init(type: OpenAI.SpecificApplyPatchParam.TypeValue) {
+        private init(type: OpenAI.SpecificFunctionShellParam.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.SpecificApplyPatchParam.TypeValue {
+extension OpenAI.SpecificFunctionShellParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SpecificApplyPatchParam {
+extension OpenAI.SpecificFunctionShellParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatch = "apply_patch"
+        case shell
     }
 }

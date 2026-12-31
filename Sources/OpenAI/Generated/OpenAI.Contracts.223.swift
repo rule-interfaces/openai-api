@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_4
 
 extension OpenAI.Path.Eval.Run {
@@ -15,6 +14,7 @@ extension OpenAI.Path.Eval.Run {
 }
 
 extension OpenAI.Path.Eval.Run.OutputItems {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(
         after: String? = nil,
         limit: Int64? = nil,

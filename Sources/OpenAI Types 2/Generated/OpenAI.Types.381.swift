@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct McpApprovalRequestResourceMcpToolCall: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.McpApprovalRequestResourceMcpToolCall.TypeValue
         public var serverLabel: String

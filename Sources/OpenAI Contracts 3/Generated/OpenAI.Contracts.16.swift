@@ -1,7 +1,10 @@
+public import Form
+public import Form_Macros
 public import HTTP
-import HTTP_Router
+public import HTTP_Router
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import HTTP_Router_Stream
 import IETF_RFC_9110
@@ -18,6 +21,8 @@ extension OpenAIContracts3.Images {
         public protocol Interface {
             func createStream(_ request: OpenAIContracts3.Images.Edits.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageEditStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts3.Images.Edits.Request.Create) async throws(OpenAI.Failure) -> OpenAI.ImagesResponse
+            func createMultipartStream(_ request: OpenAIContracts3.Images.Edits.Request.CreateMultipart) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageEditStreamEvent, OpenAI.Failure>
+            func createMultipart(_ request: OpenAIContracts3.Images.Edits.Request.CreateMultipart) async throws(OpenAI.Failure) -> OpenAI.ImagesResponse
         }
     }
 }
@@ -42,6 +47,29 @@ extension OpenAIContracts3.Images.Edits.CreateStream: HTTP.Streaming {
         "v1/images/edits"
         HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "text/event-stream"))
         HTTP.Body.json(OpenAIContracts3.Images.Edits.Request.Create.self, marking: "stream", as: true)
+    }
+
+    public static var stream: HTTP.Reply.Stream { .init(.events) }
+}
+
+extension OpenAIContracts3.Images.Edits.CreateMultipart: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/images/edits"
+        HTTP.Body.multipart(OpenAIContracts3.Images.Edits.Request.CreateMultipart.self, marking: "stream", as: "false")
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.CreateMultipartStream: HTTP.Streaming {
+    public typealias Part = OpenAI.ImageEditStreamEvent
+
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/images/edits"
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "text/event-stream"))
+        HTTP.Body.multipart(OpenAIContracts3.Images.Edits.Request.CreateMultipart.self, marking: "stream", as: "true")
     }
 
     public static var stream: HTTP.Reply.Stream { .init(.events) }
@@ -126,6 +154,81 @@ extension OpenAIContracts3.Images.Edits.Request {
             self.moderation = moderation
             self.background = background
             self.partialImages = partialImages
+        }
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request {
+    public struct CreateMultipart: Hashable, Sendable, HTTP.Body.Multipart.Upload {
+        public var image: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Image
+        public var prompt: String
+        public var model: String
+        public var mask: HTTP.Body.Multipart.File?
+        public var markup: HTTP.Body.Multipart.File?
+        public var frameCount: Int64?
+        public var frameDurationMs: Int64?
+        public var complexity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Complexity?
+        public var encryptedEditState: String?
+        public var moderation: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Moderation?
+        public var background: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Background?
+        public var n: Int64?
+        public var size: String?
+        public var responseFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.ResponseFormat?
+        public var outputFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.OutputFormat?
+        public var svg: OpenAI.SvgParamForm?
+        public var outputCompression: Int64?
+        public var safetyIdentifier: String?
+        public var user: String?
+        public var inputFidelity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.InputFidelity?
+        public var partialImages: Int64?
+        public var quality: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Quality?
+
+        public init(
+            image: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Image,
+            prompt: String,
+            model: String,
+            mask: HTTP.Body.Multipart.File? = nil,
+            markup: HTTP.Body.Multipart.File? = nil,
+            frameCount: Int64? = nil,
+            frameDurationMs: Int64? = nil,
+            complexity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Complexity? = nil,
+            encryptedEditState: String? = nil,
+            moderation: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Moderation? = nil,
+            background: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Background? = nil,
+            n: Int64? = nil,
+            size: String? = nil,
+            responseFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.ResponseFormat? = nil,
+            outputFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.OutputFormat? = nil,
+            svg: OpenAI.SvgParamForm? = nil,
+            outputCompression: Int64? = nil,
+            safetyIdentifier: String? = nil,
+            user: String? = nil,
+            inputFidelity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.InputFidelity? = nil,
+            partialImages: Int64? = nil,
+            quality: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Quality? = nil
+        ) {
+            self.image = image
+            self.prompt = prompt
+            self.model = model
+            self.mask = mask
+            self.markup = markup
+            self.frameCount = frameCount
+            self.frameDurationMs = frameDurationMs
+            self.complexity = complexity
+            self.encryptedEditState = encryptedEditState
+            self.moderation = moderation
+            self.background = background
+            self.n = n
+            self.size = size
+            self.responseFormat = responseFormat
+            self.outputFormat = outputFormat
+            self.svg = svg
+            self.outputCompression = outputCompression
+            self.safetyIdentifier = safetyIdentifier
+            self.user = user
+            self.inputFidelity = inputFidelity
+            self.partialImages = partialImages
+            self.quality = quality
         }
     }
 }
@@ -495,5 +598,248 @@ extension OpenAIContracts3.Images.Edits.Request.Create {
         case opaque
         case auto
         case other(String)
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Complexity {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Image {
+    public static var fields: OpenAI.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = OpenAI.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = OpenAI.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Moderation {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Background {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.ResponseFormat {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.OutputFormat {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.InputFidelity {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Quality {
+    public var description: String { rawValue }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum Complexity: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case low
+        case medium
+        case high
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public indirect enum Image: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum Moderation: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case auto
+        case low
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum Background: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case transparent
+        case opaque
+        case auto
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum ResponseFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case url
+        case b64Json = "b64_json"
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum OutputFormat: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case png
+        case webp
+        case jpeg
+        case gif
+        case svg
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum InputFidelity: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case high
+        case low
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values {
+    public enum Quality: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case xhigh
+        case max
+        case auto
+        case standard
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart {
+    public init?(values: Values, files: [String: [HTTP.Body.Multipart.File]]) {
+        self.init(
+            image: values.image,
+            prompt: values.prompt,
+            model: values.model,
+            mask: files["mask"]?.first,
+            markup: files["markup"]?.first,
+            frameCount: values.frameCount,
+            frameDurationMs: values.frameDurationMs,
+            complexity: values.complexity,
+            encryptedEditState: values.encryptedEditState,
+            moderation: values.moderation,
+            background: values.background,
+            n: values.n,
+            size: values.size,
+            responseFormat: values.responseFormat,
+            outputFormat: values.outputFormat,
+            svg: values.svg,
+            outputCompression: values.outputCompression,
+            safetyIdentifier: values.safetyIdentifier,
+            user: values.user,
+            inputFidelity: values.inputFidelity,
+            partialImages: values.partialImages,
+            quality: values.quality
+        )
+    }
+
+    public var values: Values {
+        .init(
+            image: image,
+            prompt: prompt,
+            model: model,
+            frameCount: frameCount,
+            frameDurationMs: frameDurationMs,
+            complexity: complexity,
+            encryptedEditState: encryptedEditState,
+            moderation: moderation,
+            background: background,
+            n: n,
+            size: size,
+            responseFormat: responseFormat,
+            outputFormat: outputFormat,
+            svg: svg,
+            outputCompression: outputCompression,
+            safetyIdentifier: safetyIdentifier,
+            user: user,
+            inputFidelity: inputFidelity,
+            partialImages: partialImages,
+            quality: quality
+        )
+    }
+
+    public var files: [String: [HTTP.Body.Multipart.File]] {
+        var parts: [String: [HTTP.Body.Multipart.File]] = [:]
+        parts["mask"] = mask.map { [$0] }
+        parts["markup"] = markup.map { [$0] }
+        return parts
+    }
+}
+
+extension OpenAIContracts3.Images.Edits.Request.CreateMultipart {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        public var image: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Image
+        public var prompt: String
+        public var model: String
+        public var frameCount: Int64?
+        public var frameDurationMs: Int64?
+        public var complexity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Complexity?
+        public var encryptedEditState: String?
+        public var moderation: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Moderation?
+        public var background: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Background?
+        public var n: Int64?
+        public var size: String?
+        public var responseFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.ResponseFormat?
+        public var outputFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.OutputFormat?
+        public var svg: OpenAI.SvgParamForm?
+        public var outputCompression: Int64?
+        public var safetyIdentifier: String?
+        public var user: String?
+        public var inputFidelity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.InputFidelity?
+        public var partialImages: Int64?
+        public var quality: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Quality?
+
+        public init(
+            image: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Image,
+            prompt: String,
+            model: String,
+            frameCount: Int64? = nil,
+            frameDurationMs: Int64? = nil,
+            complexity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Complexity? = nil,
+            encryptedEditState: String? = nil,
+            moderation: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Moderation? = nil,
+            background: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Background? = nil,
+            n: Int64? = nil,
+            size: String? = nil,
+            responseFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.ResponseFormat? = nil,
+            outputFormat: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.OutputFormat? = nil,
+            svg: OpenAI.SvgParamForm? = nil,
+            outputCompression: Int64? = nil,
+            safetyIdentifier: String? = nil,
+            user: String? = nil,
+            inputFidelity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.InputFidelity? = nil,
+            partialImages: Int64? = nil,
+            quality: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Quality? = nil
+        ) {
+            self.image = image
+            self.prompt = prompt
+            self.model = model
+            self.frameCount = frameCount
+            self.frameDurationMs = frameDurationMs
+            self.complexity = complexity
+            self.encryptedEditState = encryptedEditState
+            self.moderation = moderation
+            self.background = background
+            self.n = n
+            self.size = size
+            self.responseFormat = responseFormat
+            self.outputFormat = outputFormat
+            self.svg = svg
+            self.outputCompression = outputCompression
+            self.safetyIdentifier = safetyIdentifier
+            self.user = user
+            self.inputFidelity = inputFidelity
+            self.partialImages = partialImages
+            self.quality = quality
+        }
     }
 }

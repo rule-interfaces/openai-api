@@ -9,6 +9,7 @@ extension OpenAI {
         public var sequenceNumber: Int64
         public var response: OpenAI.Response
 
+        @inline(never)
         public init(sequenceNumber: Int64, response: OpenAI.Response) {
             self.sequenceNumber = sequenceNumber
             self.response = response

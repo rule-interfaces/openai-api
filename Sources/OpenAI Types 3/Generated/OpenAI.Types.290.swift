@@ -4,43 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseApprovalRequestKindResourceBrowserAuthentication: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue
-        public var fields: [OpenAI.BrowserAuthenticationFieldResource]
-        public var options: [OpenAI.BrowserAuthenticationOptionResource]
-        public var reason: String?
-        public var credentialOrigin: String?
+    public struct FileAnnotation: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.FileAnnotation.TypeValue
+        public var source: OpenAI.FileAnnotationSource
 
-        public init(fields: [OpenAI.BrowserAuthenticationFieldResource], options: [OpenAI.BrowserAuthenticationOptionResource], reason: String? = nil, credentialOrigin: String? = nil) {
-            self.fields = fields
-            self.options = options
-            self.reason = reason
-            self.credentialOrigin = credentialOrigin
-            self.type = .browserAuthentication
+        public init(source: OpenAI.FileAnnotationSource) {
+            self.source = source
+            self.type = .file
         }
 
-        private init(
-            type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue,
-            fields: [OpenAI.BrowserAuthenticationFieldResource],
-            options: [OpenAI.BrowserAuthenticationOptionResource],
-            reason: String?,
-            credentialOrigin: String?
-        ) {
+        private init(type: OpenAI.FileAnnotation.TypeValue, source: OpenAI.FileAnnotationSource) {
             self.type = type
-            self.fields = fields
-            self.options = options
-            self.reason = reason
-            self.credentialOrigin = credentialOrigin
+            self.source = source
         }
     }
 }
 
-extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue {
+extension OpenAI.FileAnnotation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication {
+extension OpenAI.FileAnnotation {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case browserAuthentication = "browser_authentication"
+        case file
     }
 }

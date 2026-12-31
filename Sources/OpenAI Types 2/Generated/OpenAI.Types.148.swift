@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseWebSearchCallCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue
+    public struct ResponseWebSearchCallInProgressEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue
         public var outputIndex: Int64
         public var itemId: String
         public var sequenceNumber: Int64
@@ -14,10 +14,10 @@ extension OpenAI {
             self.outputIndex = outputIndex
             self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.type = .responseWebSearchCallCompleted
+            self.type = .responseWebSearchCallInProgress
         }
 
-        private init(type: OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.type = type
             self.outputIndex = outputIndex
             self.itemId = itemId
@@ -26,12 +26,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue {
+extension OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseWebSearchCallCompletedEvent {
+extension OpenAI.ResponseWebSearchCallInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseWebSearchCallCompleted = "response.web_search_call.completed"
+        case responseWebSearchCallInProgress = "response.web_search_call.in_progress"
     }
 }

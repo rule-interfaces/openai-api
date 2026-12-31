@@ -1,35 +1,20 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseVideoReadTool: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseVideoReadTool.TypeValue
-        public var execution: OpenAI.ResponseVideoReadTool.Execution
-
-        public init(execution: OpenAI.ResponseVideoReadTool.Execution) {
-            self.execution = execution
-            self.type = .videoRead
-        }
-
-        private init(type: OpenAI.ResponseVideoReadTool.TypeValue, execution: OpenAI.ResponseVideoReadTool.Execution) {
-            self.type = type
-            self.execution = execution
-        }
+    public enum ReasoningModeEnum: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case choice(OpenAI.ReasoningModeEnum.Choice)
+        case other(JSON)
     }
 }
 
-extension OpenAI.ResponseVideoReadTool.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ResponseVideoReadTool.Execution {
+extension OpenAI.ReasoningModeEnum.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client": .client
-            case "server": .server
+            case "standard": .standard
+            case "pro": .pro
             default: .other(rawValue)
             }
     }
@@ -38,23 +23,36 @@ extension OpenAI.ResponseVideoReadTool.Execution {
 
     public var description: String {
         switch self {
-        case .client: "client"
-        case .server: "server"
+        case .standard: "standard"
+        case .pro: "pro"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ResponseVideoReadTool {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoRead = "video_read"
+extension OpenAI.ReasoningModeEnum {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("standard"), .string("pro")].contains(json) { return .choice(try OpenAI.ReasoningModeEnum.Choice.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .choice(let value): try OpenAI.ReasoningModeEnum.Choice.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.ResponseVideoReadTool {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
+extension OpenAI.ReasoningModeEnum {
+    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case standard
+        case pro
         case other(String)
     }
 }

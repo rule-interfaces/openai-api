@@ -1,30 +1,35 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum TextFormatParam: Hashable, Sendable, JSON.Coded {
-        indirect case textFormatParamText(OpenAI.TextFormatParamText)
-        indirect case textFormatParamJsonSchema(OpenAI.TextFormatParamJsonSchema)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct SessionInputParamAgentSessionInputMcpApprovalRequestResult: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue
+        public var requestId: String
+        public var response: OpenAI.McpApprovalResponseParamMcpToolCall
+
+        public init(requestId: String, response: OpenAI.McpApprovalResponseParamMcpToolCall) {
+            self.requestId = requestId
+            self.response = response
+            self.type = .agentSessionInputMcpApprovalRequestResult
+        }
+
+        private init(type: OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue, requestId: String, response: OpenAI.McpApprovalResponseParamMcpToolCall) {
+            self.type = type
+            self.requestId = requestId
+            self.response = response
+        }
     }
 }
 
-extension OpenAI.TextFormatParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("json_schema") { return .textFormatParamJsonSchema(try OpenAI.TextFormatParamJsonSchema.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("text") { return .textFormatParamText(try OpenAI.TextFormatParamText.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .textFormatParamText(let value): try OpenAI.TextFormatParamText.coder.json(value)
-                case .textFormatParamJsonSchema(let value): try OpenAI.TextFormatParamJsonSchema.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.SessionInputParamAgentSessionInputMcpApprovalRequestResult {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case agentSessionInputMcpApprovalRequestResult = "agent.session.input.mcp_approval_request_result"
     }
 }

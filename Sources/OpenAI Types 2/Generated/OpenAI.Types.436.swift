@@ -1,34 +1,45 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UrlAnnotationSource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.UrlAnnotationSource.TypeValue
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+    public struct RunStepDeltaStepDetailsToolCallsCodeOutputImageObject: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public let type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue
+        public var image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?
 
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
-            self.url = url
-            self.type = .url
+        public init(index: Int64, image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image? = nil) {
+            self.index = index
+            self.image = image
+            self.type = .image
         }
 
-        private init(type: OpenAI.UrlAnnotationSource.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+        private init(index: Int64, type: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue, image: OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.Image?) {
+            self.index = index
             self.type = type
-            self.url = url
+            self.image = image
         }
     }
 }
 
-extension OpenAI.UrlAnnotationSource.TypeValue {
+extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UrlAnnotationSource {
+extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case url
+        case image
+    }
+}
+
+extension OpenAI.RunStepDeltaStepDetailsToolCallsCodeOutputImageObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Image: Hashable, Sendable, JSON.Coded {
+        public var fileId: String?
+
+        public init(fileId: String? = nil) {
+            self.fileId = fileId
+        }
     }
 }

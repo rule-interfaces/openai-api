@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router_Reply
 public import OpenAI_Contracts_1
 import OpenAI_Contracts_5
-public import OpenAI_Types
 public import OpenAI_Types_3
 public import OpenAI_Types_4
 

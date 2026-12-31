@@ -130,7 +130,7 @@ extension OpenAIContracts3.VectorStores.Files.Request {
 }
 
 extension OpenAIContracts3.VectorStores.Files.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var attributes: [String: OpenAIContracts3.VectorStores.Files.Request.Update.Attributes]?
 

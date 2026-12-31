@@ -4,38 +4,32 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolSearchToolParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ToolSearchToolParam.TypeValue
-        public var execution: OpenAI.ToolSearchToolParam.Execution?
-        public var description: String?
-        public var parameters: JSON?
+    public struct ResponseVideoReadTool: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseVideoReadTool.TypeValue
+        public var execution: OpenAI.ResponseVideoReadTool.Execution
 
-        public init(execution: OpenAI.ToolSearchToolParam.Execution? = nil, description: String? = nil, parameters: JSON? = nil) {
+        public init(execution: OpenAI.ResponseVideoReadTool.Execution) {
             self.execution = execution
-            self.description = description
-            self.parameters = parameters
-            self.type = .toolSearch
+            self.type = .videoRead
         }
 
-        private init(type: OpenAI.ToolSearchToolParam.TypeValue, execution: OpenAI.ToolSearchToolParam.Execution?, description: String?, parameters: JSON?) {
+        private init(type: OpenAI.ResponseVideoReadTool.TypeValue, execution: OpenAI.ResponseVideoReadTool.Execution) {
             self.type = type
             self.execution = execution
-            self.description = description
-            self.parameters = parameters
         }
     }
 }
 
-extension OpenAI.ToolSearchToolParam.TypeValue {
+extension OpenAI.ResponseVideoReadTool.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ToolSearchToolParam.Execution {
+extension OpenAI.ResponseVideoReadTool.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "server": .server
             case "client": .client
+            case "server": .server
             default: .other(rawValue)
             }
     }
@@ -44,23 +38,23 @@ extension OpenAI.ToolSearchToolParam.Execution {
 
     public var description: String {
         switch self {
-        case .server: "server"
         case .client: "client"
+        case .server: "server"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ToolSearchToolParam {
+extension OpenAI.ResponseVideoReadTool {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearch = "tool_search"
+        case videoRead = "video_read"
     }
 }
 
-extension OpenAI.ToolSearchToolParam {
+extension OpenAI.ResponseVideoReadTool {
     public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case server
         case client
+        case server
         case other(String)
     }
 }

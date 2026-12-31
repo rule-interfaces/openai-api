@@ -4,13 +4,44 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaSvgParam: Hashable, Sendable, JSON.Coded {
-        public var model: String?
-        public var reasoning: OpenAI.BetaSvgReasoningParam?
+    public struct BetaRankingOptions: Hashable, Sendable, JSON.Coded {
+        public var ranker: OpenAI.BetaRankingOptions.Ranker?
+        public var scoreThreshold: Double?
+        public var hybridSearch: OpenAI.BetaHybridSearchOptions?
 
-        public init(model: String? = nil, reasoning: OpenAI.BetaSvgReasoningParam? = nil) {
-            self.model = model
-            self.reasoning = reasoning
+        public init(ranker: OpenAI.BetaRankingOptions.Ranker? = nil, scoreThreshold: Double? = nil, hybridSearch: OpenAI.BetaHybridSearchOptions? = nil) {
+            self.ranker = ranker
+            self.scoreThreshold = scoreThreshold
+            self.hybridSearch = hybridSearch
         }
+    }
+}
+
+extension OpenAI.BetaRankingOptions.Ranker {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "auto": .auto
+            case "default-2024-11-15": .default2024MinusOne1minusOne5
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .auto: "auto"
+        case .default2024MinusOne1minusOne5: "default-2024-11-15"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.BetaRankingOptions {
+    public enum Ranker: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case default2024MinusOne1minusOne5
+        case other(String)
     }
 }

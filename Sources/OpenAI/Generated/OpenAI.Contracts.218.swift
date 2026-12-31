@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 
 extension OpenAI.Path.Conversation {
     public struct Items: Sendable {
@@ -26,9 +25,13 @@ extension OpenAI.Path.Conversation.Items {
     }
 
     public func create(
-        _ query: OpenAIContracts2.Conversations.Items.Request.CreateQuery,
-        _ request: OpenAIContracts2.Conversations.Items.Request.Create
+        items: [OpenAI.ConversationInputItem],
+        include: [OpenAIContracts2.Conversations.Items.Request.CreateQuery.Include]? = nil
     ) async throws(OpenAI.Failure) -> OpenAI.ConversationItemList {
-        try await self.contract.conversations.items.create(conversationId: self.conversationId, query, request)
+        try await self.contract.conversations.items.create(
+            conversationId: self.conversationId,
+            OpenAIContracts2.Conversations.Items.Request.CreateQuery(include: include),
+            OpenAIContracts2.Conversations.Items.Request.Create(items: items)
+        )
     }
 }

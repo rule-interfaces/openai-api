@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 public import OpenAI_Types_3
@@ -18,10 +17,39 @@ extension OpenAI.Path.Responses {
 
 extension OpenAI.Path.Responses.InputTokens {
     public func createBeta(
-        _ headers: OpenAIContracts2.Responses.InputTokens.Request.CreateBetaHeaders,
-        _ request: OpenAIContracts2.Responses.InputTokens.Request.CreateBeta
+        model: String? = nil,
+        accessPrograms: OpenAI.BetaTokenCountAccessProgramsParam? = nil,
+        input: OpenAIContracts2.Responses.InputTokens.Request.CreateBeta.Input? = nil,
+        previousResponseId: String? = nil,
+        tools: [OpenAI.BetaResponseContextTool]? = nil,
+        text: OpenAI.BetaResponseTextParam? = nil,
+        reasoning: OpenAI.BetaReasoning? = nil,
+        truncation: OpenAIContracts2.Responses.InputTokens.Request.CreateBeta.Truncation? = nil,
+        instructions: String? = nil,
+        personality: OpenAI.BetaPersonalityEnum? = nil,
+        conversation: OpenAI.BetaConversationParam? = nil,
+        toolChoice: OpenAI.BetaToolChoiceParam? = nil,
+        parallelToolCalls: Bool? = nil,
+        openaiBeta: [String]? = nil
     ) async throws(OpenAI.Failure) -> OpenAI.BetaTokenCountsResource {
-        try await self.contract.responses.inputTokens.createBeta(headers, request)
+        try await self.contract.responses.inputTokens.createBeta(
+            OpenAIContracts2.Responses.InputTokens.Request.CreateBetaHeaders(openaiBeta: openaiBeta),
+            OpenAIContracts2.Responses.InputTokens.Request.CreateBeta(
+                model: model,
+                accessPrograms: accessPrograms,
+                input: input,
+                previousResponseId: previousResponseId,
+                tools: tools,
+                text: text,
+                reasoning: reasoning,
+                truncation: truncation,
+                instructions: instructions,
+                personality: personality,
+                conversation: conversation,
+                toolChoice: toolChoice,
+                parallelToolCalls: parallelToolCalls
+            )
+        )
     }
 
     public func create(

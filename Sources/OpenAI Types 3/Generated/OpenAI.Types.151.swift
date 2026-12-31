@@ -4,58 +4,41 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerCallOutputItemParam: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let type: OpenAI.ComputerCallOutputItemParam.TypeValue
-        public var output: OpenAI.ComputerScreenshotImage
-        public var id: String?
-        public var acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]?
-        public var status: OpenAI.ComputerCallOutputItemParam.Status?
+    public struct ChatCompletionStreamResponseDelta: Hashable, Sendable, JSON.Coded {
+        public var audio: OpenAI.ChatCompletionStreamResponseDelta.Audio?
+        public var content: String?
+        public var functionCall: OpenAI.ChatCompletionStreamResponseDelta.FunctionCall?
+        public var toolCalls: [OpenAI.ChatCompletionMessageToolCallChunk]?
+        public var role: OpenAI.ChatCompletionStreamResponseDelta.Role?
+        public var refusal: String?
 
         public init(
-            callId: String,
-            output: OpenAI.ComputerScreenshotImage,
-            id: String? = nil,
-            acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]? = nil,
-            status: OpenAI.ComputerCallOutputItemParam.Status? = nil
+            audio: OpenAI.ChatCompletionStreamResponseDelta.Audio? = nil,
+            content: String? = nil,
+            functionCall: OpenAI.ChatCompletionStreamResponseDelta.FunctionCall? = nil,
+            toolCalls: [OpenAI.ChatCompletionMessageToolCallChunk]? = nil,
+            role: OpenAI.ChatCompletionStreamResponseDelta.Role? = nil,
+            refusal: String? = nil
         ) {
-            self.callId = callId
-            self.output = output
-            self.id = id
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
-            self.status = status
-            self.type = .computerCallOutput
-        }
-
-        private init(
-            callId: String,
-            type: OpenAI.ComputerCallOutputItemParam.TypeValue,
-            output: OpenAI.ComputerScreenshotImage,
-            id: String?,
-            acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]?,
-            status: OpenAI.ComputerCallOutputItemParam.Status?
-        ) {
-            self.callId = callId
-            self.type = type
-            self.output = output
-            self.id = id
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
-            self.status = status
+            self.audio = audio
+            self.content = content
+            self.functionCall = functionCall
+            self.toolCalls = toolCalls
+            self.role = role
+            self.refusal = refusal
         }
     }
 }
 
-extension OpenAI.ComputerCallOutputItemParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ComputerCallOutputItemParam.Status {
+extension OpenAI.ChatCompletionStreamResponseDelta.Role {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
+            case "developer": .developer
+            case "system": .system
+            case "user": .user
+            case "assistant": .assistant
+            case "tool": .tool
             default: .other(rawValue)
             }
     }
@@ -64,25 +47,53 @@ extension OpenAI.ComputerCallOutputItemParam.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
+        case .developer: "developer"
+        case .system: "system"
+        case .user: "user"
+        case .assistant: "assistant"
+        case .tool: "tool"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ComputerCallOutputItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerCallOutput = "computer_call_output"
+extension OpenAI.ChatCompletionStreamResponseDelta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Audio: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var expiresAt: Int64?
+        public var data: String?
+        public var transcript: String?
+
+        public init(id: String? = nil, expiresAt: Int64? = nil, data: String? = nil, transcript: String? = nil) {
+            self.id = id
+            self.expiresAt = expiresAt
+            self.data = data
+            self.transcript = transcript
+        }
     }
 }
 
-extension OpenAI.ComputerCallOutputItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
+extension OpenAI.ChatCompletionStreamResponseDelta {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FunctionCall: Hashable, Sendable, JSON.Coded {
+        public var arguments: String?
+        public var name: String?
+
+        public init(arguments: String? = nil, name: String? = nil) {
+            self.arguments = arguments
+            self.name = name
+        }
+    }
+}
+
+extension OpenAI.ChatCompletionStreamResponseDelta {
+    public enum Role: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case developer
+        case system
+        case user
+        case assistant
+        case tool
         case other(String)
     }
 }

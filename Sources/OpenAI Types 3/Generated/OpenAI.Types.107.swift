@@ -4,40 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseErrorEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseErrorEvent.TypeValue
-        public var message: String
+    public struct BetaResponseCompactionCompactingStreamingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseCompactionCompactingStreamingEvent.TypeValue
         public var sequenceNumber: Int64
+        public var outputIndex: Int64
+        public var itemId: String
         public var agent: OpenAI.BetaAgentTag?
-        public var code: String?
-        public var param: String?
 
-        public init(message: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil, code: String? = nil, param: String? = nil) {
-            self.message = message
+        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.sequenceNumber = sequenceNumber
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.agent = agent
-            self.code = code
-            self.param = param
-            self.type = .error
+            self.type = .responseCompactionCompacting
         }
 
-        private init(type: OpenAI.BetaResponseErrorEvent.TypeValue, message: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?, code: String?, param: String?) {
+        private init(type: OpenAI.BetaResponseCompactionCompactingStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.message = message
             self.sequenceNumber = sequenceNumber
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.agent = agent
-            self.code = code
-            self.param = param
         }
     }
 }
 
-extension OpenAI.BetaResponseErrorEvent.TypeValue {
+extension OpenAI.BetaResponseCompactionCompactingStreamingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseErrorEvent {
+extension OpenAI.BetaResponseCompactionCompactingStreamingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case error
+        case responseCompactionCompacting = "response.compaction.compacting"
     }
 }

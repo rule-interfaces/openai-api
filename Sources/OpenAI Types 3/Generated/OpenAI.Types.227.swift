@@ -1,29 +1,41 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum AutomationCreatedByResource: Hashable, Sendable, JSON.Coded {
-        indirect case automationCreatedByResourceDeveloper(OpenAI.AutomationCreatedByResourceDeveloper)
-        indirect case automationCreatedByResourceAgent(OpenAI.AutomationCreatedByResourceAgent)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct AnswerResourceScore: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AnswerResourceScore.TypeValue
+        public var score: Double
+        public var probabilities: [OpenAI.ScoreProbabilityResource]
+        public var confidence: Double
+        public var name: String?
+
+        public init(score: Double, probabilities: [OpenAI.ScoreProbabilityResource], confidence: Double, name: String? = nil) {
+            self.score = score
+            self.probabilities = probabilities
+            self.confidence = confidence
+            self.name = name
+            self.type = .score
+        }
+
+        private init(type: OpenAI.AnswerResourceScore.TypeValue, score: Double, probabilities: [OpenAI.ScoreProbabilityResource], confidence: Double, name: String?) {
+            self.type = type
+            self.score = score
+            self.probabilities = probabilities
+            self.confidence = confidence
+            self.name = name
+        }
     }
 }
 
-extension OpenAI.AutomationCreatedByResource {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("agent") { return .automationCreatedByResourceAgent(try OpenAI.AutomationCreatedByResourceAgent.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("developer") { return .automationCreatedByResourceDeveloper(try OpenAI.AutomationCreatedByResourceDeveloper.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .automationCreatedByResourceDeveloper(let value): try OpenAI.AutomationCreatedByResourceDeveloper.coder.json(value)
-                case .automationCreatedByResourceAgent(let value): try OpenAI.AutomationCreatedByResourceAgent.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.AnswerResourceScore.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.AnswerResourceScore {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case score
     }
 }

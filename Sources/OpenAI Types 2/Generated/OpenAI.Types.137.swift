@@ -4,37 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseShellCallCommandAddedStreamingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue
+    public struct ResponseShellCallCommandDeltaStreamingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue
         public var sequenceNumber: Int64
         public var outputIndex: Int64
         public var commandIndex: Int64
-        public var command: String
+        public var delta: String
+        public var obfuscation: String?
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String) {
+        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, delta: String, obfuscation: String? = nil) {
             self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.commandIndex = commandIndex
-            self.command = command
-            self.type = .responseShellCallCommandAdded
+            self.delta = delta
+            self.obfuscation = obfuscation
+            self.type = .responseShellCallCommandDelta
         }
 
-        private init(type: OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String) {
+        private init(type: OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, delta: String, obfuscation: String?) {
             self.type = type
             self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.commandIndex = commandIndex
-            self.command = command
+            self.delta = delta
+            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue {
+extension OpenAI.ResponseShellCallCommandDeltaStreamingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseShellCallCommandAddedStreamingEvent {
+extension OpenAI.ResponseShellCallCommandDeltaStreamingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseShellCallCommandAdded = "response.shell_call_command.added"
+        case responseShellCallCommandDelta = "response.shell_call_command.delta"
     }
 }

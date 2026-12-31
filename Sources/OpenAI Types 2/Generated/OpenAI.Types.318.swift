@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PersistedAgentToolResourceHistory: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.PersistedAgentToolResourceHistory.TypeValue
         public var storeId: String?

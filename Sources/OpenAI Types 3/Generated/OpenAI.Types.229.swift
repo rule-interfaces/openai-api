@@ -1,57 +1,56 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AgentToolConfigParamWebSearch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AgentToolConfigParamWebSearch.TypeValue
-        public var mode: OpenAI.AgentToolConfigParamWebSearch.Mode?
-        public var contextSize: OpenAI.AgentToolConfigParamWebSearch.ContextSize?
-        public var allowedDomains: [String]?
-        public var location: OpenAI.WebSearchLocationParam?
+    @Coded(keys: .snake)
+    public struct ComputerUseCallItemResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ComputerUseCallItemResource.TypeValue
+        public var id: String
+        public var turnId: String
+        public var status: OpenAI.ComputerUseCallItemResource.Status
+        public var title: String?
+        public var output: OpenAI.ComputerScreenshotResource?
 
-        public init(
-            mode: OpenAI.AgentToolConfigParamWebSearch.Mode? = nil,
-            contextSize: OpenAI.AgentToolConfigParamWebSearch.ContextSize? = nil,
-            allowedDomains: [String]? = nil,
-            location: OpenAI.WebSearchLocationParam? = nil
-        ) {
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
-            self.type = .webSearch
+        public init(id: String, turnId: String, status: OpenAI.ComputerUseCallItemResource.Status, title: String? = nil, output: OpenAI.ComputerScreenshotResource? = nil) {
+            self.id = id
+            self.turnId = turnId
+            self.status = status
+            self.title = title
+            self.output = output
+            self.type = .computerUseCall
         }
 
         private init(
-            type: OpenAI.AgentToolConfigParamWebSearch.TypeValue,
-            mode: OpenAI.AgentToolConfigParamWebSearch.Mode?,
-            contextSize: OpenAI.AgentToolConfigParamWebSearch.ContextSize?,
-            allowedDomains: [String]?,
-            location: OpenAI.WebSearchLocationParam?
+            type: OpenAI.ComputerUseCallItemResource.TypeValue,
+            id: String,
+            turnId: String,
+            status: OpenAI.ComputerUseCallItemResource.Status,
+            title: String?,
+            output: OpenAI.ComputerScreenshotResource?
         ) {
             self.type = type
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
+            self.id = id
+            self.turnId = turnId
+            self.status = status
+            self.title = title
+            self.output = output
         }
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch.TypeValue {
+extension OpenAI.ComputerUseCallItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch.Mode {
+extension OpenAI.ComputerUseCallItemResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "disabled": .disabled
-            case "cached": .cached
-            case "live": .live
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -60,57 +59,27 @@ extension OpenAI.AgentToolConfigParamWebSearch.Mode {
 
     public var description: String {
         switch self {
-        case .disabled: "disabled"
-        case .cached: "cached"
-        case .live: "live"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch.ContextSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.AgentToolConfigParamWebSearch {
+extension OpenAI.ComputerUseCallItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearch = "web_search"
+        case computerUseCall = "computer_use_call"
     }
 }
 
-extension OpenAI.AgentToolConfigParamWebSearch {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case disabled
-        case cached
-        case live
-        case other(String)
-    }
-}
-
-extension OpenAI.AgentToolConfigParamWebSearch {
-    public enum ContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
+extension OpenAI.ComputerUseCallItemResource {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case failed
+        case incomplete
         case other(String)
     }
 }

@@ -1,58 +1,57 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoMetadataCallItemParam: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public let type: OpenAI.BetaVideoMetadataCallItemParam.TypeValue
-        public var id: String
-        public var execution: OpenAI.BetaVideoMetadataCallItemParam.Execution
-        public var agent: OpenAI.BetaAgentTagParam?
-        public var videoId: String?
-        public var fileId: String?
+    @Coded(keys: .snake)
+    public struct PersistedAgentToolResourceWebSearch: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolResourceWebSearch.TypeValue
+        public var mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode
+        public var contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize
+        public var allowedDomains: [String]?
+        public var location: OpenAI.WebSearchLocationResource?
 
-        public init(callId: String, id: String, execution: OpenAI.BetaVideoMetadataCallItemParam.Execution, agent: OpenAI.BetaAgentTagParam? = nil, videoId: String? = nil, fileId: String? = nil) {
-            self.callId = callId
-            self.id = id
-            self.execution = execution
-            self.agent = agent
-            self.videoId = videoId
-            self.fileId = fileId
-            self.type = .videoMetadataCall
+        public init(
+            mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode,
+            contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize,
+            allowedDomains: [String]? = nil,
+            location: OpenAI.WebSearchLocationResource? = nil
+        ) {
+            self.mode = mode
+            self.contextSize = contextSize
+            self.allowedDomains = allowedDomains
+            self.location = location
+            self.type = .webSearch
         }
 
         private init(
-            callId: String,
-            type: OpenAI.BetaVideoMetadataCallItemParam.TypeValue,
-            id: String,
-            execution: OpenAI.BetaVideoMetadataCallItemParam.Execution,
-            agent: OpenAI.BetaAgentTagParam?,
-            videoId: String?,
-            fileId: String?
+            type: OpenAI.PersistedAgentToolResourceWebSearch.TypeValue,
+            mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode,
+            contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize,
+            allowedDomains: [String]?,
+            location: OpenAI.WebSearchLocationResource?
         ) {
-            self.callId = callId
             self.type = type
-            self.id = id
-            self.execution = execution
-            self.agent = agent
-            self.videoId = videoId
-            self.fileId = fileId
+            self.mode = mode
+            self.contextSize = contextSize
+            self.allowedDomains = allowedDomains
+            self.location = location
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallItemParam.TypeValue {
+extension OpenAI.PersistedAgentToolResourceWebSearch.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaVideoMetadataCallItemParam.Execution {
+extension OpenAI.PersistedAgentToolResourceWebSearch.Mode {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client": .client
-            case "server": .server
+            case "disabled": .disabled
+            case "cached": .cached
+            case "live": .live
             default: .other(rawValue)
             }
     }
@@ -61,23 +60,57 @@ extension OpenAI.BetaVideoMetadataCallItemParam.Execution {
 
     public var description: String {
         switch self {
-        case .client: "client"
-        case .server: "server"
+        case .disabled: "disabled"
+        case .cached: "cached"
+        case .live: "live"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCall = "video_metadata_call"
+extension OpenAI.PersistedAgentToolResourceWebSearch.ContextSize {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallItemParam {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
+extension OpenAI.PersistedAgentToolResourceWebSearch {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case webSearch = "web_search"
+    }
+}
+
+extension OpenAI.PersistedAgentToolResourceWebSearch {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case disabled
+        case cached
+        case live
+        case other(String)
+    }
+}
+
+extension OpenAI.PersistedAgentToolResourceWebSearch {
+    public enum ContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
         case other(String)
     }
 }

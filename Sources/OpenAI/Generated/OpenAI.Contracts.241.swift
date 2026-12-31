@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_4
 public import OpenAI_Types_5
 
@@ -15,6 +14,7 @@ extension OpenAI.Path.Thread {
 }
 
 extension OpenAI.Path.Thread.Messages {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get(
         limit: Int64? = nil,
         order: OpenAIContracts3.Threads.Messages.Request.GetThreadIdQuery.Order? = nil,
@@ -28,6 +28,7 @@ extension OpenAI.Path.Thread.Messages {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         role: OpenAIContracts3.Threads.Messages.Request.Create.Role,
         content: OpenAIContracts3.Threads.Messages.Request.Create.Content,

@@ -1,6 +1,5 @@
 public import OpenAI_Contracts_1
 import OpenAI_Contracts_5
-public import OpenAI_Types
 
 extension OpenAI.Path.Organization {
     public struct AuditLogs: Sendable {

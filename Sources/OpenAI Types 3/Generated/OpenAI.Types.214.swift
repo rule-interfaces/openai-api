@@ -1,32 +1,22 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum ApplyPatchOperationParam: Hashable, Sendable, JSON.Coded {
-        indirect case applyPatchCreateFileOperationParam(OpenAI.ApplyPatchCreateFileOperationParam)
-        indirect case applyPatchDeleteFileOperationParam(OpenAI.ApplyPatchDeleteFileOperationParam)
-        indirect case applyPatchUpdateFileOperationParam(OpenAI.ApplyPatchUpdateFileOperationParam)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ImageGenToolCallError: Hashable, Sendable, JSON.Coded {
+        public var type: String
+        public var message: String
+        public var code: String?
+        public var param: String?
+        public var moderationDetails: OpenAI.ImageGenToolCallModerationDetails?
 
-extension OpenAI.ApplyPatchOperationParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("create_file") { return .applyPatchCreateFileOperationParam(try OpenAI.ApplyPatchCreateFileOperationParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("update_file") { return .applyPatchUpdateFileOperationParam(try OpenAI.ApplyPatchUpdateFileOperationParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("delete_file") { return .applyPatchDeleteFileOperationParam(try OpenAI.ApplyPatchDeleteFileOperationParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .applyPatchCreateFileOperationParam(let value): try OpenAI.ApplyPatchCreateFileOperationParam.coder.json(value)
-                case .applyPatchDeleteFileOperationParam(let value): try OpenAI.ApplyPatchDeleteFileOperationParam.coder.json(value)
-                case .applyPatchUpdateFileOperationParam(let value): try OpenAI.ApplyPatchUpdateFileOperationParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(type: String, message: String, code: String? = nil, param: String? = nil, moderationDetails: OpenAI.ImageGenToolCallModerationDetails? = nil) {
+            self.type = type
+            self.message = message
+            self.code = code
+            self.param = param
+            self.moderationDetails = moderationDetails
+        }
     }
 }

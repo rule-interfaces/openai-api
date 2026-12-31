@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 
 extension OpenAI.Path.Eval {
     public struct Run: Sendable {
@@ -14,9 +13,12 @@ extension OpenAI.Path.Eval {
 }
 
 extension OpenAI.Path.Eval.Run {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.EvalRun { try await self.contract.evals.runs.get(evalId: self.evalId, runId: self.runId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func delete() async throws(OpenAI.Failure) -> OpenAIContracts3.Evals.Runs.Reply.Delete { try await self.contract.evals.runs.delete(evalId: self.evalId, runId: self.runId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func cancel() async throws(OpenAI.Failure) -> OpenAI.EvalRun { try await self.contract.evals.runs.cancel(evalId: self.evalId, runId: self.runId) }
 }

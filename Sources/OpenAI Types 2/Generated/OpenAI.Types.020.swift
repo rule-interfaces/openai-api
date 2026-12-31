@@ -20,7 +20,7 @@ extension OpenAI {
 }
 
 extension OpenAI.RunGraderResponse.Metadata {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Errors: Hashable, Sendable, JSON.Coded {
         public var formulaParseError: Bool
         public var sampleParseError: Bool
@@ -89,7 +89,7 @@ extension OpenAI.RunGraderResponse.Metadata {
 }
 
 extension OpenAI.RunGraderResponse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Metadata: Hashable, Sendable, JSON.Coded {
         public var name: String
         public var type: String

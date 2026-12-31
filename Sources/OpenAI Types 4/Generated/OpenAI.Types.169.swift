@@ -3,39 +3,28 @@ public import OpenAI_Types_1
 public import OpenAI_Types_3
 
 extension OpenAI {
-    public enum ChatCompletionRequestUserMessageContentPart: Hashable, Sendable, JSON.Coded {
-        indirect case chatCompletionRequestMessageContentPartText(OpenAI.ChatCompletionRequestMessageContentPartText)
-        indirect case chatCompletionRequestMessageContentPartImage(OpenAI.ChatCompletionRequestMessageContentPartImage)
-        indirect case chatCompletionRequestMessageContentPartAudio(OpenAI.ChatCompletionRequestMessageContentPartAudio)
-        indirect case chatCompletionRequestMessageContentPartFile(OpenAI.ChatCompletionRequestMessageContentPartFile)
+    public enum InputContent: Hashable, Sendable, JSON.Coded {
+        indirect case inputTextContent(OpenAI.InputTextContent)
+        indirect case inputImageContent(OpenAI.InputImageContent)
+        indirect case inputFileContent(OpenAI.InputFileContent)
         case other(JSON)
     }
 }
 
-extension OpenAI.ChatCompletionRequestUserMessageContentPart {
+extension OpenAI.InputContent {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("text") {
-                    return .chatCompletionRequestMessageContentPartText(try OpenAI.ChatCompletionRequestMessageContentPartText.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("image_url") {
-                    return .chatCompletionRequestMessageContentPartImage(try OpenAI.ChatCompletionRequestMessageContentPartImage.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("input_audio") {
-                    return .chatCompletionRequestMessageContentPartAudio(try OpenAI.ChatCompletionRequestMessageContentPartAudio.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("file") {
-                    return .chatCompletionRequestMessageContentPartFile(try OpenAI.ChatCompletionRequestMessageContentPartFile.coder.parse(json: json))
-                }
+                if json.isObject && json["type"] == .string("input_text") { return .inputTextContent(try OpenAI.InputTextContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_image") { return .inputImageContent(try OpenAI.InputImageContent.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("input_file") { return .inputFileContent(try OpenAI.InputFileContent.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .chatCompletionRequestMessageContentPartText(let value): try OpenAI.ChatCompletionRequestMessageContentPartText.coder.json(value)
-                case .chatCompletionRequestMessageContentPartImage(let value): try OpenAI.ChatCompletionRequestMessageContentPartImage.coder.json(value)
-                case .chatCompletionRequestMessageContentPartAudio(let value): try OpenAI.ChatCompletionRequestMessageContentPartAudio.coder.json(value)
-                case .chatCompletionRequestMessageContentPartFile(let value): try OpenAI.ChatCompletionRequestMessageContentPartFile.coder.json(value)
+                case .inputTextContent(let value): try OpenAI.InputTextContent.coder.json(value)
+                case .inputImageContent(let value): try OpenAI.InputImageContent.coder.json(value)
+                case .inputFileContent(let value): try OpenAI.InputFileContent.coder.json(value)
                 case .other(let value): value
                 }
             }

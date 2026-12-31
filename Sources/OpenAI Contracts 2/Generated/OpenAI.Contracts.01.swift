@@ -56,7 +56,7 @@ extension OpenAIContracts2.Responses.Compact {
 }
 
 extension OpenAIContracts2.Responses.Compact.Request {
-    public struct CreateBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {

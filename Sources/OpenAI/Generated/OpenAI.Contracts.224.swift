@@ -16,6 +16,7 @@ extension OpenAI.Path.Eval.Run {
 }
 
 extension OpenAI.Path.Eval.Run.OutputItem {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.EvalRunOutputItem {
         try await self.contract.evals.runs.outputItems.get(evalId: self.evalId, runId: self.runId, outputItemId: self.outputItemId)
     }

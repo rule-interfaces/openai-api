@@ -15,10 +15,13 @@ extension OpenAI.Path {
 }
 
 extension OpenAI.Path.Video {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.VideoResource { try await self.contract.videos.get(videoId: self.videoId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func delete() async throws(OpenAI.Failure) -> OpenAI.DeletedVideoResource { try await self.contract.videos.delete(videoId: self.videoId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func remix(prompt: String) async throws(OpenAI.Failure) -> OpenAI.VideoResource {
         try await self.contract.videos.remix(videoId: self.videoId, OpenAIContracts4.Videos.Request.Remix(prompt: prompt))
     }

@@ -6,110 +6,34 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AutomationEnvironmentResourceOpenaiHosted: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.AutomationEnvironmentResourceOpenaiHosted.TypeValue
-        public var environmentId: String?
-        public var environmentTemplateId: String?
-        public var containerSize: OpenAI.AutomationEnvironmentResourceOpenaiHosted.ContainerSize?
-        public var packages: OpenAI.EnvironmentPackagesResource?
-        public var network: OpenAI.NetworkPolicyResource?
-        public var desktop: OpenAI.DesktopResource?
-        public var capabilityDirectories: [String]?
-        public var skills: [OpenAI.HostedTemplateSkillResource]?
-        public var plugins: [OpenAI.HostedPluginResourceInline]?
-        public var files: [OpenAI.HostedTemplateFileResource]?
+    public struct InputAudioFileParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.InputAudioFileParam.TypeValue
+        public var fileId: String
+        public var format: OpenAI.InputAudioFormat?
+        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
-        public init(
-            environmentId: String? = nil,
-            environmentTemplateId: String? = nil,
-            containerSize: OpenAI.AutomationEnvironmentResourceOpenaiHosted.ContainerSize? = nil,
-            packages: OpenAI.EnvironmentPackagesResource? = nil,
-            network: OpenAI.NetworkPolicyResource? = nil,
-            desktop: OpenAI.DesktopResource? = nil,
-            capabilityDirectories: [String]? = nil,
-            skills: [OpenAI.HostedTemplateSkillResource]? = nil,
-            plugins: [OpenAI.HostedPluginResourceInline]? = nil,
-            files: [OpenAI.HostedTemplateFileResource]? = nil
-        ) {
-            self.environmentId = environmentId
-            self.environmentTemplateId = environmentTemplateId
-            self.containerSize = containerSize
-            self.packages = packages
-            self.network = network
-            self.desktop = desktop
-            self.capabilityDirectories = capabilityDirectories
-            self.skills = skills
-            self.plugins = plugins
-            self.files = files
-            self.type = .openaiHosted
+        public init(fileId: String, format: OpenAI.InputAudioFormat? = nil, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.fileId = fileId
+            self.format = format
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .inputAudio
         }
 
-        private init(
-            type: OpenAI.AutomationEnvironmentResourceOpenaiHosted.TypeValue,
-            environmentId: String?,
-            environmentTemplateId: String?,
-            containerSize: OpenAI.AutomationEnvironmentResourceOpenaiHosted.ContainerSize?,
-            packages: OpenAI.EnvironmentPackagesResource?,
-            network: OpenAI.NetworkPolicyResource?,
-            desktop: OpenAI.DesktopResource?,
-            capabilityDirectories: [String]?,
-            skills: [OpenAI.HostedTemplateSkillResource]?,
-            plugins: [OpenAI.HostedPluginResourceInline]?,
-            files: [OpenAI.HostedTemplateFileResource]?
-        ) {
+        private init(type: OpenAI.InputAudioFileParam.TypeValue, fileId: String, format: OpenAI.InputAudioFormat?, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?) {
             self.type = type
-            self.environmentId = environmentId
-            self.environmentTemplateId = environmentTemplateId
-            self.containerSize = containerSize
-            self.packages = packages
-            self.network = network
-            self.desktop = desktop
-            self.capabilityDirectories = capabilityDirectories
-            self.skills = skills
-            self.plugins = plugins
-            self.files = files
+            self.fileId = fileId
+            self.format = format
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.AutomationEnvironmentResourceOpenaiHosted.TypeValue {
+extension OpenAI.InputAudioFileParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.AutomationEnvironmentResourceOpenaiHosted.ContainerSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "small": .small
-            case "medium": .medium
-            case "large": .large
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .small: "small"
-        case .medium: "medium"
-        case .large: "large"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.AutomationEnvironmentResourceOpenaiHosted {
+extension OpenAI.InputAudioFileParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case openaiHosted = "openai_hosted"
-    }
-}
-
-extension OpenAI.AutomationEnvironmentResourceOpenaiHosted {
-    public enum ContainerSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case small
-        case medium
-        case large
-        case other(String)
+        case inputAudio = "input_audio"
     }
 }

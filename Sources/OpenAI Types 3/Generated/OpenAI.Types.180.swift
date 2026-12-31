@@ -4,40 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaProgram: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaProgram.TypeValue
-        public var id: String
-        public var callId: String
-        public var code: String
-        public var fingerprint: String
-        public var agent: OpenAI.BetaAgentTag?
+    public struct BetaLocalEnvironmentParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaLocalEnvironmentParam.TypeValue
+        public var skills: [OpenAI.BetaLocalSkillParam]?
 
-        public init(id: String, callId: String, code: String, fingerprint: String, agent: OpenAI.BetaAgentTag? = nil) {
-            self.id = id
-            self.callId = callId
-            self.code = code
-            self.fingerprint = fingerprint
-            self.agent = agent
-            self.type = .program
+        public init(skills: [OpenAI.BetaLocalSkillParam]? = nil) {
+            self.skills = skills
+            self.type = .local
         }
 
-        private init(type: OpenAI.BetaProgram.TypeValue, id: String, callId: String, code: String, fingerprint: String, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaLocalEnvironmentParam.TypeValue, skills: [OpenAI.BetaLocalSkillParam]?) {
             self.type = type
-            self.id = id
-            self.callId = callId
-            self.code = code
-            self.fingerprint = fingerprint
-            self.agent = agent
+            self.skills = skills
         }
     }
 }
 
-extension OpenAI.BetaProgram.TypeValue {
+extension OpenAI.BetaLocalEnvironmentParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaProgram {
+extension OpenAI.BetaLocalEnvironmentParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case program
+        case local
     }
 }

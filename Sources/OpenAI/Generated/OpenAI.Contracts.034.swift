@@ -17,6 +17,7 @@ extension OpenAI.Path.FineTuning.FineTunedModelCheckpoint {
 }
 
 extension OpenAI.Path.FineTuning.FineTunedModelCheckpoint.Permission {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func delete() async throws(OpenAI.Failure) -> OpenAI.DeleteFineTuningCheckpointPermissionResponse {
         try await self.contract.fineTuning.checkpoints.permissions.delete(fineTunedModelCheckpoint: self.fineTunedModelCheckpoint, permissionId: self.permissionId)
     }

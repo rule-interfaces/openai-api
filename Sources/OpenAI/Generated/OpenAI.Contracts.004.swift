@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 public import OpenAI_Types_4
@@ -17,10 +16,37 @@ extension OpenAI.Path.Responses {
 
 extension OpenAI.Path.Responses.Compact {
     public func createBeta(
-        _ headers: OpenAIContracts2.Responses.Compact.Request.CreateBetaHeaders,
-        _ request: OpenAIContracts2.Responses.Compact.Request.CreateBeta
+        model: OpenAI.BetaModelIdsCompaction? = nil,
+        input: OpenAI.BetaInputParam? = nil,
+        previousResponseId: String? = nil,
+        instructions: String? = nil,
+        safetyIdentifier: String? = nil,
+        tools: [OpenAI.BetaTool]? = nil,
+        reasoning: OpenAI.BetaReasoning? = nil,
+        image: OpenAI.BetaImageOptionsParam? = nil,
+        promptCacheKey: String? = nil,
+        promptCacheRetention: OpenAIContracts2.Responses.Compact.Request.CreateBeta.PromptCacheRetention? = nil,
+        promptCacheOptions: OpenAI.BetaPromptCacheOptionsParam? = nil,
+        serviceTier: OpenAIContracts2.Responses.Compact.Request.CreateBeta.ServiceTier? = nil,
+        openaiBeta: [String]? = nil
     ) async throws(OpenAI.Failure) -> OpenAI.BetaCompactResource {
-        try await self.contract.responses.compact.createBeta(headers, request)
+        try await self.contract.responses.compact.createBeta(
+            OpenAIContracts2.Responses.Compact.Request.CreateBetaHeaders(openaiBeta: openaiBeta),
+            OpenAIContracts2.Responses.Compact.Request.CreateBeta(
+                model: model,
+                input: input,
+                previousResponseId: previousResponseId,
+                instructions: instructions,
+                safetyIdentifier: safetyIdentifier,
+                tools: tools,
+                reasoning: reasoning,
+                image: image,
+                promptCacheKey: promptCacheKey,
+                promptCacheRetention: promptCacheRetention,
+                promptCacheOptions: promptCacheOptions,
+                serviceTier: serviceTier
+            )
+        )
     }
 
     public func create(

@@ -4,29 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TranscriptionSegment: Hashable, Sendable, JSON.Coded {
-        public var id: Int64
-        public var seek: Int64
+    public struct TranscriptTextSegmentEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.TranscriptTextSegmentEvent.TypeValue
+        public var id: String
         public var start: Double
         public var end: Double
         public var text: String
-        public var tokens: [Int64]
-        public var temperature: Double
-        public var avgLogprob: Double
-        public var compressionRatio: Double
-        public var noSpeechProb: Double
+        public var speaker: String
 
-        public init(id: Int64, seek: Int64, start: Double, end: Double, text: String, tokens: [Int64], temperature: Double, avgLogprob: Double, compressionRatio: Double, noSpeechProb: Double) {
+        public init(id: String, start: Double, end: Double, text: String, speaker: String) {
             self.id = id
-            self.seek = seek
             self.start = start
             self.end = end
             self.text = text
-            self.tokens = tokens
-            self.temperature = temperature
-            self.avgLogprob = avgLogprob
-            self.compressionRatio = compressionRatio
-            self.noSpeechProb = noSpeechProb
+            self.speaker = speaker
+            self.type = .transcriptTextSegment
         }
+
+        private init(type: OpenAI.TranscriptTextSegmentEvent.TypeValue, id: String, start: Double, end: Double, text: String, speaker: String) {
+            self.type = type
+            self.id = id
+            self.start = start
+            self.end = end
+            self.text = text
+            self.speaker = speaker
+        }
+    }
+}
+
+extension OpenAI.TranscriptTextSegmentEvent.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.TranscriptTextSegmentEvent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case transcriptTextSegment = "transcript.text.segment"
     }
 }

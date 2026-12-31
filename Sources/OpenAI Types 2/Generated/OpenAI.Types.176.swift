@@ -4,37 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MCPApprovalRequest: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MCPApprovalRequest.TypeValue
-        public var id: String
-        public var serverLabel: String
-        public var name: String
-        public var arguments: String
+    public struct MCPApprovalResponse: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MCPApprovalResponse.TypeValue
+        public var approvalRequestId: String
+        public var approve: Bool
+        public var id: String?
+        public var reason: String?
 
-        public init(id: String, serverLabel: String, name: String, arguments: String) {
+        public init(approvalRequestId: String, approve: Bool, id: String? = nil, reason: String? = nil) {
+            self.approvalRequestId = approvalRequestId
+            self.approve = approve
             self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
-            self.type = .mcpApprovalRequest
+            self.reason = reason
+            self.type = .mcpApprovalResponse
         }
 
-        private init(type: OpenAI.MCPApprovalRequest.TypeValue, id: String, serverLabel: String, name: String, arguments: String) {
+        private init(type: OpenAI.MCPApprovalResponse.TypeValue, approvalRequestId: String, approve: Bool, id: String?, reason: String?) {
             self.type = type
+            self.approvalRequestId = approvalRequestId
+            self.approve = approve
             self.id = id
-            self.serverLabel = serverLabel
-            self.name = name
-            self.arguments = arguments
+            self.reason = reason
         }
     }
 }
 
-extension OpenAI.MCPApprovalRequest.TypeValue {
+extension OpenAI.MCPApprovalResponse.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.MCPApprovalRequest {
+extension OpenAI.MCPApprovalResponse {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpApprovalRequest = "mcp_approval_request"
+        case mcpApprovalResponse = "mcp_approval_response"
     }
 }

@@ -5,13 +5,13 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCustomToolCallResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaCustomToolCallResource.TypeValue
+    public struct BetaFunctionToolCallResource: Hashable, Sendable, JSON.Coded {
         public var id: String
+        public let type: OpenAI.BetaFunctionToolCallResource.TypeValue
         public var callId: String
         public var name: String
-        public var input: String
-        public var status: OpenAI.BetaCustomToolCallResource.Status
+        public var arguments: String
+        public var status: OpenAI.BetaFunctionToolCallResource.Status
         public var agent: OpenAI.BetaAgentTag?
         public var caller: OpenAI.BetaToolCallCaller?
         public var namespace: String?
@@ -22,8 +22,8 @@ extension OpenAI {
             id: String,
             callId: String,
             name: String,
-            input: String,
-            status: OpenAI.BetaCustomToolCallResource.Status,
+            arguments: String,
+            status: OpenAI.BetaFunctionToolCallResource.Status,
             agent: OpenAI.BetaAgentTag? = nil,
             caller: OpenAI.BetaToolCallCaller? = nil,
             namespace: String? = nil,
@@ -33,34 +33,34 @@ extension OpenAI {
             self.id = id
             self.callId = callId
             self.name = name
-            self.input = input
+            self.arguments = arguments
             self.status = status
             self.agent = agent
             self.caller = caller
             self.namespace = namespace
             self.async = async
             self.createdBy = createdBy
-            self.type = .customToolCall
+            self.type = .functionCall
         }
 
         private init(
-            type: OpenAI.BetaCustomToolCallResource.TypeValue,
             id: String,
+            type: OpenAI.BetaFunctionToolCallResource.TypeValue,
             callId: String,
             name: String,
-            input: String,
-            status: OpenAI.BetaCustomToolCallResource.Status,
+            arguments: String,
+            status: OpenAI.BetaFunctionToolCallResource.Status,
             agent: OpenAI.BetaAgentTag?,
             caller: OpenAI.BetaToolCallCaller?,
             namespace: String?,
             async: Bool?,
             createdBy: String?
         ) {
-            self.type = type
             self.id = id
+            self.type = type
             self.callId = callId
             self.name = name
-            self.input = input
+            self.arguments = arguments
             self.status = status
             self.agent = agent
             self.caller = caller
@@ -71,11 +71,11 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.BetaCustomToolCallResource.TypeValue {
+extension OpenAI.BetaFunctionToolCallResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaCustomToolCallResource.Status {
+extension OpenAI.BetaFunctionToolCallResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -98,13 +98,13 @@ extension OpenAI.BetaCustomToolCallResource.Status {
     }
 }
 
-extension OpenAI.BetaCustomToolCallResource {
+extension OpenAI.BetaFunctionToolCallResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCall = "custom_tool_call"
+        case functionCall = "function_call"
     }
 }
 
-extension OpenAI.BetaCustomToolCallResource {
+extension OpenAI.BetaFunctionToolCallResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed

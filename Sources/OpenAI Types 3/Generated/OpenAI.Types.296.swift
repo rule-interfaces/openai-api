@@ -1,53 +1,38 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ClientVideoReferenceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ClientVideoReferenceParam.TypeValue
-        public let execution: OpenAI.ClientVideoReferenceParam.Execution
-        public var videoId: String
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
-
-        public init(videoId: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.videoId = videoId
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputVideoReference
-            self.execution = .client
-        }
-
-        private init(
-            type: OpenAI.ClientVideoReferenceParam.TypeValue,
-            execution: OpenAI.ClientVideoReferenceParam.Execution,
-            videoId: String,
-            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
-        ) {
-            self.type = type
-            self.execution = execution
-            self.videoId = videoId
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-        }
+    public enum BetaConfigurationToolRef: Hashable, Sendable, JSON.Coded {
+        indirect case betaFunctionToolRefParam(OpenAI.BetaFunctionToolRefParam)
+        indirect case betaCustomToolRefParam(OpenAI.BetaCustomToolRefParam)
+        indirect case betaNamespaceToolRefParam(OpenAI.BetaNamespaceToolRefParam)
+        indirect case betaMcpToolRefParam(OpenAI.BetaMcpToolRefParam)
+        indirect case betaHostedToolRefParam(OpenAI.BetaHostedToolRefParam)
+        case other(JSON)
     }
 }
 
-extension OpenAI.ClientVideoReferenceParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ClientVideoReferenceParam.Execution {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.ClientVideoReferenceParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputVideoReference = "input_video_reference"
-    }
-}
-
-extension OpenAI.ClientVideoReferenceParam {
-    public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case client
+extension OpenAI.BetaConfigurationToolRef {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("function") { return .betaFunctionToolRefParam(try OpenAI.BetaFunctionToolRefParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("custom") { return .betaCustomToolRefParam(try OpenAI.BetaCustomToolRefParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("namespace") { return .betaNamespaceToolRefParam(try OpenAI.BetaNamespaceToolRefParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mcp") { return .betaMcpToolRefParam(try OpenAI.BetaMcpToolRefParam.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["type"]) { return .betaHostedToolRefParam(try OpenAI.BetaHostedToolRefParam.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaFunctionToolRefParam(let value): try OpenAI.BetaFunctionToolRefParam.coder.json(value)
+                case .betaCustomToolRefParam(let value): try OpenAI.BetaCustomToolRefParam.coder.json(value)
+                case .betaNamespaceToolRefParam(let value): try OpenAI.BetaNamespaceToolRefParam.coder.json(value)
+                case .betaMcpToolRefParam(let value): try OpenAI.BetaMcpToolRefParam.coder.json(value)
+                case .betaHostedToolRefParam(let value): try OpenAI.BetaHostedToolRefParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

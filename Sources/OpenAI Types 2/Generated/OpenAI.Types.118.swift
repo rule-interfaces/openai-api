@@ -4,32 +4,45 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PromptCacheBreakpointConfig: Hashable, Sendable, JSON.Coded {
-        public let mode: OpenAI.PromptCacheBreakpointConfig.Mode
-        public var ttl: OpenAI.PromptCacheBreakpointConfig.Ttl?
+    public struct ReasoningInputTransformation: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ReasoningInputTransformation.TypeValue
+        public var id: String
+        public let action: OpenAI.ReasoningInputTransformation.Action
+        public var reason: OpenAI.ReasoningInputTransformation.Reason
 
-        public init(ttl: OpenAI.PromptCacheBreakpointConfig.Ttl? = nil) {
-            self.ttl = ttl
-            self.mode = .explicit
+        public init(id: String, reason: OpenAI.ReasoningInputTransformation.Reason) {
+            self.id = id
+            self.reason = reason
+            self.type = .reasoning
+            self.action = .removed
         }
 
-        private init(mode: OpenAI.PromptCacheBreakpointConfig.Mode, ttl: OpenAI.PromptCacheBreakpointConfig.Ttl?) {
-            self.mode = mode
-            self.ttl = ttl
+        private init(type: OpenAI.ReasoningInputTransformation.TypeValue, id: String, action: OpenAI.ReasoningInputTransformation.Action, reason: OpenAI.ReasoningInputTransformation.Reason) {
+            self.type = type
+            self.id = id
+            self.action = action
+            self.reason = reason
         }
     }
 }
 
-extension OpenAI.PromptCacheBreakpointConfig.Mode {
+extension OpenAI.ReasoningInputTransformation.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PromptCacheBreakpointConfig.Ttl {
+extension OpenAI.ReasoningInputTransformation.Action {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ReasoningInputTransformation.Reason {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "30m": ._30M
-            case "12h": ._12H
+            case "organization_mismatch": .organizationMismatch
+            case "end_user_mismatch": .endUserMismatch
+            case "model_mismatch": .modelMismatch
+            case "prefix_mismatch": .prefixMismatch
+            case "turn_boundary": .turnBoundary
             default: .other(rawValue)
             }
     }
@@ -38,23 +51,35 @@ extension OpenAI.PromptCacheBreakpointConfig.Ttl {
 
     public var description: String {
         switch self {
-        case ._30M: "30m"
-        case ._12H: "12h"
+        case .organizationMismatch: "organization_mismatch"
+        case .endUserMismatch: "end_user_mismatch"
+        case .modelMismatch: "model_mismatch"
+        case .prefixMismatch: "prefix_mismatch"
+        case .turnBoundary: "turn_boundary"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.PromptCacheBreakpointConfig {
-    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case explicit
+extension OpenAI.ReasoningInputTransformation {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case reasoning
     }
 }
 
-extension OpenAI.PromptCacheBreakpointConfig {
-    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _30M
-        case _12H
+extension OpenAI.ReasoningInputTransformation {
+    public enum Action: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case removed
+    }
+}
+
+extension OpenAI.ReasoningInputTransformation {
+    public enum Reason: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case organizationMismatch
+        case endUserMismatch
+        case modelMismatch
+        case prefixMismatch
+        case turnBoundary
         case other(String)
     }
 }

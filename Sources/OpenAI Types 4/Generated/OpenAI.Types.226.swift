@@ -1,31 +1,31 @@
 public import JSON
 public import OpenAI_Types_1
-public import OpenAI_Types_3
+public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum BetaVideoReferenceParam: Hashable, Sendable, JSON.Coded {
-        indirect case betaClientVideoReferenceParam(OpenAI.BetaClientVideoReferenceParam)
-        indirect case betaHostedVideoReferenceParam(OpenAI.BetaHostedVideoReferenceParam)
+    public enum RotateMcpOauthTokenEndpointAuthParam: Hashable, Sendable, JSON.Coded {
+        indirect case rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic)
+        indirect case rotateMcpOauthTokenEndpointAuthParamClientSecretPost(OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretPost)
         case other(JSON)
     }
 }
 
-extension OpenAI.BetaVideoReferenceParam {
+extension OpenAI.RotateMcpOauthTokenEndpointAuthParam {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("input_video_reference") && json["execution"] == .string("client") {
-                    return .betaClientVideoReferenceParam(try OpenAI.BetaClientVideoReferenceParam.coder.parse(json: json))
+                if json.isObject && json["type"] == .string("client_secret_basic") {
+                    return .rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(try OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.coder.parse(json: json))
                 }
-                if json.isObject && json["type"] == .string("input_video_reference") && json["execution"] == .string("server") {
-                    return .betaHostedVideoReferenceParam(try OpenAI.BetaHostedVideoReferenceParam.coder.parse(json: json))
+                if json.isObject && json["type"] == .string("client_secret_post") {
+                    return .rotateMcpOauthTokenEndpointAuthParamClientSecretPost(try OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretPost.coder.parse(json: json))
                 }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .betaClientVideoReferenceParam(let value): try OpenAI.BetaClientVideoReferenceParam.coder.json(value)
-                case .betaHostedVideoReferenceParam(let value): try OpenAI.BetaHostedVideoReferenceParam.coder.json(value)
+                case .rotateMcpOauthTokenEndpointAuthParamClientSecretBasic(let value): try OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.coder.json(value)
+                case .rotateMcpOauthTokenEndpointAuthParamClientSecretPost(let value): try OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretPost.coder.json(value)
                 case .other(let value): value
                 }
             }

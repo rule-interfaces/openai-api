@@ -4,51 +4,112 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseUsage: Hashable, Sendable, JSON.Coded {
-        public var inputTokens: Int64
-        public var inputTokensDetails: OpenAI.ResponseUsage.InputTokensDetails
-        public var outputTokens: Int64
-        public var outputTokensDetails: OpenAI.ResponseUsage.OutputTokensDetails
-        public var totalTokens: Int64
+    public struct WebSearchPreviewTool: Hashable, Sendable, JSON.Coded {
+        public var type: OpenAI.WebSearchPreviewTool.TypeValue
+        public var userLocation: OpenAI.ApproximateLocation?
+        public var searchContextSize: OpenAI.WebSearchPreviewTool.SearchContextSize?
+        public var searchContentTypes: [OpenAI.WebSearchPreviewTool.SearchContentTypes]?
 
         public init(
-            inputTokens: Int64,
-            inputTokensDetails: OpenAI.ResponseUsage.InputTokensDetails,
-            outputTokens: Int64,
-            outputTokensDetails: OpenAI.ResponseUsage.OutputTokensDetails,
-            totalTokens: Int64
+            type: OpenAI.WebSearchPreviewTool.TypeValue,
+            userLocation: OpenAI.ApproximateLocation? = nil,
+            searchContextSize: OpenAI.WebSearchPreviewTool.SearchContextSize? = nil,
+            searchContentTypes: [OpenAI.WebSearchPreviewTool.SearchContentTypes]? = nil
         ) {
-            self.inputTokens = inputTokens
-            self.inputTokensDetails = inputTokensDetails
-            self.outputTokens = outputTokens
-            self.outputTokensDetails = outputTokensDetails
-            self.totalTokens = totalTokens
+            self.type = type
+            self.userLocation = userLocation
+            self.searchContextSize = searchContextSize
+            self.searchContentTypes = searchContentTypes
         }
     }
 }
 
-extension OpenAI.ResponseUsage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct InputTokensDetails: Hashable, Sendable, JSON.Coded {
-        public var cachedTokens: Int64
-        public var cacheWriteTokens: Int64
-        public var cacheWriteTokensDetails: OpenAI.CacheWriteTokensDetails?
+extension OpenAI.WebSearchPreviewTool.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "web_search_preview": .webSearchPreview
+            case "web_search_preview_2025_03_11": .webSearchPreview20250311
+            default: .other(rawValue)
+            }
+    }
 
-        public init(cachedTokens: Int64, cacheWriteTokens: Int64, cacheWriteTokensDetails: OpenAI.CacheWriteTokensDetails? = nil) {
-            self.cachedTokens = cachedTokens
-            self.cacheWriteTokens = cacheWriteTokens
-            self.cacheWriteTokensDetails = cacheWriteTokensDetails
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .webSearchPreview: "web_search_preview"
+        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
+        case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ResponseUsage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct OutputTokensDetails: Hashable, Sendable, JSON.Coded {
-        public var reasoningTokens: Int64
+extension OpenAI.WebSearchPreviewTool.SearchContextSize {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            default: .other(rawValue)
+            }
+    }
 
-        public init(reasoningTokens: Int64) {
-            self.reasoningTokens = reasoningTokens
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .other(let value): value
         }
+    }
+}
+
+extension OpenAI.WebSearchPreviewTool.SearchContentTypes {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "text": .text
+            case "image": .image
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .text: "text"
+        case .image: "image"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.WebSearchPreviewTool {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case webSearchPreview
+        case webSearchPreview20250311
+        case other(String)
+    }
+}
+
+extension OpenAI.WebSearchPreviewTool {
+    public enum SearchContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case medium
+        case high
+        case other(String)
+    }
+}
+
+extension OpenAI.WebSearchPreviewTool {
+    public enum SearchContentTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case text
+        case image
+        case other(String)
     }
 }

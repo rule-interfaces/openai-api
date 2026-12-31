@@ -4,25 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveContainerNetworkPolicyDisabledParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue
+    public struct McpToolRefParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpToolRefParam.TypeValue
+        public var serverLabel: String
+        public var name: String?
 
-        public init() {
-            self.type = .disabled
+        public init(serverLabel: String, name: String? = nil) {
+            self.serverLabel = serverLabel
+            self.name = name
+            self.type = .mcp
         }
 
-        private init(type: OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue) {
+        private init(type: OpenAI.McpToolRefParam.TypeValue, serverLabel: String, name: String?) {
             self.type = type
+            self.serverLabel = serverLabel
+            self.name = name
         }
     }
 }
 
-extension OpenAI.LiveContainerNetworkPolicyDisabledParam.TypeValue {
+extension OpenAI.McpToolRefParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveContainerNetworkPolicyDisabledParam {
+extension OpenAI.McpToolRefParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case disabled
+        case mcp
     }
 }

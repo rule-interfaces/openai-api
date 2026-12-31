@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_4
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct WebSearchCallItemResource: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.WebSearchCallItemResource.TypeValue
         public var id: String

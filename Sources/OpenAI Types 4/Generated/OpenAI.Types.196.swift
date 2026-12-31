@@ -1,34 +1,65 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
+public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum ComputerUseApprovalResponseParam: Hashable, Sendable, JSON.Coded {
-        indirect case computerUseApprovalResponseParamBrowserAuthentication(OpenAI.ComputerUseApprovalResponseParamBrowserAuthentication)
-        indirect case computerUseApprovalResponseParamBrowserOriginAccessParam(OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParam)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct SessionEnvironmentStateResource: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var type: String
+        public var status: OpenAI.SessionEnvironmentStateResource.Status
+        public var error: OpenAI.SessionEnvironmentErrorResource?
+
+        public init(id: String, type: String, status: OpenAI.SessionEnvironmentStateResource.Status, error: OpenAI.SessionEnvironmentErrorResource? = nil) {
+            self.id = id
+            self.type = type
+            self.status = status
+            self.error = error
+        }
     }
 }
 
-extension OpenAI.ComputerUseApprovalResponseParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("browser_authentication") {
-                    return .computerUseApprovalResponseParamBrowserAuthentication(try OpenAI.ComputerUseApprovalResponseParamBrowserAuthentication.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("browser_origin_access") {
-                    return .computerUseApprovalResponseParamBrowserOriginAccessParam(try OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParam.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .computerUseApprovalResponseParamBrowserAuthentication(let value): try OpenAI.ComputerUseApprovalResponseParamBrowserAuthentication.coder.json(value)
-                case .computerUseApprovalResponseParamBrowserOriginAccessParam(let value): try OpenAI.ComputerUseApprovalResponseParamBrowserOriginAccessParam.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.SessionEnvironmentStateResource.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "pending": .pending
+            case "ready": .ready
+            case "connected": .connected
+            case "disconnected": .disconnected
+            case "suspended": .suspended
+            case "expired": .expired
+            case "failed": .failed
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .pending: "pending"
+        case .ready: "ready"
+        case .connected: "connected"
+        case .disconnected: "disconnected"
+        case .suspended: "suspended"
+        case .expired: "expired"
+        case .failed: "failed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.SessionEnvironmentStateResource {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case pending
+        case ready
+        case connected
+        case disconnected
+        case suspended
+        case expired
+        case failed
+        case other(String)
     }
 }

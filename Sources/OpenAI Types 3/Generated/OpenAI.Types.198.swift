@@ -4,46 +4,50 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoMetadataCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaVideoMetadataCallOutput.TypeValue
+    public struct BetaVideoMetadataCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaVideoMetadataCall.TypeValue
         public var id: String
         public var callId: String
-        public var execution: OpenAI.BetaVideoMetadataCallOutput.Execution
-        public var output: OpenAI.BetaVideoMetadataCallOutput.Output
+        public var execution: OpenAI.BetaVideoMetadataCall.Execution
         public var agent: OpenAI.BetaAgentTag?
+        public var fileId: String?
+        public var videoId: String?
 
-        public init(id: String, callId: String, execution: OpenAI.BetaVideoMetadataCallOutput.Execution, output: OpenAI.BetaVideoMetadataCallOutput.Output, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(id: String, callId: String, execution: OpenAI.BetaVideoMetadataCall.Execution, agent: OpenAI.BetaAgentTag? = nil, fileId: String? = nil, videoId: String? = nil) {
             self.id = id
             self.callId = callId
             self.execution = execution
-            self.output = output
             self.agent = agent
-            self.type = .videoMetadataCallOutput
+            self.fileId = fileId
+            self.videoId = videoId
+            self.type = .videoMetadataCall
         }
 
         private init(
-            type: OpenAI.BetaVideoMetadataCallOutput.TypeValue,
+            type: OpenAI.BetaVideoMetadataCall.TypeValue,
             id: String,
             callId: String,
-            execution: OpenAI.BetaVideoMetadataCallOutput.Execution,
-            output: OpenAI.BetaVideoMetadataCallOutput.Output,
-            agent: OpenAI.BetaAgentTag?
+            execution: OpenAI.BetaVideoMetadataCall.Execution,
+            agent: OpenAI.BetaAgentTag?,
+            fileId: String?,
+            videoId: String?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
             self.execution = execution
-            self.output = output
             self.agent = agent
+            self.fileId = fileId
+            self.videoId = videoId
         }
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput.TypeValue {
+extension OpenAI.BetaVideoMetadataCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput.Execution {
+extension OpenAI.BetaVideoMetadataCall.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -64,43 +68,16 @@ extension OpenAI.BetaVideoMetadataCallOutput.Execution {
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["width", "height", "duration_seconds", "has_audio"]) { return .betaVideoMetadata(try OpenAI.BetaVideoMetadata.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaVideoMetadata(let value): try OpenAI.BetaVideoMetadata.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaVideoMetadataCallOutput {
+extension OpenAI.BetaVideoMetadataCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCallOutput = "video_metadata_call_output"
+        case videoMetadataCall = "video_metadata_call"
     }
 }
 
-extension OpenAI.BetaVideoMetadataCallOutput {
+extension OpenAI.BetaVideoMetadataCall {
     public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case client
         case server
         case other(String)
-    }
-}
-
-extension OpenAI.BetaVideoMetadataCallOutput {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case betaVideoMetadata(OpenAI.BetaVideoMetadata)
-        indirect case text(String)
-        case other(JSON)
     }
 }

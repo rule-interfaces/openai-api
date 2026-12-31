@@ -1,7 +1,6 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 public import OpenAI_Types_2
 public import OpenAI_Types_3
 
@@ -16,6 +15,7 @@ extension OpenAI.Path {
 }
 
 extension OpenAI.Path.Completions {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         model: OpenAIContracts2.Completions.Request.Create.Model,
         prompt: OpenAIContracts2.Completions.Request.Create.Prompt? = nil,
@@ -58,6 +58,7 @@ extension OpenAI.Path.Completions {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func createStream(
         model: OpenAIContracts2.Completions.Request.Create.Model,
         prompt: OpenAIContracts2.Completions.Request.Create.Prompt? = nil,

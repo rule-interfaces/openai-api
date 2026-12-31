@@ -6,28 +6,28 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveInitialAssistantMessageItemParam: Hashable, Sendable, JSON.Coded {
-        @Absent(OpenAI.LiveInitialAssistantMessageItemParam.TypeValue.message)
-        public let type: OpenAI.LiveInitialAssistantMessageItemParam.TypeValue
-        public let role: OpenAI.LiveInitialAssistantMessageItemParam.Role
-        public var content: [OpenAI.LiveInitialAssistantMessageItemParam.Content]
+    public struct LiveInitialUserMessageItemParam: Hashable, Sendable, JSON.Coded {
+        @Absent(OpenAI.LiveInitialUserMessageItemParam.TypeValue.message)
+        public let type: OpenAI.LiveInitialUserMessageItemParam.TypeValue
+        public let role: OpenAI.LiveInitialUserMessageItemParam.Role
+        public var content: [OpenAI.LiveInitialInputTextContentPartParam]
         public var id: String?
-        public var status: OpenAI.LiveInitialAssistantMessageItemParam.Status?
+        public var status: OpenAI.LiveInitialUserMessageItemParam.Status?
 
-        public init(content: [OpenAI.LiveInitialAssistantMessageItemParam.Content], id: String? = nil, status: OpenAI.LiveInitialAssistantMessageItemParam.Status? = nil) {
+        public init(content: [OpenAI.LiveInitialInputTextContentPartParam], id: String? = nil, status: OpenAI.LiveInitialUserMessageItemParam.Status? = nil) {
             self.content = content
             self.id = id
             self.status = status
             self.type = .message
-            self.role = .assistant
+            self.role = .user
         }
 
         private init(
-            type: OpenAI.LiveInitialAssistantMessageItemParam.TypeValue,
-            role: OpenAI.LiveInitialAssistantMessageItemParam.Role,
-            content: [OpenAI.LiveInitialAssistantMessageItemParam.Content],
+            type: OpenAI.LiveInitialUserMessageItemParam.TypeValue,
+            role: OpenAI.LiveInitialUserMessageItemParam.Role,
+            content: [OpenAI.LiveInitialInputTextContentPartParam],
             id: String?,
-            status: OpenAI.LiveInitialAssistantMessageItemParam.Status?
+            status: OpenAI.LiveInitialUserMessageItemParam.Status?
         ) {
             self.type = type
             self.role = role
@@ -38,11 +38,11 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.LiveInitialAssistantMessageItemParam.TypeValue {
+extension OpenAI.LiveInitialUserMessageItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveInitialAssistantMessageItemParam.Status {
+extension OpenAI.LiveInitialUserMessageItemParam.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -63,36 +63,17 @@ extension OpenAI.LiveInitialAssistantMessageItemParam.Status {
     }
 }
 
-extension OpenAI.LiveInitialAssistantMessageItemParam.Role {
+extension OpenAI.LiveInitialUserMessageItemParam.Role {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveInitialAssistantMessageItemParam.Content {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("output_text") { return .liveInitialOutputTextContentPartParam(try OpenAI.LiveInitialOutputTextContentPartParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("text") { return .liveInitialTextContentPartParam(try OpenAI.LiveInitialTextContentPartParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .liveInitialTextContentPartParam(let value): try OpenAI.LiveInitialTextContentPartParam.coder.json(value)
-                case .liveInitialOutputTextContentPartParam(let value): try OpenAI.LiveInitialOutputTextContentPartParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.LiveInitialAssistantMessageItemParam {
+extension OpenAI.LiveInitialUserMessageItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case message
     }
 }
 
-extension OpenAI.LiveInitialAssistantMessageItemParam {
+extension OpenAI.LiveInitialUserMessageItemParam {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case incomplete
         case completed
@@ -100,16 +81,8 @@ extension OpenAI.LiveInitialAssistantMessageItemParam {
     }
 }
 
-extension OpenAI.LiveInitialAssistantMessageItemParam {
+extension OpenAI.LiveInitialUserMessageItemParam {
     public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assistant
-    }
-}
-
-extension OpenAI.LiveInitialAssistantMessageItemParam {
-    public enum Content: Hashable, Sendable, JSON.Coded {
-        indirect case liveInitialTextContentPartParam(OpenAI.LiveInitialTextContentPartParam)
-        indirect case liveInitialOutputTextContentPartParam(OpenAI.LiveInitialOutputTextContentPartParam)
-        case other(JSON)
+        case user
     }
 }

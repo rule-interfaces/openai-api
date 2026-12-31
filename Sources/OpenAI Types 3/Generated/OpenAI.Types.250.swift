@@ -5,50 +5,77 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionRequestMessageContentPartFile: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue
-        public var file: OpenAI.ChatCompletionRequestMessageContentPartFile.File
+    public struct ChatCompletionRequestMessageContentPartAudio: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue
+        public var inputAudio: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio
         public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
-        public init(file: OpenAI.ChatCompletionRequestMessageContentPartFile.File, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.file = file
+        public init(inputAudio: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.inputAudio = inputAudio
             self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .file
+            self.type = .inputAudio
         }
 
         private init(
-            type: OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue,
-            file: OpenAI.ChatCompletionRequestMessageContentPartFile.File,
+            type: OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue,
+            inputAudio: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio,
             promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
         ) {
             self.type = type
-            self.file = file
+            self.inputAudio = inputAudio
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartFile.TypeValue {
+extension OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartFile {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case file
+extension OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "wav": .wav
+            case "mp3": .mp3
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .wav: "wav"
+        case .mp3: "mp3"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartFile {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct File: Hashable, Sendable, JSON.Coded {
-        public var filename: String?
-        public var fileData: String?
-        public var fileId: String?
+extension OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio {
+    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case wav
+        case mp3
+        case other(String)
+    }
+}
 
-        public init(filename: String? = nil, fileData: String? = nil, fileId: String? = nil) {
-            self.filename = filename
-            self.fileData = fileData
-            self.fileId = fileId
+extension OpenAI.ChatCompletionRequestMessageContentPartAudio {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case inputAudio = "input_audio"
+    }
+}
+
+extension OpenAI.ChatCompletionRequestMessageContentPartAudio {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct InputAudio: Hashable, Sendable, JSON.Coded {
+        public var data: String
+        public var format: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format
+
+        public init(data: String, format: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format) {
+            self.data = data
+            self.format = format
         }
     }
 }

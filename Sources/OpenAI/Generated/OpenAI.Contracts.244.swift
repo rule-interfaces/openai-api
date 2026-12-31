@@ -16,6 +16,7 @@ extension OpenAI.Path.Thread.Run {
 }
 
 extension OpenAI.Path.Thread.Run.Step {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get(include: [String]? = nil) async throws(OpenAI.Failure) -> OpenAI.RunStepObject {
         try await self.contract.threads.runs.steps.get(
             threadId: self.threadId,

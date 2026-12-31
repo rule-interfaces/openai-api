@@ -1,6 +1,6 @@
 public import HTTP
-public import HTTP_Router_Stream
-public import OpenAI_Contracts_4
+public import HTTP_Router_Interface
+import OpenAI_Contracts_4
 public import OpenAI_Types
 
 extension OpenAI.Path.Agents.Session {
@@ -19,7 +19,11 @@ extension OpenAI.Path.Agents.Session.Events {
         try await self.contract.agents.sessions.events.get(sessionId: self.sessionId, OpenAIContracts4.Agents.Sessions.Events.Request.GetQuery(includeObfuscation: includeObfuscation))
     }
 
-    public func update(_ headers: OpenAIContracts4.Agents.Sessions.Events.Request.UpdateHeaders, _ request: OpenAIContracts4.Agents.Sessions.Events.Request.Update) async throws(OpenAI.Failure) {
-        try await self.contract.agents.sessions.events.update(sessionId: self.sessionId, headers, request)
+    public func update(events: [OpenAI.SessionInputParam], idempotencyKey: String? = nil) async throws(OpenAI.Failure) {
+        try await self.contract.agents.sessions.events.update(
+            sessionId: self.sessionId,
+            OpenAIContracts4.Agents.Sessions.Events.Request.UpdateHeaders(idempotencyKey: idempotencyKey),
+            OpenAIContracts4.Agents.Sessions.Events.Request.Update(events: events)
+        )
     }
 }

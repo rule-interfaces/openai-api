@@ -4,34 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseImageGenCallCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseImageGenCallCompletedEvent.TypeValue
+    public struct ResponseImageGenCallGeneratingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue
         public var outputIndex: Int64
-        public var sequenceNumber: Int64
         public var itemId: String
+        public var sequenceNumber: Int64
 
-        public init(outputIndex: Int64, sequenceNumber: Int64, itemId: String) {
+        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.outputIndex = outputIndex
-            self.sequenceNumber = sequenceNumber
             self.itemId = itemId
-            self.type = .responseImageGenerationCallCompleted
+            self.sequenceNumber = sequenceNumber
+            self.type = .responseImageGenerationCallGenerating
         }
 
-        private init(type: OpenAI.ResponseImageGenCallCompletedEvent.TypeValue, outputIndex: Int64, sequenceNumber: Int64, itemId: String) {
+        private init(type: OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
             self.type = type
             self.outputIndex = outputIndex
-            self.sequenceNumber = sequenceNumber
             self.itemId = itemId
+            self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseImageGenCallCompletedEvent.TypeValue {
+extension OpenAI.ResponseImageGenCallGeneratingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseImageGenCallCompletedEvent {
+extension OpenAI.ResponseImageGenCallGeneratingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseImageGenerationCallCompleted = "response.image_generation_call.completed"
+        case responseImageGenerationCallGenerating = "response.image_generation_call.generating"
     }
 }

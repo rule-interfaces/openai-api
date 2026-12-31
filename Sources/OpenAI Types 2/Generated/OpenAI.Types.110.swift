@@ -4,41 +4,32 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProgramOutputItemParam: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: OpenAI.ProgramOutputItemParam.TypeValue
-        public var callId: String
-        public var result: String
-        public var status: OpenAI.ProgramOutputItemParam.Status
+    public struct PromptCacheBreakpointParam: Hashable, Sendable, JSON.Coded {
+        public let mode: OpenAI.PromptCacheBreakpointParam.Mode
+        public var ttl: OpenAI.PromptCacheBreakpointParam.Ttl?
 
-        public init(id: String, callId: String, result: String, status: OpenAI.ProgramOutputItemParam.Status) {
-            self.id = id
-            self.callId = callId
-            self.result = result
-            self.status = status
-            self.type = .programOutput
+        public init(ttl: OpenAI.PromptCacheBreakpointParam.Ttl? = nil) {
+            self.ttl = ttl
+            self.mode = .explicit
         }
 
-        private init(id: String, type: OpenAI.ProgramOutputItemParam.TypeValue, callId: String, result: String, status: OpenAI.ProgramOutputItemParam.Status) {
-            self.id = id
-            self.type = type
-            self.callId = callId
-            self.result = result
-            self.status = status
+        private init(mode: OpenAI.PromptCacheBreakpointParam.Mode, ttl: OpenAI.PromptCacheBreakpointParam.Ttl?) {
+            self.mode = mode
+            self.ttl = ttl
         }
     }
 }
 
-extension OpenAI.ProgramOutputItemParam.TypeValue {
+extension OpenAI.PromptCacheBreakpointParam.Mode {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProgramOutputItemParam.Status {
+extension OpenAI.PromptCacheBreakpointParam.Ttl {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "completed": .completed
-            case "incomplete": .incomplete
+            case "30m": ._30M
+            case "12h": ._12H
             default: .other(rawValue)
             }
     }
@@ -47,23 +38,23 @@ extension OpenAI.ProgramOutputItemParam.Status {
 
     public var description: String {
         switch self {
-        case .completed: "completed"
-        case .incomplete: "incomplete"
+        case ._30M: "30m"
+        case ._12H: "12h"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ProgramOutputItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case programOutput = "program_output"
+extension OpenAI.PromptCacheBreakpointParam {
+    public enum Mode: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case explicit
     }
 }
 
-extension OpenAI.ProgramOutputItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case completed
-        case incomplete
+extension OpenAI.PromptCacheBreakpointParam {
+    public enum Ttl: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case _30M
+        case _12H
         case other(String)
     }
 }

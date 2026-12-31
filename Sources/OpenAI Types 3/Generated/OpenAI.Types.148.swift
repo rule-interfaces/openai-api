@@ -1,31 +1,35 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionAllowedToolsChoice: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionAllowedToolsChoice.TypeValue
-        public var allowedTools: OpenAI.ChatCompletionAllowedTools
+    public struct ChatCompletionRequestMessageContentPartText: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ChatCompletionRequestMessageContentPartText.TypeValue
+        public var text: String
+        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
-        public init(allowedTools: OpenAI.ChatCompletionAllowedTools) {
-            self.allowedTools = allowedTools
-            self.type = .allowedTools
+        public init(text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.text = text
+            self.promptCacheBreakpoint = promptCacheBreakpoint
+            self.type = .text
         }
 
-        private init(type: OpenAI.ChatCompletionAllowedToolsChoice.TypeValue, allowedTools: OpenAI.ChatCompletionAllowedTools) {
+        private init(type: OpenAI.ChatCompletionRequestMessageContentPartText.TypeValue, text: String, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?) {
             self.type = type
-            self.allowedTools = allowedTools
+            self.text = text
+            self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.ChatCompletionAllowedToolsChoice.TypeValue {
+extension OpenAI.ChatCompletionRequestMessageContentPartText.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionAllowedToolsChoice {
+extension OpenAI.ChatCompletionRequestMessageContentPartText {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allowedTools = "allowed_tools"
+        case text
     }
 }

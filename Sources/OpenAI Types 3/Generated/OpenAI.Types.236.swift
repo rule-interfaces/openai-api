@@ -4,31 +4,69 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaContainerNetworkPolicyAllowlistParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue
-        public var allowedDomains: [String]
-        public var domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?
+    public struct BetaCompoundFilter: Hashable, Sendable, JSON.Coded {
+        public var type: OpenAI.BetaCompoundFilter.TypeValue
+        public var filters: [OpenAI.BetaCompoundFilter.Filters]
 
-        public init(allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]? = nil) {
-            self.allowedDomains = allowedDomains
-            self.domainSecrets = domainSecrets
-            self.type = .allowlist
-        }
-
-        private init(type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue, allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?) {
+        public init(type: OpenAI.BetaCompoundFilter.TypeValue, filters: [OpenAI.BetaCompoundFilter.Filters]) {
             self.type = type
-            self.allowedDomains = allowedDomains
-            self.domainSecrets = domainSecrets
+            self.filters = filters
         }
     }
 }
 
-extension OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.BetaCompoundFilter.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "and": .and
+            case "or": .or
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .and: "and"
+        case .or: "or"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenAI.BetaContainerNetworkPolicyAllowlistParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case allowlist
+extension OpenAI.BetaCompoundFilter.Filters {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenAI.has(json, ["type", "key", "value"]) { return .betaComparisonFilter(try OpenAI.BetaComparisonFilter.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["type", "filters"]) { return .betaCompoundFilter(try OpenAI.BetaCompoundFilter.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaComparisonFilter(let value): try OpenAI.BetaComparisonFilter.coder.json(value)
+                case .betaCompoundFilter(let value): try OpenAI.BetaCompoundFilter.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.BetaCompoundFilter {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case and
+        case or
+        case other(String)
+    }
+}
+
+extension OpenAI.BetaCompoundFilter {
+    public enum Filters: Hashable, Sendable, JSON.Coded {
+        indirect case betaComparisonFilter(OpenAI.BetaComparisonFilter)
+        indirect case betaCompoundFilter(OpenAI.BetaCompoundFilter)
+        case other(JSON)
     }
 }

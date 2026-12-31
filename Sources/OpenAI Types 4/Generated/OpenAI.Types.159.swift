@@ -1,45 +1,81 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoMetadataCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.VideoMetadataCallOutput.TypeValue
+    public struct CustomToolCallResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CustomToolCallResource.TypeValue
         public var id: String
         public var callId: String
-        public var execution: OpenAI.VideoMetadataCallOutput.Execution
-        public var output: OpenAI.VideoMetadataCallOutput.Output
+        public var name: String
+        public var input: String
+        public var status: OpenAI.CustomToolCallResource.Status
+        public var caller: OpenAI.ToolCallCaller?
+        public var namespace: String?
+        public var async: Bool?
+        public var createdBy: String?
 
-        public init(id: String, callId: String, execution: OpenAI.VideoMetadataCallOutput.Execution, output: OpenAI.VideoMetadataCallOutput.Output) {
+        public init(
+            id: String,
+            callId: String,
+            name: String,
+            input: String,
+            status: OpenAI.CustomToolCallResource.Status,
+            caller: OpenAI.ToolCallCaller? = nil,
+            namespace: String? = nil,
+            async: Bool? = nil,
+            createdBy: String? = nil
+        ) {
             self.id = id
             self.callId = callId
-            self.execution = execution
-            self.output = output
-            self.type = .videoMetadataCallOutput
+            self.name = name
+            self.input = input
+            self.status = status
+            self.caller = caller
+            self.namespace = namespace
+            self.async = async
+            self.createdBy = createdBy
+            self.type = .customToolCall
         }
 
-        private init(type: OpenAI.VideoMetadataCallOutput.TypeValue, id: String, callId: String, execution: OpenAI.VideoMetadataCallOutput.Execution, output: OpenAI.VideoMetadataCallOutput.Output) {
+        private init(
+            type: OpenAI.CustomToolCallResource.TypeValue,
+            id: String,
+            callId: String,
+            name: String,
+            input: String,
+            status: OpenAI.CustomToolCallResource.Status,
+            caller: OpenAI.ToolCallCaller?,
+            namespace: String?,
+            async: Bool?,
+            createdBy: String?
+        ) {
             self.type = type
             self.id = id
             self.callId = callId
-            self.execution = execution
-            self.output = output
+            self.name = name
+            self.input = input
+            self.status = status
+            self.caller = caller
+            self.namespace = namespace
+            self.async = async
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.VideoMetadataCallOutput.TypeValue {
+extension OpenAI.CustomToolCallResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.VideoMetadataCallOutput.Execution {
+extension OpenAI.CustomToolCallResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "client": .client
-            case "server": .server
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -48,50 +84,25 @@ extension OpenAI.VideoMetadataCallOutput.Execution {
 
     public var description: String {
         switch self {
-        case .client: "client"
-        case .server: "server"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.VideoMetadataCallOutput.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["width", "height", "duration_seconds", "has_audio"]) { return .videoMetadata(try OpenAI.VideoMetadata.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .videoMetadata(let value): try OpenAI.VideoMetadata.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.VideoMetadataCallOutput {
+extension OpenAI.CustomToolCallResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoMetadataCallOutput = "video_metadata_call_output"
+        case customToolCall = "custom_tool_call"
     }
 }
 
-extension OpenAI.VideoMetadataCallOutput {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case client
-        case server
+extension OpenAI.CustomToolCallResource {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
         case other(String)
-    }
-}
-
-extension OpenAI.VideoMetadataCallOutput {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case videoMetadata(OpenAI.VideoMetadata)
-        indirect case text(String)
-        case other(JSON)
     }
 }

@@ -4,63 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaComputerCallOutputItemParam: Hashable, Sendable, JSON.Coded {
+    public struct BetaVideoMetadataCallOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaVideoMetadataCallOutput.TypeValue
+        public var id: String
         public var callId: String
-        public let type: OpenAI.BetaComputerCallOutputItemParam.TypeValue
-        public var output: OpenAI.BetaComputerScreenshotImage
-        public var agent: OpenAI.BetaAgentTagParam?
-        public var id: String?
-        public var acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]?
-        public var status: OpenAI.BetaComputerCallOutputItemParam.Status?
+        public var execution: OpenAI.BetaVideoMetadataCallOutput.Execution
+        public var output: OpenAI.BetaVideoMetadataCallOutput.Output
+        public var agent: OpenAI.BetaAgentTag?
 
-        public init(
-            callId: String,
-            output: OpenAI.BetaComputerScreenshotImage,
-            agent: OpenAI.BetaAgentTagParam? = nil,
-            id: String? = nil,
-            acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]? = nil,
-            status: OpenAI.BetaComputerCallOutputItemParam.Status? = nil
-        ) {
+        public init(id: String, callId: String, execution: OpenAI.BetaVideoMetadataCallOutput.Execution, output: OpenAI.BetaVideoMetadataCallOutput.Output, agent: OpenAI.BetaAgentTag? = nil) {
+            self.id = id
             self.callId = callId
+            self.execution = execution
             self.output = output
             self.agent = agent
-            self.id = id
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
-            self.status = status
-            self.type = .computerCallOutput
+            self.type = .videoMetadataCallOutput
         }
 
         private init(
+            type: OpenAI.BetaVideoMetadataCallOutput.TypeValue,
+            id: String,
             callId: String,
-            type: OpenAI.BetaComputerCallOutputItemParam.TypeValue,
-            output: OpenAI.BetaComputerScreenshotImage,
-            agent: OpenAI.BetaAgentTagParam?,
-            id: String?,
-            acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]?,
-            status: OpenAI.BetaComputerCallOutputItemParam.Status?
+            execution: OpenAI.BetaVideoMetadataCallOutput.Execution,
+            output: OpenAI.BetaVideoMetadataCallOutput.Output,
+            agent: OpenAI.BetaAgentTag?
         ) {
-            self.callId = callId
             self.type = type
+            self.id = id
+            self.callId = callId
+            self.execution = execution
             self.output = output
             self.agent = agent
-            self.id = id
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
-            self.status = status
         }
     }
 }
 
-extension OpenAI.BetaComputerCallOutputItemParam.TypeValue {
+extension OpenAI.BetaVideoMetadataCallOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaComputerCallOutputItemParam.Status {
+extension OpenAI.BetaVideoMetadataCallOutput.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
+            case "client": .client
+            case "server": .server
             default: .other(rawValue)
             }
     }
@@ -69,25 +57,50 @@ extension OpenAI.BetaComputerCallOutputItemParam.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
+        case .client: "client"
+        case .server: "server"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaComputerCallOutputItemParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerCallOutput = "computer_call_output"
+extension OpenAI.BetaVideoMetadataCallOutput.Output {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && OpenAI.has(json, ["width", "height", "duration_seconds", "has_audio"]) { return .betaVideoMetadata(try OpenAI.BetaVideoMetadata.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaVideoMetadata(let value): try OpenAI.BetaVideoMetadata.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.BetaComputerCallOutputItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
+extension OpenAI.BetaVideoMetadataCallOutput {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case videoMetadataCallOutput = "video_metadata_call_output"
+    }
+}
+
+extension OpenAI.BetaVideoMetadataCallOutput {
+    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case client
+        case server
         case other(String)
+    }
+}
+
+extension OpenAI.BetaVideoMetadataCallOutput {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case betaVideoMetadata(OpenAI.BetaVideoMetadata)
+        indirect case text(String)
+        case other(JSON)
     }
 }

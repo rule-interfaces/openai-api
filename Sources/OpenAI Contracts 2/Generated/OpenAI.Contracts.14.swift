@@ -158,6 +158,7 @@ extension OpenAIContracts2.Chat.Completions.Request {
         public var functionCall: OpenAIContracts2.Chat.Completions.Request.Create.FunctionCall?
         public var functions: [OpenAI.ChatCompletionFunctions]?
 
+        @inline(never)
         public init(
             messages: [OpenAI.ChatCompletionRequestMessage],
             model: OpenAI.ModelIdsShared,
@@ -237,7 +238,7 @@ extension OpenAIContracts2.Chat.Completions.Request {
 }
 
 extension OpenAIContracts2.Chat.Completions.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var metadata: [String: String]?
 

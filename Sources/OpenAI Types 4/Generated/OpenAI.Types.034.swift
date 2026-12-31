@@ -1,34 +1,57 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectApiKeyExpiryPolicyResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ProjectApiKeyExpiryPolicyResource.Object
-        public var maxExpirySeconds: Int64?
-        public var effectiveMaxExpirySeconds: OpenAI.EffectiveApiKeyExpiryLimit?
+    public struct ProjectSpendLimitResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.ProjectSpendLimitResource.Object
+        public var thresholdAmount: Int64
+        public var currency: OpenAI.SpendLimitCurrency
+        public var interval: OpenAI.SpendLimitInterval
+        public var enforcement: OpenAI.SpendLimitEnforcement
+        public var notificationChannel: OpenAI.EmailNotificationChannel
 
-        public init(maxExpirySeconds: Int64? = nil, effectiveMaxExpirySeconds: OpenAI.EffectiveApiKeyExpiryLimit? = nil) {
-            self.maxExpirySeconds = maxExpirySeconds
-            self.effectiveMaxExpirySeconds = effectiveMaxExpirySeconds
-            self.object = .projectApiKeyExpiryPolicy
+        public init(
+            thresholdAmount: Int64,
+            currency: OpenAI.SpendLimitCurrency,
+            interval: OpenAI.SpendLimitInterval,
+            enforcement: OpenAI.SpendLimitEnforcement,
+            notificationChannel: OpenAI.EmailNotificationChannel
+        ) {
+            self.thresholdAmount = thresholdAmount
+            self.currency = currency
+            self.interval = interval
+            self.enforcement = enforcement
+            self.notificationChannel = notificationChannel
+            self.object = .projectSpendLimit
         }
 
-        private init(object: OpenAI.ProjectApiKeyExpiryPolicyResource.Object, maxExpirySeconds: Int64?, effectiveMaxExpirySeconds: OpenAI.EffectiveApiKeyExpiryLimit?) {
+        private init(
+            object: OpenAI.ProjectSpendLimitResource.Object,
+            thresholdAmount: Int64,
+            currency: OpenAI.SpendLimitCurrency,
+            interval: OpenAI.SpendLimitInterval,
+            enforcement: OpenAI.SpendLimitEnforcement,
+            notificationChannel: OpenAI.EmailNotificationChannel
+        ) {
             self.object = object
-            self.maxExpirySeconds = maxExpirySeconds
-            self.effectiveMaxExpirySeconds = effectiveMaxExpirySeconds
+            self.thresholdAmount = thresholdAmount
+            self.currency = currency
+            self.interval = interval
+            self.enforcement = enforcement
+            self.notificationChannel = notificationChannel
         }
     }
 }
 
-extension OpenAI.ProjectApiKeyExpiryPolicyResource.Object {
+extension OpenAI.ProjectSpendLimitResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProjectApiKeyExpiryPolicyResource {
+extension OpenAI.ProjectSpendLimitResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case projectApiKeyExpiryPolicy = "project.api_key_expiry_policy"
+        case projectSpendLimit = "project.spend_limit"
     }
 }

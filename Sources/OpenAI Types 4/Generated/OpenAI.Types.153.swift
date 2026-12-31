@@ -1,52 +1,42 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ContainerAutoParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ContainerAutoParam.TypeValue
+    public struct AutoCodeInterpreterToolParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AutoCodeInterpreterToolParam.TypeValue
         public var fileIds: [String]?
-        public var memoryLimit: OpenAI.ContainerAutoParam.MemoryLimit?
-        public var networkPolicy: OpenAI.ContainerAutoParam.NetworkPolicy?
-        public var skills: [OpenAI.ContainerAutoParam.Skills]?
+        public var memoryLimit: OpenAI.AutoCodeInterpreterToolParam.MemoryLimit?
+        public var networkPolicy: OpenAI.AutoCodeInterpreterToolParam.NetworkPolicy?
 
-        public init(
-            fileIds: [String]? = nil,
-            memoryLimit: OpenAI.ContainerAutoParam.MemoryLimit? = nil,
-            networkPolicy: OpenAI.ContainerAutoParam.NetworkPolicy? = nil,
-            skills: [OpenAI.ContainerAutoParam.Skills]? = nil
-        ) {
+        public init(fileIds: [String]? = nil, memoryLimit: OpenAI.AutoCodeInterpreterToolParam.MemoryLimit? = nil, networkPolicy: OpenAI.AutoCodeInterpreterToolParam.NetworkPolicy? = nil) {
             self.fileIds = fileIds
             self.memoryLimit = memoryLimit
             self.networkPolicy = networkPolicy
-            self.skills = skills
-            self.type = .containerAuto
+            self.type = .auto
         }
 
         private init(
-            type: OpenAI.ContainerAutoParam.TypeValue,
+            type: OpenAI.AutoCodeInterpreterToolParam.TypeValue,
             fileIds: [String]?,
-            memoryLimit: OpenAI.ContainerAutoParam.MemoryLimit?,
-            networkPolicy: OpenAI.ContainerAutoParam.NetworkPolicy?,
-            skills: [OpenAI.ContainerAutoParam.Skills]?
+            memoryLimit: OpenAI.AutoCodeInterpreterToolParam.MemoryLimit?,
+            networkPolicy: OpenAI.AutoCodeInterpreterToolParam.NetworkPolicy?
         ) {
             self.type = type
             self.fileIds = fileIds
             self.memoryLimit = memoryLimit
             self.networkPolicy = networkPolicy
-            self.skills = skills
         }
     }
 }
 
-extension OpenAI.ContainerAutoParam.TypeValue {
+extension OpenAI.AutoCodeInterpreterToolParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ContainerAutoParam.MemoryLimit {
+extension OpenAI.AutoCodeInterpreterToolParam.MemoryLimit {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -71,7 +61,7 @@ extension OpenAI.ContainerAutoParam.MemoryLimit {
     }
 }
 
-extension OpenAI.ContainerAutoParam.NetworkPolicy {
+extension OpenAI.AutoCodeInterpreterToolParam.NetworkPolicy {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -90,32 +80,13 @@ extension OpenAI.ContainerAutoParam.NetworkPolicy {
     }
 }
 
-extension OpenAI.ContainerAutoParam.Skills {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("inline") { return .inlineSkillParam(try OpenAI.InlineSkillParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("skill_reference") { return .skillReferenceParam(try OpenAI.SkillReferenceParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .skillReferenceParam(let value): try OpenAI.SkillReferenceParam.coder.json(value)
-                case .inlineSkillParam(let value): try OpenAI.InlineSkillParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.ContainerAutoParam {
+extension OpenAI.AutoCodeInterpreterToolParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case containerAuto = "container_auto"
+        case auto
     }
 }
 
-extension OpenAI.ContainerAutoParam {
+extension OpenAI.AutoCodeInterpreterToolParam {
     public enum MemoryLimit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case _1G
         case _4G
@@ -125,18 +96,10 @@ extension OpenAI.ContainerAutoParam {
     }
 }
 
-extension OpenAI.ContainerAutoParam {
+extension OpenAI.AutoCodeInterpreterToolParam {
     public enum NetworkPolicy: Hashable, Sendable, JSON.Coded {
         indirect case containerNetworkPolicyDisabledParam(OpenAI.ContainerNetworkPolicyDisabledParam)
         indirect case containerNetworkPolicyAllowlistParam(OpenAI.ContainerNetworkPolicyAllowlistParam)
-        case other(JSON)
-    }
-}
-
-extension OpenAI.ContainerAutoParam {
-    public enum Skills: Hashable, Sendable, JSON.Coded {
-        indirect case skillReferenceParam(OpenAI.SkillReferenceParam)
-        indirect case inlineSkillParam(OpenAI.InlineSkillParam)
         case other(JSON)
     }
 }

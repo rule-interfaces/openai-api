@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 
 extension OpenAI.Path.FineTuning {
     public struct Jobs: Sendable {
@@ -12,10 +11,12 @@ extension OpenAI.Path.FineTuning {
 }
 
 extension OpenAI.Path.FineTuning.Jobs {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(after: String? = nil, limit: Int64? = nil, metadata: [String: String]? = nil) async throws(OpenAI.Failure) -> OpenAI.ListPaginatedFineTuningJobsResponse {
         try await self.contract.fineTuning.jobs.list(OpenAIContracts3.FineTuning.Jobs.Request.ListQuery(after: after, limit: limit, metadata: metadata))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         model: OpenAIContracts3.FineTuning.Jobs.Request.Create.Model,
         trainingFile: String,

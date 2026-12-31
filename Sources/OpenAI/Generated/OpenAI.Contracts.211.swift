@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 public import OpenAI_Types_1
 public import OpenAI_Types_3
 public import OpenAI_Types_4
@@ -16,8 +15,10 @@ extension OpenAI.Path {
 }
 
 extension OpenAI.Path.Assistant {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.AssistantObject { try await self.contract.assistants.get(assistantId: self.assistantId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func update(
         model: OpenAIContracts2.Assistants.Request.Update.Model? = nil,
         reasoningEffort: OpenAIContracts2.Assistants.Request.Update.ReasoningEffort? = nil,
@@ -49,5 +50,6 @@ extension OpenAI.Path.Assistant {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func delete() async throws(OpenAI.Failure) -> OpenAI.DeleteAssistantResponse { try await self.contract.assistants.delete(assistantId: self.assistantId) }
 }

@@ -133,7 +133,7 @@ extension OpenAI.ModelIdsResponses {
                 {
                     return .choice(try OpenAI.ModelIdsResponses.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try OpenAI.ModelIdsShared.coder.parse(json: json)) }
+                if json.isString { return .any(try OpenAI.ModelIdsShared.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

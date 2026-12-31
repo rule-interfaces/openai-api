@@ -201,7 +201,7 @@ extension OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRule
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if true { return .any(try OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Create.AttributeMatchers.`Any`.coder.parse(json: json)) }
+                if json.isNumber { return .any(try OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Create.AttributeMatchers.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -289,7 +289,7 @@ extension OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRule
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if true { return .any(try OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Update.AttributeMatchers.`Any`.coder.parse(json: json)) }
+                if json.isNumber { return .any(try OpenAIContracts2.Organization.WorkloadIdentityProviders.FederationRules.Request.Update.AttributeMatchers.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct MultiAgentConfigResource: Hashable, Sendable, JSON.Coded {
         public var enabled: Bool
         public var maxConcurrentSubagents: Int64?
@@ -16,7 +16,7 @@ extension OpenAI {
 }
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SessionBudgetControlResource: Hashable, Sendable, JSON.Coded {
         public var limit: Int64?
         public var consumed: Int64?

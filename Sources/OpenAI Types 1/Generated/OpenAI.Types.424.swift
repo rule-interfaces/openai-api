@@ -2,29 +2,32 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct InputContentResourceInputImage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.InputContentResourceInputImage.TypeValue
-        public var imageUrl: String
+    @Coded(keys: .snake)
+    public struct ComputerUseApprovalRequestKindResourceBrowserOriginAccess: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue
+        public var origin: String
+        public var reason: String?
 
-        public init(imageUrl: String) {
-            self.imageUrl = imageUrl
-            self.type = .inputImage
+        public init(origin: String, reason: String? = nil) {
+            self.origin = origin
+            self.reason = reason
+            self.type = .browserOriginAccess
         }
 
-        private init(type: OpenAI.InputContentResourceInputImage.TypeValue, imageUrl: String) {
+        private init(type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue, origin: String, reason: String?) {
             self.type = type
-            self.imageUrl = imageUrl
+            self.origin = origin
+            self.reason = reason
         }
     }
 }
 
-extension OpenAI.InputContentResourceInputImage.TypeValue {
+extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InputContentResourceInputImage {
+extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserOriginAccess {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
+        case browserOriginAccess = "browser_origin_access"
     }
 }

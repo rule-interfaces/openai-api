@@ -4,66 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveDecisionInputImageParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveDecisionInputImageParam.TypeValue
-        public var imageUrl: String
-        public var detail: OpenAI.LiveDecisionInputImageParam.Detail?
+    public struct LiveDecisionInputTextParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveDecisionInputTextParam.TypeValue
+        public var text: String
 
-        public init(imageUrl: String, detail: OpenAI.LiveDecisionInputImageParam.Detail? = nil) {
-            self.imageUrl = imageUrl
-            self.detail = detail
-            self.type = .inputImage
+        public init(text: String) {
+            self.text = text
+            self.type = .inputText
         }
 
-        private init(type: OpenAI.LiveDecisionInputImageParam.TypeValue, imageUrl: String, detail: OpenAI.LiveDecisionInputImageParam.Detail?) {
+        private init(type: OpenAI.LiveDecisionInputTextParam.TypeValue, text: String) {
             self.type = type
-            self.imageUrl = imageUrl
-            self.detail = detail
+            self.text = text
         }
     }
 }
 
-extension OpenAI.LiveDecisionInputImageParam.TypeValue {
+extension OpenAI.LiveDecisionInputTextParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveDecisionInputImageParam.Detail {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "high": .high
-            case "auto": .auto
-            case "original": .original
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .high: "high"
-        case .auto: "auto"
-        case .original: "original"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.LiveDecisionInputImageParam {
+extension OpenAI.LiveDecisionInputTextParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputImage = "input_image"
-    }
-}
-
-extension OpenAI.LiveDecisionInputImageParam {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case high
-        case auto
-        case original
-        case other(String)
+        case inputText = "input_text"
     }
 }

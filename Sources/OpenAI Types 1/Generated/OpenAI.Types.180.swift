@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct C2PAProvenanceResult: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.C2PAProvenanceResult.TypeValue
         public var outcome: OpenAI.C2PAProvenanceResult.Outcome

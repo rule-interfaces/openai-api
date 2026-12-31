@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 
 extension OpenAI.Path.FineTuning.Alpha.Graders {
     public struct Validate: Sendable {
@@ -12,6 +11,7 @@ extension OpenAI.Path.FineTuning.Alpha.Graders {
 }
 
 extension OpenAI.Path.FineTuning.Alpha.Graders.Validate {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(grader: OpenAIContracts3.FineTuning.Alpha.Graders.Validate.Request.Create.Grader) async throws(OpenAI.Failure) -> OpenAI.ValidateGraderResponse {
         try await self.contract.fineTuning.alpha.graders.validate.create(OpenAIContracts3.FineTuning.Alpha.Graders.Validate.Request.Create(grader: grader))
     }

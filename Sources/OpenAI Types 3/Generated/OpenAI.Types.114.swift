@@ -4,51 +4,47 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseShellCallCommandDeltaStreamingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue
+    public struct BetaResponseShellCallCommandAddedStreamingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseShellCallCommandAddedStreamingEvent.TypeValue
         public var sequenceNumber: Int64
         public var outputIndex: Int64
         public var commandIndex: Int64
-        public var delta: String
+        public var command: String
         public var agent: OpenAI.BetaAgentTag?
-        public var obfuscation: String?
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, delta: String, agent: OpenAI.BetaAgentTag? = nil, obfuscation: String? = nil) {
+        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.commandIndex = commandIndex
-            self.delta = delta
+            self.command = command
             self.agent = agent
-            self.obfuscation = obfuscation
-            self.type = .responseShellCallCommandDelta
+            self.type = .responseShellCallCommandAdded
         }
 
         private init(
-            type: OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue,
+            type: OpenAI.BetaResponseShellCallCommandAddedStreamingEvent.TypeValue,
             sequenceNumber: Int64,
             outputIndex: Int64,
             commandIndex: Int64,
-            delta: String,
-            agent: OpenAI.BetaAgentTag?,
-            obfuscation: String?
+            command: String,
+            agent: OpenAI.BetaAgentTag?
         ) {
             self.type = type
             self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.commandIndex = commandIndex
-            self.delta = delta
+            self.command = command
             self.agent = agent
-            self.obfuscation = obfuscation
         }
     }
 }
 
-extension OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent.TypeValue {
+extension OpenAI.BetaResponseShellCallCommandAddedStreamingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseShellCallCommandDeltaStreamingEvent {
+extension OpenAI.BetaResponseShellCallCommandAddedStreamingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseShellCallCommandDelta = "response.shell_call_command.delta"
+        case responseShellCallCommandAdded = "response.shell_call_command.added"
     }
 }

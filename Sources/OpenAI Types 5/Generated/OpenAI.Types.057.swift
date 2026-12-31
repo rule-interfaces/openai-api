@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ResponseOutputTextAnnotationAddedEvent: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.ResponseOutputTextAnnotationAddedEvent.TypeValue
         public var itemId: String

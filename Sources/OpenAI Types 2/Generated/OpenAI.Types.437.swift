@@ -1,31 +1,34 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionInputTextParamInputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionInputTextParamInputText.TypeValue
-        public var text: String
+    public struct UrlAnnotationSource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.UrlAnnotationSource.TypeValue
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
 
-        public init(text: String) {
-            self.text = text
-            self.type = .inputText
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
+            self.url = url
+            self.type = .url
         }
 
-        private init(type: OpenAI.SessionInputTextParamInputText.TypeValue, text: String) {
+        private init(type: OpenAI.UrlAnnotationSource.TypeValue, url: Coder::Coder.Text<IETF.RFC.`3986`.URI>) {
             self.type = type
-            self.text = text
+            self.url = url
         }
     }
 }
 
-extension OpenAI.SessionInputTextParamInputText.TypeValue {
+extension OpenAI.UrlAnnotationSource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionInputTextParamInputText {
+extension OpenAI.UrlAnnotationSource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
+        case url
     }
 }

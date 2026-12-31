@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.TypeValue
         public let action: OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.Action

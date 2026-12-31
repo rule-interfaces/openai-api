@@ -14,6 +14,7 @@ extension OpenAI.Path.FineTuning.FineTuningJob {
 }
 
 extension OpenAI.Path.FineTuning.FineTuningJob.Checkpoints {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(after: String? = nil, limit: Int64? = nil) async throws(OpenAI.Failure) -> OpenAI.ListFineTuningJobCheckpointsResponse {
         try await self.contract.fineTuning.jobs.checkpoints.list(fineTuningJobId: self.fineTuningJobId, OpenAIContracts3.FineTuning.Jobs.Checkpoints.Request.ListQuery(after: after, limit: limit))
     }

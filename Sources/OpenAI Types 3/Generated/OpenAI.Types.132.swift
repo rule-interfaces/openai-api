@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseImageGenCallInProgressEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseImageGenCallInProgressEvent.TypeValue
+    public struct BetaResponseImageGenCallGeneratingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseImageGenCallGeneratingEvent.TypeValue
         public var outputIndex: Int64
         public var itemId: String
         public var sequenceNumber: Int64
@@ -16,10 +16,10 @@ extension OpenAI {
             self.itemId = itemId
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.type = .responseImageGenerationCallInProgress
+            self.type = .responseImageGenerationCallGenerating
         }
 
-        private init(type: OpenAI.BetaResponseImageGenCallInProgressEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseImageGenCallGeneratingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.outputIndex = outputIndex
             self.itemId = itemId
@@ -29,12 +29,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.BetaResponseImageGenCallInProgressEvent.TypeValue {
+extension OpenAI.BetaResponseImageGenCallGeneratingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseImageGenCallInProgressEvent {
+extension OpenAI.BetaResponseImageGenCallGeneratingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseImageGenerationCallInProgress = "response.image_generation_call.in_progress"
+        case responseImageGenerationCallGenerating = "response.image_generation_call.generating"
     }
 }

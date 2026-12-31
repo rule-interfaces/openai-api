@@ -32,22 +32,22 @@ extension OpenAI.AssistantStreamEvent {
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isObject && json["event"] == .string("done") && json["data"] == .string("[DONE]") { return .doneEvent(try OpenAI.DoneEvent.coder.parse(json: json)) }
                 if json.isObject && json["event"] == .string("error") { return .errorEvent(try OpenAI.ErrorEvent.coder.parse(json: json)) }
-                if true {
+                if json.isObject {
                     do throws(JSON.Error) {
                         return .threadStreamEvent(try OpenAI.AssistantStreamEvent.ThreadStreamEvent.coder.parse(json: json))
                     } catch {}
                 }
-                if true {
+                if json.isObject {
                     do throws(JSON.Error) {
                         return .runStreamEvent(try OpenAI.RunStreamEvent.coder.parse(json: json))
                     } catch {}
                 }
-                if true {
+                if json.isObject {
                     do throws(JSON.Error) {
                         return .runStepStreamEvent(try OpenAI.RunStepStreamEvent.coder.parse(json: json))
                     } catch {}
                 }
-                if true { return .messageStreamEvent(try OpenAI.MessageStreamEvent.coder.parse(json: json)) }
+                if json.isObject { return .messageStreamEvent(try OpenAI.MessageStreamEvent.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

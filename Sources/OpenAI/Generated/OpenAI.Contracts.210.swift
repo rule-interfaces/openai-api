@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 
 extension OpenAI.Path.Response {
     public struct InputItems: Sendable {
@@ -14,10 +13,17 @@ extension OpenAI.Path.Response {
 
 extension OpenAI.Path.Response.InputItems {
     public func listBeta(
-        _ query: OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery,
-        _ headers: OpenAIContracts2.Responses.InputItems.Request.ListBetaHeaders
+        limit: Int64? = nil,
+        order: OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery.Order? = nil,
+        after: String? = nil,
+        include: [OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery.Include]? = nil,
+        openaiBeta: [String]? = nil
     ) async throws(OpenAI.Failure) -> OpenAI.BetaResponseItemList {
-        try await self.contract.responses.inputItems.listBeta(responseId: self.responseId, query, headers)
+        try await self.contract.responses.inputItems.listBeta(
+            responseId: self.responseId,
+            OpenAIContracts2.Responses.InputItems.Request.ListBetaQuery(limit: limit, order: order, after: after, include: include),
+            OpenAIContracts2.Responses.InputItems.Request.ListBetaHeaders(openaiBeta: openaiBeta)
+        )
     }
 
     public func list(

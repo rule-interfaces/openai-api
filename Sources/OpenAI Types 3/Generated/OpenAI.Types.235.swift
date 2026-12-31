@@ -4,23 +4,57 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCompoundFilter: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.BetaCompoundFilter.TypeValue
-        public var filters: [OpenAI.BetaCompoundFilter.Filters]
+    public struct BetaVideoMetadataCallOutputItemParam: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public let type: OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue
+        public var output: OpenAI.BetaVideoMetadataCallOutputItemParam.Output
+        public var agent: OpenAI.BetaAgentTagParam?
+        public var id: String?
+        public var execution: OpenAI.BetaVideoMetadataCallOutputItemParam.Execution?
 
-        public init(type: OpenAI.BetaCompoundFilter.TypeValue, filters: [OpenAI.BetaCompoundFilter.Filters]) {
+        public init(
+            callId: String,
+            output: OpenAI.BetaVideoMetadataCallOutputItemParam.Output,
+            agent: OpenAI.BetaAgentTagParam? = nil,
+            id: String? = nil,
+            execution: OpenAI.BetaVideoMetadataCallOutputItemParam.Execution? = nil
+        ) {
+            self.callId = callId
+            self.output = output
+            self.agent = agent
+            self.id = id
+            self.execution = execution
+            self.type = .videoMetadataCallOutput
+        }
+
+        private init(
+            callId: String,
+            type: OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue,
+            output: OpenAI.BetaVideoMetadataCallOutputItemParam.Output,
+            agent: OpenAI.BetaAgentTagParam?,
+            id: String?,
+            execution: OpenAI.BetaVideoMetadataCallOutputItemParam.Execution?
+        ) {
+            self.callId = callId
             self.type = type
-            self.filters = filters
+            self.output = output
+            self.agent = agent
+            self.id = id
+            self.execution = execution
         }
     }
 }
 
-extension OpenAI.BetaCompoundFilter.TypeValue {
+extension OpenAI.BetaVideoMetadataCallOutputItemParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaVideoMetadataCallOutputItemParam.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "and": .and
-            case "or": .or
+            case "client": .client
+            case "server": .server
             default: .other(rawValue)
             }
     }
@@ -29,25 +63,27 @@ extension OpenAI.BetaCompoundFilter.TypeValue {
 
     public var description: String {
         switch self {
-        case .and: "and"
-        case .or: "or"
+        case .client: "client"
+        case .server: "server"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaCompoundFilter.Filters {
+extension OpenAI.BetaVideoMetadataCallOutputItemParam.Output {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && OpenAI.has(json, ["type", "key", "value"]) { return .betaComparisonFilter(try OpenAI.BetaComparisonFilter.coder.parse(json: json)) }
-                if json.isObject && OpenAI.has(json, ["type", "filters"]) { return .betaCompoundFilter(try OpenAI.BetaCompoundFilter.coder.parse(json: json)) }
+                if json.isObject && OpenAI.has(json, ["width", "height", "duration_seconds", "has_audio"]) {
+                    return .betaVideoMetadataParam(try OpenAI.BetaVideoMetadataParam.coder.parse(json: json))
+                }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .betaComparisonFilter(let value): try OpenAI.BetaComparisonFilter.coder.json(value)
-                case .betaCompoundFilter(let value): try OpenAI.BetaCompoundFilter.coder.json(value)
+                case .betaVideoMetadataParam(let value): try OpenAI.BetaVideoMetadataParam.coder.json(value)
+                case .text(let value): try String.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -55,18 +91,24 @@ extension OpenAI.BetaCompoundFilter.Filters {
     }
 }
 
-extension OpenAI.BetaCompoundFilter {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case and
-        case or
+extension OpenAI.BetaVideoMetadataCallOutputItemParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case videoMetadataCallOutput = "video_metadata_call_output"
+    }
+}
+
+extension OpenAI.BetaVideoMetadataCallOutputItemParam {
+    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case client
+        case server
         case other(String)
     }
 }
 
-extension OpenAI.BetaCompoundFilter {
-    public enum Filters: Hashable, Sendable, JSON.Coded {
-        indirect case betaComparisonFilter(OpenAI.BetaComparisonFilter)
-        indirect case betaCompoundFilter(OpenAI.BetaCompoundFilter)
+extension OpenAI.BetaVideoMetadataCallOutputItemParam {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case betaVideoMetadataParam(OpenAI.BetaVideoMetadataParam)
+        indirect case text(String)
         case other(JSON)
     }
 }

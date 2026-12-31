@@ -1,7 +1,6 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 public import OpenAI_Types_3
@@ -20,17 +19,163 @@ extension OpenAI.Path {
 
 extension OpenAI.Path.Responses {
     public func createBeta(
-        _ headers: OpenAIContracts2.Responses.Request.CreateBetaHeaders,
-        _ request: OpenAIContracts2.Responses.Request.CreateBeta
+        metadata: [String: String]? = nil,
+        topLogprobs: Int64? = nil,
+        temperature: Double? = nil,
+        topP: Double? = nil,
+        user: String? = nil,
+        safetyIdentifier: String? = nil,
+        promptCacheKey: String? = nil,
+        promptCacheRetention: OpenAIContracts2.Responses.Request.CreateBeta.PromptCacheRetention? = nil,
+        previousResponseId: String? = nil,
+        model: OpenAI.BetaModelIdsResponses? = nil,
+        background: Bool? = nil,
+        maxToolCalls: Int64? = nil,
+        text: OpenAI.BetaResponseTextParam? = nil,
+        tools: [OpenAI.BetaTool]? = nil,
+        toolChoice: OpenAI.BetaToolChoiceParam? = nil,
+        prompt: OpenAIContracts2.Responses.Request.CreateBeta.Prompt? = nil,
+        backgroundOptions: OpenAI.BetaBackgroundOptionsParam? = nil,
+        accessPrograms: OpenAI.BetaAccessProgramsParam? = nil,
+        storageRouting: OpenAI.BetaStorageRoutingParam? = nil,
+        image: OpenAI.BetaImageOptionsParam? = nil,
+        promptCacheOptions: OpenAI.BetaResponsePromptCacheOptionsParam? = nil,
+        serviceTier: OpenAIContracts2.Responses.Request.CreateBeta.ServiceTier? = nil,
+        truncation: OpenAIContracts2.Responses.Request.CreateBeta.Truncation? = nil,
+        reasoning: OpenAI.BetaReasoning? = nil,
+        include: [OpenAIContracts2.Responses.Request.CreateBeta.Include]? = nil,
+        parallelToolCalls: Bool? = nil,
+        store: Bool? = nil,
+        instructions: String? = nil,
+        moderation: OpenAI.BetaModerationParam? = nil,
+        streamOptions: OpenAIContracts2.Responses.Request.CreateBeta.StreamOptions? = nil,
+        conversation: OpenAI.BetaConversationParam? = nil,
+        contextManagement: [OpenAI.BetaContextManagementParam]? = nil,
+        maxOutputTokens: Int64? = nil,
+        multiAgent: OpenAI.BetaMultiAgentParam? = nil,
+        input: OpenAI.BetaInputParam? = nil,
+        openaiBeta: [String]? = nil
     ) async throws(OpenAI.Failure) -> OpenAI.BetaResponse {
-        try await self.contract.responses.createBeta(headers, request)
+        try await self.contract.responses.createBeta(
+            OpenAIContracts2.Responses.Request.CreateBetaHeaders(openaiBeta: openaiBeta),
+            OpenAIContracts2.Responses.Request.CreateBeta(
+                metadata: metadata,
+                topLogprobs: topLogprobs,
+                temperature: temperature,
+                topP: topP,
+                user: user,
+                safetyIdentifier: safetyIdentifier,
+                promptCacheKey: promptCacheKey,
+                promptCacheRetention: promptCacheRetention,
+                previousResponseId: previousResponseId,
+                model: model,
+                background: background,
+                maxToolCalls: maxToolCalls,
+                text: text,
+                tools: tools,
+                toolChoice: toolChoice,
+                prompt: prompt,
+                backgroundOptions: backgroundOptions,
+                accessPrograms: accessPrograms,
+                storageRouting: storageRouting,
+                image: image,
+                promptCacheOptions: promptCacheOptions,
+                serviceTier: serviceTier,
+                truncation: truncation,
+                reasoning: reasoning,
+                include: include,
+                parallelToolCalls: parallelToolCalls,
+                store: store,
+                instructions: instructions,
+                moderation: moderation,
+                streamOptions: streamOptions,
+                conversation: conversation,
+                contextManagement: contextManagement,
+                maxOutputTokens: maxOutputTokens,
+                multiAgent: multiAgent,
+                input: input
+            )
+        )
     }
 
     public func createBetaStream(
-        _ headers: OpenAIContracts2.Responses.Request.CreateBetaHeaders,
-        _ request: OpenAIContracts2.Responses.Request.CreateBeta
+        metadata: [String: String]? = nil,
+        topLogprobs: Int64? = nil,
+        temperature: Double? = nil,
+        topP: Double? = nil,
+        user: String? = nil,
+        safetyIdentifier: String? = nil,
+        promptCacheKey: String? = nil,
+        promptCacheRetention: OpenAIContracts2.Responses.Request.CreateBeta.PromptCacheRetention? = nil,
+        previousResponseId: String? = nil,
+        model: OpenAI.BetaModelIdsResponses? = nil,
+        background: Bool? = nil,
+        maxToolCalls: Int64? = nil,
+        text: OpenAI.BetaResponseTextParam? = nil,
+        tools: [OpenAI.BetaTool]? = nil,
+        toolChoice: OpenAI.BetaToolChoiceParam? = nil,
+        prompt: OpenAIContracts2.Responses.Request.CreateBeta.Prompt? = nil,
+        backgroundOptions: OpenAI.BetaBackgroundOptionsParam? = nil,
+        accessPrograms: OpenAI.BetaAccessProgramsParam? = nil,
+        storageRouting: OpenAI.BetaStorageRoutingParam? = nil,
+        image: OpenAI.BetaImageOptionsParam? = nil,
+        promptCacheOptions: OpenAI.BetaResponsePromptCacheOptionsParam? = nil,
+        serviceTier: OpenAIContracts2.Responses.Request.CreateBeta.ServiceTier? = nil,
+        truncation: OpenAIContracts2.Responses.Request.CreateBeta.Truncation? = nil,
+        reasoning: OpenAI.BetaReasoning? = nil,
+        include: [OpenAIContracts2.Responses.Request.CreateBeta.Include]? = nil,
+        parallelToolCalls: Bool? = nil,
+        store: Bool? = nil,
+        instructions: String? = nil,
+        moderation: OpenAI.BetaModerationParam? = nil,
+        streamOptions: OpenAIContracts2.Responses.Request.CreateBeta.StreamOptions? = nil,
+        conversation: OpenAI.BetaConversationParam? = nil,
+        contextManagement: [OpenAI.BetaContextManagementParam]? = nil,
+        maxOutputTokens: Int64? = nil,
+        multiAgent: OpenAI.BetaMultiAgentParam? = nil,
+        input: OpenAI.BetaInputParam? = nil,
+        openaiBeta: [String]? = nil
     ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.BetaResponseStreamEvent, OpenAI.Failure> {
-        try await self.contract.responses.createBetaStream(headers, request)
+        try await self.contract.responses.createBetaStream(
+            OpenAIContracts2.Responses.Request.CreateBetaHeaders(openaiBeta: openaiBeta),
+            OpenAIContracts2.Responses.Request.CreateBeta(
+                metadata: metadata,
+                topLogprobs: topLogprobs,
+                temperature: temperature,
+                topP: topP,
+                user: user,
+                safetyIdentifier: safetyIdentifier,
+                promptCacheKey: promptCacheKey,
+                promptCacheRetention: promptCacheRetention,
+                previousResponseId: previousResponseId,
+                model: model,
+                background: background,
+                maxToolCalls: maxToolCalls,
+                text: text,
+                tools: tools,
+                toolChoice: toolChoice,
+                prompt: prompt,
+                backgroundOptions: backgroundOptions,
+                accessPrograms: accessPrograms,
+                storageRouting: storageRouting,
+                image: image,
+                promptCacheOptions: promptCacheOptions,
+                serviceTier: serviceTier,
+                truncation: truncation,
+                reasoning: reasoning,
+                include: include,
+                parallelToolCalls: parallelToolCalls,
+                store: store,
+                instructions: instructions,
+                moderation: moderation,
+                streamOptions: streamOptions,
+                conversation: conversation,
+                contextManagement: contextManagement,
+                maxOutputTokens: maxOutputTokens,
+                multiAgent: multiAgent,
+                input: input
+            )
+        )
     }
 
     public func create(

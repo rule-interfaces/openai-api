@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateMcpOauthTokenEndpointAuthParamClientSecretBasic: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue
+    public struct CreateMcpOauthTokenEndpointAuthParamClientSecretPost: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue
         public var clientSecret: String
 
         public init(clientSecret: String) {
             self.clientSecret = clientSecret
-            self.type = .clientSecretBasic
+            self.type = .clientSecretPost
         }
 
-        private init(type: OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue, clientSecret: String) {
+        private init(type: OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue, clientSecret: String) {
             self.type = type
             self.clientSecret = clientSecret
         }
     }
 }
 
-extension OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue {
+extension OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretBasic {
+extension OpenAI.CreateMcpOauthTokenEndpointAuthParamClientSecretPost {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clientSecretBasic = "client_secret_basic"
+        case clientSecretPost = "client_secret_post"
     }
 }

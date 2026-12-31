@@ -4,54 +4,89 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFileSearchToolCall: Hashable, Sendable, JSON.Coded {
+    public struct BetaToolSearchCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaToolSearchCall.TypeValue
         public var id: String
-        public let type: OpenAI.BetaFileSearchToolCall.TypeValue
-        public var status: OpenAI.BetaFileSearchToolCall.Status
-        public var queries: [String]
+        public var execution: OpenAI.BetaToolSearchCall.Execution
+        public var arguments: JSON
+        public var status: OpenAI.BetaToolSearchCall.Status
         public var agent: OpenAI.BetaAgentTag?
-        public var results: [OpenAI.BetaFileSearchToolCall.Results]?
+        public var callId: String?
+        public var createdBy: String?
 
-        public init(id: String, status: OpenAI.BetaFileSearchToolCall.Status, queries: [String], agent: OpenAI.BetaAgentTag? = nil, results: [OpenAI.BetaFileSearchToolCall.Results]? = nil) {
+        public init(
+            id: String,
+            execution: OpenAI.BetaToolSearchCall.Execution,
+            arguments: JSON,
+            status: OpenAI.BetaToolSearchCall.Status,
+            agent: OpenAI.BetaAgentTag? = nil,
+            callId: String? = nil,
+            createdBy: String? = nil
+        ) {
             self.id = id
+            self.execution = execution
+            self.arguments = arguments
             self.status = status
-            self.queries = queries
             self.agent = agent
-            self.results = results
-            self.type = .fileSearchCall
+            self.callId = callId
+            self.createdBy = createdBy
+            self.type = .toolSearchCall
         }
 
         private init(
+            type: OpenAI.BetaToolSearchCall.TypeValue,
             id: String,
-            type: OpenAI.BetaFileSearchToolCall.TypeValue,
-            status: OpenAI.BetaFileSearchToolCall.Status,
-            queries: [String],
+            execution: OpenAI.BetaToolSearchCall.Execution,
+            arguments: JSON,
+            status: OpenAI.BetaToolSearchCall.Status,
             agent: OpenAI.BetaAgentTag?,
-            results: [OpenAI.BetaFileSearchToolCall.Results]?
+            callId: String?,
+            createdBy: String?
         ) {
-            self.id = id
             self.type = type
+            self.id = id
+            self.execution = execution
+            self.arguments = arguments
             self.status = status
-            self.queries = queries
             self.agent = agent
-            self.results = results
+            self.callId = callId
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaFileSearchToolCall.TypeValue {
+extension OpenAI.BetaToolSearchCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFileSearchToolCall.Status {
+extension OpenAI.BetaToolSearchCall.Execution {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "server": .server
+            case "client": .client
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .server: "server"
+        case .client: "client"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.BetaToolSearchCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
-            case "searching": .searching
             case "completed": .completed
             case "incomplete": .incomplete
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -61,77 +96,32 @@ extension OpenAI.BetaFileSearchToolCall.Status {
     public var description: String {
         switch self {
         case .inProgress: "in_progress"
-        case .searching: "searching"
         case .completed: "completed"
         case .incomplete: "incomplete"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaFileSearchToolCall.Results.Attributes {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaFileSearchToolCall.Results {
-    public enum Attributes: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case number(Double)
-        indirect case flag(Bool)
-        case other(JSON)
-    }
-}
-
-extension OpenAI.BetaFileSearchToolCall {
+extension OpenAI.BetaToolSearchCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case fileSearchCall = "file_search_call"
+        case toolSearchCall = "tool_search_call"
     }
 }
 
-extension OpenAI.BetaFileSearchToolCall {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case searching
-        case completed
-        case incomplete
-        case failed
+extension OpenAI.BetaToolSearchCall {
+    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case server
+        case client
         case other(String)
     }
 }
 
-extension OpenAI.BetaFileSearchToolCall {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Results: Hashable, Sendable, JSON.Coded {
-        public var fileId: String?
-        public var text: String?
-        public var filename: String?
-        public var attributes: [String: OpenAI.BetaFileSearchToolCall.Results.Attributes]?
-        public var score: Double?
-
-        public init(fileId: String? = nil, text: String? = nil, filename: String? = nil, attributes: [String: OpenAI.BetaFileSearchToolCall.Results.Attributes]? = nil, score: Double? = nil) {
-            self.fileId = fileId
-            self.text = text
-            self.filename = filename
-            self.attributes = attributes
-            self.score = score
-        }
+extension OpenAI.BetaToolSearchCall {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case other(String)
     }
 }

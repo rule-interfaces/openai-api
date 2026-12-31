@@ -211,7 +211,7 @@ extension OpenAIContracts2.Responses {
 }
 
 extension OpenAIContracts2.Responses.Request {
-    public struct CreateBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {
@@ -259,6 +259,7 @@ extension OpenAIContracts2.Responses.Request {
         public var multiAgent: OpenAI.BetaMultiAgentParam?
         public var input: OpenAI.BetaInputParam?
 
+        @inline(never)
         public init(
             metadata: [String: String]? = nil,
             topLogprobs: Int64? = nil,
@@ -351,7 +352,7 @@ extension OpenAIContracts2.Responses.Request {
 }
 
 extension OpenAIContracts2.Responses.Request {
-    public struct GetBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {
@@ -361,7 +362,7 @@ extension OpenAIContracts2.Responses.Request {
 }
 
 extension OpenAIContracts2.Responses.Request {
-    public struct DeleteBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {
@@ -371,7 +372,7 @@ extension OpenAIContracts2.Responses.Request {
 }
 
 extension OpenAIContracts2.Responses.Request {
-    public struct CancelBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CancelBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {
@@ -418,6 +419,7 @@ extension OpenAIContracts2.Responses.Request {
         public var maxOutputTokens: Int64?
         public var input: OpenAI.InputParam?
 
+        @inline(never)
         public init(
             metadata: [String: String]? = nil,
             topLogprobs: Int64? = nil,

@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpToolRefParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.McpToolRefParam.TypeValue
-        public var serverLabel: String
-        public var name: String?
+    public struct NamespaceToolRefParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.NamespaceToolRefParam.TypeValue
+        public var name: String
 
-        public init(serverLabel: String, name: String? = nil) {
-            self.serverLabel = serverLabel
+        public init(name: String) {
             self.name = name
-            self.type = .mcp
+            self.type = .namespace
         }
 
-        private init(type: OpenAI.McpToolRefParam.TypeValue, serverLabel: String, name: String?) {
+        private init(type: OpenAI.NamespaceToolRefParam.TypeValue, name: String) {
             self.type = type
-            self.serverLabel = serverLabel
             self.name = name
         }
     }
 }
 
-extension OpenAI.McpToolRefParam.TypeValue {
+extension OpenAI.NamespaceToolRefParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.McpToolRefParam {
+extension OpenAI.NamespaceToolRefParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcp
+        case namespace
     }
 }

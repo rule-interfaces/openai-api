@@ -1,30 +1,46 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
-    public enum McpTransportResource: Hashable, Sendable, JSON.Coded {
-        indirect case mcpTransportResourceHttp(OpenAI.McpTransportResourceHttp)
-        indirect case mcpTransportResourceStdio(OpenAI.McpTransportResourceStdio)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct ComputerUseApprovalRequestKindResourceBrowserAuthentication: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue
+        public var fields: [OpenAI.BrowserAuthenticationFieldResource]
+        public var options: [OpenAI.BrowserAuthenticationOptionResource]
+        public var reason: String?
+        public var credentialOrigin: String?
+
+        public init(fields: [OpenAI.BrowserAuthenticationFieldResource], options: [OpenAI.BrowserAuthenticationOptionResource], reason: String? = nil, credentialOrigin: String? = nil) {
+            self.fields = fields
+            self.options = options
+            self.reason = reason
+            self.credentialOrigin = credentialOrigin
+            self.type = .browserAuthentication
+        }
+
+        private init(
+            type: OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue,
+            fields: [OpenAI.BrowserAuthenticationFieldResource],
+            options: [OpenAI.BrowserAuthenticationOptionResource],
+            reason: String?,
+            credentialOrigin: String?
+        ) {
+            self.type = type
+            self.fields = fields
+            self.options = options
+            self.reason = reason
+            self.credentialOrigin = credentialOrigin
+        }
     }
 }
 
-extension OpenAI.McpTransportResource {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("stdio") { return .mcpTransportResourceStdio(try OpenAI.McpTransportResourceStdio.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("http") { return .mcpTransportResourceHttp(try OpenAI.McpTransportResourceHttp.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .mcpTransportResourceHttp(let value): try OpenAI.McpTransportResourceHttp.coder.json(value)
-                case .mcpTransportResourceStdio(let value): try OpenAI.McpTransportResourceStdio.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ComputerUseApprovalRequestKindResourceBrowserAuthentication {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case browserAuthentication = "browser_authentication"
     }
 }

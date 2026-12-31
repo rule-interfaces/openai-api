@@ -5,8 +5,8 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEventAgentSessionTurnContentPartDone: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.SessionEventAgentSessionTurnContentPartDone.TypeValue
+    public struct SessionEventAgentSessionTurnContentPartAdded: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SessionEventAgentSessionTurnContentPartAdded.TypeValue
         public var eventId: String
         public var sessionId: String
         public var itemId: String
@@ -25,11 +25,11 @@ extension OpenAI {
             self.part = part
             self.turnId = turnId
             self.obfuscation = obfuscation
-            self.type = .agentSessionTurnContentPartDone
+            self.type = .agentSessionTurnContentPartAdded
         }
 
         private init(
-            type: OpenAI.SessionEventAgentSessionTurnContentPartDone.TypeValue,
+            type: OpenAI.SessionEventAgentSessionTurnContentPartAdded.TypeValue,
             eventId: String,
             sessionId: String,
             itemId: String,
@@ -52,12 +52,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnContentPartDone.TypeValue {
+extension OpenAI.SessionEventAgentSessionTurnContentPartAdded.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.SessionEventAgentSessionTurnContentPartDone {
+extension OpenAI.SessionEventAgentSessionTurnContentPartAdded {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case agentSessionTurnContentPartDone = "agent.session.turn.content_part.done"
+        case agentSessionTurnContentPartAdded = "agent.session.turn.content_part.added"
     }
 }

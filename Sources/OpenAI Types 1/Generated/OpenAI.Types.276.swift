@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ClientToolCallItem: Hashable, Sendable, JSON.Coded {
         public var id: String
         public let object: OpenAI.ClientToolCallItem.Object

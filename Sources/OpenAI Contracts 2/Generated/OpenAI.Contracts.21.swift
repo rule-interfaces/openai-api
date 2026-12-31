@@ -80,7 +80,7 @@ extension OpenAIContracts2.Conversations.Request {
 }
 
 extension OpenAIContracts2.Conversations.Request {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var metadata: [String: String]?
 

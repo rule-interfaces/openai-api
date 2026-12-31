@@ -10,6 +10,7 @@ extension OpenAI {
         public var response: OpenAI.BetaResponse
         public var agent: OpenAI.BetaAgentTag?
 
+        @inline(never)
         public init(sequenceNumber: Int64, response: OpenAI.BetaResponse, agent: OpenAI.BetaAgentTag? = nil) {
             self.sequenceNumber = sequenceNumber
             self.response = response

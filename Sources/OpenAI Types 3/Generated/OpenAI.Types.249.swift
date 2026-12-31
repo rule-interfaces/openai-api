@@ -1,43 +1,48 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionRequestMessageContentPartAudio: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue
-        public var inputAudio: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio
+    public struct ChatCompletionRequestMessageContentPartImage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue
+        public var imageUrl: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl
         public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
-        public init(inputAudio: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.inputAudio = inputAudio
+        public init(imageUrl: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.imageUrl = imageUrl
             self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputAudio
+            self.type = .imageUrl
         }
 
         private init(
-            type: OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue,
-            inputAudio: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio,
+            type: OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue,
+            imageUrl: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl,
             promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
         ) {
             self.type = type
-            self.inputAudio = inputAudio
+            self.imageUrl = imageUrl
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartAudio.TypeValue {
+extension OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format {
+extension OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "wav": .wav
-            case "mp3": .mp3
+            case "auto": .auto
+            case "low": .low
+            case "high": .high
+            case "original": .original
             default: .other(rawValue)
             }
     }
@@ -46,36 +51,40 @@ extension OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format 
 
     public var description: String {
         switch self {
-        case .wav: "wav"
-        case .mp3: "mp3"
+        case .auto: "auto"
+        case .low: "low"
+        case .high: "high"
+        case .original: "original"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio {
-    public enum Format: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case wav
-        case mp3
+extension OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case auto
+        case low
+        case high
+        case original
         case other(String)
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartAudio {
+extension OpenAI.ChatCompletionRequestMessageContentPartImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputAudio = "input_audio"
+        case imageUrl = "image_url"
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartAudio {
+extension OpenAI.ChatCompletionRequestMessageContentPartImage {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputAudio: Hashable, Sendable, JSON.Coded {
-        public var data: String
-        public var format: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format
+    public struct ImageUrl: Hashable, Sendable, JSON.Coded {
+        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
+        public var detail: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail?
 
-        public init(data: String, format: OpenAI.ChatCompletionRequestMessageContentPartAudio.InputAudio.Format) {
-            self.data = data
-            self.format = format
+        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, detail: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail? = nil) {
+            self.url = url
+            self.detail = detail
         }
     }
 }

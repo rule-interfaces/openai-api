@@ -4,40 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseCustomToolCallInputDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseCustomToolCallInputDoneEvent.TypeValue
+    public struct BetaResponseCustomToolCallInputDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseCustomToolCallInputDeltaEvent.TypeValue
         public var sequenceNumber: Int64
         public var outputIndex: Int64
         public var itemId: String
-        public var input: String
+        public var delta: String
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String, input: String, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String, delta: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.itemId = itemId
-            self.input = input
+            self.delta = delta
             self.agent = agent
-            self.type = .responseCustomToolCallInputDone
+            self.type = .responseCustomToolCallInputDelta
         }
 
-        private init(type: OpenAI.BetaResponseCustomToolCallInputDoneEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String, input: String, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseCustomToolCallInputDeltaEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String, delta: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.sequenceNumber = sequenceNumber
             self.outputIndex = outputIndex
             self.itemId = itemId
-            self.input = input
+            self.delta = delta
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseCustomToolCallInputDoneEvent.TypeValue {
+extension OpenAI.BetaResponseCustomToolCallInputDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseCustomToolCallInputDoneEvent {
+extension OpenAI.BetaResponseCustomToolCallInputDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCustomToolCallInputDone = "response.custom_tool_call_input.done"
+        case responseCustomToolCallInputDelta = "response.custom_tool_call_input.delta"
     }
 }

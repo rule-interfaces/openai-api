@@ -5,139 +5,106 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RealtimeTranscriptionSessionCreateResponseGA: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.TypeValue
-        public var id: String
-        public var object: String
-        public var expiresAt: Int64?
-        public var include: [String]?
-        public var audio: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio?
+    public struct UsageTimeBucket: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.UsageTimeBucket.Object
+        public var startTime: Int64
+        public var endTime: Int64
+        public var results: [OpenAI.UsageTimeBucket.Results]
 
-        public init(id: String, object: String, expiresAt: Int64? = nil, include: [String]? = nil, audio: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio? = nil) {
-            self.id = id
-            self.object = object
-            self.expiresAt = expiresAt
-            self.include = include
-            self.audio = audio
-            self.type = .transcription
+        public init(startTime: Int64, endTime: Int64, results: [OpenAI.UsageTimeBucket.Results]) {
+            self.startTime = startTime
+            self.endTime = endTime
+            self.results = results
+            self.object = .bucket
         }
 
-        private init(
-            type: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.TypeValue,
-            id: String,
-            object: String,
-            expiresAt: Int64?,
-            include: [String]?,
-            audio: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio?
-        ) {
-            self.type = type
-            self.id = id
+        private init(object: OpenAI.UsageTimeBucket.Object, startTime: Int64, endTime: Int64, results: [OpenAI.UsageTimeBucket.Results]) {
             self.object = object
-            self.expiresAt = expiresAt
-            self.include = include
-            self.audio = audio
+            self.startTime = startTime
+            self.endTime = endTime
+            self.results = results
         }
     }
 }
 
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA.TypeValue {
+extension OpenAI.UsageTimeBucket.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "near_field": .nearField
-            case "far_field": .farField
-            default: .other(rawValue)
+extension OpenAI.UsageTimeBucket.Results {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["object"] == .string("organization.usage.completions.result") {
+                    return .organizationUsageCompletionsResult(try OpenAI.UsageCompletionsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.embeddings.result") {
+                    return .organizationUsageEmbeddingsResult(try OpenAI.UsageEmbeddingsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.moderations.result") {
+                    return .organizationUsageModerationsResult(try OpenAI.UsageModerationsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.images.result") { return .organizationUsageImagesResult(try OpenAI.UsageImagesResult.coder.parse(json: json)) }
+                if json.isObject && json["object"] == .string("organization.usage.audio_speeches.result") {
+                    return .organizationUsageAudioSpeechesResult(try OpenAI.UsageAudioSpeechesResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.audio_transcriptions.result") {
+                    return .organizationUsageAudioTranscriptionsResult(try OpenAI.UsageAudioTranscriptionsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.web_searches.result") {
+                    return .organizationUsageWebSearchesResult(try OpenAI.UsageWebSearchCallsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.vector_stores.result") {
+                    return .organizationUsageVectorStoresResult(try OpenAI.UsageVectorStoresResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.code_interpreter_sessions.result") {
+                    return .organizationUsageCodeInterpreterSessionsResult(try OpenAI.UsageCodeInterpreterSessionsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.usage.file_searches.result") {
+                    return .organizationUsageFileSearchesResult(try OpenAI.UsageFileSearchCallsResult.coder.parse(json: json))
+                }
+                if json.isObject && json["object"] == .string("organization.costs.result") { return .organizationCostsResult(try OpenAI.CostsResult.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .organizationUsageCompletionsResult(let value): try OpenAI.UsageCompletionsResult.coder.json(value)
+                case .organizationUsageEmbeddingsResult(let value): try OpenAI.UsageEmbeddingsResult.coder.json(value)
+                case .organizationUsageModerationsResult(let value): try OpenAI.UsageModerationsResult.coder.json(value)
+                case .organizationUsageImagesResult(let value): try OpenAI.UsageImagesResult.coder.json(value)
+                case .organizationUsageAudioSpeechesResult(let value): try OpenAI.UsageAudioSpeechesResult.coder.json(value)
+                case .organizationUsageAudioTranscriptionsResult(let value): try OpenAI.UsageAudioTranscriptionsResult.coder.json(value)
+                case .organizationUsageVectorStoresResult(let value): try OpenAI.UsageVectorStoresResult.coder.json(value)
+                case .organizationUsageCodeInterpreterSessionsResult(let value): try OpenAI.UsageCodeInterpreterSessionsResult.coder.json(value)
+                case .organizationUsageFileSearchesResult(let value): try OpenAI.UsageFileSearchCallsResult.coder.json(value)
+                case .organizationUsageWebSearchesResult(let value): try OpenAI.UsageWebSearchCallsResult.coder.json(value)
+                case .organizationCostsResult(let value): try OpenAI.CostsResult.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .nearField: "near_field"
-        case .farField: "far_field"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case nearField
-        case farField
-        case other(String)
+extension OpenAI.UsageTimeBucket {
+    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case bucket
     }
 }
 
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct NoiseReduction: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction.TypeValue?
-        public var strength: Double?
-
-        public init(type: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction.TypeValue? = nil, strength: Double? = nil) {
-            self.type = type
-            self.strength = strength
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TurnDetection: Hashable, Sendable, JSON.Coded {
-        public var type: String?
-        public var threshold: Double?
-        public var prefixPaddingMs: Int64?
-        public var silenceDurationMs: Int64?
-
-        public init(type: String? = nil, threshold: Double? = nil, prefixPaddingMs: Int64? = nil, silenceDurationMs: Int64? = nil) {
-            self.type = type
-            self.threshold = threshold
-            self.prefixPaddingMs = prefixPaddingMs
-            self.silenceDurationMs = silenceDurationMs
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Input: Hashable, Sendable, JSON.Coded {
-        public var format: OpenAI.RealtimeAudioFormats?
-        public var transcription: OpenAI.AudioTranscriptionResponse?
-        public var noiseReduction: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction?
-        public var turnDetection: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.TurnDetection?
-
-        public init(
-            format: OpenAI.RealtimeAudioFormats? = nil,
-            transcription: OpenAI.AudioTranscriptionResponse? = nil,
-            noiseReduction: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.NoiseReduction? = nil,
-            turnDetection: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input.TurnDetection? = nil
-        ) {
-            self.format = format
-            self.transcription = transcription
-            self.noiseReduction = noiseReduction
-            self.turnDetection = turnDetection
-        }
-    }
-}
-
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case transcription
-    }
-}
-
-extension OpenAI.RealtimeTranscriptionSessionCreateResponseGA {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Audio: Hashable, Sendable, JSON.Coded {
-        public var input: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input?
-
-        public init(input: OpenAI.RealtimeTranscriptionSessionCreateResponseGA.Audio.Input? = nil) {
-            self.input = input
-        }
+extension OpenAI.UsageTimeBucket {
+    public enum Results: Hashable, Sendable, JSON.Coded {
+        indirect case organizationUsageCompletionsResult(OpenAI.UsageCompletionsResult)
+        indirect case organizationUsageEmbeddingsResult(OpenAI.UsageEmbeddingsResult)
+        indirect case organizationUsageModerationsResult(OpenAI.UsageModerationsResult)
+        indirect case organizationUsageImagesResult(OpenAI.UsageImagesResult)
+        indirect case organizationUsageAudioSpeechesResult(OpenAI.UsageAudioSpeechesResult)
+        indirect case organizationUsageAudioTranscriptionsResult(OpenAI.UsageAudioTranscriptionsResult)
+        indirect case organizationUsageVectorStoresResult(OpenAI.UsageVectorStoresResult)
+        indirect case organizationUsageCodeInterpreterSessionsResult(OpenAI.UsageCodeInterpreterSessionsResult)
+        indirect case organizationUsageFileSearchesResult(OpenAI.UsageFileSearchCallsResult)
+        indirect case organizationUsageWebSearchesResult(OpenAI.UsageWebSearchCallsResult)
+        indirect case organizationCostsResult(OpenAI.CostsResult)
+        case other(JSON)
     }
 }

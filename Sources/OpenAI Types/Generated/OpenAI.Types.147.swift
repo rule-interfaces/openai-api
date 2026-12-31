@@ -5,7 +5,7 @@ public import OpenAI_Types_4
 public import OpenAI_Types_5
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AutomationTargetResourceNewSession: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.AutomationTargetResourceNewSession.TypeValue
         public var environment: OpenAI.AutomationEnvironmentResource

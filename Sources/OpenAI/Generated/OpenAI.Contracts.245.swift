@@ -16,11 +16,14 @@ extension OpenAI.Path.Thread {
 }
 
 extension OpenAI.Path.Thread.Message {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.MessageObject { try await self.contract.threads.messages.get(threadId: self.threadId, messageId: self.messageId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func update(metadata: [String: String]? = nil) async throws(OpenAI.Failure) -> OpenAI.MessageObject {
         try await self.contract.threads.messages.update(threadId: self.threadId, messageId: self.messageId, OpenAIContracts3.Threads.Messages.Request.Update(metadata: metadata))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func delete() async throws(OpenAI.Failure) -> OpenAI.DeleteMessageResponse { try await self.contract.threads.messages.delete(threadId: self.threadId, messageId: self.messageId) }
 }

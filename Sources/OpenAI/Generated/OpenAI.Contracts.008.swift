@@ -1,9 +1,8 @@
 public import Byte
 public import HTTP
+public import HTTP_Router_Interface
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 public import OpenAI_Types_3
 
 extension OpenAI.Path.Audio {

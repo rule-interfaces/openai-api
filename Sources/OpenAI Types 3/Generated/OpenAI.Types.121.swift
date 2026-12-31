@@ -4,51 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseReasoningTextDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue
+    public struct BetaResponseReasoningSummaryTextDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
-        public var contentIndex: Int64
-        public var delta: String
+        public var summaryIndex: Int64
+        public var text: String
         public var sequenceNumber: Int64
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
+        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, text: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.delta = delta
+            self.summaryIndex = summaryIndex
+            self.text = text
             self.sequenceNumber = sequenceNumber
             self.agent = agent
-            self.type = .responseReasoningTextDelta
+            self.type = .responseReasoningSummaryTextDone
         }
 
         private init(
-            type: OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue,
+            type: OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue,
             itemId: String,
             outputIndex: Int64,
-            contentIndex: Int64,
-            delta: String,
+            summaryIndex: Int64,
+            text: String,
             sequenceNumber: Int64,
             agent: OpenAI.BetaAgentTag?
         ) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
-            self.contentIndex = contentIndex
-            self.delta = delta
+            self.summaryIndex = summaryIndex
+            self.text = text
             self.sequenceNumber = sequenceNumber
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseReasoningTextDeltaEvent.TypeValue {
+extension OpenAI.BetaResponseReasoningSummaryTextDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseReasoningTextDeltaEvent {
+extension OpenAI.BetaResponseReasoningSummaryTextDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningTextDelta = "response.reasoning_text.delta"
+        case responseReasoningSummaryTextDone = "response.reasoning_summary_text.done"
     }
 }

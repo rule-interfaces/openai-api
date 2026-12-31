@@ -5,37 +5,43 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerUseApprovalRequestResultItemResource: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let type: OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue
+    public struct BrowserAuthenticationRequestItemResource: Hashable, Sendable, JSON.Coded {
         public var turnId: String
         public var requestId: String
-        public var response: OpenAI.ComputerUseApprovalResponseKindResource
+        public var request: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication
+        public var id: String
+        public let type: OpenAI.BrowserAuthenticationRequestItemResource.TypeValue
 
-        public init(id: String, turnId: String, requestId: String, response: OpenAI.ComputerUseApprovalResponseKindResource) {
-            self.id = id
+        public init(turnId: String, requestId: String, request: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication, id: String) {
             self.turnId = turnId
             self.requestId = requestId
-            self.response = response
-            self.type = .computerUseApprovalRequestResult
+            self.request = request
+            self.id = id
+            self.type = .computerUseApprovalRequest
         }
 
-        private init(id: String, type: OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue, turnId: String, requestId: String, response: OpenAI.ComputerUseApprovalResponseKindResource) {
-            self.id = id
-            self.type = type
+        private init(
+            turnId: String,
+            requestId: String,
+            request: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication,
+            id: String,
+            type: OpenAI.BrowserAuthenticationRequestItemResource.TypeValue
+        ) {
             self.turnId = turnId
             self.requestId = requestId
-            self.response = response
+            self.request = request
+            self.id = id
+            self.type = type
         }
     }
 }
 
-extension OpenAI.ComputerUseApprovalRequestResultItemResource.TypeValue {
+extension OpenAI.BrowserAuthenticationRequestItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerUseApprovalRequestResultItemResource {
+extension OpenAI.BrowserAuthenticationRequestItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUseApprovalRequestResult = "computer_use_approval_request_result"
+        case computerUseApprovalRequest = "computer_use_approval_request"
     }
 }

@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PlatformProvider: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.PlatformProvider.Object
         public var id: String

@@ -14,6 +14,7 @@ extension OpenAI.Path.FineTuning.FineTuningJob {
 }
 
 extension OpenAI.Path.FineTuning.FineTuningJob.Events {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(after: String? = nil, limit: Int64? = nil) async throws(OpenAI.Failure) -> OpenAI.ListFineTuningJobEventsResponse {
         try await self.contract.fineTuning.jobs.events.list(fineTuningJobId: self.fineTuningJobId, OpenAIContracts3.FineTuning.Jobs.Events.Request.ListQuery(after: after, limit: limit))
     }

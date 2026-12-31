@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_4
-public import OpenAI_Types
 public import OpenAI_Types_4
 public import OpenAI_Types_5
 
@@ -24,9 +23,13 @@ extension OpenAI.Path.Agents.Environments {
     }
 
     public func create(
-        _ headers: OpenAIContracts4.Agents.Environments.Request.CreateHeaders,
-        _ request: OpenAIContracts4.Agents.Environments.Request.Create
+        environment: OpenAI.CreateEnvironmentParamOpenaiHosted,
+        vaultIds: [String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(OpenAI.Failure) -> OpenAI.PublicEnvironmentResource {
-        try await self.contract.agents.environments.create(headers, request)
+        try await self.contract.agents.environments.create(
+            OpenAIContracts4.Agents.Environments.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            OpenAIContracts4.Agents.Environments.Request.Create(environment: environment, vaultIds: vaultIds)
+        )
     }
 }

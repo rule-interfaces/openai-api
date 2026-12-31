@@ -1,30 +1,110 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
+public import OpenAI_Types_3
 
 extension OpenAI {
-    public enum TextFormatResource: Hashable, Sendable, JSON.Coded {
-        indirect case textFormatResourceText(OpenAI.TextFormatResourceText)
-        indirect case textFormatResourceJsonSchema(OpenAI.TextFormatResourceJsonSchema)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EnvironmentResourceOpenaiHosted: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.EnvironmentResourceOpenaiHosted.TypeValue
+        public var id: String
+        public var packages: OpenAI.EnvironmentPackagesResource
+        public var network: OpenAI.NetworkPolicyResource
+        public var desktop: OpenAI.DesktopResource
+        public var capabilityDirectories: [String]
+        public var skills: [OpenAI.HostedSkillResource]
+        public var plugins: [OpenAI.HostedPluginResourceInline]
+        public var files: [OpenAI.HostedEnvironmentFileResource]
+        public var containerSize: OpenAI.EnvironmentResourceOpenaiHosted.ContainerSize?
+
+        public init(
+            id: String,
+            packages: OpenAI.EnvironmentPackagesResource,
+            network: OpenAI.NetworkPolicyResource,
+            desktop: OpenAI.DesktopResource,
+            capabilityDirectories: [String],
+            skills: [OpenAI.HostedSkillResource],
+            plugins: [OpenAI.HostedPluginResourceInline],
+            files: [OpenAI.HostedEnvironmentFileResource],
+            containerSize: OpenAI.EnvironmentResourceOpenaiHosted.ContainerSize? = nil
+        ) {
+            self.id = id
+            self.packages = packages
+            self.network = network
+            self.desktop = desktop
+            self.capabilityDirectories = capabilityDirectories
+            self.skills = skills
+            self.plugins = plugins
+            self.files = files
+            self.containerSize = containerSize
+            self.type = .openaiHosted
+        }
+
+        private init(
+            type: OpenAI.EnvironmentResourceOpenaiHosted.TypeValue,
+            id: String,
+            packages: OpenAI.EnvironmentPackagesResource,
+            network: OpenAI.NetworkPolicyResource,
+            desktop: OpenAI.DesktopResource,
+            capabilityDirectories: [String],
+            skills: [OpenAI.HostedSkillResource],
+            plugins: [OpenAI.HostedPluginResourceInline],
+            files: [OpenAI.HostedEnvironmentFileResource],
+            containerSize: OpenAI.EnvironmentResourceOpenaiHosted.ContainerSize?
+        ) {
+            self.type = type
+            self.id = id
+            self.packages = packages
+            self.network = network
+            self.desktop = desktop
+            self.capabilityDirectories = capabilityDirectories
+            self.skills = skills
+            self.plugins = plugins
+            self.files = files
+            self.containerSize = containerSize
+        }
     }
 }
 
-extension OpenAI.TextFormatResource {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("json_schema") { return .textFormatResourceJsonSchema(try OpenAI.TextFormatResourceJsonSchema.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("text") { return .textFormatResourceText(try OpenAI.TextFormatResourceText.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .textFormatResourceText(let value): try OpenAI.TextFormatResourceText.coder.json(value)
-                case .textFormatResourceJsonSchema(let value): try OpenAI.TextFormatResourceJsonSchema.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.EnvironmentResourceOpenaiHosted.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.EnvironmentResourceOpenaiHosted.ContainerSize {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "small": .small
+            case "medium": .medium
+            case "large": .large
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .small: "small"
+        case .medium: "medium"
+        case .large: "large"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.EnvironmentResourceOpenaiHosted {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case openaiHosted = "openai_hosted"
+    }
+}
+
+extension OpenAI.EnvironmentResourceOpenaiHosted {
+    public enum ContainerSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case small
+        case medium
+        case large
+        case other(String)
     }
 }

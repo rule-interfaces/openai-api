@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_3
 
 extension OpenAI.Path.FineTuning.FineTunedModelCheckpoint {
@@ -14,6 +13,7 @@ extension OpenAI.Path.FineTuning.FineTunedModelCheckpoint {
 }
 
 extension OpenAI.Path.FineTuning.FineTunedModelCheckpoint.Permissions {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(
         projectId: String? = nil,
         after: String? = nil,
@@ -26,6 +26,7 @@ extension OpenAI.Path.FineTuning.FineTunedModelCheckpoint.Permissions {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(projectIds: [String]) async throws(OpenAI.Failure) -> OpenAI.ListFineTuningCheckpointPermissionResponse {
         try await self.contract.fineTuning.checkpoints.permissions.create(
             fineTunedModelCheckpoint: self.fineTunedModelCheckpoint,

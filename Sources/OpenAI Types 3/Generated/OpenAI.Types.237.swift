@@ -4,34 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaInlineSkillParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaInlineSkillParam.TypeValue
-        public var name: String
-        public var description: String
-        public var source: OpenAI.BetaInlineSkillSourceParam
+    public struct BetaContainerNetworkPolicyAllowlistParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue
+        public var allowedDomains: [String]
+        public var domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?
 
-        public init(name: String, description: String, source: OpenAI.BetaInlineSkillSourceParam) {
-            self.name = name
-            self.description = description
-            self.source = source
-            self.type = .inline
+        public init(allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]? = nil) {
+            self.allowedDomains = allowedDomains
+            self.domainSecrets = domainSecrets
+            self.type = .allowlist
         }
 
-        private init(type: OpenAI.BetaInlineSkillParam.TypeValue, name: String, description: String, source: OpenAI.BetaInlineSkillSourceParam) {
+        private init(type: OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue, allowedDomains: [String], domainSecrets: [OpenAI.BetaContainerNetworkPolicyDomainSecretParam]?) {
             self.type = type
-            self.name = name
-            self.description = description
-            self.source = source
+            self.allowedDomains = allowedDomains
+            self.domainSecrets = domainSecrets
         }
     }
 }
 
-extension OpenAI.BetaInlineSkillParam.TypeValue {
+extension OpenAI.BetaContainerNetworkPolicyAllowlistParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaInlineSkillParam {
+extension OpenAI.BetaContainerNetworkPolicyAllowlistParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inline
+        case allowlist
     }
 }

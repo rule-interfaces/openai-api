@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 
 extension OpenAI.Path.Eval {
     public struct Runs: Sendable {
@@ -13,6 +12,7 @@ extension OpenAI.Path.Eval {
 }
 
 extension OpenAI.Path.Eval.Runs {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(
         after: String? = nil,
         limit: Int64? = nil,
@@ -22,6 +22,7 @@ extension OpenAI.Path.Eval.Runs {
         try await self.contract.evals.runs.list(evalId: self.evalId, OpenAIContracts3.Evals.Runs.Request.ListQuery(after: after, limit: limit, order: order, status: status))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(dataSource: OpenAIContracts3.Evals.Runs.Request.Create.DataSource, name: String? = nil, metadata: [String: String]? = nil) async throws(OpenAI.Failure) -> OpenAI.EvalRun {
         try await self.contract.evals.runs.create(evalId: self.evalId, OpenAIContracts3.Evals.Runs.Request.Create(dataSource: dataSource, name: name, metadata: metadata))
     }

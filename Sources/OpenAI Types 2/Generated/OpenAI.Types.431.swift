@@ -4,55 +4,66 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveDecisionInputJsonParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveDecisionInputJsonParam.TypeValue
-        public var data: OpenAI.LiveDecisionInputJsonParam.Data
+    public struct LiveDecisionInputImageParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveDecisionInputImageParam.TypeValue
+        public var imageUrl: String
+        public var detail: OpenAI.LiveDecisionInputImageParam.Detail?
 
-        public init(data: OpenAI.LiveDecisionInputJsonParam.Data) {
-            self.data = data
-            self.type = .inputJson
+        public init(imageUrl: String, detail: OpenAI.LiveDecisionInputImageParam.Detail? = nil) {
+            self.imageUrl = imageUrl
+            self.detail = detail
+            self.type = .inputImage
         }
 
-        private init(type: OpenAI.LiveDecisionInputJsonParam.TypeValue, data: OpenAI.LiveDecisionInputJsonParam.Data) {
+        private init(type: OpenAI.LiveDecisionInputImageParam.TypeValue, imageUrl: String, detail: OpenAI.LiveDecisionInputImageParam.Detail?) {
             self.type = type
-            self.data = data
+            self.imageUrl = imageUrl
+            self.detail = detail
         }
     }
 }
 
-extension OpenAI.LiveDecisionInputJsonParam.TypeValue {
+extension OpenAI.LiveDecisionInputImageParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveDecisionInputJsonParam.Data {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .liveDecisionJsonObject(try JSON.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .liveDecisionJsonObject(let value): try JSON.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
-                }
+extension OpenAI.LiveDecisionInputImageParam.Detail {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "low": .low
+            case "high": .high
+            case "auto": .auto
+            case "original": .original
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .low: "low"
+        case .high: "high"
+        case .auto: "auto"
+        case .original: "original"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.LiveDecisionInputJsonParam {
+extension OpenAI.LiveDecisionInputImageParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputJson = "input_json"
+        case inputImage = "input_image"
     }
 }
 
-extension OpenAI.LiveDecisionInputJsonParam {
-    public enum Data: Hashable, Sendable, JSON.Coded {
-        indirect case liveDecisionJsonObject(JSON)
-        indirect case list([JSON])
-        case other(JSON)
+extension OpenAI.LiveDecisionInputImageParam {
+    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case low
+        case high
+        case auto
+        case original
+        case other(String)
     }
 }

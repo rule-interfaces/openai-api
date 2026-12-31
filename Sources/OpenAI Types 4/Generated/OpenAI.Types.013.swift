@@ -16,7 +16,7 @@ extension OpenAI.VoiceIdsOrCustomVoice {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isObject && OpenAI.has(json, ["id"]) { return .object(try OpenAI.VoiceIdsOrCustomVoice.Object.coder.parse(json: json)) }
-                if true { return .any(try OpenAI.VoiceIdsShared.coder.parse(json: json)) }
+                if json.isString { return .any(try OpenAI.VoiceIdsShared.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

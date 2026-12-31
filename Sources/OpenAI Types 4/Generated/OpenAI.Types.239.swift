@@ -1,4 +1,7 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_2
@@ -6,33 +9,38 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputAudioFileParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.InputAudioFileParam.TypeValue
-        public var fileId: String
+    public struct InputAudioUrlParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.InputAudioUrlParam.TypeValue
+        public var audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>
         public var format: OpenAI.InputAudioFormat?
         public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
-        public init(fileId: String, format: OpenAI.InputAudioFormat? = nil, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.fileId = fileId
+        public init(audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>, format: OpenAI.InputAudioFormat? = nil, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
+            self.audioUrl = audioUrl
             self.format = format
             self.promptCacheBreakpoint = promptCacheBreakpoint
             self.type = .inputAudio
         }
 
-        private init(type: OpenAI.InputAudioFileParam.TypeValue, fileId: String, format: OpenAI.InputAudioFormat?, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?) {
+        private init(
+            type: OpenAI.InputAudioUrlParam.TypeValue,
+            audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            format: OpenAI.InputAudioFormat?,
+            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
+        ) {
             self.type = type
-            self.fileId = fileId
+            self.audioUrl = audioUrl
             self.format = format
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.InputAudioFileParam.TypeValue {
+extension OpenAI.InputAudioUrlParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InputAudioFileParam {
+extension OpenAI.InputAudioUrlParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case inputAudio = "input_audio"
     }

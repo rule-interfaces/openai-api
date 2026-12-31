@@ -14,7 +14,11 @@ extension OpenAI.BetaModelIdsCompaction {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if true { return .any(try OpenAI.BetaModelIdsResponses.coder.parse(json: json)) }
+                if json.isString {
+                    do throws(JSON.Error) {
+                        return .any(try OpenAI.BetaModelIdsResponses.coder.parse(json: json))
+                    } catch {}
+                }
                 if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
             },

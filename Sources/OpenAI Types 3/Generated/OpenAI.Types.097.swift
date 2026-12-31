@@ -4,34 +4,67 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseAudioDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseAudioDeltaEvent.TypeValue
-        public var sequenceNumber: Int64
-        public var delta: String
-        public var agent: OpenAI.BetaAgentTag?
+    public struct BetaModeration: Hashable, Sendable, JSON.Coded {
+        public var input: OpenAI.BetaModeration.Input
+        public var output: OpenAI.BetaModeration.Output
 
-        public init(sequenceNumber: Int64, delta: String, agent: OpenAI.BetaAgentTag? = nil) {
-            self.sequenceNumber = sequenceNumber
-            self.delta = delta
-            self.agent = agent
-            self.type = .responseAudioDelta
-        }
-
-        private init(type: OpenAI.BetaResponseAudioDeltaEvent.TypeValue, sequenceNumber: Int64, delta: String, agent: OpenAI.BetaAgentTag?) {
-            self.type = type
-            self.sequenceNumber = sequenceNumber
-            self.delta = delta
-            self.agent = agent
+        public init(input: OpenAI.BetaModeration.Input, output: OpenAI.BetaModeration.Output) {
+            self.input = input
+            self.output = output
         }
     }
 }
 
-extension OpenAI.BetaResponseAudioDeltaEvent.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.BetaModeration.Input {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("moderation_result") { return .betaModerationResultBody(try OpenAI.BetaModerationResultBody.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("error") { return .betaModerationErrorBody(try OpenAI.BetaModerationErrorBody.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaModerationResultBody(let value): try OpenAI.BetaModerationResultBody.coder.json(value)
+                case .betaModerationErrorBody(let value): try OpenAI.BetaModerationErrorBody.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
 }
 
-extension OpenAI.BetaResponseAudioDeltaEvent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseAudioDelta = "response.audio.delta"
+extension OpenAI.BetaModeration.Output {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("moderation_result") { return .betaModerationResultBody(try OpenAI.BetaModerationResultBody.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("error") { return .betaModerationErrorBody(try OpenAI.BetaModerationErrorBody.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaModerationResultBody(let value): try OpenAI.BetaModerationResultBody.coder.json(value)
+                case .betaModerationErrorBody(let value): try OpenAI.BetaModerationErrorBody.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.BetaModeration {
+    public enum Input: Hashable, Sendable, JSON.Coded {
+        indirect case betaModerationResultBody(OpenAI.BetaModerationResultBody)
+        indirect case betaModerationErrorBody(OpenAI.BetaModerationErrorBody)
+        case other(JSON)
+    }
+}
+
+extension OpenAI.BetaModeration {
+    public enum Output: Hashable, Sendable, JSON.Coded {
+        indirect case betaModerationResultBody(OpenAI.BetaModerationResultBody)
+        indirect case betaModerationErrorBody(OpenAI.BetaModerationErrorBody)
+        case other(JSON)
     }
 }

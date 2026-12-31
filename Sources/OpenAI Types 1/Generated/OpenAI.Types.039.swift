@@ -192,7 +192,7 @@ extension OpenAI.CreateModerationResponse.Results.CategoryAppliedInputTypes {
 }
 
 extension OpenAI.CreateModerationResponse.Results {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Categories: Hashable, Sendable, JSON.Coded {
         public var hate: Bool
         @Named("hate/threatening")

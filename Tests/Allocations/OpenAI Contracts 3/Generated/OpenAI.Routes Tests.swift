@@ -38,6 +38,8 @@
             Self.record("OpenAIContracts3.FineTuning.Jobs.Resume.route", expected: 3) { Benchmark.consume(OpenAIContracts3.FineTuning.Jobs.Resume.route) }
             Self.record("OpenAIContracts3.Images.Edits.Create.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Edits.Create.route) }
             Self.record("OpenAIContracts3.Images.Edits.CreateStream.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Edits.CreateStream.route) }
+            Self.record("OpenAIContracts3.Images.Edits.CreateMultipart.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Edits.CreateMultipart.route) }
+            Self.record("OpenAIContracts3.Images.Edits.CreateMultipartStream.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Edits.CreateMultipartStream.route) }
             Self.record("OpenAIContracts3.Images.Generations.Create.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Generations.Create.route) }
             Self.record("OpenAIContracts3.Images.Generations.CreateStream.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Generations.CreateStream.route) }
             Self.record("OpenAIContracts3.Images.Variations.Create.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Images.Variations.Create.route) }
@@ -54,12 +56,12 @@
             Self.record("OpenAIContracts3.Moderations.Create.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Moderations.Create.route) }
             Self.record("OpenAIContracts3.Projects.Groups.Roles.List.route", expected: 4) { Benchmark.consume(OpenAIContracts3.Projects.Groups.Roles.List.route) }
             Self.record("OpenAIContracts3.Projects.Groups.Roles.Create.route", expected: 4) { Benchmark.consume(OpenAIContracts3.Projects.Groups.Roles.Create.route) }
-            Self.record("OpenAIContracts3.Projects.Groups.Roles.Get.route", expected: 4) { Benchmark.consume(OpenAIContracts3.Projects.Groups.Roles.Get.route) }
-            Self.record("OpenAIContracts3.Projects.Groups.Roles.Delete.route", expected: 4) { Benchmark.consume(OpenAIContracts3.Projects.Groups.Roles.Delete.route) }
         }
 
         @Test
         func `Routes 2`() {
+            Self.record("OpenAIContracts3.Projects.Groups.Roles.Get.route", expected: 4) { Benchmark.consume(OpenAIContracts3.Projects.Groups.Roles.Get.route) }
+            Self.record("OpenAIContracts3.Projects.Groups.Roles.Delete.route", expected: 4) { Benchmark.consume(OpenAIContracts3.Projects.Groups.Roles.Delete.route) }
             Self.record("OpenAIContracts3.Projects.Roles.List.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Projects.Roles.List.route) }
             Self.record("OpenAIContracts3.Projects.Roles.Create.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Projects.Roles.Create.route) }
             Self.record("OpenAIContracts3.Projects.Roles.Get.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Projects.Roles.Get.route) }
@@ -74,6 +76,7 @@
             Self.record("OpenAIContracts3.Realtime.Calls.Hangup.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Realtime.Calls.Hangup.route) }
             Self.record("OpenAIContracts3.Realtime.Calls.Refer.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Realtime.Calls.Refer.route) }
             Self.record("OpenAIContracts3.Realtime.Calls.Reject.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Realtime.Calls.Reject.route) }
+            Self.record("OpenAIContracts3.Realtime.Calls.CreateSDP.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Realtime.Calls.CreateSDP.route) }
             Self.record("OpenAIContracts3.Realtime.ClientSecrets.Create.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Realtime.ClientSecrets.Create.route) }
             Self.record("OpenAIContracts3.Realtime.Sessions.Create.route", expected: 2) { Benchmark.consume(OpenAIContracts3.Realtime.Sessions.Create.route) }
             Self.record("OpenAIContracts3.Realtime.TranscriptionSessions.Create.route", expected: 3) { Benchmark.consume(OpenAIContracts3.Realtime.TranscriptionSessions.Create.route) }
@@ -107,13 +110,13 @@
             Self.record("OpenAIContracts3.VectorStores.FileBatches.Create.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.FileBatches.Create.route) }
             Self.record("OpenAIContracts3.VectorStores.FileBatches.Get.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.FileBatches.Get.route) }
             Self.record("OpenAIContracts3.VectorStores.FileBatches.Cancel.route", expected: 4) { Benchmark.consume(OpenAIContracts3.VectorStores.FileBatches.Cancel.route) }
-            Self.record("OpenAIContracts3.VectorStores.Files.Content.Get.route", expected: 4) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.Content.Get.route) }
-            Self.record("OpenAIContracts3.VectorStores.Files.GetVectorStoreIdQuery.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.GetVectorStoreIdQuery.route) }
-            Self.record("OpenAIContracts3.VectorStores.Files.Create.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.Create.route) }
         }
 
         @Test
         func `Routes 3`() {
+            Self.record("OpenAIContracts3.VectorStores.Files.Content.Get.route", expected: 4) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.Content.Get.route) }
+            Self.record("OpenAIContracts3.VectorStores.Files.GetVectorStoreIdQuery.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.GetVectorStoreIdQuery.route) }
+            Self.record("OpenAIContracts3.VectorStores.Files.Create.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.Create.route) }
             Self.record("OpenAIContracts3.VectorStores.Files.GetVectorStoreIdFileId.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.GetVectorStoreIdFileId.route) }
             Self.record("OpenAIContracts3.VectorStores.Files.Update.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.Update.route) }
             Self.record("OpenAIContracts3.VectorStores.Files.Delete.route", expected: 3) { Benchmark.consume(OpenAIContracts3.VectorStores.Files.Delete.route) }

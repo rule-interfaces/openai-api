@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct VaultResource: Hashable, Sendable, JSON.Coded {
         public var id: String
         public let object: OpenAI.VaultResource.Object

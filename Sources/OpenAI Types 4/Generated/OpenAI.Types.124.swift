@@ -5,27 +5,27 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionInputCustomToolCallOutput: Hashable, Sendable, JSON.Coded {
+    public struct DecisionInputFunctionCallOutput: Hashable, Sendable, JSON.Coded {
         public var callId: String
         public var output: OpenAI.DecisionInputToolOutputContent
-        public let type: OpenAI.DecisionInputCustomToolCallOutput.TypeValue
+        public let type: OpenAI.DecisionInputFunctionCallOutput.TypeValue
         public var id: String?
-        public var status: OpenAI.DecisionInputCustomToolCallOutput.Status?
+        public var status: OpenAI.DecisionInputFunctionCallOutput.Status?
 
-        public init(callId: String, output: OpenAI.DecisionInputToolOutputContent, id: String? = nil, status: OpenAI.DecisionInputCustomToolCallOutput.Status? = nil) {
+        public init(callId: String, output: OpenAI.DecisionInputToolOutputContent, id: String? = nil, status: OpenAI.DecisionInputFunctionCallOutput.Status? = nil) {
             self.callId = callId
             self.output = output
             self.id = id
             self.status = status
-            self.type = .customToolCallOutput
+            self.type = .functionCallOutput
         }
 
         private init(
             callId: String,
             output: OpenAI.DecisionInputToolOutputContent,
-            type: OpenAI.DecisionInputCustomToolCallOutput.TypeValue,
+            type: OpenAI.DecisionInputFunctionCallOutput.TypeValue,
             id: String?,
-            status: OpenAI.DecisionInputCustomToolCallOutput.Status?
+            status: OpenAI.DecisionInputFunctionCallOutput.Status?
         ) {
             self.callId = callId
             self.output = output
@@ -36,7 +36,7 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.DecisionInputCustomToolCallOutput.Status {
+extension OpenAI.DecisionInputFunctionCallOutput.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -59,11 +59,11 @@ extension OpenAI.DecisionInputCustomToolCallOutput.Status {
     }
 }
 
-extension OpenAI.DecisionInputCustomToolCallOutput.TypeValue {
+extension OpenAI.DecisionInputFunctionCallOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DecisionInputCustomToolCallOutput {
+extension OpenAI.DecisionInputFunctionCallOutput {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
@@ -72,8 +72,8 @@ extension OpenAI.DecisionInputCustomToolCallOutput {
     }
 }
 
-extension OpenAI.DecisionInputCustomToolCallOutput {
+extension OpenAI.DecisionInputFunctionCallOutput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCallOutput = "custom_tool_call_output"
+        case functionCallOutput = "function_call_output"
     }
 }

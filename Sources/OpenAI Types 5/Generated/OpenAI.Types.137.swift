@@ -5,7 +5,7 @@ public import OpenAI_Types_2
 public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct UserMessageItem: Hashable, Sendable, JSON.Coded {
         public var id: String
         public let object: OpenAI.UserMessageItem.Object

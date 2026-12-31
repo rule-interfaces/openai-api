@@ -5,67 +5,67 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaApplyPatchToolCallOutput: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaApplyPatchToolCallOutput.TypeValue
+    public struct BetaApplyPatchToolCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaApplyPatchToolCall.TypeValue
         public var id: String
         public var callId: String
-        public var status: OpenAI.BetaApplyPatchToolCallOutput.Status
+        public var status: OpenAI.BetaApplyPatchToolCall.Status
+        public var operation: OpenAI.BetaApplyPatchToolCall.Operation
         public var agent: OpenAI.BetaAgentTag?
         public var caller: OpenAI.BetaToolCallCaller?
-        public var output: String?
         public var createdBy: String?
 
         public init(
             id: String,
             callId: String,
-            status: OpenAI.BetaApplyPatchToolCallOutput.Status,
+            status: OpenAI.BetaApplyPatchToolCall.Status,
+            operation: OpenAI.BetaApplyPatchToolCall.Operation,
             agent: OpenAI.BetaAgentTag? = nil,
             caller: OpenAI.BetaToolCallCaller? = nil,
-            output: String? = nil,
             createdBy: String? = nil
         ) {
             self.id = id
             self.callId = callId
             self.status = status
+            self.operation = operation
             self.agent = agent
             self.caller = caller
-            self.output = output
             self.createdBy = createdBy
-            self.type = .applyPatchCallOutput
+            self.type = .applyPatchCall
         }
 
         private init(
-            type: OpenAI.BetaApplyPatchToolCallOutput.TypeValue,
+            type: OpenAI.BetaApplyPatchToolCall.TypeValue,
             id: String,
             callId: String,
-            status: OpenAI.BetaApplyPatchToolCallOutput.Status,
+            status: OpenAI.BetaApplyPatchToolCall.Status,
+            operation: OpenAI.BetaApplyPatchToolCall.Operation,
             agent: OpenAI.BetaAgentTag?,
             caller: OpenAI.BetaToolCallCaller?,
-            output: String?,
             createdBy: String?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
             self.status = status
+            self.operation = operation
             self.agent = agent
             self.caller = caller
-            self.output = output
             self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput.TypeValue {
+extension OpenAI.BetaApplyPatchToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput.Status {
+extension OpenAI.BetaApplyPatchToolCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
+            case "in_progress": .inProgress
             case "completed": .completed
-            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -74,23 +74,53 @@ extension OpenAI.BetaApplyPatchToolCallOutput.Status {
 
     public var description: String {
         switch self {
+        case .inProgress: "in_progress"
         case .completed: "completed"
-        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCallOutput = "apply_patch_call_output"
+extension OpenAI.BetaApplyPatchToolCall.Operation {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("create_file") { return .betaApplyPatchCreateFileOperation(try OpenAI.BetaApplyPatchCreateFileOperation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("update_file") { return .betaApplyPatchUpdateFileOperation(try OpenAI.BetaApplyPatchUpdateFileOperation.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("delete_file") { return .betaApplyPatchDeleteFileOperation(try OpenAI.BetaApplyPatchDeleteFileOperation.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaApplyPatchCreateFileOperation(let value): try OpenAI.BetaApplyPatchCreateFileOperation.coder.json(value)
+                case .betaApplyPatchDeleteFileOperation(let value): try OpenAI.BetaApplyPatchDeleteFileOperation.coder.json(value)
+                case .betaApplyPatchUpdateFileOperation(let value): try OpenAI.BetaApplyPatchUpdateFileOperation.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.BetaApplyPatchToolCallOutput {
+extension OpenAI.BetaApplyPatchToolCall {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case applyPatchCall = "apply_patch_call"
+    }
+}
+
+extension OpenAI.BetaApplyPatchToolCall {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
         case completed
-        case failed
         case other(String)
+    }
+}
+
+extension OpenAI.BetaApplyPatchToolCall {
+    public enum Operation: Hashable, Sendable, JSON.Coded {
+        indirect case betaApplyPatchCreateFileOperation(OpenAI.BetaApplyPatchCreateFileOperation)
+        indirect case betaApplyPatchDeleteFileOperation(OpenAI.BetaApplyPatchDeleteFileOperation)
+        indirect case betaApplyPatchUpdateFileOperation(OpenAI.BetaApplyPatchUpdateFileOperation)
+        case other(JSON)
     }
 }

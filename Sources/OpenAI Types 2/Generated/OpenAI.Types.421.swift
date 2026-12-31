@@ -4,13 +4,17 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoFrameParam: Hashable, Sendable, JSON.Coded {
-        public var timestampSeconds: Double
-        public var imageUrl: String
+    public struct VideoCropParam: Hashable, Sendable, JSON.Coded {
+        public var width: Int64
+        public var height: Int64
+        public var x: Int64
+        public var y: Int64
 
-        public init(timestampSeconds: Double, imageUrl: String) {
-            self.timestampSeconds = timestampSeconds
-            self.imageUrl = imageUrl
+        public init(width: Int64, height: Int64, x: Int64, y: Int64) {
+            self.width = width
+            self.height = height
+            self.x = x
+            self.y = y
         }
     }
 }

@@ -4,30 +4,33 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseReasoningSummaryPartAddedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseReasoningSummaryPartAddedEvent.TypeValue
+    public struct ResponseReasoningSummaryPartDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var summaryIndex: Int64
         public var sequenceNumber: Int64
-        public var part: OpenAI.ResponseReasoningSummaryPartAddedEvent.Part
+        public var part: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part
+        public var status: String?
 
-        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, sequenceNumber: Int64, part: OpenAI.ResponseReasoningSummaryPartAddedEvent.Part) {
+        public init(itemId: String, outputIndex: Int64, summaryIndex: Int64, sequenceNumber: Int64, part: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part, status: String? = nil) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.summaryIndex = summaryIndex
             self.sequenceNumber = sequenceNumber
             self.part = part
-            self.type = .responseReasoningSummaryPartAdded
+            self.status = status
+            self.type = .responseReasoningSummaryPartDone
         }
 
         private init(
-            type: OpenAI.ResponseReasoningSummaryPartAddedEvent.TypeValue,
+            type: OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue,
             itemId: String,
             outputIndex: Int64,
             summaryIndex: Int64,
             sequenceNumber: Int64,
-            part: OpenAI.ResponseReasoningSummaryPartAddedEvent.Part
+            part: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part,
+            status: String?
         ) {
             self.type = type
             self.itemId = itemId
@@ -35,34 +38,35 @@ extension OpenAI {
             self.summaryIndex = summaryIndex
             self.sequenceNumber = sequenceNumber
             self.part = part
+            self.status = status
         }
     }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartAddedEvent.TypeValue {
+extension OpenAI.ResponseReasoningSummaryPartDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartAddedEvent.Part.TypeValue {
+extension OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartAddedEvent.Part {
+extension OpenAI.ResponseReasoningSummaryPartDoneEvent.Part {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case summaryText = "summary_text"
     }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartAddedEvent {
+extension OpenAI.ResponseReasoningSummaryPartDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseReasoningSummaryPartAdded = "response.reasoning_summary_part.added"
+        case responseReasoningSummaryPartDone = "response.reasoning_summary_part.done"
     }
 }
 
-extension OpenAI.ResponseReasoningSummaryPartAddedEvent {
+extension OpenAI.ResponseReasoningSummaryPartDoneEvent {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Part: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseReasoningSummaryPartAddedEvent.Part.TypeValue
+        public let type: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue
         public var text: String
 
         public init(text: String) {
@@ -70,7 +74,7 @@ extension OpenAI.ResponseReasoningSummaryPartAddedEvent {
             self.type = .summaryText
         }
 
-        private init(type: OpenAI.ResponseReasoningSummaryPartAddedEvent.Part.TypeValue, text: String) {
+        private init(type: OpenAI.ResponseReasoningSummaryPartDoneEvent.Part.TypeValue, text: String) {
             self.type = type
             self.text = text
         }

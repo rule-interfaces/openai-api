@@ -4,63 +4,68 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaReasoningItem: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaReasoningItem.TypeValue
+    public struct BetaComputerToolCallOutputResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaComputerToolCallOutputResource.TypeValue
         public var id: String
-        public var summary: [OpenAI.BetaSummaryTextContent]
+        public var callId: String
+        public var output: OpenAI.BetaComputerScreenshotImage
+        public var status: OpenAI.BetaComputerToolCallOutputResource.Status
         public var agent: OpenAI.BetaAgentTag?
-        public var encryptedContent: String?
-        public var content: [OpenAI.BetaReasoningTextContent]?
-        public var status: OpenAI.BetaReasoningItem.Status?
+        public var acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]?
+        public var createdBy: String?
 
         public init(
             id: String,
-            summary: [OpenAI.BetaSummaryTextContent],
+            callId: String,
+            output: OpenAI.BetaComputerScreenshotImage,
+            status: OpenAI.BetaComputerToolCallOutputResource.Status,
             agent: OpenAI.BetaAgentTag? = nil,
-            encryptedContent: String? = nil,
-            content: [OpenAI.BetaReasoningTextContent]? = nil,
-            status: OpenAI.BetaReasoningItem.Status? = nil
+            acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]? = nil,
+            createdBy: String? = nil
         ) {
             self.id = id
-            self.summary = summary
-            self.agent = agent
-            self.encryptedContent = encryptedContent
-            self.content = content
+            self.callId = callId
+            self.output = output
             self.status = status
-            self.type = .reasoning
+            self.agent = agent
+            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.createdBy = createdBy
+            self.type = .computerCallOutput
         }
 
         private init(
-            type: OpenAI.BetaReasoningItem.TypeValue,
+            type: OpenAI.BetaComputerToolCallOutputResource.TypeValue,
             id: String,
-            summary: [OpenAI.BetaSummaryTextContent],
+            callId: String,
+            output: OpenAI.BetaComputerScreenshotImage,
+            status: OpenAI.BetaComputerToolCallOutputResource.Status,
             agent: OpenAI.BetaAgentTag?,
-            encryptedContent: String?,
-            content: [OpenAI.BetaReasoningTextContent]?,
-            status: OpenAI.BetaReasoningItem.Status?
+            acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]?,
+            createdBy: String?
         ) {
             self.type = type
             self.id = id
-            self.summary = summary
-            self.agent = agent
-            self.encryptedContent = encryptedContent
-            self.content = content
+            self.callId = callId
+            self.output = output
             self.status = status
+            self.agent = agent
+            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.BetaReasoningItem.TypeValue {
+extension OpenAI.BetaComputerToolCallOutputResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaReasoningItem.Status {
+extension OpenAI.BetaComputerToolCallOutputResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
             case "completed": .completed
             case "incomplete": .incomplete
+            case "failed": .failed
             default: .other(rawValue)
             }
     }
@@ -69,25 +74,25 @@ extension OpenAI.BetaReasoningItem.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
         case .completed: "completed"
         case .incomplete: "incomplete"
+        case .failed: "failed"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaReasoningItem {
+extension OpenAI.BetaComputerToolCallOutputResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case reasoning
+        case computerCallOutput = "computer_call_output"
     }
 }
 
-extension OpenAI.BetaReasoningItem {
+extension OpenAI.BetaComputerToolCallOutputResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
         case completed
         case incomplete
+        case failed
         case other(String)
     }
 }

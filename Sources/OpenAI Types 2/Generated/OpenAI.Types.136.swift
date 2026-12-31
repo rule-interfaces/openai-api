@@ -4,37 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseFunctionCallArgumentsDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue
-        public var itemId: String
-        public var outputIndex: Int64
+    public struct ResponseShellCallCommandAddedStreamingEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue
         public var sequenceNumber: Int64
-        public var arguments: String
+        public var outputIndex: Int64
+        public var commandIndex: Int64
+        public var command: String
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, arguments: String) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
+        public init(sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String) {
             self.sequenceNumber = sequenceNumber
-            self.arguments = arguments
-            self.type = .responseFunctionCallArgumentsDone
+            self.outputIndex = outputIndex
+            self.commandIndex = commandIndex
+            self.command = command
+            self.type = .responseShellCallCommandAdded
         }
 
-        private init(type: OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64, arguments: String) {
+        private init(type: OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, commandIndex: Int64, command: String) {
             self.type = type
-            self.itemId = itemId
-            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.arguments = arguments
+            self.outputIndex = outputIndex
+            self.commandIndex = commandIndex
+            self.command = command
         }
     }
 }
 
-extension OpenAI.ResponseFunctionCallArgumentsDoneEvent.TypeValue {
+extension OpenAI.ResponseShellCallCommandAddedStreamingEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseFunctionCallArgumentsDoneEvent {
+extension OpenAI.ResponseShellCallCommandAddedStreamingEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseFunctionCallArgumentsDone = "response.function_call_arguments.done"
+        case responseShellCallCommandAdded = "response.shell_call_command.added"
     }
 }

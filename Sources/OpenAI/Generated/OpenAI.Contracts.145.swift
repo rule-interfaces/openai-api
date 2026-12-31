@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_2
 public import OpenAI_Types_3
 
@@ -14,6 +13,7 @@ extension OpenAI.Path {
 }
 
 extension OpenAI.Path.Threads {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         messages: [OpenAI.CreateMessageRequest]? = nil,
         toolResources: OpenAIContracts3.Threads.Request.Create.ToolResources? = nil,

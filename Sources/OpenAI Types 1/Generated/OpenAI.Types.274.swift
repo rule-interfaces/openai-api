@@ -13,7 +13,7 @@ extension OpenAI {
 }
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ChatSessionFileUpload: Hashable, Sendable, JSON.Coded {
         public var enabled: Bool
         public var maxFileSize: Int64?

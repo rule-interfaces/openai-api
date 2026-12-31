@@ -106,7 +106,7 @@ extension OpenAI.CreateChatCompletionResponse.Choices {
 }
 
 extension OpenAI.CreateChatCompletionResponse.Choices {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Logprobs: Hashable, Sendable, JSON.Coded {
         public var content: [OpenAI.ChatCompletionTokenLogprob]?
         public var refusal: [OpenAI.ChatCompletionTokenLogprob]?
@@ -152,7 +152,7 @@ extension OpenAI.CreateChatCompletionResponse.Object {
 }
 
 extension OpenAI.CreateChatCompletionResponse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Choices: Hashable, Sendable, JSON.Coded {
         public var finishReason: OpenAI.CreateChatCompletionResponse.Choices.FinishReason
         public var index: Int64

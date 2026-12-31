@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Attachment: Hashable, Sendable, JSON.Coded {
         public var type: OpenAI.Attachment.TypeValue
         public var id: String

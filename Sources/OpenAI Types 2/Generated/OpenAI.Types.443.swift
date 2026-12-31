@@ -4,25 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpOauthTokenEndpointAuthResourceClientSecretPost: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue
+    public struct McpOauthTokenEndpointAuthResourceClientSecretBasic: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpOauthTokenEndpointAuthResourceClientSecretBasic.TypeValue
 
         public init() {
-            self.type = .clientSecretPost
+            self.type = .clientSecretBasic
         }
 
-        private init(type: OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue) {
+        private init(type: OpenAI.McpOauthTokenEndpointAuthResourceClientSecretBasic.TypeValue) {
             self.type = type
         }
     }
 }
 
-extension OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost.TypeValue {
+extension OpenAI.McpOauthTokenEndpointAuthResourceClientSecretBasic.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.McpOauthTokenEndpointAuthResourceClientSecretPost {
+extension OpenAI.McpOauthTokenEndpointAuthResourceClientSecretBasic {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clientSecretPost = "client_secret_post"
+        case clientSecretBasic = "client_secret_basic"
     }
 }

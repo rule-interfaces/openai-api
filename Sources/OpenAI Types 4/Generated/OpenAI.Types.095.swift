@@ -5,18 +5,18 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionRequestSystemMessage: Hashable, Sendable, JSON.Coded {
-        public var content: OpenAI.ChatCompletionRequestSystemMessage.Content
-        public let role: OpenAI.ChatCompletionRequestSystemMessage.Role
+    public struct ChatCompletionRequestDeveloperMessage: Hashable, Sendable, JSON.Coded {
+        public var content: OpenAI.ChatCompletionRequestDeveloperMessage.Content
+        public let role: OpenAI.ChatCompletionRequestDeveloperMessage.Role
         public var name: String?
 
-        public init(content: OpenAI.ChatCompletionRequestSystemMessage.Content, name: String? = nil) {
+        public init(content: OpenAI.ChatCompletionRequestDeveloperMessage.Content, name: String? = nil) {
             self.content = content
             self.name = name
-            self.role = .system
+            self.role = .developer
         }
 
-        private init(content: OpenAI.ChatCompletionRequestSystemMessage.Content, role: OpenAI.ChatCompletionRequestSystemMessage.Role, name: String?) {
+        private init(content: OpenAI.ChatCompletionRequestDeveloperMessage.Content, role: OpenAI.ChatCompletionRequestDeveloperMessage.Role, name: String?) {
             self.content = content
             self.role = role
             self.name = name
@@ -24,7 +24,7 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ChatCompletionRequestSystemMessage.Content {
+extension OpenAI.ChatCompletionRequestDeveloperMessage.Content {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -43,11 +43,11 @@ extension OpenAI.ChatCompletionRequestSystemMessage.Content {
     }
 }
 
-extension OpenAI.ChatCompletionRequestSystemMessage.Role {
+extension OpenAI.ChatCompletionRequestDeveloperMessage.Role {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionRequestSystemMessage {
+extension OpenAI.ChatCompletionRequestDeveloperMessage {
     public enum Content: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([OpenAI.ChatCompletionRequestMessageContentPartText])
@@ -55,8 +55,8 @@ extension OpenAI.ChatCompletionRequestSystemMessage {
     }
 }
 
-extension OpenAI.ChatCompletionRequestSystemMessage {
+extension OpenAI.ChatCompletionRequestDeveloperMessage {
     public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case system
+        case developer
     }
 }

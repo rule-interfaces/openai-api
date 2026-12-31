@@ -4,14 +4,14 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageGenCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ImageGenCompletedEvent.TypeValue
+    public struct ImageEditCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ImageEditCompletedEvent.TypeValue
         public var b64Json: String
         public var createdAt: Int64
-        public var size: OpenAI.ImageGenCompletedEvent.Size
-        public var quality: OpenAI.ImageGenCompletedEvent.Quality
-        public var background: OpenAI.ImageGenCompletedEvent.Background
-        public var outputFormat: OpenAI.ImageGenCompletedEvent.OutputFormat
+        public var size: OpenAI.ImageEditCompletedEvent.Size
+        public var quality: OpenAI.ImageEditCompletedEvent.Quality
+        public var background: OpenAI.ImageEditCompletedEvent.Background
+        public var outputFormat: OpenAI.ImageEditCompletedEvent.OutputFormat
         public var usage: OpenAI.ImagesUsage
         public var model: String?
         public var safetyIdentifier: String?
@@ -19,10 +19,10 @@ extension OpenAI {
         public init(
             b64Json: String,
             createdAt: Int64,
-            size: OpenAI.ImageGenCompletedEvent.Size,
-            quality: OpenAI.ImageGenCompletedEvent.Quality,
-            background: OpenAI.ImageGenCompletedEvent.Background,
-            outputFormat: OpenAI.ImageGenCompletedEvent.OutputFormat,
+            size: OpenAI.ImageEditCompletedEvent.Size,
+            quality: OpenAI.ImageEditCompletedEvent.Quality,
+            background: OpenAI.ImageEditCompletedEvent.Background,
+            outputFormat: OpenAI.ImageEditCompletedEvent.OutputFormat,
             usage: OpenAI.ImagesUsage,
             model: String? = nil,
             safetyIdentifier: String? = nil
@@ -36,17 +36,17 @@ extension OpenAI {
             self.usage = usage
             self.model = model
             self.safetyIdentifier = safetyIdentifier
-            self.type = .imageGenerationCompleted
+            self.type = .imageEditCompleted
         }
 
         private init(
-            type: OpenAI.ImageGenCompletedEvent.TypeValue,
+            type: OpenAI.ImageEditCompletedEvent.TypeValue,
             b64Json: String,
             createdAt: Int64,
-            size: OpenAI.ImageGenCompletedEvent.Size,
-            quality: OpenAI.ImageGenCompletedEvent.Quality,
-            background: OpenAI.ImageGenCompletedEvent.Background,
-            outputFormat: OpenAI.ImageGenCompletedEvent.OutputFormat,
+            size: OpenAI.ImageEditCompletedEvent.Size,
+            quality: OpenAI.ImageEditCompletedEvent.Quality,
+            background: OpenAI.ImageEditCompletedEvent.Background,
+            outputFormat: OpenAI.ImageEditCompletedEvent.OutputFormat,
             usage: OpenAI.ImagesUsage,
             model: String?,
             safetyIdentifier: String?
@@ -65,11 +65,11 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent.TypeValue {
+extension OpenAI.ImageEditCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ImageGenCompletedEvent.Size.Choice {
+extension OpenAI.ImageEditCompletedEvent.Size.Choice {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -94,12 +94,12 @@ extension OpenAI.ImageGenCompletedEvent.Size.Choice {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent.Size {
+extension OpenAI.ImageEditCompletedEvent.Size {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString && [.string("1024x1024"), .string("1024x1536"), .string("1536x1024"), .string("auto")].contains(json) {
-                    return .choice(try OpenAI.ImageGenCompletedEvent.Size.Choice.coder.parse(json: json))
+                    return .choice(try OpenAI.ImageEditCompletedEvent.Size.Choice.coder.parse(json: json))
                 }
                 if json.isString { return .text(try String.coder.parse(json: json)) }
                 return .other(json)
@@ -107,7 +107,7 @@ extension OpenAI.ImageGenCompletedEvent.Size {
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
                 case .text(let value): try String.coder.json(value)
-                case .choice(let value): try OpenAI.ImageGenCompletedEvent.Size.Choice.coder.json(value)
+                case .choice(let value): try OpenAI.ImageEditCompletedEvent.Size.Choice.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -115,7 +115,7 @@ extension OpenAI.ImageGenCompletedEvent.Size {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent.Size {
+extension OpenAI.ImageEditCompletedEvent.Size {
     public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case _1024X1024
         case _1024X1536
@@ -125,7 +125,7 @@ extension OpenAI.ImageGenCompletedEvent.Size {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent.Quality {
+extension OpenAI.ImageEditCompletedEvent.Quality {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -154,7 +154,7 @@ extension OpenAI.ImageGenCompletedEvent.Quality {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent.Background {
+extension OpenAI.ImageEditCompletedEvent.Background {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -177,7 +177,7 @@ extension OpenAI.ImageGenCompletedEvent.Background {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent.OutputFormat {
+extension OpenAI.ImageEditCompletedEvent.OutputFormat {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -200,21 +200,21 @@ extension OpenAI.ImageGenCompletedEvent.OutputFormat {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent {
+extension OpenAI.ImageEditCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageGenerationCompleted = "image_generation.completed"
+        case imageEditCompleted = "image_edit.completed"
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent {
+extension OpenAI.ImageEditCompletedEvent {
     public enum Size: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
-        indirect case choice(OpenAI.ImageGenCompletedEvent.Size.Choice)
+        indirect case choice(OpenAI.ImageEditCompletedEvent.Size.Choice)
         case other(JSON)
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent {
+extension OpenAI.ImageEditCompletedEvent {
     public enum Quality: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case low
         case medium
@@ -226,7 +226,7 @@ extension OpenAI.ImageGenCompletedEvent {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent {
+extension OpenAI.ImageEditCompletedEvent {
     public enum Background: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case transparent
         case opaque
@@ -235,7 +235,7 @@ extension OpenAI.ImageGenCompletedEvent {
     }
 }
 
-extension OpenAI.ImageGenCompletedEvent {
+extension OpenAI.ImageEditCompletedEvent {
     public enum OutputFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case png
         case webp

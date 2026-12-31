@@ -4,38 +4,29 @@ public import OpenAI_Types_1
 public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PlatformFederationRuleListResource: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.PlatformFederationRuleListResource.Object
-        public var data: [OpenAI.PlatformFederationRule]
-        public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+    @Coded(keys: .snake)
+    public struct OrganizationApiKeySettingsResource: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.OrganizationApiKeySettingsResource.Object
+        public var creation: OpenAI.ApiKeyCreationSettings?
 
-        public init(data: [OpenAI.PlatformFederationRule], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
+        public init(creation: OpenAI.ApiKeyCreationSettings? = nil) {
+            self.creation = creation
+            self.object = .organizationApiKeySettings
         }
 
-        private init(object: OpenAI.PlatformFederationRuleListResource.Object, data: [OpenAI.PlatformFederationRule], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.OrganizationApiKeySettingsResource.Object, creation: OpenAI.ApiKeyCreationSettings?) {
             self.object = object
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
+            self.creation = creation
         }
     }
 }
 
-extension OpenAI.PlatformFederationRuleListResource.Object {
+extension OpenAI.OrganizationApiKeySettingsResource.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PlatformFederationRuleListResource {
+extension OpenAI.OrganizationApiKeySettingsResource {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case organizationApiKeySettings = "organization.api_key_settings"
     }
 }

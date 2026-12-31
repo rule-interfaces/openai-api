@@ -1,36 +1,73 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
+public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionEnvironmentStateResource: Hashable, Sendable, JSON.Coded {
+    @Coded(keys: .snake)
+    public struct CreateSubagentCallItemResource: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.CreateSubagentCallItemResource.TypeValue
         public var id: String
-        public var type: String
-        public var status: OpenAI.SessionEnvironmentStateResource.Status
-        public var error: OpenAI.SessionEnvironmentErrorResource?
+        public var turnId: String
+        public var status: OpenAI.CreateSubagentCallItemResource.Status
+        public var agentId: String
+        public var content: [OpenAI.AgentContentResource]
+        public var model: String?
+        public var reasoningEffort: String?
 
-        public init(id: String, type: String, status: OpenAI.SessionEnvironmentStateResource.Status, error: OpenAI.SessionEnvironmentErrorResource? = nil) {
+        public init(
+            id: String,
+            turnId: String,
+            status: OpenAI.CreateSubagentCallItemResource.Status,
+            agentId: String,
+            content: [OpenAI.AgentContentResource],
+            model: String? = nil,
+            reasoningEffort: String? = nil
+        ) {
             self.id = id
-            self.type = type
+            self.turnId = turnId
             self.status = status
-            self.error = error
+            self.agentId = agentId
+            self.content = content
+            self.model = model
+            self.reasoningEffort = reasoningEffort
+            self.type = .createSubagentCall
+        }
+
+        private init(
+            type: OpenAI.CreateSubagentCallItemResource.TypeValue,
+            id: String,
+            turnId: String,
+            status: OpenAI.CreateSubagentCallItemResource.Status,
+            agentId: String,
+            content: [OpenAI.AgentContentResource],
+            model: String?,
+            reasoningEffort: String?
+        ) {
+            self.type = type
+            self.id = id
+            self.turnId = turnId
+            self.status = status
+            self.agentId = agentId
+            self.content = content
+            self.model = model
+            self.reasoningEffort = reasoningEffort
         }
     }
 }
 
-extension OpenAI.SessionEnvironmentStateResource.Status {
+extension OpenAI.CreateSubagentCallItemResource.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.CreateSubagentCallItemResource.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "pending": .pending
-            case "ready": .ready
-            case "connected": .connected
-            case "disconnected": .disconnected
-            case "suspended": .suspended
-            case "expired": .expired
+            case "in_progress": .inProgress
+            case "completed": .completed
             case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -39,27 +76,27 @@ extension OpenAI.SessionEnvironmentStateResource.Status {
 
     public var description: String {
         switch self {
-        case .pending: "pending"
-        case .ready: "ready"
-        case .connected: "connected"
-        case .disconnected: "disconnected"
-        case .suspended: "suspended"
-        case .expired: "expired"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
         case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.SessionEnvironmentStateResource {
+extension OpenAI.CreateSubagentCallItemResource {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case createSubagentCall = "create_subagent_call"
+    }
+}
+
+extension OpenAI.CreateSubagentCallItemResource {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case ready
-        case connected
-        case disconnected
-        case suspended
-        case expired
+        case inProgress
+        case completed
         case failed
+        case incomplete
         case other(String)
     }
 }

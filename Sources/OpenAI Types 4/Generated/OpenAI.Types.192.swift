@@ -5,43 +5,40 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BrowserAuthenticationRequestItemResource: Hashable, Sendable, JSON.Coded {
-        public var turnId: String
-        public var requestId: String
-        public var request: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication
+    public struct AgentMessageItemResource: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public let type: OpenAI.BrowserAuthenticationRequestItemResource.TypeValue
+        public var turnId: String
+        public let type: OpenAI.AgentMessageItemResource.TypeValue
+        public var senderAgentId: String
+        public var recipientAgentId: String
+        public var content: [OpenAI.AgentContentResource]
 
-        public init(turnId: String, requestId: String, request: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication, id: String) {
-            self.turnId = turnId
-            self.requestId = requestId
-            self.request = request
+        public init(id: String, turnId: String, senderAgentId: String, recipientAgentId: String, content: [OpenAI.AgentContentResource]) {
             self.id = id
-            self.type = .computerUseApprovalRequest
+            self.turnId = turnId
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
+            self.content = content
+            self.type = .agentMessage
         }
 
-        private init(
-            turnId: String,
-            requestId: String,
-            request: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication,
-            id: String,
-            type: OpenAI.BrowserAuthenticationRequestItemResource.TypeValue
-        ) {
-            self.turnId = turnId
-            self.requestId = requestId
-            self.request = request
+        private init(id: String, turnId: String, type: OpenAI.AgentMessageItemResource.TypeValue, senderAgentId: String, recipientAgentId: String, content: [OpenAI.AgentContentResource]) {
             self.id = id
+            self.turnId = turnId
             self.type = type
+            self.senderAgentId = senderAgentId
+            self.recipientAgentId = recipientAgentId
+            self.content = content
         }
     }
 }
 
-extension OpenAI.BrowserAuthenticationRequestItemResource.TypeValue {
+extension OpenAI.AgentMessageItemResource.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BrowserAuthenticationRequestItemResource {
+extension OpenAI.AgentMessageItemResource {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerUseApprovalRequest = "computer_use_approval_request"
+        case agentMessage = "agent_message"
     }
 }

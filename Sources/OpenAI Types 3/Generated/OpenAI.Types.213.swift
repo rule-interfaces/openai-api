@@ -1,22 +1,35 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageGenToolCallError: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var message: String
-        public var code: String?
-        public var param: String?
-        public var moderationDetails: OpenAI.ImageGenToolCallModerationDetails?
+    public struct ChatCompletionModerationResults: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ChatCompletionModerationResults.TypeValue
+        public var model: String
+        public var results: [OpenAI.ModerationResultBody]
 
-        public init(type: String, message: String, code: String? = nil, param: String? = nil, moderationDetails: OpenAI.ImageGenToolCallModerationDetails? = nil) {
-            self.type = type
-            self.message = message
-            self.code = code
-            self.param = param
-            self.moderationDetails = moderationDetails
+        public init(model: String, results: [OpenAI.ModerationResultBody]) {
+            self.model = model
+            self.results = results
+            self.type = .moderationResults
         }
+
+        private init(type: OpenAI.ChatCompletionModerationResults.TypeValue, model: String, results: [OpenAI.ModerationResultBody]) {
+            self.type = type
+            self.model = model
+            self.results = results
+        }
+    }
+}
+
+extension OpenAI.ChatCompletionModerationResults.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.ChatCompletionModerationResults {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case moderationResults = "moderation_results"
     }
 }

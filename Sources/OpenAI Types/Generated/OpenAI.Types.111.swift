@@ -10,6 +10,7 @@ extension OpenAI {
         public var session: OpenAI.SessionResource
         public var obfuscation: String?
 
+        @inline(never)
         public init(eventId: String, session: OpenAI.SessionResource, obfuscation: String? = nil) {
             self.eventId = eventId
             self.session = session

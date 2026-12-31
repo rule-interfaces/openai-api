@@ -1,93 +1,41 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ComputerToolCallOutputResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ComputerToolCallOutputResource.TypeValue
+    public struct MCPListTools: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MCPListTools.TypeValue
         public var id: String
-        public var callId: String
-        public var output: OpenAI.ComputerScreenshotImage
-        public var status: OpenAI.ComputerToolCallOutputResource.Status
-        public var acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]?
-        public var createdBy: String?
+        public var serverLabel: String
+        public var tools: [OpenAI.MCPListToolsTool]
+        public var error: String?
 
-        public init(
-            id: String,
-            callId: String,
-            output: OpenAI.ComputerScreenshotImage,
-            status: OpenAI.ComputerToolCallOutputResource.Status,
-            acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]? = nil,
-            createdBy: String? = nil
-        ) {
+        public init(id: String, serverLabel: String, tools: [OpenAI.MCPListToolsTool], error: String? = nil) {
             self.id = id
-            self.callId = callId
-            self.output = output
-            self.status = status
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
-            self.createdBy = createdBy
-            self.type = .computerCallOutput
+            self.serverLabel = serverLabel
+            self.tools = tools
+            self.error = error
+            self.type = .mcpListTools
         }
 
-        private init(
-            type: OpenAI.ComputerToolCallOutputResource.TypeValue,
-            id: String,
-            callId: String,
-            output: OpenAI.ComputerScreenshotImage,
-            status: OpenAI.ComputerToolCallOutputResource.Status,
-            acknowledgedSafetyChecks: [OpenAI.ComputerCallSafetyCheckParam]?,
-            createdBy: String?
-        ) {
+        private init(type: OpenAI.MCPListTools.TypeValue, id: String, serverLabel: String, tools: [OpenAI.MCPListToolsTool], error: String?) {
             self.type = type
             self.id = id
-            self.callId = callId
-            self.output = output
-            self.status = status
-            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
-            self.createdBy = createdBy
+            self.serverLabel = serverLabel
+            self.tools = tools
+            self.error = error
         }
     }
 }
 
-extension OpenAI.ComputerToolCallOutputResource.TypeValue {
+extension OpenAI.MCPListTools.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ComputerToolCallOutputResource.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "completed": .completed
-            case "incomplete": .incomplete
-            case "failed": .failed
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .failed: "failed"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.ComputerToolCallOutputResource {
+extension OpenAI.MCPListTools {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case computerCallOutput = "computer_call_output"
-    }
-}
-
-extension OpenAI.ComputerToolCallOutputResource {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case completed
-        case incomplete
-        case failed
-        case other(String)
+        case mcpListTools = "mcp_list_tools"
     }
 }

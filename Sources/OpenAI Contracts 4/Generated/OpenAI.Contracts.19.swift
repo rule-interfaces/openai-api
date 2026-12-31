@@ -82,7 +82,7 @@ extension OpenAIContracts4.Agents.Automations.Invocations {
 }
 
 extension OpenAIContracts4.Agents.Automations.Invocations.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct List: Hashable, Sendable, JSON.Coded {
         public let object: OpenAIContracts4.Agents.Automations.Invocations.Reply.List.Object
         public var data: [OpenAI.AutomationInvocationResource]

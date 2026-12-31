@@ -3,25 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFunctionShellCallOutputTimeoutOutcomeParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue
+    public struct BetaFunctionShellCallOutputExitOutcomeParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.TypeValue
+        public var exitCode: Int64
 
-        public init() {
-            self.type = .timeout
+        public init(exitCode: Int64) {
+            self.exitCode = exitCode
+            self.type = .exit
         }
 
-        private init(type: OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue) {
+        private init(type: OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.TypeValue, exitCode: Int64) {
             self.type = type
+            self.exitCode = exitCode
         }
     }
 }
 
-extension OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam.TypeValue {
+extension OpenAI.BetaFunctionShellCallOutputExitOutcomeParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFunctionShellCallOutputTimeoutOutcomeParam {
+extension OpenAI.BetaFunctionShellCallOutputExitOutcomeParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case timeout
+        case exit
     }
 }

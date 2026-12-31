@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_4
 
 extension OpenAI.Path.Images {
@@ -16,6 +15,7 @@ extension OpenAI.Path.Images {
 }
 
 extension OpenAI.Path.Images.Variations {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         image: HTTP.Body.Multipart.File,
         model: String? = nil,

@@ -4,62 +4,55 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaToolSearchCallItemParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaToolSearchCallItemParam.TypeValue
-        public var arguments: JSON
+    public struct BetaMultiAgentCallItemParam: Hashable, Sendable, JSON.Coded {
+        public var callId: String
+        public let type: OpenAI.BetaMultiAgentCallItemParam.TypeValue
+        public var action: OpenAI.BetaMultiAgentCallItemParam.Action
+        public var arguments: String
         public var agent: OpenAI.BetaAgentTagParam?
         public var id: String?
-        public var callId: String?
-        public var execution: OpenAI.BetaToolSearchCallItemParam.Execution?
-        public var status: OpenAI.BetaToolSearchCallItemParam.Status?
 
-        public init(
-            arguments: JSON,
-            agent: OpenAI.BetaAgentTagParam? = nil,
-            id: String? = nil,
-            callId: String? = nil,
-            execution: OpenAI.BetaToolSearchCallItemParam.Execution? = nil,
-            status: OpenAI.BetaToolSearchCallItemParam.Status? = nil
-        ) {
+        public init(callId: String, action: OpenAI.BetaMultiAgentCallItemParam.Action, arguments: String, agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
+            self.callId = callId
+            self.action = action
             self.arguments = arguments
             self.agent = agent
             self.id = id
-            self.callId = callId
-            self.execution = execution
-            self.status = status
-            self.type = .toolSearchCall
+            self.type = .multiAgentCall
         }
 
         private init(
-            type: OpenAI.BetaToolSearchCallItemParam.TypeValue,
-            arguments: JSON,
+            callId: String,
+            type: OpenAI.BetaMultiAgentCallItemParam.TypeValue,
+            action: OpenAI.BetaMultiAgentCallItemParam.Action,
+            arguments: String,
             agent: OpenAI.BetaAgentTagParam?,
-            id: String?,
-            callId: String?,
-            execution: OpenAI.BetaToolSearchCallItemParam.Execution?,
-            status: OpenAI.BetaToolSearchCallItemParam.Status?
+            id: String?
         ) {
+            self.callId = callId
             self.type = type
+            self.action = action
             self.arguments = arguments
             self.agent = agent
             self.id = id
-            self.callId = callId
-            self.execution = execution
-            self.status = status
         }
     }
 }
 
-extension OpenAI.BetaToolSearchCallItemParam.TypeValue {
+extension OpenAI.BetaMultiAgentCallItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaToolSearchCallItemParam.Execution {
+extension OpenAI.BetaMultiAgentCallItemParam.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "server": .server
-            case "client": .client
+            case "spawn_agent": .spawnAgent
+            case "interrupt_agent": .interruptAgent
+            case "list_agents": .listAgents
+            case "send_message": .sendMessage
+            case "followup_task": .followupTask
+            case "wait_agent": .waitAgent
             default: .other(rawValue)
             }
     }
@@ -68,55 +61,31 @@ extension OpenAI.BetaToolSearchCallItemParam.Execution {
 
     public var description: String {
         switch self {
-        case .server: "server"
-        case .client: "client"
+        case .spawnAgent: "spawn_agent"
+        case .interruptAgent: "interrupt_agent"
+        case .listAgents: "list_agents"
+        case .sendMessage: "send_message"
+        case .followupTask: "followup_task"
+        case .waitAgent: "wait_agent"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaToolSearchCallItemParam.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaToolSearchCallItemParam {
+extension OpenAI.BetaMultiAgentCallItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case toolSearchCall = "tool_search_call"
+        case multiAgentCall = "multi_agent_call"
     }
 }
 
-extension OpenAI.BetaToolSearchCallItemParam {
-    public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case server
-        case client
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaToolSearchCallItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
+extension OpenAI.BetaMultiAgentCallItemParam {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case spawnAgent
+        case interruptAgent
+        case listAgents
+        case sendMessage
+        case followupTask
+        case waitAgent
         case other(String)
     }
 }

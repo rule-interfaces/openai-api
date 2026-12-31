@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListProjectCertificatesResponse: Hashable, Sendable, JSON.Coded {
         public var data: [OpenAI.OrganizationProjectCertificate]
         public var hasMore: Bool

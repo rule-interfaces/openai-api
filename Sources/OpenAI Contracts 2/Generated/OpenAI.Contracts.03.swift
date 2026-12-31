@@ -57,7 +57,7 @@ extension OpenAIContracts2.Responses.InputTokens {
 }
 
 extension OpenAIContracts2.Responses.InputTokens.Request {
-    public struct CreateBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {
@@ -200,7 +200,7 @@ extension OpenAIContracts2.Responses.InputTokens.Request.CreateBeta.Input.List {
                 if json.isObject && json["type"] == .string("function_call_output") {
                     return .betaResponsesFunctionCallOutputItemParam(try OpenAI.BetaResponsesFunctionCallOutputItemParam.coder.parse(json: json))
                 }
-                if true { return .any(try OpenAI.BetaInputItem.coder.parse(json: json)) }
+                if json.isObject { return .any(try OpenAI.BetaInputItem.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -290,7 +290,7 @@ extension OpenAIContracts2.Responses.InputTokens.Request.Create.Input.List {
                 if json.isObject && json["type"] == .string("function_call_output") {
                     return .responsesFunctionCallOutputItemParam(try OpenAI.ResponsesFunctionCallOutputItemParam.coder.parse(json: json))
                 }
-                if true { return .any(try OpenAI.InputItem.coder.parse(json: json)) }
+                if json.isObject { return .any(try OpenAI.InputItem.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

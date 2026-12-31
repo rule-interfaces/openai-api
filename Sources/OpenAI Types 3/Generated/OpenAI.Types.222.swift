@@ -1,53 +1,71 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WidgetMessageItem: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let object: OpenAI.WidgetMessageItem.Object
-        public var createdAt: Int64
-        public var threadId: String
-        public let type: OpenAI.WidgetMessageItem.TypeValue
-        public var widget: String
+    public struct LiveDataChannelConfigParam: Hashable, Sendable, JSON.Coded {
+        public var allowedClientEvents: OpenAI.LiveDataChannelConfigParam.AllowedClientEvents?
+        public var allowedServerEvents: OpenAI.LiveDataChannelConfigParam.AllowedServerEvents?
 
-        public init(id: String, createdAt: Int64, threadId: String, widget: String) {
-            self.id = id
-            self.createdAt = createdAt
-            self.threadId = threadId
-            self.widget = widget
-            self.object = .chatkitThreadItem
-            self.type = .chatkitWidget
-        }
-
-        private init(id: String, object: OpenAI.WidgetMessageItem.Object, createdAt: Int64, threadId: String, type: OpenAI.WidgetMessageItem.TypeValue, widget: String) {
-            self.id = id
-            self.object = object
-            self.createdAt = createdAt
-            self.threadId = threadId
-            self.type = type
-            self.widget = widget
+        public init(allowedClientEvents: OpenAI.LiveDataChannelConfigParam.AllowedClientEvents? = nil, allowedServerEvents: OpenAI.LiveDataChannelConfigParam.AllowedServerEvents? = nil) {
+            self.allowedClientEvents = allowedClientEvents
+            self.allowedServerEvents = allowedServerEvents
         }
     }
 }
 
-extension OpenAI.WidgetMessageItem.Object {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.WidgetMessageItem.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.WidgetMessageItem {
-    public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case chatkitThreadItem = "chatkit.thread_item"
+extension OpenAI.LiveDataChannelConfigParam.AllowedClientEvents {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("all")].contains(json) { return .all(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .all(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(String.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }
 
-extension OpenAI.WidgetMessageItem {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case chatkitWidget = "chatkit.widget"
+extension OpenAI.LiveDataChannelConfigParam.AllowedServerEvents {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString && [.string("all")].contains(json) { return .all(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.LiveAllowedServerEventParam.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .all(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(OpenAI.LiveAllowedServerEventParam.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.LiveDataChannelConfigParam {
+    public enum AllowedClientEvents: Hashable, Sendable, JSON.Coded {
+        indirect case all(String)
+        indirect case list([String])
+        case other(JSON)
+    }
+}
+
+extension OpenAI.LiveDataChannelConfigParam {
+    public enum AllowedServerEvents: Hashable, Sendable, JSON.Coded {
+        indirect case all(String)
+        indirect case list([OpenAI.LiveAllowedServerEventParam])
+        case other(JSON)
     }
 }

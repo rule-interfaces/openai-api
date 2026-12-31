@@ -4,11 +4,15 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WorkflowTracingParam: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
+    public struct ChatSessionChatkitConfiguration: Hashable, Sendable, JSON.Coded {
+        public var automaticThreadTitling: OpenAI.ChatSessionAutomaticThreadTitling
+        public var fileUpload: OpenAI.ChatSessionFileUpload
+        public var history: OpenAI.ChatSessionHistory
 
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(automaticThreadTitling: OpenAI.ChatSessionAutomaticThreadTitling, fileUpload: OpenAI.ChatSessionFileUpload, history: OpenAI.ChatSessionHistory) {
+            self.automaticThreadTitling = automaticThreadTitling
+            self.fileUpload = fileUpload
+            self.history = history
         }
     }
 }

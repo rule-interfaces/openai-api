@@ -5,37 +5,31 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserListResponse: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.UserListResponse.Object
-        public var data: [OpenAI.User]
-        public var hasMore: Bool
-        public var firstId: String?
-        public var lastId: String?
+    public struct UserRoleAssignment: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.UserRoleAssignment.Object
+        public var user: OpenAI.User
+        public var role: OpenAI.Role
 
-        public init(data: [OpenAI.User], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
-            self.object = .list
+        public init(user: OpenAI.User, role: OpenAI.Role) {
+            self.user = user
+            self.role = role
+            self.object = .userRole
         }
 
-        private init(object: OpenAI.UserListResponse.Object, data: [OpenAI.User], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.UserRoleAssignment.Object, user: OpenAI.User, role: OpenAI.Role) {
             self.object = object
-            self.data = data
-            self.hasMore = hasMore
-            self.firstId = firstId
-            self.lastId = lastId
+            self.user = user
+            self.role = role
         }
     }
 }
 
-extension OpenAI.UserListResponse.Object {
+extension OpenAI.UserRoleAssignment.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.UserListResponse {
+extension OpenAI.UserRoleAssignment {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case list
+        case userRole = "user.role"
     }
 }

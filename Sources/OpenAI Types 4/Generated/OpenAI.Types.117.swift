@@ -1,47 +1,37 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectServiceAccountApiKey: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ProjectServiceAccountApiKey.Object
-        public var value: String
-        public var name: String
-        public var createdAt: Int64
-        public var id: String
-        public var spendLimit: OpenAI.ApiKeySpendLimitBody?
-        public var expiresAt: Int64?
+    public struct PublicOrganizationCostBucketModel: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.PublicOrganizationCostBucketModel.Object
+        public var startTime: Int64
+        public var endTime: Int64
+        public var results: [OpenAI.PublicOrganizationCostResultModel]
 
-        public init(value: String, name: String, createdAt: Int64, id: String, spendLimit: OpenAI.ApiKeySpendLimitBody? = nil, expiresAt: Int64? = nil) {
-            self.value = value
-            self.name = name
-            self.createdAt = createdAt
-            self.id = id
-            self.spendLimit = spendLimit
-            self.expiresAt = expiresAt
-            self.object = .organizationProjectServiceAccountApiKey
+        public init(startTime: Int64, endTime: Int64, results: [OpenAI.PublicOrganizationCostResultModel]) {
+            self.startTime = startTime
+            self.endTime = endTime
+            self.results = results
+            self.object = .bucket
         }
 
-        private init(object: OpenAI.ProjectServiceAccountApiKey.Object, value: String, name: String, createdAt: Int64, id: String, spendLimit: OpenAI.ApiKeySpendLimitBody?, expiresAt: Int64?) {
+        private init(object: OpenAI.PublicOrganizationCostBucketModel.Object, startTime: Int64, endTime: Int64, results: [OpenAI.PublicOrganizationCostResultModel]) {
             self.object = object
-            self.value = value
-            self.name = name
-            self.createdAt = createdAt
-            self.id = id
-            self.spendLimit = spendLimit
-            self.expiresAt = expiresAt
+            self.startTime = startTime
+            self.endTime = endTime
+            self.results = results
         }
     }
 }
 
-extension OpenAI.ProjectServiceAccountApiKey.Object {
+extension OpenAI.PublicOrganizationCostBucketModel.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProjectServiceAccountApiKey {
+extension OpenAI.PublicOrganizationCostBucketModel {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case organizationProjectServiceAccountApiKey = "organization.project.service_account.api_key"
+        case bucket
     }
 }

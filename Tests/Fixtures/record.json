@@ -320,6 +320,8 @@
     "POST /fine_tuning/jobs/{fine_tuning_job_id}/resume": "fineTuning.fineTuningJob(_:).resume",
     "POST /images/edits": "images.edits.create",
     "POST /images/edits (stream)": "images.edits.createStream",
+    "POST /images/edits#Content-Type=multipart/form-data": "images.edits.createMultipart",
+    "POST /images/edits#Content-Type=multipart/form-data (stream)": "images.edits.createMultipartStream",
     "POST /images/generations": "images.generations.create",
     "POST /images/generations (stream)": "images.generations.createStream",
     "POST /images/variations": "images.variations.create",
@@ -394,6 +396,7 @@
     "POST /projects/{project_id}/roles/{role_id}": "project(_:).role(_:).update",
     "POST /projects/{project_id}/users/{user_id}/roles": "project(_:).user(_:).roles.create",
     "POST /realtime/calls": "realtime.calls.create",
+    "POST /realtime/calls#Content-Type=application/sdp": "realtime.calls.createSDP",
     "POST /realtime/calls/{call_id}/accept": "realtime.call(_:).accept",
     "POST /realtime/calls/{call_id}/hangup": "realtime.call(_:).hangup",
     "POST /realtime/calls/{call_id}/refer": "realtime.call(_:).refer",
@@ -1121,6 +1124,48 @@
       "1024x1536": "_1024X1536",
       "1536x1024": "_1536X1024",
       "auto": "auto"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Background": {
+      "auto": "auto",
+      "opaque": "opaque",
+      "transparent": "transparent"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Complexity": {
+      "high": "high",
+      "low": "low",
+      "medium": "medium"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Image": {
+      "string(binary)": "text",
+      "string(binary)[]": "list"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.InputFidelity": {
+      "high": "high",
+      "low": "low"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Moderation": {
+      "auto": "auto",
+      "low": "low"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.OutputFormat": {
+      "gif": "gif",
+      "jpeg": "jpeg",
+      "png": "png",
+      "svg": "svg",
+      "webp": "webp"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Quality": {
+      "auto": "auto",
+      "high": "high",
+      "low": "low",
+      "max": "max",
+      "medium": "medium",
+      "standard": "standard",
+      "xhigh": "xhigh"
+    },
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.ResponseFormat": {
+      "b64_json": "b64Json",
+      "url": "url"
     },
     "OpenAI.API.Images.Generations.Request.Create.Background": {
       "auto": "auto",
@@ -5375,6 +5420,7 @@
     },
     "OpenAI.BetaResponsesAudioInputItem": {
       "BetaEasyInputMessage": "betaEasyInputMessage",
+      "BetaInputItem": "betaInputItem",
       "BetaResponsesAudioUserMessage": "betaResponsesAudioUserMessage",
       "BetaResponsesCustomToolCallOutputItemParam": "betaResponsesCustomToolCallOutputItemParam",
       "BetaResponsesFunctionCallOutputItemParam": "betaResponsesFunctionCallOutputItemParam",
@@ -11198,6 +11244,7 @@
     },
     "OpenAI.ResponsesAudioInputItem": {
       "EasyInputMessage": "easyInputMessage",
+      "InputItem": "inputItem",
       "ResponsesAudioUserMessage": "responsesAudioUserMessage",
       "ResponsesCustomToolCallOutputItemParam": "responsesCustomToolCallOutputItemParam",
       "ResponsesFunctionCallOutputItemParam": "responsesFunctionCallOutputItemParam",
@@ -12020,6 +12067,15 @@
       "xhigh": "xhigh"
     },
     "OpenAI.SvgReasoningParam.Effort": {
+      "high": "high",
+      "low": "low",
+      "max": "max",
+      "medium": "medium",
+      "minimal": "minimal",
+      "none": "none",
+      "xhigh": "xhigh"
+    },
+    "OpenAI.SvgReasoningParamForm.Effort": {
       "high": "high",
       "low": "low",
       "max": "max",
@@ -13164,6 +13220,16 @@
     "OpenAI.API.Images.Edits.Request.Create.Quality",
     "OpenAI.API.Images.Edits.Request.Create.Size",
     "OpenAI.API.Images.Edits.Request.Create.Size.Choice",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Background",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Complexity",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Image",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.InputFidelity",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Moderation",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.OutputFormat",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.Quality",
+    "OpenAI.API.Images.Edits.Request.CreateMultipart.Values.ResponseFormat",
     "OpenAI.API.Images.Generations.Request.Create",
     "OpenAI.API.Images.Generations.Request.Create.Background",
     "OpenAI.API.Images.Generations.Request.Create.Complexity",
@@ -13401,6 +13467,8 @@
     "OpenAI.API.Projects.Users.Roles.Request.ListQuery.Order",
     "OpenAI.API.Realtime.Calls.Reply.CreateHeaders",
     "OpenAI.API.Realtime.Calls.Reply.CreateHeaders.Values",
+    "OpenAI.API.Realtime.Calls.Reply.CreateSDPHeaders",
+    "OpenAI.API.Realtime.Calls.Reply.CreateSDPHeaders.Values",
     "OpenAI.API.Realtime.Calls.Request.Accept",
     "OpenAI.API.Realtime.Calls.Request.Accept.Audio",
     "OpenAI.API.Realtime.Calls.Request.Accept.Audio.Input",
@@ -15898,6 +15966,7 @@
     "OpenAI.Svg.Reasoning",
     "OpenAI.Svg.Reasoning.Effort",
     "OpenAI.SvgReasoningParam.Effort",
+    "OpenAI.SvgReasoningParamForm.Effort",
     "OpenAI.SynthIDProvenanceResult.Outcome",
     "OpenAI.SynthIDProvenanceResult.TypeValue",
     "OpenAI.TaskGroupItem.Object",
@@ -16439,6 +16508,8 @@
     "POST /fine_tuning/jobs/{fine_tuning_job_id}/resume": "fineTuning.jobs.resume(fineTuningJobId:)",
     "POST /images/edits": "images.edits.create(_:)",
     "POST /images/edits (stream)": "images.edits.createStream(_:)",
+    "POST /images/edits#Content-Type=multipart/form-data": "images.edits.createMultipart(_:)",
+    "POST /images/edits#Content-Type=multipart/form-data (stream)": "images.edits.createMultipartStream(_:)",
     "POST /images/generations": "images.generations.create(_:)",
     "POST /images/generations (stream)": "images.generations.createStream(_:)",
     "POST /images/variations": "images.variations.create(_:)",
@@ -16513,6 +16584,7 @@
     "POST /projects/{project_id}/roles/{role_id}": "projects.roles.update(projectId:roleId:_:)",
     "POST /projects/{project_id}/users/{user_id}/roles": "projects.users.roles.create(projectId:userId:_:)",
     "POST /realtime/calls": "realtime.calls.create(_:)",
+    "POST /realtime/calls#Content-Type=application/sdp": "realtime.calls.createSDP(_:)",
     "POST /realtime/calls/{call_id}/accept": "realtime.calls.accept(callId:_:)",
     "POST /realtime/calls/{call_id}/hangup": "realtime.calls.hangup(callId:)",
     "POST /realtime/calls/{call_id}/refer": "realtime.calls.refer(callId:_:)",
@@ -18168,7 +18240,9 @@
     "SummaryTextContent": "SummaryTextContent",
     "SummaryTextResource": "SummaryTextResource",
     "SvgParam": "SvgParam",
+    "SvgParam (Form)": "SvgParamForm",
     "SvgReasoningParam": "SvgReasoningParam",
+    "SvgReasoningParam (Form)": "SvgReasoningParamForm",
     "SvgUsage": "SvgUsage",
     "SynthIDProvenanceResult": "SynthIDProvenanceResult",
     "TaskGroupItem": "TaskGroupItem",

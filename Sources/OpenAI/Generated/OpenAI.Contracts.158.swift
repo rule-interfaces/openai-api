@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_4
-public import OpenAI_Types
 public import OpenAI_Types_2
 public import OpenAI_Types_5
 
@@ -14,6 +13,7 @@ extension OpenAI.Path.Videos {
 }
 
 extension OpenAI.Path.Videos.Extensions {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         video: OpenAI.VideoReferenceInputParam,
         prompt: String,

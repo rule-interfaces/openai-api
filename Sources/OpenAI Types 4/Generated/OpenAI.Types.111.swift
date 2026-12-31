@@ -1,65 +1,72 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ApplyPatchToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ApplyPatchToolCall.TypeValue
+    public struct FunctionShellCallOutput: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.FunctionShellCallOutput.TypeValue
         public var id: String
         public var callId: String
-        public var status: OpenAI.ApplyPatchToolCall.Status
-        public var operation: OpenAI.ApplyPatchToolCall.Operation
+        public var status: OpenAI.FunctionShellCallOutput.Status
+        public var output: [OpenAI.FunctionShellCallOutputContent]
         public var caller: OpenAI.ToolCallCaller?
+        public var maxOutputLength: Int64?
         public var createdBy: String?
 
         public init(
             id: String,
             callId: String,
-            status: OpenAI.ApplyPatchToolCall.Status,
-            operation: OpenAI.ApplyPatchToolCall.Operation,
+            status: OpenAI.FunctionShellCallOutput.Status,
+            output: [OpenAI.FunctionShellCallOutputContent],
             caller: OpenAI.ToolCallCaller? = nil,
+            maxOutputLength: Int64? = nil,
             createdBy: String? = nil
         ) {
             self.id = id
             self.callId = callId
             self.status = status
-            self.operation = operation
+            self.output = output
             self.caller = caller
+            self.maxOutputLength = maxOutputLength
             self.createdBy = createdBy
-            self.type = .applyPatchCall
+            self.type = .shellCallOutput
         }
 
         private init(
-            type: OpenAI.ApplyPatchToolCall.TypeValue,
+            type: OpenAI.FunctionShellCallOutput.TypeValue,
             id: String,
             callId: String,
-            status: OpenAI.ApplyPatchToolCall.Status,
-            operation: OpenAI.ApplyPatchToolCall.Operation,
+            status: OpenAI.FunctionShellCallOutput.Status,
+            output: [OpenAI.FunctionShellCallOutputContent],
             caller: OpenAI.ToolCallCaller?,
+            maxOutputLength: Int64?,
             createdBy: String?
         ) {
             self.type = type
             self.id = id
             self.callId = callId
             self.status = status
-            self.operation = operation
+            self.output = output
             self.caller = caller
+            self.maxOutputLength = maxOutputLength
             self.createdBy = createdBy
         }
     }
 }
 
-extension OpenAI.ApplyPatchToolCall.TypeValue {
+extension OpenAI.FunctionShellCallOutput.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ApplyPatchToolCall.Status {
+extension OpenAI.FunctionShellCallOutput.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
             case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -70,51 +77,23 @@ extension OpenAI.ApplyPatchToolCall.Status {
         switch self {
         case .inProgress: "in_progress"
         case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ApplyPatchToolCall.Operation {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("create_file") { return .applyPatchCreateFileOperation(try OpenAI.ApplyPatchCreateFileOperation.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("update_file") { return .applyPatchUpdateFileOperation(try OpenAI.ApplyPatchUpdateFileOperation.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("delete_file") { return .applyPatchDeleteFileOperation(try OpenAI.ApplyPatchDeleteFileOperation.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .applyPatchCreateFileOperation(let value): try OpenAI.ApplyPatchCreateFileOperation.coder.json(value)
-                case .applyPatchDeleteFileOperation(let value): try OpenAI.ApplyPatchDeleteFileOperation.coder.json(value)
-                case .applyPatchUpdateFileOperation(let value): try OpenAI.ApplyPatchUpdateFileOperation.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.ApplyPatchToolCall {
+extension OpenAI.FunctionShellCallOutput {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case applyPatchCall = "apply_patch_call"
+        case shellCallOutput = "shell_call_output"
     }
 }
 
-extension OpenAI.ApplyPatchToolCall {
+extension OpenAI.FunctionShellCallOutput {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
         case completed
+        case incomplete
         case other(String)
-    }
-}
-
-extension OpenAI.ApplyPatchToolCall {
-    public enum Operation: Hashable, Sendable, JSON.Coded {
-        indirect case applyPatchCreateFileOperation(OpenAI.ApplyPatchCreateFileOperation)
-        indirect case applyPatchDeleteFileOperation(OpenAI.ApplyPatchDeleteFileOperation)
-        indirect case applyPatchUpdateFileOperation(OpenAI.ApplyPatchUpdateFileOperation)
-        case other(JSON)
     }
 }

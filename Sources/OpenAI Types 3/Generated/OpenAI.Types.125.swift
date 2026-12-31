@@ -4,55 +4,51 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseTextDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseTextDeltaEvent.TypeValue
+    public struct BetaResponseRefusalDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseRefusalDoneEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var contentIndex: Int64
-        public var delta: String
+        public var refusal: String
         public var sequenceNumber: Int64
-        public var logprobs: [OpenAI.BetaResponseLogProb]
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64, logprobs: [OpenAI.BetaResponseLogProb], agent: OpenAI.BetaAgentTag? = nil) {
+        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, refusal: String, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.contentIndex = contentIndex
-            self.delta = delta
+            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
-            self.logprobs = logprobs
             self.agent = agent
-            self.type = .responseOutputTextDelta
+            self.type = .responseRefusalDone
         }
 
         private init(
-            type: OpenAI.BetaResponseTextDeltaEvent.TypeValue,
+            type: OpenAI.BetaResponseRefusalDoneEvent.TypeValue,
             itemId: String,
             outputIndex: Int64,
             contentIndex: Int64,
-            delta: String,
+            refusal: String,
             sequenceNumber: Int64,
-            logprobs: [OpenAI.BetaResponseLogProb],
             agent: OpenAI.BetaAgentTag?
         ) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.contentIndex = contentIndex
-            self.delta = delta
+            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
-            self.logprobs = logprobs
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseTextDeltaEvent.TypeValue {
+extension OpenAI.BetaResponseRefusalDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseTextDeltaEvent {
+extension OpenAI.BetaResponseRefusalDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseOutputTextDelta = "response.output_text.delta"
+        case responseRefusalDone = "response.refusal.done"
     }
 }

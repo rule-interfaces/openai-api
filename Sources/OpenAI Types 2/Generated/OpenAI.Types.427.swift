@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveSkillReferenceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveSkillReferenceParam.TypeValue
-        public var skillId: String
-        public var version: String?
+    public struct LiveHostedShellNetworkPolicyAllowlistParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue
+        public var allowedDomains: [String]
 
-        public init(skillId: String, version: String? = nil) {
-            self.skillId = skillId
-            self.version = version
-            self.type = .skillReference
+        public init(allowedDomains: [String]) {
+            self.allowedDomains = allowedDomains
+            self.type = .allowlist
         }
 
-        private init(type: OpenAI.LiveSkillReferenceParam.TypeValue, skillId: String, version: String?) {
+        private init(type: OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue, allowedDomains: [String]) {
             self.type = type
-            self.skillId = skillId
-            self.version = version
+            self.allowedDomains = allowedDomains
         }
     }
 }
 
-extension OpenAI.LiveSkillReferenceParam.TypeValue {
+extension OpenAI.LiveHostedShellNetworkPolicyAllowlistParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveSkillReferenceParam {
+extension OpenAI.LiveHostedShellNetworkPolicyAllowlistParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case skillReference = "skill_reference"
+        case allowlist
     }
 }

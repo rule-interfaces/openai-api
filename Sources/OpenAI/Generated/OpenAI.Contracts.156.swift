@@ -16,6 +16,7 @@ extension OpenAI.Path.Videos {
 }
 
 extension OpenAI.Path.Videos.Characters {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(video: HTTP.Body.Multipart.File, name: String) async throws(OpenAI.Failure) -> OpenAI.VideoCharacterResource {
         try await self.contract.videos.characters.create(OpenAIContracts4.Videos.Characters.Request.Create(video: video, name: name))
     }

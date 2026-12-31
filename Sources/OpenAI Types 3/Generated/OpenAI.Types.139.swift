@@ -4,37 +4,37 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaResponseMCPListToolsCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue
-        public var itemId: String
-        public var outputIndex: Int64
+    public struct BetaResponseMCPCallInProgressEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaResponseMCPCallInProgressEvent.TypeValue
         public var sequenceNumber: Int64
+        public var outputIndex: Int64
+        public var itemId: String
         public var agent: OpenAI.BetaAgentTag?
 
-        public init(itemId: String, outputIndex: Int64, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag? = nil) {
-            self.itemId = itemId
-            self.outputIndex = outputIndex
+        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.sequenceNumber = sequenceNumber
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.agent = agent
-            self.type = .responseMcpListToolsCompleted
+            self.type = .responseMcpCallInProgress
         }
 
-        private init(type: OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64, agent: OpenAI.BetaAgentTag?) {
+        private init(type: OpenAI.BetaResponseMCPCallInProgressEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
-            self.itemId = itemId
-            self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
+            self.outputIndex = outputIndex
+            self.itemId = itemId
             self.agent = agent
         }
     }
 }
 
-extension OpenAI.BetaResponseMCPListToolsCompletedEvent.TypeValue {
+extension OpenAI.BetaResponseMCPCallInProgressEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaResponseMCPListToolsCompletedEvent {
+extension OpenAI.BetaResponseMCPCallInProgressEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpListToolsCompleted = "response.mcp_list_tools.completed"
+        case responseMcpCallInProgress = "response.mcp_call.in_progress"
     }
 }

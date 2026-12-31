@@ -4,28 +4,25 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ToolChoiceCustom: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ToolChoiceCustom.TypeValue
-        public var name: String
+    public struct SpecificProgrammaticToolCallingParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.SpecificProgrammaticToolCallingParam.TypeValue
 
-        public init(name: String) {
-            self.name = name
-            self.type = .custom
+        public init() {
+            self.type = .programmaticToolCalling
         }
 
-        private init(type: OpenAI.ToolChoiceCustom.TypeValue, name: String) {
+        private init(type: OpenAI.SpecificProgrammaticToolCallingParam.TypeValue) {
             self.type = type
-            self.name = name
         }
     }
 }
 
-extension OpenAI.ToolChoiceCustom.TypeValue {
+extension OpenAI.SpecificProgrammaticToolCallingParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ToolChoiceCustom {
+extension OpenAI.SpecificProgrammaticToolCallingParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case custom
+        case programmaticToolCalling = "programmatic_tool_calling"
     }
 }

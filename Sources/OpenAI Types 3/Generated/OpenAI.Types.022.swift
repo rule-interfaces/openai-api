@@ -97,7 +97,7 @@ extension OpenAI.CreateCompletionResponse.Object {
 }
 
 extension OpenAI.CreateCompletionResponse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Choices: Hashable, Sendable, JSON.Coded {
         public var index: Int64
         public var text: String

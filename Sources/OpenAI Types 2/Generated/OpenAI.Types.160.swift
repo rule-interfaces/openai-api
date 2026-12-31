@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseMCPListToolsCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseMCPListToolsCompletedEvent.TypeValue
+    public struct ResponseMCPListToolsFailedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseMCPListToolsFailedEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
@@ -14,10 +14,10 @@ extension OpenAI {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseMcpListToolsCompleted
+            self.type = .responseMcpListToolsFailed
         }
 
-        private init(type: OpenAI.ResponseMCPListToolsCompletedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseMCPListToolsFailedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
@@ -26,12 +26,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ResponseMCPListToolsCompletedEvent.TypeValue {
+extension OpenAI.ResponseMCPListToolsFailedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseMCPListToolsCompletedEvent {
+extension OpenAI.ResponseMCPListToolsFailedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpListToolsCompleted = "response.mcp_list_tools.completed"
+        case responseMcpListToolsFailed = "response.mcp_list_tools.failed"
     }
 }

@@ -4,8 +4,8 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseMCPCallCompletedEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseMCPCallCompletedEvent.TypeValue
+    public struct ResponseMCPCallFailedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseMCPCallFailedEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var sequenceNumber: Int64
@@ -14,10 +14,10 @@ extension OpenAI {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.sequenceNumber = sequenceNumber
-            self.type = .responseMcpCallCompleted
+            self.type = .responseMcpCallFailed
         }
 
-        private init(type: OpenAI.ResponseMCPCallCompletedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseMCPCallFailedEvent.TypeValue, itemId: String, outputIndex: Int64, sequenceNumber: Int64) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
@@ -26,12 +26,12 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ResponseMCPCallCompletedEvent.TypeValue {
+extension OpenAI.ResponseMCPCallFailedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseMCPCallCompletedEvent {
+extension OpenAI.ResponseMCPCallFailedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseMcpCallCompleted = "response.mcp_call.completed"
+        case responseMcpCallFailed = "response.mcp_call.failed"
     }
 }

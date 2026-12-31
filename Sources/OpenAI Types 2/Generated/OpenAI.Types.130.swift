@@ -3,35 +3,38 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseCompactionCompactingStreamingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue
+    @Coded(keys: .snake)
+    public struct ResponseErrorEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseErrorEvent.TypeValue
+        public var message: String
         public var sequenceNumber: Int64
-        public var outputIndex: Int64
-        public var itemId: String
+        public var code: String?
+        public var param: String?
 
-        public init(sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
+        public init(message: String, sequenceNumber: Int64, code: String? = nil, param: String? = nil) {
+            self.message = message
             self.sequenceNumber = sequenceNumber
-            self.outputIndex = outputIndex
-            self.itemId = itemId
-            self.type = .responseCompactionCompacting
+            self.code = code
+            self.param = param
+            self.type = .error
         }
 
-        private init(type: OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue, sequenceNumber: Int64, outputIndex: Int64, itemId: String) {
+        private init(type: OpenAI.ResponseErrorEvent.TypeValue, message: String, sequenceNumber: Int64, code: String?, param: String?) {
             self.type = type
+            self.message = message
             self.sequenceNumber = sequenceNumber
-            self.outputIndex = outputIndex
-            self.itemId = itemId
+            self.code = code
+            self.param = param
         }
     }
 }
 
-extension OpenAI.ResponseCompactionCompactingStreamingEvent.TypeValue {
+extension OpenAI.ResponseErrorEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseCompactionCompactingStreamingEvent {
+extension OpenAI.ResponseErrorEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseCompactionCompacting = "response.compaction.compacting"
+        case error
     }
 }

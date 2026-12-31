@@ -3,28 +3,25 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FileAnnotationSource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.FileAnnotationSource.TypeValue
-        public var filename: String
+    public struct AutomationEnvironmentResourceNone: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AutomationEnvironmentResourceNone.TypeValue
 
-        public init(filename: String) {
-            self.filename = filename
-            self.type = .file
+        public init() {
+            self.type = .none
         }
 
-        private init(type: OpenAI.FileAnnotationSource.TypeValue, filename: String) {
+        private init(type: OpenAI.AutomationEnvironmentResourceNone.TypeValue) {
             self.type = type
-            self.filename = filename
         }
     }
 }
 
-extension OpenAI.FileAnnotationSource.TypeValue {
+extension OpenAI.AutomationEnvironmentResourceNone.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.FileAnnotationSource {
+extension OpenAI.AutomationEnvironmentResourceNone {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case file
+        case none
     }
 }

@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_4
-public import OpenAI_Types
 
 extension OpenAI.Path.Chatkit.Thread {
     public struct Items: Sendable {

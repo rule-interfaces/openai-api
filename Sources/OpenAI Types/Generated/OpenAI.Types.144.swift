@@ -21,12 +21,12 @@ extension OpenAI.ResponsesUserInputContent {
                 if json.isObject && json["type"] == .string("input_text") { return .inputTextContentParam(try OpenAI.InputTextContentParam.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("input_image") { return .inputImageContentParamAutoParam(try OpenAI.InputImageContentParamAutoParam.coder.parse(json: json)) }
                 if json.isObject && json["type"] == .string("input_file") { return .inputFileContentParam(try OpenAI.InputFileContentParam.coder.parse(json: json)) }
-                if true {
+                if json.isObject {
                     do throws(JSON.Error) {
                         return .inputAudioParam(try OpenAI.InputAudioParam.coder.parse(json: json))
                     } catch {}
                 }
-                if true { return .videoReferenceParam(try OpenAI.VideoReferenceParam.coder.parse(json: json)) }
+                if json.isObject { return .videoReferenceParam(try OpenAI.VideoReferenceParam.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

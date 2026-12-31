@@ -1,18 +1,32 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoFrameOptions: Hashable, Sendable, JSON.Coded {
-        public var fps: Double
-        public var size: OpenAI.BetaVideoDimensions?
-        public var crop: OpenAI.BetaVideoCrop?
+    public enum BetaMCPToolCallError: Hashable, Sendable, JSON.Coded {
+        indirect case betaMcpProtocolError(OpenAI.BetaMCPProtocolError)
+        indirect case betaMcpToolExecutionError(OpenAI.BetaMCPToolExecutionError)
+        indirect case betaHttpError(OpenAI.BetaHTTPError)
+        case other(JSON)
+    }
+}
 
-        public init(fps: Double, size: OpenAI.BetaVideoDimensions? = nil, crop: OpenAI.BetaVideoCrop? = nil) {
-            self.fps = fps
-            self.size = size
-            self.crop = crop
-        }
+extension OpenAI.BetaMCPToolCallError {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("mcp_protocol_error") { return .betaMcpProtocolError(try OpenAI.BetaMCPProtocolError.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("http_error") { return .betaHttpError(try OpenAI.BetaHTTPError.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("mcp_tool_execution_error") { return .betaMcpToolExecutionError(try OpenAI.BetaMCPToolExecutionError.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaMcpProtocolError(let value): try OpenAI.BetaMCPProtocolError.coder.json(value)
+                case .betaMcpToolExecutionError(let value): try OpenAI.BetaMCPToolExecutionError.coder.json(value)
+                case .betaHttpError(let value): try OpenAI.BetaHTTPError.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

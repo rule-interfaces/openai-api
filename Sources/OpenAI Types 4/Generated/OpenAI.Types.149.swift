@@ -5,68 +5,111 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaCustomToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaCustomToolCall.TypeValue
-        public var callId: String
+    public struct BetaMCPToolCall: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaMCPToolCall.TypeValue
+        public var id: String
+        public var serverLabel: String
         public var name: String
-        public var input: String
+        public var arguments: String
         public var agent: OpenAI.BetaAgentTag?
-        public var id: String?
-        public var caller: OpenAI.BetaToolCallCaller?
-        public var namespace: String?
-        public var async: Bool?
+        public var output: String?
+        public var error: OpenAI.BetaMCPToolCallError?
+        public var status: OpenAI.BetaMCPToolCall.Status?
+        public var approvalRequestId: String?
 
         public init(
-            callId: String,
+            id: String,
+            serverLabel: String,
             name: String,
-            input: String,
+            arguments: String,
             agent: OpenAI.BetaAgentTag? = nil,
-            id: String? = nil,
-            caller: OpenAI.BetaToolCallCaller? = nil,
-            namespace: String? = nil,
-            async: Bool? = nil
+            output: String? = nil,
+            error: OpenAI.BetaMCPToolCallError? = nil,
+            status: OpenAI.BetaMCPToolCall.Status? = nil,
+            approvalRequestId: String? = nil
         ) {
-            self.callId = callId
-            self.name = name
-            self.input = input
-            self.agent = agent
             self.id = id
-            self.caller = caller
-            self.namespace = namespace
-            self.async = async
-            self.type = .customToolCall
+            self.serverLabel = serverLabel
+            self.name = name
+            self.arguments = arguments
+            self.agent = agent
+            self.output = output
+            self.error = error
+            self.status = status
+            self.approvalRequestId = approvalRequestId
+            self.type = .mcpCall
         }
 
         private init(
-            type: OpenAI.BetaCustomToolCall.TypeValue,
-            callId: String,
+            type: OpenAI.BetaMCPToolCall.TypeValue,
+            id: String,
+            serverLabel: String,
             name: String,
-            input: String,
+            arguments: String,
             agent: OpenAI.BetaAgentTag?,
-            id: String?,
-            caller: OpenAI.BetaToolCallCaller?,
-            namespace: String?,
-            async: Bool?
+            output: String?,
+            error: OpenAI.BetaMCPToolCallError?,
+            status: OpenAI.BetaMCPToolCall.Status?,
+            approvalRequestId: String?
         ) {
             self.type = type
-            self.callId = callId
-            self.name = name
-            self.input = input
-            self.agent = agent
             self.id = id
-            self.caller = caller
-            self.namespace = namespace
-            self.async = async
+            self.serverLabel = serverLabel
+            self.name = name
+            self.arguments = arguments
+            self.agent = agent
+            self.output = output
+            self.error = error
+            self.status = status
+            self.approvalRequestId = approvalRequestId
         }
     }
 }
 
-extension OpenAI.BetaCustomToolCall.TypeValue {
+extension OpenAI.BetaMCPToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaCustomToolCall {
+extension OpenAI.BetaMCPToolCall.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
+            case "calling": .calling
+            case "failed": .failed
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
+        case .calling: "calling"
+        case .failed: "failed"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.BetaMCPToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case customToolCall = "custom_tool_call"
+        case mcpCall = "mcp_call"
+    }
+}
+
+extension OpenAI.BetaMCPToolCall {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
+        case calling
+        case failed
+        case other(String)
     }
 }

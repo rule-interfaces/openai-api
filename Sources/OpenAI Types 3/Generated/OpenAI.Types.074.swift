@@ -4,32 +4,81 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaWebSearchPreviewTool: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.BetaWebSearchPreviewTool.TypeValue
-        public var userLocation: OpenAI.BetaApproximateLocation?
-        public var searchContextSize: OpenAI.BetaWebSearchPreviewTool.SearchContextSize?
-        public var searchContentTypes: [OpenAI.BetaWebSearchPreviewTool.SearchContentTypes]?
+    public struct BetaCustomToolParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaCustomToolParam.TypeValue
+        public var name: String
+        public var async: Bool?
+        public var description: String?
+        public var format: OpenAI.BetaCustomToolParam.Format?
+        public var deferLoading: Bool?
+        public var allowedCallers: [OpenAI.BetaCustomToolParam.AllowedCallers]?
 
         public init(
-            type: OpenAI.BetaWebSearchPreviewTool.TypeValue,
-            userLocation: OpenAI.BetaApproximateLocation? = nil,
-            searchContextSize: OpenAI.BetaWebSearchPreviewTool.SearchContextSize? = nil,
-            searchContentTypes: [OpenAI.BetaWebSearchPreviewTool.SearchContentTypes]? = nil
+            name: String,
+            async: Bool? = nil,
+            description: String? = nil,
+            format: OpenAI.BetaCustomToolParam.Format? = nil,
+            deferLoading: Bool? = nil,
+            allowedCallers: [OpenAI.BetaCustomToolParam.AllowedCallers]? = nil
+        ) {
+            self.name = name
+            self.async = async
+            self.description = description
+            self.format = format
+            self.deferLoading = deferLoading
+            self.allowedCallers = allowedCallers
+            self.type = .custom
+        }
+
+        private init(
+            type: OpenAI.BetaCustomToolParam.TypeValue,
+            name: String,
+            async: Bool?,
+            description: String?,
+            format: OpenAI.BetaCustomToolParam.Format?,
+            deferLoading: Bool?,
+            allowedCallers: [OpenAI.BetaCustomToolParam.AllowedCallers]?
         ) {
             self.type = type
-            self.userLocation = userLocation
-            self.searchContextSize = searchContextSize
-            self.searchContentTypes = searchContentTypes
+            self.name = name
+            self.async = async
+            self.description = description
+            self.format = format
+            self.deferLoading = deferLoading
+            self.allowedCallers = allowedCallers
         }
     }
 }
 
-extension OpenAI.BetaWebSearchPreviewTool.TypeValue {
+extension OpenAI.BetaCustomToolParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaCustomToolParam.Format {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("grammar") { return .betaCustomGrammarFormatParam(try OpenAI.BetaCustomGrammarFormatParam.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("text") { return .betaCustomTextFormatParam(try OpenAI.BetaCustomTextFormatParam.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaCustomTextFormatParam(let value): try OpenAI.BetaCustomTextFormatParam.coder.json(value)
+                case .betaCustomGrammarFormatParam(let value): try OpenAI.BetaCustomGrammarFormatParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension OpenAI.BetaCustomToolParam.AllowedCallers {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "web_search_preview": .webSearchPreview
-            case "web_search_preview_2025_03_11": .webSearchPreview20250311
+            case "direct": .direct
+            case "programmatic": .programmatic
             default: .other(rawValue)
             }
     }
@@ -38,78 +87,31 @@ extension OpenAI.BetaWebSearchPreviewTool.TypeValue {
 
     public var description: String {
         switch self {
-        case .webSearchPreview: "web_search_preview"
-        case .webSearchPreview20250311: "web_search_preview_2025_03_11"
+        case .direct: "direct"
+        case .programmatic: "programmatic"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaWebSearchPreviewTool.SearchContextSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .other(let value): value
-        }
+extension OpenAI.BetaCustomToolParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case custom
     }
 }
 
-extension OpenAI.BetaWebSearchPreviewTool.SearchContentTypes {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "text": .text
-            case "image": .image
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .text: "text"
-        case .image: "image"
-        case .other(let value): value
-        }
+extension OpenAI.BetaCustomToolParam {
+    public enum Format: Hashable, Sendable, JSON.Coded {
+        indirect case betaCustomTextFormatParam(OpenAI.BetaCustomTextFormatParam)
+        indirect case betaCustomGrammarFormatParam(OpenAI.BetaCustomGrammarFormatParam)
+        case other(JSON)
     }
 }
 
-extension OpenAI.BetaWebSearchPreviewTool {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case webSearchPreview
-        case webSearchPreview20250311
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaWebSearchPreviewTool {
-    public enum SearchContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaWebSearchPreviewTool {
-    public enum SearchContentTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case text
-        case image
+extension OpenAI.BetaCustomToolParam {
+    public enum AllowedCallers: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case direct
+        case programmatic
         case other(String)
     }
 }

@@ -4,34 +4,11 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct HostedSkillParamInline: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.HostedSkillParamInline.TypeValue
-        public var name: String
-        public var description: String
-        public var source: OpenAI.InlineCapabilitySourceParamBase64
+    public struct WorkflowTracingParam: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
 
-        public init(name: String, description: String, source: OpenAI.InlineCapabilitySourceParamBase64) {
-            self.name = name
-            self.description = description
-            self.source = source
-            self.type = .inline
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
         }
-
-        private init(type: OpenAI.HostedSkillParamInline.TypeValue, name: String, description: String, source: OpenAI.InlineCapabilitySourceParamBase64) {
-            self.type = type
-            self.name = name
-            self.description = description
-            self.source = source
-        }
-    }
-}
-
-extension OpenAI.HostedSkillParamInline.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.HostedSkillParamInline {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inline
     }
 }

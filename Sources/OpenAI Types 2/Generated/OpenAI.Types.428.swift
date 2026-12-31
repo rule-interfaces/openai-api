@@ -4,15 +4,31 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveLocalSkillParam: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var description: String
-        public var path: String
+    public struct LiveSkillReferenceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSkillReferenceParam.TypeValue
+        public var skillId: String
+        public var version: String?
 
-        public init(name: String, description: String, path: String) {
-            self.name = name
-            self.description = description
-            self.path = path
+        public init(skillId: String, version: String? = nil) {
+            self.skillId = skillId
+            self.version = version
+            self.type = .skillReference
         }
+
+        private init(type: OpenAI.LiveSkillReferenceParam.TypeValue, skillId: String, version: String?) {
+            self.type = type
+            self.skillId = skillId
+            self.version = version
+        }
+    }
+}
+
+extension OpenAI.LiveSkillReferenceParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.LiveSkillReferenceParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case skillReference = "skill_reference"
     }
 }

@@ -34,7 +34,7 @@ extension OpenAI.RunStepDetailsToolCallsFunctionObject {
 }
 
 extension OpenAI.RunStepDetailsToolCallsFunctionObject {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Function: Hashable, Sendable, JSON.Coded {
         public var name: String
         public var arguments: String

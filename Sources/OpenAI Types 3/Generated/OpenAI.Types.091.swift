@@ -8,63 +8,54 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputFileContentParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.InputFileContentParam.TypeValue
+    public struct InputImageContentParamAutoParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.InputImageContentParamAutoParam.TypeValue
+        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var fileId: String?
-        public var filename: String?
-        public var fileData: String?
-        public var fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var detail: OpenAI.InputFileContentParam.Detail?
+        public var detail: OpenAI.InputImageContentParamAutoParam.Detail?
         public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
 
         public init(
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             fileId: String? = nil,
-            filename: String? = nil,
-            fileData: String? = nil,
-            fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            detail: OpenAI.InputFileContentParam.Detail? = nil,
+            detail: OpenAI.InputImageContentParamAutoParam.Detail? = nil,
             promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil
         ) {
+            self.imageUrl = imageUrl
             self.fileId = fileId
-            self.filename = filename
-            self.fileData = fileData
-            self.fileUrl = fileUrl
             self.detail = detail
             self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputFile
+            self.type = .inputImage
         }
 
         private init(
-            type: OpenAI.InputFileContentParam.TypeValue,
+            type: OpenAI.InputImageContentParamAutoParam.TypeValue,
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
             fileId: String?,
-            filename: String?,
-            fileData: String?,
-            fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
-            detail: OpenAI.InputFileContentParam.Detail?,
+            detail: OpenAI.InputImageContentParamAutoParam.Detail?,
             promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
         ) {
             self.type = type
+            self.imageUrl = imageUrl
             self.fileId = fileId
-            self.filename = filename
-            self.fileData = fileData
-            self.fileUrl = fileUrl
             self.detail = detail
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.InputFileContentParam.TypeValue {
+extension OpenAI.InputImageContentParamAutoParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InputFileContentParam.Detail {
+extension OpenAI.InputImageContentParamAutoParam.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
             case "low": .low
             case "high": .high
+            case "auto": .auto
+            case "original": .original
             default: .other(rawValue)
             }
     }
@@ -73,25 +64,27 @@ extension OpenAI.InputFileContentParam.Detail {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
         case .low: "low"
         case .high: "high"
+        case .auto: "auto"
+        case .original: "original"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.InputFileContentParam {
+extension OpenAI.InputImageContentParamAutoParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputFile = "input_file"
+        case inputImage = "input_image"
     }
 }
 
-extension OpenAI.InputFileContentParam {
+extension OpenAI.InputImageContentParamAutoParam {
     public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
         case low
         case high
+        case auto
+        case original
         case other(String)
     }
 }

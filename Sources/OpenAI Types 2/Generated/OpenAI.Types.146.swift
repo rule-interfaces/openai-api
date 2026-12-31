@@ -4,40 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseRefusalDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseRefusalDeltaEvent.TypeValue
+    public struct ResponseRefusalDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseRefusalDoneEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var contentIndex: Int64
-        public var delta: String
+        public var refusal: String
         public var sequenceNumber: Int64
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64) {
+        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, refusal: String, sequenceNumber: Int64) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.contentIndex = contentIndex
-            self.delta = delta
+            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
-            self.type = .responseRefusalDelta
+            self.type = .responseRefusalDone
         }
 
-        private init(type: OpenAI.ResponseRefusalDeltaEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseRefusalDoneEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, refusal: String, sequenceNumber: Int64) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.contentIndex = contentIndex
-            self.delta = delta
+            self.refusal = refusal
             self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseRefusalDeltaEvent.TypeValue {
+extension OpenAI.ResponseRefusalDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseRefusalDeltaEvent {
+extension OpenAI.ResponseRefusalDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseRefusalDelta = "response.refusal.delta"
+        case responseRefusalDone = "response.refusal.done"
     }
 }

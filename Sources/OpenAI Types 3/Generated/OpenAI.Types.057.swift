@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct OrganizationWebhookEndpointListResource: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.OrganizationWebhookEndpointListResource.Object
         public var data: [OpenAI.OrganizationWebhookEndpointBody]

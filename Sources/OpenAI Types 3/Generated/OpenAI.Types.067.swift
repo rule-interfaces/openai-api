@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct MemoryStoreList: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.MemoryStoreList.Object
         public var data: [OpenAI.MemoryStoreResource]

@@ -5,44 +5,34 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuditLogActor: Hashable, Sendable, JSON.Coded {
-        public var type: OpenAI.AuditLogActor.TypeValue?
-        public var session: OpenAI.AuditLogActorSession?
-        public var apiKey: OpenAI.AuditLogActorApiKey?
+    public struct OutputTextContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.OutputTextContent.TypeValue
+        public var text: String
+        public var annotations: [OpenAI.Annotation]
+        public var logprobs: [OpenAI.LogProb]
 
-        public init(type: OpenAI.AuditLogActor.TypeValue? = nil, session: OpenAI.AuditLogActorSession? = nil, apiKey: OpenAI.AuditLogActorApiKey? = nil) {
+        public init(text: String, annotations: [OpenAI.Annotation], logprobs: [OpenAI.LogProb]) {
+            self.text = text
+            self.annotations = annotations
+            self.logprobs = logprobs
+            self.type = .outputText
+        }
+
+        private init(type: OpenAI.OutputTextContent.TypeValue, text: String, annotations: [OpenAI.Annotation], logprobs: [OpenAI.LogProb]) {
             self.type = type
-            self.session = session
-            self.apiKey = apiKey
+            self.text = text
+            self.annotations = annotations
+            self.logprobs = logprobs
         }
     }
 }
 
-extension OpenAI.AuditLogActor.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "session": .session
-            case "api_key": .apiKey
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .session: "session"
-        case .apiKey: "api_key"
-        case .other(let value): value
-        }
-    }
+extension OpenAI.OutputTextContent.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension OpenAI.AuditLogActor {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case session
-        case apiKey
-        case other(String)
+extension OpenAI.OutputTextContent {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case outputText = "output_text"
     }
 }

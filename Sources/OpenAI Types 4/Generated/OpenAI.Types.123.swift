@@ -1,79 +1,59 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_3
+public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionInputFunctionCallOutput: Hashable, Sendable, JSON.Coded {
-        public var callId: String
-        public var output: OpenAI.DecisionInputToolOutputContent
-        public let type: OpenAI.DecisionInputFunctionCallOutput.TypeValue
-        public var id: String?
-        public var status: OpenAI.DecisionInputFunctionCallOutput.Status?
+    @Coded(keys: .snake)
+    public struct VectorStoreSearchResultItem: Hashable, Sendable, JSON.Coded {
+        public var fileId: String
+        public var filename: String
+        public var score: Double
+        public var content: [OpenAI.VectorStoreSearchResultContentObject]
+        public var attributes: [String: OpenAI.VectorStoreSearchResultItem.Attributes]?
 
-        public init(callId: String, output: OpenAI.DecisionInputToolOutputContent, id: String? = nil, status: OpenAI.DecisionInputFunctionCallOutput.Status? = nil) {
-            self.callId = callId
-            self.output = output
-            self.id = id
-            self.status = status
-            self.type = .functionCallOutput
-        }
-
-        private init(
-            callId: String,
-            output: OpenAI.DecisionInputToolOutputContent,
-            type: OpenAI.DecisionInputFunctionCallOutput.TypeValue,
-            id: String?,
-            status: OpenAI.DecisionInputFunctionCallOutput.Status?
+        public init(
+            fileId: String,
+            filename: String,
+            score: Double,
+            content: [OpenAI.VectorStoreSearchResultContentObject],
+            attributes: [String: OpenAI.VectorStoreSearchResultItem.Attributes]? = nil
         ) {
-            self.callId = callId
-            self.output = output
-            self.type = type
-            self.id = id
-            self.status = status
+            self.fileId = fileId
+            self.filename = filename
+            self.score = score
+            self.content = content
+            self.attributes = attributes
         }
     }
 }
 
-extension OpenAI.DecisionInputFunctionCallOutput.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
-            default: .other(rawValue)
+extension OpenAI.VectorStoreSearchResultItem.Attributes {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension OpenAI.DecisionInputFunctionCallOutput.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.DecisionInputFunctionCallOutput {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
-        case other(String)
-    }
-}
-
-extension OpenAI.DecisionInputFunctionCallOutput {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case functionCallOutput = "function_call_output"
+extension OpenAI.VectorStoreSearchResultItem {
+    public enum Attributes: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        indirect case flag(Bool)
+        case other(JSON)
     }
 }

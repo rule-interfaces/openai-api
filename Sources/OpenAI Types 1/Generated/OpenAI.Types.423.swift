@@ -3,28 +3,28 @@ public import JSON_Macros
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct InputContentResourceInputText: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.InputContentResourceInputText.TypeValue
-        public var text: String
+    public struct InputContentResourceInputImage: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.InputContentResourceInputImage.TypeValue
+        public var imageUrl: String
 
-        public init(text: String) {
-            self.text = text
-            self.type = .inputText
+        public init(imageUrl: String) {
+            self.imageUrl = imageUrl
+            self.type = .inputImage
         }
 
-        private init(type: OpenAI.InputContentResourceInputText.TypeValue, text: String) {
+        private init(type: OpenAI.InputContentResourceInputImage.TypeValue, imageUrl: String) {
             self.type = type
-            self.text = text
+            self.imageUrl = imageUrl
         }
     }
 }
 
-extension OpenAI.InputContentResourceInputText.TypeValue {
+extension OpenAI.InputContentResourceInputImage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.InputContentResourceInputText {
+extension OpenAI.InputContentResourceInputImage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputText = "input_text"
+        case inputImage = "input_image"
     }
 }

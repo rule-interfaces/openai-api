@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ChatCompletionTokenLogprob: Hashable, Sendable, JSON.Coded {
         public var token: String
         public var logprob: Double
@@ -19,7 +19,7 @@ extension OpenAI {
 }
 
 extension OpenAI.ChatCompletionTokenLogprob {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct TopLogprobs: Hashable, Sendable, JSON.Coded {
         public var token: String
         public var logprob: Double

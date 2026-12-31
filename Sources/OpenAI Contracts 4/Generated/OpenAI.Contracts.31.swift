@@ -71,7 +71,7 @@ extension OpenAIContracts4.Agents.Sessions.Subagents {
 }
 
 extension OpenAIContracts4.Agents.Sessions.Subagents.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct List: Hashable, Sendable, JSON.Coded {
         public let object: OpenAIContracts4.Agents.Sessions.Subagents.Reply.List.Object
         public var data: [OpenAI.SubagentResource]

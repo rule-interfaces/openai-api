@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ChatCompletionRequestFunctionMessage: Hashable, Sendable, JSON.Coded {
         public let role: OpenAI.ChatCompletionRequestFunctionMessage.Role
         public var name: String

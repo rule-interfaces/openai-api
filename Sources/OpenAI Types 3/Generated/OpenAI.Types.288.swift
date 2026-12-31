@@ -5,38 +5,30 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LiveDecisionScoreQuestionParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.LiveDecisionScoreQuestionParam.TypeValue
-        public var instructions: OpenAI.LiveDecisionScoreQuestionParam.Instructions
-        public var levels: [OpenAI.LiveDecisionScoreLevelParam]
+    public struct LiveDecisionPredicateQuestionParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveDecisionPredicateQuestionParam.TypeValue
+        public var instructions: OpenAI.LiveDecisionPredicateQuestionParam.Instructions
         public var name: String?
 
-        public init(instructions: OpenAI.LiveDecisionScoreQuestionParam.Instructions, levels: [OpenAI.LiveDecisionScoreLevelParam], name: String? = nil) {
+        public init(instructions: OpenAI.LiveDecisionPredicateQuestionParam.Instructions, name: String? = nil) {
             self.instructions = instructions
-            self.levels = levels
             self.name = name
-            self.type = .score
+            self.type = .predicate
         }
 
-        private init(
-            type: OpenAI.LiveDecisionScoreQuestionParam.TypeValue,
-            instructions: OpenAI.LiveDecisionScoreQuestionParam.Instructions,
-            levels: [OpenAI.LiveDecisionScoreLevelParam],
-            name: String?
-        ) {
+        private init(type: OpenAI.LiveDecisionPredicateQuestionParam.TypeValue, instructions: OpenAI.LiveDecisionPredicateQuestionParam.Instructions, name: String?) {
             self.type = type
             self.instructions = instructions
-            self.levels = levels
             self.name = name
         }
     }
 }
 
-extension OpenAI.LiveDecisionScoreQuestionParam.TypeValue {
+extension OpenAI.LiveDecisionPredicateQuestionParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.LiveDecisionScoreQuestionParam.Instructions.List {
+extension OpenAI.LiveDecisionPredicateQuestionParam.Instructions.List {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -57,18 +49,18 @@ extension OpenAI.LiveDecisionScoreQuestionParam.Instructions.List {
     }
 }
 
-extension OpenAI.LiveDecisionScoreQuestionParam.Instructions {
+extension OpenAI.LiveDecisionPredicateQuestionParam.Instructions {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isArray { return .list(try JSON.Array(OpenAI.LiveDecisionScoreQuestionParam.Instructions.List.coder).parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(OpenAI.LiveDecisionPredicateQuestionParam.Instructions.List.coder).parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
                 case .text(let value): try String.coder.json(value)
-                case .list(let value): try JSON.Array(OpenAI.LiveDecisionScoreQuestionParam.Instructions.List.coder).json(value)
+                case .list(let value): try JSON.Array(OpenAI.LiveDecisionPredicateQuestionParam.Instructions.List.coder).json(value)
                 case .other(let value): value
                 }
             }
@@ -76,7 +68,7 @@ extension OpenAI.LiveDecisionScoreQuestionParam.Instructions {
     }
 }
 
-extension OpenAI.LiveDecisionScoreQuestionParam.Instructions {
+extension OpenAI.LiveDecisionPredicateQuestionParam.Instructions {
     public enum List: Hashable, Sendable, JSON.Coded {
         indirect case liveDecisionInputTextParam(OpenAI.LiveDecisionInputTextParam)
         indirect case liveDecisionInputImageParam(OpenAI.LiveDecisionInputImageParam)
@@ -85,16 +77,16 @@ extension OpenAI.LiveDecisionScoreQuestionParam.Instructions {
     }
 }
 
-extension OpenAI.LiveDecisionScoreQuestionParam {
+extension OpenAI.LiveDecisionPredicateQuestionParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case score
+        case predicate
     }
 }
 
-extension OpenAI.LiveDecisionScoreQuestionParam {
+extension OpenAI.LiveDecisionPredicateQuestionParam {
     public enum Instructions: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
-        indirect case list([OpenAI.LiveDecisionScoreQuestionParam.Instructions.List])
+        indirect case list([OpenAI.LiveDecisionPredicateQuestionParam.Instructions.List])
         case other(JSON)
     }
 }

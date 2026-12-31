@@ -5,15 +5,15 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct VideoMediaParam: Hashable, Sendable, JSON.Coded {
-        public var frames: [OpenAI.VideoFrameParam]?
-        public var audio: OpenAI.VideoAudioParam?
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
+    public struct VideoFrameOptionsParam: Hashable, Sendable, JSON.Coded {
+        public var fps: Double
+        public var size: OpenAI.VideoDimensionsParam?
+        public var crop: OpenAI.VideoCropParam?
 
-        public init(frames: [OpenAI.VideoFrameParam]? = nil, audio: OpenAI.VideoAudioParam? = nil, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.frames = frames
-            self.audio = audio
-            self.promptCacheBreakpoint = promptCacheBreakpoint
+        public init(fps: Double, size: OpenAI.VideoDimensionsParam? = nil, crop: OpenAI.VideoCropParam? = nil) {
+            self.fps = fps
+            self.size = size
+            self.crop = crop
         }
     }
 }

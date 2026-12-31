@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_2
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PlatformFederationRule: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.PlatformFederationRule.Object
         public var id: String
@@ -109,7 +109,7 @@ extension OpenAI.PlatformFederationRule.AttributeMatchers {
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isString { return .text(try String.coder.parse(json: json)) }
                 if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if true { return .any(try OpenAI.PlatformFederationRule.AttributeMatchers.`Any`.coder.parse(json: json)) }
+                if json.isNumber { return .any(try OpenAI.PlatformFederationRule.AttributeMatchers.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

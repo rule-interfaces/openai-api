@@ -50,6 +50,7 @@ extension OpenAI {
         public var conversation: OpenAI.ResponseConversation?
         public var maxOutputTokens: Int64?
 
+        @inline(never)
         public init(
             model: OpenAI.ModelIdsResponses,
             tools: [OpenAI.Tool],

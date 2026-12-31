@@ -6,78 +6,41 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionInputAssistantMessage: Hashable, Sendable, JSON.Coded {
-        public let role: OpenAI.DecisionInputAssistantMessage.Role
-        public var content: OpenAI.DecisionInputAssistantContent
-        @Absent(OpenAI.DecisionInputAssistantMessage.TypeValue.message)
-        public let type: OpenAI.DecisionInputAssistantMessage.TypeValue
-        public var phase: OpenAI.DecisionInputAssistantMessage.Phase?
+    public struct DecisionInputSystemMessage: Hashable, Sendable, JSON.Coded {
+        public let role: OpenAI.DecisionInputSystemMessage.Role
+        public var content: OpenAI.DecisionInputDeveloperContent
+        @Absent(OpenAI.DecisionInputSystemMessage.TypeValue.message)
+        public let type: OpenAI.DecisionInputSystemMessage.TypeValue
 
-        public init(content: OpenAI.DecisionInputAssistantContent, phase: OpenAI.DecisionInputAssistantMessage.Phase? = nil) {
+        public init(content: OpenAI.DecisionInputDeveloperContent) {
             self.content = content
-            self.phase = phase
-            self.role = .assistant
+            self.role = .system
             self.type = .message
         }
 
-        private init(
-            role: OpenAI.DecisionInputAssistantMessage.Role,
-            content: OpenAI.DecisionInputAssistantContent,
-            type: OpenAI.DecisionInputAssistantMessage.TypeValue,
-            phase: OpenAI.DecisionInputAssistantMessage.Phase?
-        ) {
+        private init(role: OpenAI.DecisionInputSystemMessage.Role, content: OpenAI.DecisionInputDeveloperContent, type: OpenAI.DecisionInputSystemMessage.TypeValue) {
             self.role = role
             self.content = content
             self.type = type
-            self.phase = phase
         }
     }
 }
 
-extension OpenAI.DecisionInputAssistantMessage.Role {
+extension OpenAI.DecisionInputSystemMessage.Role {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DecisionInputAssistantMessage.Phase {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "commentary": .commentary
-            case "final_answer": .finalAnswer
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .commentary: "commentary"
-        case .finalAnswer: "final_answer"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.DecisionInputAssistantMessage.TypeValue {
+extension OpenAI.DecisionInputSystemMessage.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.DecisionInputAssistantMessage {
+extension OpenAI.DecisionInputSystemMessage {
     public enum Role: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case assistant
+        case system
     }
 }
 
-extension OpenAI.DecisionInputAssistantMessage {
-    public enum Phase: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case commentary
-        case finalAnswer
-        case other(String)
-    }
-}
-
-extension OpenAI.DecisionInputAssistantMessage {
+extension OpenAI.DecisionInputSystemMessage {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case message
     }

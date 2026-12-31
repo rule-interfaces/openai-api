@@ -1,20 +1,24 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum ReasoningModeEnum: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case choice(OpenAI.ReasoningModeEnum.Choice)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ResolvedImageOptions: Hashable, Sendable, JSON.Coded {
+        public var contextCompression: OpenAI.ResolvedImageOptions.ContextCompression
+
+        public init(contextCompression: OpenAI.ResolvedImageOptions.ContextCompression) {
+            self.contextCompression = contextCompression
+        }
     }
 }
 
-extension OpenAI.ReasoningModeEnum.Choice {
+extension OpenAI.ResolvedImageOptions.ContextCompression {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "standard": .standard
-            case "pro": .pro
+            case "enabled": .enabled
+            case "disabled": .disabled
             default: .other(rawValue)
             }
     }
@@ -23,36 +27,17 @@ extension OpenAI.ReasoningModeEnum.Choice {
 
     public var description: String {
         switch self {
-        case .standard: "standard"
-        case .pro: "pro"
+        case .enabled: "enabled"
+        case .disabled: "disabled"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.ReasoningModeEnum {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("standard"), .string("pro")].contains(json) { return .choice(try OpenAI.ReasoningModeEnum.Choice.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .choice(let value): try OpenAI.ReasoningModeEnum.Choice.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.ReasoningModeEnum {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case standard
-        case pro
+extension OpenAI.ResolvedImageOptions {
+    public enum ContextCompression: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
         case other(String)
     }
 }

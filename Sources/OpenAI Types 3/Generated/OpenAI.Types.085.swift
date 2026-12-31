@@ -7,63 +7,54 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaInputFileContentParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaInputFileContentParam.TypeValue
+    public struct BetaInputImageContentParamAutoParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaInputImageContentParamAutoParam.TypeValue
+        public var imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var fileId: String?
-        public var filename: String?
-        public var fileData: String?
-        public var fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var detail: OpenAI.BetaInputFileContentParam.Detail?
+        public var detail: OpenAI.BetaInputImageContentParamAutoParam.Detail?
         public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
 
         public init(
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             fileId: String? = nil,
-            filename: String? = nil,
-            fileData: String? = nil,
-            fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            detail: OpenAI.BetaInputFileContentParam.Detail? = nil,
+            detail: OpenAI.BetaInputImageContentParamAutoParam.Detail? = nil,
             promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil
         ) {
+            self.imageUrl = imageUrl
             self.fileId = fileId
-            self.filename = filename
-            self.fileData = fileData
-            self.fileUrl = fileUrl
             self.detail = detail
             self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputFile
+            self.type = .inputImage
         }
 
         private init(
-            type: OpenAI.BetaInputFileContentParam.TypeValue,
+            type: OpenAI.BetaInputImageContentParamAutoParam.TypeValue,
+            imageUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
             fileId: String?,
-            filename: String?,
-            fileData: String?,
-            fileUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
-            detail: OpenAI.BetaInputFileContentParam.Detail?,
+            detail: OpenAI.BetaInputImageContentParamAutoParam.Detail?,
             promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
         ) {
             self.type = type
+            self.imageUrl = imageUrl
             self.fileId = fileId
-            self.filename = filename
-            self.fileData = fileData
-            self.fileUrl = fileUrl
             self.detail = detail
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.BetaInputFileContentParam.TypeValue {
+extension OpenAI.BetaInputImageContentParamAutoParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaInputFileContentParam.Detail {
+extension OpenAI.BetaInputImageContentParamAutoParam.Detail {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "auto": .auto
             case "low": .low
             case "high": .high
+            case "auto": .auto
+            case "original": .original
             default: .other(rawValue)
             }
     }
@@ -72,25 +63,27 @@ extension OpenAI.BetaInputFileContentParam.Detail {
 
     public var description: String {
         switch self {
-        case .auto: "auto"
         case .low: "low"
         case .high: "high"
+        case .auto: "auto"
+        case .original: "original"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaInputFileContentParam {
+extension OpenAI.BetaInputImageContentParamAutoParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputFile = "input_file"
+        case inputImage = "input_image"
     }
 }
 
-extension OpenAI.BetaInputFileContentParam {
+extension OpenAI.BetaInputImageContentParamAutoParam {
     public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
         case low
         case high
+        case auto
+        case original
         case other(String)
     }
 }

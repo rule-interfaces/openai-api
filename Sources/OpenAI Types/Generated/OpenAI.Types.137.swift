@@ -188,7 +188,7 @@ extension OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice {
                 if json.isString && [.string("auto"), .string("none"), .string("required")].contains(json) {
                     return .choice(try OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice.`Any`.coder.parse(json: json)) }
+                if json.isObject { return .any(try OpenAI.LiveResponsesDelegationSettingsInputParam.ToolChoice.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

@@ -2,7 +2,6 @@ public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Multipart
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 
 extension OpenAI.Path.Audio {
     public struct Translations: Sendable {
@@ -15,6 +14,7 @@ extension OpenAI.Path.Audio {
 }
 
 extension OpenAI.Path.Audio.Translations {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         file: HTTP.Body.Multipart.File,
         model: String,

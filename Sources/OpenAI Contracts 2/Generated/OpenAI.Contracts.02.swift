@@ -78,7 +78,7 @@ extension OpenAIContracts2.Responses.InputItems.Request {
 }
 
 extension OpenAIContracts2.Responses.InputItems.Request {
-    public struct ListBetaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListBetaHeaders: Hashable, HTTP.Header.Record {
         public var openaiBeta: [String]?
 
         public init(openaiBeta: [String]? = nil) {

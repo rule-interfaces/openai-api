@@ -5,43 +5,43 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseTextDoneEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseTextDoneEvent.TypeValue
+    public struct ResponseTextDeltaEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseTextDeltaEvent.TypeValue
         public var itemId: String
         public var outputIndex: Int64
         public var contentIndex: Int64
-        public var text: String
+        public var delta: String
         public var sequenceNumber: Int64
         public var logprobs: [OpenAI.ResponseLogProb]
 
-        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, text: String, sequenceNumber: Int64, logprobs: [OpenAI.ResponseLogProb]) {
+        public init(itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64, logprobs: [OpenAI.ResponseLogProb]) {
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.contentIndex = contentIndex
-            self.text = text
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
             self.logprobs = logprobs
-            self.type = .responseOutputTextDone
+            self.type = .responseOutputTextDelta
         }
 
-        private init(type: OpenAI.ResponseTextDoneEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, text: String, sequenceNumber: Int64, logprobs: [OpenAI.ResponseLogProb]) {
+        private init(type: OpenAI.ResponseTextDeltaEvent.TypeValue, itemId: String, outputIndex: Int64, contentIndex: Int64, delta: String, sequenceNumber: Int64, logprobs: [OpenAI.ResponseLogProb]) {
             self.type = type
             self.itemId = itemId
             self.outputIndex = outputIndex
             self.contentIndex = contentIndex
-            self.text = text
+            self.delta = delta
             self.sequenceNumber = sequenceNumber
             self.logprobs = logprobs
         }
     }
 }
 
-extension OpenAI.ResponseTextDoneEvent.TypeValue {
+extension OpenAI.ResponseTextDeltaEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseTextDoneEvent {
+extension OpenAI.ResponseTextDeltaEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseOutputTextDone = "response.output_text.done"
+        case responseOutputTextDelta = "response.output_text.delta"
     }
 }

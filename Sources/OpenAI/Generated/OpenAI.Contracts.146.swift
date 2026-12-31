@@ -1,7 +1,6 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_3
 public import OpenAI_Types_4
 public import OpenAI_Types_5
@@ -17,6 +16,7 @@ extension OpenAI.Path.Threads {
 }
 
 extension OpenAI.Path.Threads.Runs {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         assistantId: String,
         thread: OpenAI.CreateThreadRequest? = nil,
@@ -55,6 +55,7 @@ extension OpenAI.Path.Threads.Runs {
         )
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func createStream(
         assistantId: String,
         thread: OpenAI.CreateThreadRequest? = nil,

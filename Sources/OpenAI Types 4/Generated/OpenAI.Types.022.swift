@@ -5,31 +5,31 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateCSAMModerationResponse: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public let model: OpenAI.CreateCSAMModerationResponse.Model
-        public var results: [OpenAI.CSAMModerationResult]
+    public struct LiveSIPTransport: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.LiveSIPTransport.TypeValue
+        public var destination: String
+        public var trunk: OpenAI.LiveSIPTrunk
 
-        public init(id: String, results: [OpenAI.CSAMModerationResult]) {
-            self.id = id
-            self.results = results
-            self.model = .omniModerationCsamLatest
+        public init(destination: String, trunk: OpenAI.LiveSIPTrunk) {
+            self.destination = destination
+            self.trunk = trunk
+            self.type = .sip
         }
 
-        private init(id: String, model: OpenAI.CreateCSAMModerationResponse.Model, results: [OpenAI.CSAMModerationResult]) {
-            self.id = id
-            self.model = model
-            self.results = results
+        private init(type: OpenAI.LiveSIPTransport.TypeValue, destination: String, trunk: OpenAI.LiveSIPTrunk) {
+            self.type = type
+            self.destination = destination
+            self.trunk = trunk
         }
     }
 }
 
-extension OpenAI.CreateCSAMModerationResponse.Model {
+extension OpenAI.LiveSIPTransport.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.CreateCSAMModerationResponse {
-    public enum Model: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case omniModerationCsamLatest = "omni-moderation-csam-latest"
+extension OpenAI.LiveSIPTransport {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case sip
     }
 }

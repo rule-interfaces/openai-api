@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DoubleClickAction: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.DoubleClickAction.TypeValue
         public var x: Int64

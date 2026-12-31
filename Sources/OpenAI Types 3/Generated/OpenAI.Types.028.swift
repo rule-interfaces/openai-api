@@ -119,7 +119,7 @@ extension OpenAI.EvalRunOutputItem {
 }
 
 extension OpenAI.EvalRunOutputItem {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Sample: Hashable, Sendable, JSON.Coded {
         public var input: [OpenAI.EvalRunOutputItem.Sample.Input]
         public var output: [OpenAI.EvalRunOutputItem.Sample.Output]

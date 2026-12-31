@@ -14,7 +14,7 @@ extension OpenAI {
 
 extension OpenAI {
     public static func has(_ json: JSON, _ keys: [String]) -> Bool {
-        let present = Set((json.object ?? []).map(\.key))
+        let present = Swift.Set((json.object ?? []).map(\.key))
         return keys.allSatisfy(present.contains)
     }
 }
@@ -61,12 +61,11 @@ extension OpenAI {
 
 extension OpenAI.Alternatives: JSON.Coding {
     public typealias Input = JSON.Span.Stream
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> Output { try read(try JSON.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing Output, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing Output, into buffer: inout Buffer) throws(JSON.Error) {
         JSON.Encode.encode(try write(copy output).value, into: &buffer)
     }
 }
@@ -105,12 +104,10 @@ extension OpenAI.Encoded.Fields {
     }
 
     public func serialize(_ output: borrowing OpenAI.Encoded<Value>, into buffer: inout Form.Node) throws(Form.Error) {
-        var bytes: [UInt8] = []
         do throws(JSON.Error) {
-            JSON.Encode.encode(try output.value.json.value, into: &bytes)
+            buffer = .value(try output.value.json.serialize())
         } catch {
             throw .invalid(path: [], value: "\(Value.self)", expected: "a value that has JSON")
         }
-        buffer = .value(String(decoding: bytes, as: UTF8.self))
     }
 }

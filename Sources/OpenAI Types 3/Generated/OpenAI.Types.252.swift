@@ -1,31 +1,34 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum FunctionShellCallOutputOutcomeParam: Hashable, Sendable, JSON.Coded {
-        indirect case functionShellCallOutputTimeoutOutcomeParam(OpenAI.FunctionShellCallOutputTimeoutOutcomeParam)
-        indirect case functionShellCallOutputExitOutcomeParam(OpenAI.FunctionShellCallOutputExitOutcomeParam)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct DragParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.DragParam.TypeValue
+        public var path: [OpenAI.CoordParam]
+        public var keys: [String]?
+
+        public init(path: [OpenAI.CoordParam], keys: [String]? = nil) {
+            self.path = path
+            self.keys = keys
+            self.type = .drag
+        }
+
+        private init(type: OpenAI.DragParam.TypeValue, path: [OpenAI.CoordParam], keys: [String]?) {
+            self.type = type
+            self.path = path
+            self.keys = keys
+        }
     }
 }
 
-extension OpenAI.FunctionShellCallOutputOutcomeParam {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("exit") { return .functionShellCallOutputExitOutcomeParam(try OpenAI.FunctionShellCallOutputExitOutcomeParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("timeout") {
-                    return .functionShellCallOutputTimeoutOutcomeParam(try OpenAI.FunctionShellCallOutputTimeoutOutcomeParam.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .functionShellCallOutputTimeoutOutcomeParam(let value): try OpenAI.FunctionShellCallOutputTimeoutOutcomeParam.coder.json(value)
-                case .functionShellCallOutputExitOutcomeParam(let value): try OpenAI.FunctionShellCallOutputExitOutcomeParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.DragParam.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.DragParam {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case drag
     }
 }

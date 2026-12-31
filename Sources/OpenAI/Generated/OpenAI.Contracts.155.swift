@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_4
-public import OpenAI_Types
 public import OpenAI_Types_1
 public import OpenAI_Types_2
 public import OpenAI_Types_5
@@ -15,10 +14,12 @@ extension OpenAI.Path {
 }
 
 extension OpenAI.Path.Videos {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(limit: Int64? = nil, order: OpenAIContracts4.Videos.Request.ListQuery.Order? = nil, after: String? = nil) async throws(OpenAI.Failure) -> OpenAI.VideoListResource {
         try await self.contract.videos.list(OpenAIContracts4.Videos.Request.ListQuery(limit: limit, order: order, after: after))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func create(
         prompt: String,
         model: OpenAI.VideoModel? = nil,

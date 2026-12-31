@@ -5,17 +5,13 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MisalignmentErrorDetailsResource: Hashable, Sendable, JSON.Coded {
-        public var reviewTarget: String?
-        public var errorType: OpenAI.MisalignmentErrorType?
-        public var detailedExplanation: String?
-        public var steer: OpenAI.MisalignmentSteer?
+    public struct ModerationPolicyParam: Hashable, Sendable, JSON.Coded {
+        public var input: OpenAI.ModerationConfigParam?
+        public var output: OpenAI.ModerationConfigParam?
 
-        public init(reviewTarget: String? = nil, errorType: OpenAI.MisalignmentErrorType? = nil, detailedExplanation: String? = nil, steer: OpenAI.MisalignmentSteer? = nil) {
-            self.reviewTarget = reviewTarget
-            self.errorType = errorType
-            self.detailedExplanation = detailedExplanation
-            self.steer = steer
+        public init(input: OpenAI.ModerationConfigParam? = nil, output: OpenAI.ModerationConfigParam? = nil) {
+            self.input = input
+            self.output = output
         }
     }
 }

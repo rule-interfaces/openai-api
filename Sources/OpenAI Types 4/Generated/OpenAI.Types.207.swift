@@ -5,56 +5,90 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaVideoReadCallOutputItemParam: Hashable, Sendable, JSON.Coded {
+    public struct BetaVideoReadCallItemParam: Hashable, Sendable, JSON.Coded {
         public var callId: String
-        public let type: OpenAI.BetaVideoReadCallOutputItemParam.TypeValue
-        public var execution: OpenAI.BetaVideoReadCallOutputItemParam.Execution
-        public let status: OpenAI.BetaVideoReadCallOutputItemParam.Status
-        public var output: OpenAI.BetaVideoReadCallOutputItemParam.Output
+        public let type: OpenAI.BetaVideoReadCallItemParam.TypeValue
+        public var id: String
+        public let status: OpenAI.BetaVideoReadCallItemParam.Status
+        public var execution: OpenAI.BetaVideoReadCallItemParam.Execution
+        public var startSeconds: Double
+        public var endSeconds: Double
+        public var modalities: [OpenAI.BetaVideoReadCallItemParam.Modalities]
         public var agent: OpenAI.BetaAgentTagParam?
-        public var id: String?
+        public var videoId: String?
+        public var fileId: String?
+        public var compression: Double?
+        public var frames: OpenAI.BetaVideoFrameOptionsParam?
 
         public init(
             callId: String,
-            execution: OpenAI.BetaVideoReadCallOutputItemParam.Execution,
-            output: OpenAI.BetaVideoReadCallOutputItemParam.Output,
+            id: String,
+            execution: OpenAI.BetaVideoReadCallItemParam.Execution,
+            startSeconds: Double,
+            endSeconds: Double,
+            modalities: [OpenAI.BetaVideoReadCallItemParam.Modalities],
             agent: OpenAI.BetaAgentTagParam? = nil,
-            id: String? = nil
+            videoId: String? = nil,
+            fileId: String? = nil,
+            compression: Double? = nil,
+            frames: OpenAI.BetaVideoFrameOptionsParam? = nil
         ) {
             self.callId = callId
-            self.execution = execution
-            self.output = output
-            self.agent = agent
             self.id = id
-            self.type = .videoReadCallOutput
+            self.execution = execution
+            self.startSeconds = startSeconds
+            self.endSeconds = endSeconds
+            self.modalities = modalities
+            self.agent = agent
+            self.videoId = videoId
+            self.fileId = fileId
+            self.compression = compression
+            self.frames = frames
+            self.type = .videoReadCall
             self.status = .completed
         }
 
         private init(
             callId: String,
-            type: OpenAI.BetaVideoReadCallOutputItemParam.TypeValue,
-            execution: OpenAI.BetaVideoReadCallOutputItemParam.Execution,
-            status: OpenAI.BetaVideoReadCallOutputItemParam.Status,
-            output: OpenAI.BetaVideoReadCallOutputItemParam.Output,
+            type: OpenAI.BetaVideoReadCallItemParam.TypeValue,
+            id: String,
+            status: OpenAI.BetaVideoReadCallItemParam.Status,
+            execution: OpenAI.BetaVideoReadCallItemParam.Execution,
+            startSeconds: Double,
+            endSeconds: Double,
+            modalities: [OpenAI.BetaVideoReadCallItemParam.Modalities],
             agent: OpenAI.BetaAgentTagParam?,
-            id: String?
+            videoId: String?,
+            fileId: String?,
+            compression: Double?,
+            frames: OpenAI.BetaVideoFrameOptionsParam?
         ) {
             self.callId = callId
             self.type = type
-            self.execution = execution
-            self.status = status
-            self.output = output
-            self.agent = agent
             self.id = id
+            self.status = status
+            self.execution = execution
+            self.startSeconds = startSeconds
+            self.endSeconds = endSeconds
+            self.modalities = modalities
+            self.agent = agent
+            self.videoId = videoId
+            self.fileId = fileId
+            self.compression = compression
+            self.frames = frames
         }
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutputItemParam.TypeValue {
+extension OpenAI.BetaVideoReadCallItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaVideoReadCallOutputItemParam.Execution {
+extension OpenAI.BetaVideoReadCallItemParam.Status {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.BetaVideoReadCallItemParam.Execution {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -75,36 +109,40 @@ extension OpenAI.BetaVideoReadCallOutputItemParam.Execution {
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutputItemParam.Status {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaVideoReadCallOutputItemParam.Output {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .betaVideoMediaParam(try OpenAI.BetaVideoMediaParam.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaVideoMediaParam(let value): try OpenAI.BetaVideoMediaParam.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.BetaVideoReadCallItemParam.Modalities {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "frames": .frames
+            case "audio": .audio
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .frames: "frames"
+        case .audio: "audio"
+        case .other(let value): value
+        }
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutputItemParam {
+extension OpenAI.BetaVideoReadCallItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case videoReadCallOutput = "video_read_call_output"
+        case videoReadCall = "video_read_call"
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutputItemParam {
+extension OpenAI.BetaVideoReadCallItemParam {
+    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case completed
+    }
+}
+
+extension OpenAI.BetaVideoReadCallItemParam {
     public enum Execution: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case client
         case server
@@ -112,16 +150,10 @@ extension OpenAI.BetaVideoReadCallOutputItemParam {
     }
 }
 
-extension OpenAI.BetaVideoReadCallOutputItemParam {
-    public enum Status: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case completed
-    }
-}
-
-extension OpenAI.BetaVideoReadCallOutputItemParam {
-    public enum Output: Hashable, Sendable, JSON.Coded {
-        indirect case betaVideoMediaParam(OpenAI.BetaVideoMediaParam)
-        indirect case text(String)
-        case other(JSON)
+extension OpenAI.BetaVideoReadCallItemParam {
+    public enum Modalities: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case frames
+        case audio
+        case other(String)
     }
 }

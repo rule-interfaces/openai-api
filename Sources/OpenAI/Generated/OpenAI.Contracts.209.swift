@@ -1,7 +1,6 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import OpenAI_Contracts_2
-public import OpenAI_Types
 
 extension OpenAI.Path {
     public struct Response: Sendable {
@@ -15,15 +14,30 @@ extension OpenAI.Path {
 }
 
 extension OpenAI.Path.Response {
-    public func getBeta(_ query: OpenAIContracts2.Responses.Request.GetBetaQuery, _ headers: OpenAIContracts2.Responses.Request.GetBetaHeaders) async throws(OpenAI.Failure) -> OpenAI.BetaResponse {
-        try await self.contract.responses.getBeta(responseId: self.responseId, query, headers)
+    public func getBeta(
+        include: [OpenAIContracts2.Responses.Request.GetBetaQuery.Include]? = nil,
+        startingAfter: Int64? = nil,
+        includeObfuscation: Bool? = nil,
+        openaiBeta: [String]? = nil
+    ) async throws(OpenAI.Failure) -> OpenAI.BetaResponse {
+        try await self.contract.responses.getBeta(
+            responseId: self.responseId,
+            OpenAIContracts2.Responses.Request.GetBetaQuery(include: include, startingAfter: startingAfter, includeObfuscation: includeObfuscation),
+            OpenAIContracts2.Responses.Request.GetBetaHeaders(openaiBeta: openaiBeta)
+        )
     }
 
     public func getBetaStream(
-        _ query: OpenAIContracts2.Responses.Request.GetBetaQuery,
-        _ headers: OpenAIContracts2.Responses.Request.GetBetaHeaders
+        include: [OpenAIContracts2.Responses.Request.GetBetaQuery.Include]? = nil,
+        startingAfter: Int64? = nil,
+        includeObfuscation: Bool? = nil,
+        openaiBeta: [String]? = nil
     ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.BetaResponseStreamEvent, OpenAI.Failure> {
-        try await self.contract.responses.getBetaStream(responseId: self.responseId, query, headers)
+        try await self.contract.responses.getBetaStream(
+            responseId: self.responseId,
+            OpenAIContracts2.Responses.Request.GetBetaQuery(include: include, startingAfter: startingAfter, includeObfuscation: includeObfuscation),
+            OpenAIContracts2.Responses.Request.GetBetaHeaders(openaiBeta: openaiBeta)
+        )
     }
 
     public func deleteBeta(openaiBeta: [String]? = nil) async throws(OpenAI.Failure) -> OpenAIContracts2.Responses.Reply.DeleteBeta {

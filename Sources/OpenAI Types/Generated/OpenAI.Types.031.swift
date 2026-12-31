@@ -130,7 +130,7 @@ extension OpenAI.FineTuningJob.Error {
 }
 
 extension OpenAI.FineTuningJob.Error {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Code: Hashable, Sendable, JSON.Coded {
         public var code: String
         public var message: String

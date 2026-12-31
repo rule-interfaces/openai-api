@@ -4,87 +4,51 @@ public import JSON
 import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import OpenAI_Types_1
-public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatCompletionRequestMessageContentPartImage: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue
-        public var imageUrl: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl
-        public var promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
+    public struct BetaToolAudioContent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaToolAudioContent.TypeValue
+        public var audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var fileId: String?
+        public var format: OpenAI.BetaReturnedInputAudioFormat?
+        public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
 
-        public init(imageUrl: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl, promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam? = nil) {
-            self.imageUrl = imageUrl
+        public init(
+            audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            fileId: String? = nil,
+            format: OpenAI.BetaReturnedInputAudioFormat? = nil,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil
+        ) {
+            self.audioUrl = audioUrl
+            self.fileId = fileId
+            self.format = format
             self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .imageUrl
+            self.type = .inputAudio
         }
 
         private init(
-            type: OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue,
-            imageUrl: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl,
-            promptCacheBreakpoint: OpenAI.PromptCacheBreakpointParam?
+            type: OpenAI.BetaToolAudioContent.TypeValue,
+            audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
+            fileId: String?,
+            format: OpenAI.BetaReturnedInputAudioFormat?,
+            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
         ) {
             self.type = type
-            self.imageUrl = imageUrl
+            self.audioUrl = audioUrl
+            self.fileId = fileId
+            self.format = format
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartImage.TypeValue {
+extension OpenAI.BetaToolAudioContent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "auto": .auto
-            case "low": .low
-            case "high": .high
-            case "original": .original
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .auto: "auto"
-        case .low: "low"
-        case .high: "high"
-        case .original: "original"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl {
-    public enum Detail: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case auto
-        case low
-        case high
-        case original
-        case other(String)
-    }
-}
-
-extension OpenAI.ChatCompletionRequestMessageContentPartImage {
+extension OpenAI.BetaToolAudioContent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageUrl = "image_url"
-    }
-}
-
-extension OpenAI.ChatCompletionRequestMessageContentPartImage {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ImageUrl: Hashable, Sendable, JSON.Coded {
-        public var url: Coder::Coder.Text<IETF.RFC.`3986`.URI>
-        public var detail: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail?
-
-        public init(url: Coder::Coder.Text<IETF.RFC.`3986`.URI>, detail: OpenAI.ChatCompletionRequestMessageContentPartImage.ImageUrl.Detail? = nil) {
-            self.url = url
-            self.detail = detail
-        }
+        case inputAudio = "input_audio"
     }
 }

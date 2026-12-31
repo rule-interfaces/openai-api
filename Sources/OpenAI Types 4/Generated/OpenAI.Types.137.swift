@@ -1,37 +1,30 @@
 public import JSON
-public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_3
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateVaultCredentialAuthParamEnvironmentVariable: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable.TypeValue
-        public var secretName: String
-        public var secretValue: String
-        public var networking: OpenAI.VaultCredentialNetworkingParam
-
-        public init(secretName: String, secretValue: String, networking: OpenAI.VaultCredentialNetworkingParam) {
-            self.secretName = secretName
-            self.secretValue = secretValue
-            self.networking = networking
-            self.type = .environmentVariable
-        }
-
-        private init(type: OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable.TypeValue, secretName: String, secretValue: String, networking: OpenAI.VaultCredentialNetworkingParam) {
-            self.type = type
-            self.secretName = secretName
-            self.secretValue = secretValue
-            self.networking = networking
-        }
+    public enum AgentEnvironmentResource: Hashable, Sendable, JSON.Coded {
+        indirect case agentEnvironmentResourceNone(OpenAI.AgentEnvironmentResourceNone)
+        indirect case agentEnvironmentResourceOpenaiHosted(OpenAI.AgentEnvironmentResourceOpenaiHosted)
+        case other(JSON)
     }
 }
 
-extension OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.CreateVaultCredentialAuthParamEnvironmentVariable {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case environmentVariable = "environment_variable"
+extension OpenAI.AgentEnvironmentResource {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("openai_hosted") { return .agentEnvironmentResourceOpenaiHosted(try OpenAI.AgentEnvironmentResourceOpenaiHosted.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("none") { return .agentEnvironmentResourceNone(try OpenAI.AgentEnvironmentResourceNone.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .agentEnvironmentResourceNone(let value): try OpenAI.AgentEnvironmentResourceNone.coder.json(value)
+                case .agentEnvironmentResourceOpenaiHosted(let value): try OpenAI.AgentEnvironmentResourceOpenaiHosted.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

@@ -1,30 +1,96 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 public import OpenAI_Types_3
 
 extension OpenAI {
-    public enum AgentEnvironmentResource: Hashable, Sendable, JSON.Coded {
-        indirect case agentEnvironmentResourceNone(OpenAI.AgentEnvironmentResourceNone)
-        indirect case agentEnvironmentResourceOpenaiHosted(OpenAI.AgentEnvironmentResourceOpenaiHosted)
-        case other(JSON)
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PersistedAgentToolConfigParamMcp: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.PersistedAgentToolConfigParamMcp.TypeValue
+        public var serverLabel: String
+        public var transport: OpenAI.PersistedMcpTransportConfigParam
+        public var credentialId: String?
+        public var requestMetadata: JSON?
+        public var allowedTools: [String]?
+        public var required: Bool?
+        public var connectionOrigin: OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin?
+
+        public init(
+            serverLabel: String,
+            transport: OpenAI.PersistedMcpTransportConfigParam,
+            credentialId: String? = nil,
+            requestMetadata: JSON? = nil,
+            allowedTools: [String]? = nil,
+            required: Bool? = nil,
+            connectionOrigin: OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin? = nil
+        ) {
+            self.serverLabel = serverLabel
+            self.transport = transport
+            self.credentialId = credentialId
+            self.requestMetadata = requestMetadata
+            self.allowedTools = allowedTools
+            self.required = required
+            self.connectionOrigin = connectionOrigin
+            self.type = .mcp
+        }
+
+        private init(
+            type: OpenAI.PersistedAgentToolConfigParamMcp.TypeValue,
+            serverLabel: String,
+            transport: OpenAI.PersistedMcpTransportConfigParam,
+            credentialId: String?,
+            requestMetadata: JSON?,
+            allowedTools: [String]?,
+            required: Bool?,
+            connectionOrigin: OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin?
+        ) {
+            self.type = type
+            self.serverLabel = serverLabel
+            self.transport = transport
+            self.credentialId = credentialId
+            self.requestMetadata = requestMetadata
+            self.allowedTools = allowedTools
+            self.required = required
+            self.connectionOrigin = connectionOrigin
+        }
     }
 }
 
-extension OpenAI.AgentEnvironmentResource {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("openai_hosted") { return .agentEnvironmentResourceOpenaiHosted(try OpenAI.AgentEnvironmentResourceOpenaiHosted.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("none") { return .agentEnvironmentResourceNone(try OpenAI.AgentEnvironmentResourceNone.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .agentEnvironmentResourceNone(let value): try OpenAI.AgentEnvironmentResourceNone.coder.json(value)
-                case .agentEnvironmentResourceOpenaiHosted(let value): try OpenAI.AgentEnvironmentResourceOpenaiHosted.coder.json(value)
-                case .other(let value): value
-                }
+extension OpenAI.PersistedAgentToolConfigParamMcp.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.PersistedAgentToolConfigParamMcp.ConnectionOrigin {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "service": .service
+            case "environment": .environment
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .service: "service"
+        case .environment: "environment"
+        case .other(let value): value
+        }
+    }
+}
+
+extension OpenAI.PersistedAgentToolConfigParamMcp {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case mcp
+    }
+}
+
+extension OpenAI.PersistedAgentToolConfigParamMcp {
+    public enum ConnectionOrigin: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case service
+        case environment
+        case other(String)
     }
 }

@@ -5,76 +5,63 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PersistedAgentToolResourceWebSearch: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.PersistedAgentToolResourceWebSearch.TypeValue
-        public var mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode
-        public var contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize
-        public var allowedDomains: [String]?
-        public var location: OpenAI.WebSearchLocationResource?
+    public struct AgentEnvironmentResourceOpenaiHosted: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.AgentEnvironmentResourceOpenaiHosted.TypeValue
+        public var packages: OpenAI.EnvironmentPackagesResource
+        public var containerSize: OpenAI.AgentEnvironmentResourceOpenaiHosted.ContainerSize?
+        public var network: OpenAI.NetworkPolicyResource?
+        public var desktop: OpenAI.DesktopResource?
+        public var skills: [OpenAI.AgentEnvironmentSkillResourceSkillReference]?
+        public var setupCommands: [OpenAI.SetupCommandResource]?
 
         public init(
-            mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode,
-            contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize,
-            allowedDomains: [String]? = nil,
-            location: OpenAI.WebSearchLocationResource? = nil
+            packages: OpenAI.EnvironmentPackagesResource,
+            containerSize: OpenAI.AgentEnvironmentResourceOpenaiHosted.ContainerSize? = nil,
+            network: OpenAI.NetworkPolicyResource? = nil,
+            desktop: OpenAI.DesktopResource? = nil,
+            skills: [OpenAI.AgentEnvironmentSkillResourceSkillReference]? = nil,
+            setupCommands: [OpenAI.SetupCommandResource]? = nil
         ) {
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
-            self.type = .webSearch
+            self.packages = packages
+            self.containerSize = containerSize
+            self.network = network
+            self.desktop = desktop
+            self.skills = skills
+            self.setupCommands = setupCommands
+            self.type = .openaiHosted
         }
 
         private init(
-            type: OpenAI.PersistedAgentToolResourceWebSearch.TypeValue,
-            mode: OpenAI.PersistedAgentToolResourceWebSearch.Mode,
-            contextSize: OpenAI.PersistedAgentToolResourceWebSearch.ContextSize,
-            allowedDomains: [String]?,
-            location: OpenAI.WebSearchLocationResource?
+            type: OpenAI.AgentEnvironmentResourceOpenaiHosted.TypeValue,
+            packages: OpenAI.EnvironmentPackagesResource,
+            containerSize: OpenAI.AgentEnvironmentResourceOpenaiHosted.ContainerSize?,
+            network: OpenAI.NetworkPolicyResource?,
+            desktop: OpenAI.DesktopResource?,
+            skills: [OpenAI.AgentEnvironmentSkillResourceSkillReference]?,
+            setupCommands: [OpenAI.SetupCommandResource]?
         ) {
             self.type = type
-            self.mode = mode
-            self.contextSize = contextSize
-            self.allowedDomains = allowedDomains
-            self.location = location
+            self.packages = packages
+            self.containerSize = containerSize
+            self.network = network
+            self.desktop = desktop
+            self.skills = skills
+            self.setupCommands = setupCommands
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch.TypeValue {
+extension OpenAI.AgentEnvironmentResourceOpenaiHosted.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch.Mode {
+extension OpenAI.AgentEnvironmentResourceOpenaiHosted.ContainerSize {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "disabled": .disabled
-            case "cached": .cached
-            case "live": .live
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .disabled: "disabled"
-        case .cached: "cached"
-        case .live: "live"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.PersistedAgentToolResourceWebSearch.ContextSize {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
+            case "small": .small
             case "medium": .medium
-            case "high": .high
+            case "large": .large
             default: .other(rawValue)
             }
     }
@@ -83,34 +70,25 @@ extension OpenAI.PersistedAgentToolResourceWebSearch.ContextSize {
 
     public var description: String {
         switch self {
-        case .low: "low"
+        case .small: "small"
         case .medium: "medium"
-        case .high: "high"
+        case .large: "large"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch {
+extension OpenAI.AgentEnvironmentResourceOpenaiHosted {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case webSearch = "web_search"
+        case openaiHosted = "openai_hosted"
     }
 }
 
-extension OpenAI.PersistedAgentToolResourceWebSearch {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case disabled
-        case cached
-        case live
-        case other(String)
-    }
-}
-
-extension OpenAI.PersistedAgentToolResourceWebSearch {
-    public enum ContextSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
+extension OpenAI.AgentEnvironmentResourceOpenaiHosted {
+    public enum ContainerSize: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case small
         case medium
-        case high
+        case large
         case other(String)
     }
 }

@@ -4,28 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RotateMcpOauthTokenEndpointAuthParamClientSecretBasic: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue
-        public var clientSecret: String?
+    public struct VaultCredentialNetworkingResourceLimited: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue
+        public var allowedHosts: [String]
 
-        public init(clientSecret: String? = nil) {
-            self.clientSecret = clientSecret
-            self.type = .clientSecretBasic
+        public init(allowedHosts: [String]) {
+            self.allowedHosts = allowedHosts
+            self.type = .limited
         }
 
-        private init(type: OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue, clientSecret: String?) {
+        private init(type: OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue, allowedHosts: [String]) {
             self.type = type
-            self.clientSecret = clientSecret
+            self.allowedHosts = allowedHosts
         }
     }
 }
 
-extension OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic.TypeValue {
+extension OpenAI.VaultCredentialNetworkingResourceLimited.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.RotateMcpOauthTokenEndpointAuthParamClientSecretBasic {
+extension OpenAI.VaultCredentialNetworkingResourceLimited {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case clientSecretBasic = "client_secret_basic"
+        case limited
     }
 }

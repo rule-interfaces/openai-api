@@ -4,37 +4,55 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MCPApprovalResponseResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.MCPApprovalResponseResource.TypeValue
-        public var id: String
-        public var approvalRequestId: String
-        public var approve: Bool
-        public var reason: String?
+    public struct SvgReasoningParam: Hashable, Sendable, JSON.Coded {
+        public var effort: OpenAI.SvgReasoningParam.Effort?
 
-        public init(id: String, approvalRequestId: String, approve: Bool, reason: String? = nil) {
-            self.id = id
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
-            self.reason = reason
-            self.type = .mcpApprovalResponse
-        }
-
-        private init(type: OpenAI.MCPApprovalResponseResource.TypeValue, id: String, approvalRequestId: String, approve: Bool, reason: String?) {
-            self.type = type
-            self.id = id
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
-            self.reason = reason
+        public init(effort: OpenAI.SvgReasoningParam.Effort? = nil) {
+            self.effort = effort
         }
     }
 }
 
-extension OpenAI.MCPApprovalResponseResource.TypeValue {
-    public var description: String { rawValue }
+extension OpenAI.SvgReasoningParam.Effort {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "minimal": .minimal
+            case "low": .low
+            case "medium": .medium
+            case "high": .high
+            case "xhigh": .xhigh
+            case "max": .max
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .none: "none"
+        case .minimal: "minimal"
+        case .low: "low"
+        case .medium: "medium"
+        case .high: "high"
+        case .xhigh: "xhigh"
+        case .max: "max"
+        case .other(let value): value
+        }
+    }
 }
 
-extension OpenAI.MCPApprovalResponseResource {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpApprovalResponse = "mcp_approval_response"
+extension OpenAI.SvgReasoningParam {
+    public enum Effort: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case none
+        case minimal
+        case low
+        case medium
+        case high
+        case xhigh
+        case max
+        case other(String)
     }
 }

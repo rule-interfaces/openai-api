@@ -128,6 +128,7 @@ extension OpenAI {
         @Named("certificates.deactivated")
         public var certificatesDeactivated: OpenAI.AuditLog.CertificatesDeactivated?
 
+        @inline(never)
         public init(
             id: String,
             type: OpenAI.AuditLog.TypeValue,

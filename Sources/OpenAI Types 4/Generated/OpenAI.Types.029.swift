@@ -5,14 +5,14 @@ public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectServiceAccountListResponse: Hashable, Sendable, JSON.Coded {
-        public let object: OpenAI.ProjectServiceAccountListResponse.Object
-        public var data: [OpenAI.ProjectServiceAccount]
+    public struct ProjectRateLimitListResponse: Hashable, Sendable, JSON.Coded {
+        public let object: OpenAI.ProjectRateLimitListResponse.Object
+        public var data: [OpenAI.ProjectRateLimit]
         public var hasMore: Bool
         public var firstId: String?
         public var lastId: String?
 
-        public init(data: [OpenAI.ProjectServiceAccount], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
+        public init(data: [OpenAI.ProjectRateLimit], hasMore: Bool, firstId: String? = nil, lastId: String? = nil) {
             self.data = data
             self.hasMore = hasMore
             self.firstId = firstId
@@ -20,7 +20,7 @@ extension OpenAI {
             self.object = .list
         }
 
-        private init(object: OpenAI.ProjectServiceAccountListResponse.Object, data: [OpenAI.ProjectServiceAccount], hasMore: Bool, firstId: String?, lastId: String?) {
+        private init(object: OpenAI.ProjectRateLimitListResponse.Object, data: [OpenAI.ProjectRateLimit], hasMore: Bool, firstId: String?, lastId: String?) {
             self.object = object
             self.data = data
             self.hasMore = hasMore
@@ -30,11 +30,11 @@ extension OpenAI {
     }
 }
 
-extension OpenAI.ProjectServiceAccountListResponse.Object {
+extension OpenAI.ProjectRateLimitListResponse.Object {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ProjectServiceAccountListResponse {
+extension OpenAI.ProjectRateLimitListResponse {
     public enum Object: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case list
     }

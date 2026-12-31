@@ -4,49 +4,49 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaHostedVideoReferenceParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaHostedVideoReferenceParam.TypeValue
-        public let execution: OpenAI.BetaHostedVideoReferenceParam.Execution
-        public var fileId: String
+    public struct BetaClientVideoReferenceParam: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaClientVideoReferenceParam.TypeValue
+        public let execution: OpenAI.BetaClientVideoReferenceParam.Execution
+        public var videoId: String
         public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
 
-        public init(fileId: String, promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil) {
-            self.fileId = fileId
+        public init(videoId: String, promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil) {
+            self.videoId = videoId
             self.promptCacheBreakpoint = promptCacheBreakpoint
             self.type = .inputVideoReference
-            self.execution = .server
+            self.execution = .client
         }
 
         private init(
-            type: OpenAI.BetaHostedVideoReferenceParam.TypeValue,
-            execution: OpenAI.BetaHostedVideoReferenceParam.Execution,
-            fileId: String,
+            type: OpenAI.BetaClientVideoReferenceParam.TypeValue,
+            execution: OpenAI.BetaClientVideoReferenceParam.Execution,
+            videoId: String,
             promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
         ) {
             self.type = type
             self.execution = execution
-            self.fileId = fileId
+            self.videoId = videoId
             self.promptCacheBreakpoint = promptCacheBreakpoint
         }
     }
 }
 
-extension OpenAI.BetaHostedVideoReferenceParam.TypeValue {
+extension OpenAI.BetaClientVideoReferenceParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaHostedVideoReferenceParam.Execution {
+extension OpenAI.BetaClientVideoReferenceParam.Execution {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaHostedVideoReferenceParam {
+extension OpenAI.BetaClientVideoReferenceParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case inputVideoReference = "input_video_reference"
     }
 }
 
-extension OpenAI.BetaHostedVideoReferenceParam {
+extension OpenAI.BetaClientVideoReferenceParam {
     public enum Execution: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case server
+        case client
     }
 }

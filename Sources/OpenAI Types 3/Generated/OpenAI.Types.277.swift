@@ -4,31 +4,17 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaDragParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaDragParam.TypeValue
-        public var path: [OpenAI.BetaCoordParam]
-        public var keys: [String]?
+    public struct BetaLogProb: Hashable, Sendable, JSON.Coded {
+        public var token: String
+        public var logprob: Double
+        public var bytes: [Int64]
+        public var topLogprobs: [OpenAI.BetaTopLogProb]
 
-        public init(path: [OpenAI.BetaCoordParam], keys: [String]? = nil) {
-            self.path = path
-            self.keys = keys
-            self.type = .drag
+        public init(token: String, logprob: Double, bytes: [Int64], topLogprobs: [OpenAI.BetaTopLogProb]) {
+            self.token = token
+            self.logprob = logprob
+            self.bytes = bytes
+            self.topLogprobs = topLogprobs
         }
-
-        private init(type: OpenAI.BetaDragParam.TypeValue, path: [OpenAI.BetaCoordParam], keys: [String]?) {
-            self.type = type
-            self.path = path
-            self.keys = keys
-        }
-    }
-}
-
-extension OpenAI.BetaDragParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaDragParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case drag
     }
 }

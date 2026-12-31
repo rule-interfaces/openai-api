@@ -1,7 +1,6 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 public import OpenAI_Types_5
 
 extension OpenAI.Path.Thread {
@@ -17,18 +16,23 @@ extension OpenAI.Path.Thread {
 }
 
 extension OpenAI.Path.Thread.Run {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.RunObject { try await self.contract.threads.runs.get(threadId: self.threadId, runId: self.runId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func update(metadata: [String: String]? = nil) async throws(OpenAI.Failure) -> OpenAI.RunObject {
         try await self.contract.threads.runs.update(threadId: self.threadId, runId: self.runId, OpenAIContracts3.Threads.Runs.Request.Update(metadata: metadata))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func cancel() async throws(OpenAI.Failure) -> OpenAI.RunObject { try await self.contract.threads.runs.cancel(threadId: self.threadId, runId: self.runId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func submitToolOutputs(toolOutputs: [OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs.ToolOutputs]) async throws(OpenAI.Failure) -> OpenAI.RunObject {
         try await self.contract.threads.runs.submitToolOutputs(threadId: self.threadId, runId: self.runId, OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs(toolOutputs: toolOutputs))
     }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func submitToolOutputsStream(
         toolOutputs: [OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs.ToolOutputs]
     ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.AssistantStreamEvent, OpenAI.Failure> {

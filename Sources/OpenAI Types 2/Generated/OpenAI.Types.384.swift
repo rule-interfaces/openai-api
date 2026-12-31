@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct SetupCommandResource: Hashable, Sendable, JSON.Coded {
         public var command: String
         public var cwd: String?

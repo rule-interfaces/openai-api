@@ -4,37 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct McpTransportResourceStdio: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.McpTransportResourceStdio.TypeValue
-        public var command: String
-        public var args: [String]
-        public var cwd: String
-        public var envVars: [String]
+    public struct McpTransportResourceHttp: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.McpTransportResourceHttp.TypeValue
+        public var serverUrl: String
 
-        public init(command: String, args: [String], cwd: String, envVars: [String]) {
-            self.command = command
-            self.args = args
-            self.cwd = cwd
-            self.envVars = envVars
-            self.type = .stdio
+        public init(serverUrl: String) {
+            self.serverUrl = serverUrl
+            self.type = .http
         }
 
-        private init(type: OpenAI.McpTransportResourceStdio.TypeValue, command: String, args: [String], cwd: String, envVars: [String]) {
+        private init(type: OpenAI.McpTransportResourceHttp.TypeValue, serverUrl: String) {
             self.type = type
-            self.command = command
-            self.args = args
-            self.cwd = cwd
-            self.envVars = envVars
+            self.serverUrl = serverUrl
         }
     }
 }
 
-extension OpenAI.McpTransportResourceStdio.TypeValue {
+extension OpenAI.McpTransportResourceHttp.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.McpTransportResourceStdio {
+extension OpenAI.McpTransportResourceHttp {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case stdio
+        case http
     }
 }

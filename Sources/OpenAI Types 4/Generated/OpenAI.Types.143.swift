@@ -5,94 +5,60 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaImageGenToolCall: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaImageGenToolCall.TypeValue
+    public struct BetaWebSearchToolCall: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var status: OpenAI.BetaImageGenToolCall.Status
+        public let type: OpenAI.BetaWebSearchToolCall.TypeValue
+        public var status: OpenAI.BetaWebSearchToolCall.Status
         public var agent: OpenAI.BetaAgentTag?
-        public var result: String?
-        public var error: OpenAI.BetaImageGenToolCallError?
-        public var size: OpenAI.BetaImageGenToolCall.Size?
-        public var quality: OpenAI.BetaImageGenToolCall.Quality?
-        public var action: OpenAI.BetaImageGenToolCall.Action?
-        public var background: OpenAI.BetaImageGenToolCall.Background?
-        public var outputFormat: OpenAI.BetaImageGenToolCall.OutputFormat?
-        public var svgUsage: OpenAI.BetaSvgUsage?
-        public var revisedPrompt: String?
+        public var action: OpenAI.BetaWebSearchToolCall.Action?
+        public var results: [OpenAI.BetaWebSearchResult]?
 
         public init(
             id: String,
-            status: OpenAI.BetaImageGenToolCall.Status,
+            status: OpenAI.BetaWebSearchToolCall.Status,
             agent: OpenAI.BetaAgentTag? = nil,
-            result: String? = nil,
-            error: OpenAI.BetaImageGenToolCallError? = nil,
-            size: OpenAI.BetaImageGenToolCall.Size? = nil,
-            quality: OpenAI.BetaImageGenToolCall.Quality? = nil,
-            action: OpenAI.BetaImageGenToolCall.Action? = nil,
-            background: OpenAI.BetaImageGenToolCall.Background? = nil,
-            outputFormat: OpenAI.BetaImageGenToolCall.OutputFormat? = nil,
-            svgUsage: OpenAI.BetaSvgUsage? = nil,
-            revisedPrompt: String? = nil
+            action: OpenAI.BetaWebSearchToolCall.Action? = nil,
+            results: [OpenAI.BetaWebSearchResult]? = nil
         ) {
             self.id = id
             self.status = status
             self.agent = agent
-            self.result = result
-            self.error = error
-            self.size = size
-            self.quality = quality
             self.action = action
-            self.background = background
-            self.outputFormat = outputFormat
-            self.svgUsage = svgUsage
-            self.revisedPrompt = revisedPrompt
-            self.type = .imageGenerationCall
+            self.results = results
+            self.type = .webSearchCall
         }
 
         private init(
-            type: OpenAI.BetaImageGenToolCall.TypeValue,
             id: String,
-            status: OpenAI.BetaImageGenToolCall.Status,
+            type: OpenAI.BetaWebSearchToolCall.TypeValue,
+            status: OpenAI.BetaWebSearchToolCall.Status,
             agent: OpenAI.BetaAgentTag?,
-            result: String?,
-            error: OpenAI.BetaImageGenToolCallError?,
-            size: OpenAI.BetaImageGenToolCall.Size?,
-            quality: OpenAI.BetaImageGenToolCall.Quality?,
-            action: OpenAI.BetaImageGenToolCall.Action?,
-            background: OpenAI.BetaImageGenToolCall.Background?,
-            outputFormat: OpenAI.BetaImageGenToolCall.OutputFormat?,
-            svgUsage: OpenAI.BetaSvgUsage?,
-            revisedPrompt: String?
+            action: OpenAI.BetaWebSearchToolCall.Action?,
+            results: [OpenAI.BetaWebSearchResult]?
         ) {
-            self.type = type
             self.id = id
+            self.type = type
             self.status = status
             self.agent = agent
-            self.result = result
-            self.error = error
-            self.size = size
-            self.quality = quality
             self.action = action
-            self.background = background
-            self.outputFormat = outputFormat
-            self.svgUsage = svgUsage
-            self.revisedPrompt = revisedPrompt
+            self.results = results
         }
     }
 }
 
-extension OpenAI.BetaImageGenToolCall.TypeValue {
+extension OpenAI.BetaWebSearchToolCall.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaImageGenToolCall.Status {
+extension OpenAI.BetaWebSearchToolCall.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "in_progress": .inProgress
+            case "searching": .searching
             case "completed": .completed
-            case "generating": .generating
             case "failed": .failed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -102,51 +68,29 @@ extension OpenAI.BetaImageGenToolCall.Status {
     public var description: String {
         switch self {
         case .inProgress: "in_progress"
+        case .searching: "searching"
         case .completed: "completed"
-        case .generating: "generating"
         case .failed: "failed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaImageGenToolCall.Size.Choice {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "1024x1024": ._1024X1024
-            case "1024x1536": ._1024X1536
-            case "1536x1024": ._1536X1024
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case ._1024X1024: "1024x1024"
-        case ._1024X1536: "1024x1536"
-        case ._1536X1024: "1536x1024"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall.Size {
+extension OpenAI.BetaWebSearchToolCall.Action {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString && [.string("1024x1024"), .string("1024x1536"), .string("1536x1024")].contains(json) {
-                    return .choice(try OpenAI.BetaImageGenToolCall.Size.Choice.coder.parse(json: json))
-                }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("find_in_page") { return .betaWebSearchActionFind(try OpenAI.BetaWebSearchActionFind.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("search") { return .betaWebSearchActionSearch(try OpenAI.BetaWebSearchActionSearch.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("open_page") { return .betaWebSearchActionOpenPage(try OpenAI.BetaWebSearchActionOpenPage.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .text(let value): try String.coder.json(value)
-                case .choice(let value): try OpenAI.BetaImageGenToolCall.Size.Choice.coder.json(value)
+                case .betaWebSearchActionSearch(let value): try OpenAI.BetaWebSearchActionSearch.coder.json(value)
+                case .betaWebSearchActionOpenPage(let value): try OpenAI.BetaWebSearchActionOpenPage.coder.json(value)
+                case .betaWebSearchActionFind(let value): try OpenAI.BetaWebSearchActionFind.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -154,178 +98,28 @@ extension OpenAI.BetaImageGenToolCall.Size {
     }
 }
 
-extension OpenAI.BetaImageGenToolCall.Size {
-    public enum Choice: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case _1024X1024
-        case _1024X1536
-        case _1536X1024
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall.Quality {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "low": .low
-            case "medium": .medium
-            case "high": .high
-            case "xhigh": .xhigh
-            case "max": .max
-            case "auto": .auto
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .low: "low"
-        case .medium: "medium"
-        case .high: "high"
-        case .xhigh: "xhigh"
-        case .max: "max"
-        case .auto: "auto"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall.Action {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "generate": .generate
-            case "edit": .edit
-            case "auto": .auto
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .generate: "generate"
-        case .edit: "edit"
-        case .auto: "auto"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall.Background {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "transparent": .transparent
-            case "opaque": .opaque
-            case "auto": .auto
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .transparent: "transparent"
-        case .opaque: "opaque"
-        case .auto: "auto"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall.OutputFormat {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "png": .png
-            case "webp": .webp
-            case "jpeg": .jpeg
-            case "gif": .gif
-            case "svg": .svg
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .png: "png"
-        case .webp: "webp"
-        case .jpeg: "jpeg"
-        case .gif: "gif"
-        case .svg: "svg"
-        case .other(let value): value
-        }
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall {
+extension OpenAI.BetaWebSearchToolCall {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case imageGenerationCall = "image_generation_call"
+        case webSearchCall = "web_search_call"
     }
 }
 
-extension OpenAI.BetaImageGenToolCall {
+extension OpenAI.BetaWebSearchToolCall {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case inProgress
+        case searching
         case completed
-        case generating
         case failed
+        case incomplete
         case other(String)
     }
 }
 
-extension OpenAI.BetaImageGenToolCall {
-    public enum Size: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case choice(OpenAI.BetaImageGenToolCall.Size.Choice)
+extension OpenAI.BetaWebSearchToolCall {
+    public enum Action: Hashable, Sendable, JSON.Coded {
+        indirect case betaWebSearchActionSearch(OpenAI.BetaWebSearchActionSearch)
+        indirect case betaWebSearchActionOpenPage(OpenAI.BetaWebSearchActionOpenPage)
+        indirect case betaWebSearchActionFind(OpenAI.BetaWebSearchActionFind)
         case other(JSON)
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall {
-    public enum Quality: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case low
-        case medium
-        case high
-        case xhigh
-        case max
-        case auto
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case generate
-        case edit
-        case auto
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall {
-    public enum Background: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case transparent
-        case opaque
-        case auto
-        case other(String)
-    }
-}
-
-extension OpenAI.BetaImageGenToolCall {
-    public enum OutputFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case png
-        case webp
-        case jpeg
-        case gif
-        case svg
-        case other(String)
     }
 }

@@ -93,7 +93,7 @@ extension OpenAIContracts2.Audio.Speech {
 }
 
 extension OpenAIContracts2.Audio.Speech.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var transferEncoding: String?
 
         public init(transferEncoding: String? = nil) {
@@ -188,7 +188,7 @@ extension OpenAIContracts2.Audio.Speech.Request.Create.Voice.`Any` {
                 if json.isString && [.string("fable"), .string("onyx"), .string("nova")].contains(json) {
                     return .choice(try OpenAIContracts2.Audio.Speech.Request.Create.Voice.`Any`.Choice.coder.parse(json: json))
                 }
-                if true { return .any(try OpenAI.VoiceIdsShared.coder.parse(json: json)) }
+                if json.isString { return .any(try OpenAI.VoiceIdsShared.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -216,7 +216,7 @@ extension OpenAIContracts2.Audio.Speech.Request.Create.Voice {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
                 if json.isObject && OpenAI.has(json, ["id"]) { return .object(try OpenAIContracts2.Audio.Speech.Request.Create.Voice.Object.coder.parse(json: json)) }
-                if true { return .any(try OpenAIContracts2.Audio.Speech.Request.Create.Voice.`Any`.coder.parse(json: json)) }
+                if json.isString { return .any(try OpenAIContracts2.Audio.Speech.Request.Create.Voice.`Any`.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

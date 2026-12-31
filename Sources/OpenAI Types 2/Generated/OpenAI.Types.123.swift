@@ -4,31 +4,28 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseAudioTranscriptDeltaEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue
-        public var delta: String
+    public struct ResponseAudioTranscriptDoneEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue
         public var sequenceNumber: Int64
 
-        public init(delta: String, sequenceNumber: Int64) {
-            self.delta = delta
+        public init(sequenceNumber: Int64) {
             self.sequenceNumber = sequenceNumber
-            self.type = .responseAudioTranscriptDelta
+            self.type = .responseAudioTranscriptDone
         }
 
-        private init(type: OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue, delta: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue, sequenceNumber: Int64) {
             self.type = type
-            self.delta = delta
             self.sequenceNumber = sequenceNumber
         }
     }
 }
 
-extension OpenAI.ResponseAudioTranscriptDeltaEvent.TypeValue {
+extension OpenAI.ResponseAudioTranscriptDoneEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseAudioTranscriptDeltaEvent {
+extension OpenAI.ResponseAudioTranscriptDoneEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseAudioTranscriptDelta = "response.audio.transcript.delta"
+        case responseAudioTranscriptDone = "response.audio.transcript.done"
     }
 }

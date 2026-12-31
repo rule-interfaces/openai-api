@@ -3,7 +3,7 @@ public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ChatCompletionList: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.ChatCompletionList.Object
         public var data: [OpenAI.CreateChatCompletionResponse]

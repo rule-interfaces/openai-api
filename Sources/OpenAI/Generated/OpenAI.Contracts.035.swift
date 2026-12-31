@@ -13,11 +13,15 @@ extension OpenAI.Path.FineTuning {
 }
 
 extension OpenAI.Path.FineTuning.FineTuningJob {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.FineTuningJob { try await self.contract.fineTuning.jobs.get(fineTuningJobId: self.fineTuningJobId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func cancel() async throws(OpenAI.Failure) -> OpenAI.FineTuningJob { try await self.contract.fineTuning.jobs.cancel(fineTuningJobId: self.fineTuningJobId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func pause() async throws(OpenAI.Failure) -> OpenAI.FineTuningJob { try await self.contract.fineTuning.jobs.pause(fineTuningJobId: self.fineTuningJobId) }
 
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func resume() async throws(OpenAI.Failure) -> OpenAI.FineTuningJob { try await self.contract.fineTuning.jobs.resume(fineTuningJobId: self.fineTuningJobId) }
 }

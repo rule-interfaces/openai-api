@@ -1,41 +1,46 @@
 public import JSON
+public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    public enum ComputerUseApprovalResponseKindResource: Hashable, Sendable, JSON.Coded {
-        indirect case computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource)
-        indirect case computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource)
-        case other(JSON)
+    @Coded(keys: .snake)
+    public struct BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue
+        public var fields: [OpenAI.BrowserAuthenticationFieldResource]
+        public var options: [OpenAI.BrowserAuthenticationOptionResource]
+        public var reason: String?
+        public var credentialOrigin: String?
+
+        public init(fields: [OpenAI.BrowserAuthenticationFieldResource], options: [OpenAI.BrowserAuthenticationOptionResource], reason: String? = nil, credentialOrigin: String? = nil) {
+            self.fields = fields
+            self.options = options
+            self.reason = reason
+            self.credentialOrigin = credentialOrigin
+            self.type = .browserAuthentication
+        }
+
+        private init(
+            type: OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue,
+            fields: [OpenAI.BrowserAuthenticationFieldResource],
+            options: [OpenAI.BrowserAuthenticationOptionResource],
+            reason: String?,
+            credentialOrigin: String?
+        ) {
+            self.type = type
+            self.fields = fields
+            self.options = options
+            self.reason = reason
+            self.credentialOrigin = credentialOrigin
+        }
     }
 }
 
-extension OpenAI.ComputerUseApprovalResponseKindResource {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["action"] == .string("submit") && json["type"] == .string("browser_authentication") {
-                    return .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(
-                        try OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.coder.parse(json: json)
-                    )
-                }
-                if json.isObject && json["action"] == .string("cancel") && json["type"] == .string("browser_authentication") {
-                    return .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(
-                        try OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.coder.parse(json: json)
-                    )
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .computerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource(let value):
-                    try OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationSubmitResource.coder.json(value)
+extension OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication.TypeValue {
+    public var description: String { rawValue }
+}
 
-                case .computerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource(let value):
-                    try OpenAI.ComputerUseApprovalResponseKindResourceBrowserAuthenticationCancelResource.coder.json(value)
-
-                case .other(let value): value
-                }
-            }
-        )
+extension OpenAI.BrowserAuthenticationHistoryRequestKindResourceBrowserAuthentication {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case browserAuthentication = "browser_authentication"
     }
 }

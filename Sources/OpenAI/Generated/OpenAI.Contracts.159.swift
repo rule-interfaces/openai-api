@@ -14,5 +14,6 @@ extension OpenAI.Path.Videos {
 }
 
 extension OpenAI.Path.Videos.Character {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(OpenAI.Failure) -> OpenAI.VideoCharacterResource { try await self.contract.videos.characters.get(characterId: self.characterId) }
 }

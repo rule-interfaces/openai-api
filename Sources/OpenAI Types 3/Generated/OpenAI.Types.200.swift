@@ -4,55 +4,63 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMultiAgentCallItemParam: Hashable, Sendable, JSON.Coded {
+    public struct BetaComputerCallOutputItemParam: Hashable, Sendable, JSON.Coded {
         public var callId: String
-        public let type: OpenAI.BetaMultiAgentCallItemParam.TypeValue
-        public var action: OpenAI.BetaMultiAgentCallItemParam.Action
-        public var arguments: String
+        public let type: OpenAI.BetaComputerCallOutputItemParam.TypeValue
+        public var output: OpenAI.BetaComputerScreenshotImage
         public var agent: OpenAI.BetaAgentTagParam?
         public var id: String?
+        public var acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]?
+        public var status: OpenAI.BetaComputerCallOutputItemParam.Status?
 
-        public init(callId: String, action: OpenAI.BetaMultiAgentCallItemParam.Action, arguments: String, agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
+        public init(
+            callId: String,
+            output: OpenAI.BetaComputerScreenshotImage,
+            agent: OpenAI.BetaAgentTagParam? = nil,
+            id: String? = nil,
+            acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]? = nil,
+            status: OpenAI.BetaComputerCallOutputItemParam.Status? = nil
+        ) {
             self.callId = callId
-            self.action = action
-            self.arguments = arguments
+            self.output = output
             self.agent = agent
             self.id = id
-            self.type = .multiAgentCall
+            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.status = status
+            self.type = .computerCallOutput
         }
 
         private init(
             callId: String,
-            type: OpenAI.BetaMultiAgentCallItemParam.TypeValue,
-            action: OpenAI.BetaMultiAgentCallItemParam.Action,
-            arguments: String,
+            type: OpenAI.BetaComputerCallOutputItemParam.TypeValue,
+            output: OpenAI.BetaComputerScreenshotImage,
             agent: OpenAI.BetaAgentTagParam?,
-            id: String?
+            id: String?,
+            acknowledgedSafetyChecks: [OpenAI.BetaComputerCallSafetyCheckParam]?,
+            status: OpenAI.BetaComputerCallOutputItemParam.Status?
         ) {
             self.callId = callId
             self.type = type
-            self.action = action
-            self.arguments = arguments
+            self.output = output
             self.agent = agent
             self.id = id
+            self.acknowledgedSafetyChecks = acknowledgedSafetyChecks
+            self.status = status
         }
     }
 }
 
-extension OpenAI.BetaMultiAgentCallItemParam.TypeValue {
+extension OpenAI.BetaComputerCallOutputItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMultiAgentCallItemParam.Action {
+extension OpenAI.BetaComputerCallOutputItemParam.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "spawn_agent": .spawnAgent
-            case "interrupt_agent": .interruptAgent
-            case "list_agents": .listAgents
-            case "send_message": .sendMessage
-            case "followup_task": .followupTask
-            case "wait_agent": .waitAgent
+            case "in_progress": .inProgress
+            case "completed": .completed
+            case "incomplete": .incomplete
             default: .other(rawValue)
             }
     }
@@ -61,31 +69,25 @@ extension OpenAI.BetaMultiAgentCallItemParam.Action {
 
     public var description: String {
         switch self {
-        case .spawnAgent: "spawn_agent"
-        case .interruptAgent: "interrupt_agent"
-        case .listAgents: "list_agents"
-        case .sendMessage: "send_message"
-        case .followupTask: "followup_task"
-        case .waitAgent: "wait_agent"
+        case .inProgress: "in_progress"
+        case .completed: "completed"
+        case .incomplete: "incomplete"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaMultiAgentCallItemParam {
+extension OpenAI.BetaComputerCallOutputItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case multiAgentCall = "multi_agent_call"
+        case computerCallOutput = "computer_call_output"
     }
 }
 
-extension OpenAI.BetaMultiAgentCallItemParam {
-    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case spawnAgent
-        case interruptAgent
-        case listAgents
-        case sendMessage
-        case followupTask
-        case waitAgent
+extension OpenAI.BetaComputerCallOutputItemParam {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case inProgress
+        case completed
+        case incomplete
         case other(String)
     }
 }

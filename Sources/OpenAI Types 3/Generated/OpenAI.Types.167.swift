@@ -1,44 +1,46 @@
 public import JSON
 public import JSON_Macros
 public import OpenAI_Types_1
+public import OpenAI_Types_2
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChatkitWorkflow: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var tracing: OpenAI.ChatkitWorkflowTracing
-        public var version: String?
-        public var stateVariables: [String: OpenAI.ChatkitWorkflow.StateVariables]?
+    public struct MessageContentTextObject: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.MessageContentTextObject.TypeValue
+        public var text: OpenAI.MessageContentTextObject.Text
 
-        public init(id: String, tracing: OpenAI.ChatkitWorkflowTracing, version: String? = nil, stateVariables: [String: OpenAI.ChatkitWorkflow.StateVariables]? = nil) {
-            self.id = id
-            self.tracing = tracing
-            self.version = version
-            self.stateVariables = stateVariables
+        public init(text: OpenAI.MessageContentTextObject.Text) {
+            self.text = text
+            self.type = .text
+        }
+
+        private init(type: OpenAI.MessageContentTextObject.TypeValue, text: OpenAI.MessageContentTextObject.Text) {
+            self.type = type
+            self.text = text
         }
     }
 }
 
-extension OpenAI.ChatkitWorkflow.StateVariables {
+extension OpenAI.MessageContentTextObject.TypeValue {
+    public var description: String { rawValue }
+}
+
+extension OpenAI.MessageContentTextObject.Text.Annotations {
     public static var coder: OpenAI.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isNumber {
-                    do throws(JSON.Error) {
-                        return .integer(try Int64.coder.parse(json: json))
-                    } catch {}
+                if json.isObject && json["type"] == .string("file_citation") {
+                    return .messageContentTextAnnotationsFileCitationObject(try OpenAI.MessageContentTextAnnotationsFileCitationObject.coder.parse(json: json))
                 }
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("file_path") {
+                    return .messageContentTextAnnotationsFilePathObject(try OpenAI.MessageContentTextAnnotationsFilePathObject.coder.parse(json: json))
+                }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .text(let value): try String.coder.json(value)
-                case .integer(let value): try Int64.coder.json(value)
-                case .flag(let value): try Bool.coder.json(value)
-                case .number(let value): try Double.coder.json(value)
+                case .messageContentTextAnnotationsFileCitationObject(let value): try OpenAI.MessageContentTextAnnotationsFileCitationObject.coder.json(value)
+                case .messageContentTextAnnotationsFilePathObject(let value): try OpenAI.MessageContentTextAnnotationsFilePathObject.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -46,12 +48,29 @@ extension OpenAI.ChatkitWorkflow.StateVariables {
     }
 }
 
-extension OpenAI.ChatkitWorkflow {
-    public enum StateVariables: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case integer(Int64)
-        indirect case flag(Bool)
-        indirect case number(Double)
+extension OpenAI.MessageContentTextObject.Text {
+    public enum Annotations: Hashable, Sendable, JSON.Coded {
+        indirect case messageContentTextAnnotationsFileCitationObject(OpenAI.MessageContentTextAnnotationsFileCitationObject)
+        indirect case messageContentTextAnnotationsFilePathObject(OpenAI.MessageContentTextAnnotationsFilePathObject)
         case other(JSON)
+    }
+}
+
+extension OpenAI.MessageContentTextObject {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case text
+    }
+}
+
+extension OpenAI.MessageContentTextObject {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Text: Hashable, Sendable, JSON.Coded {
+        public var value: String
+        public var annotations: [OpenAI.MessageContentTextObject.Text.Annotations]
+
+        public init(value: String, annotations: [OpenAI.MessageContentTextObject.Text.Annotations]) {
+            self.value = value
+            self.annotations = annotations
+        }
     }
 }

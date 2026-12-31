@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_4
-public import OpenAI_Types
 
 extension OpenAI.Path.Agents {
     public struct Automations: Sendable {

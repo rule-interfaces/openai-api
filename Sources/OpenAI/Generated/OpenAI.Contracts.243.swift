@@ -1,5 +1,4 @@
 public import OpenAI_Contracts_3
-public import OpenAI_Types
 
 extension OpenAI.Path.Thread.Run {
     public struct Steps: Sendable {
@@ -14,6 +13,7 @@ extension OpenAI.Path.Thread.Run {
 }
 
 extension OpenAI.Path.Thread.Run.Steps {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get(
         limit: Int64? = nil,
         order: OpenAIContracts3.Threads.Runs.Steps.Request.GetThreadIdRunIdQuery.Order? = nil,

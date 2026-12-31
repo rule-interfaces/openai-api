@@ -1,54 +1,38 @@
-public import Coder
-public import IETF_RFC_3986
 public import JSON
-import JSON_IETF_RFC_3986
-public import JSON_Macros
 public import OpenAI_Types_1
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaToolAudioContent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaToolAudioContent.TypeValue
-        public var audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
-        public var fileId: String?
-        public var format: OpenAI.BetaReturnedInputAudioFormat?
-        public var promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
-
-        public init(
-            audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-            fileId: String? = nil,
-            format: OpenAI.BetaReturnedInputAudioFormat? = nil,
-            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam? = nil
-        ) {
-            self.audioUrl = audioUrl
-            self.fileId = fileId
-            self.format = format
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-            self.type = .inputAudio
-        }
-
-        private init(
-            type: OpenAI.BetaToolAudioContent.TypeValue,
-            audioUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
-            fileId: String?,
-            format: OpenAI.BetaReturnedInputAudioFormat?,
-            promptCacheBreakpoint: OpenAI.BetaPromptCacheBreakpointParam?
-        ) {
-            self.type = type
-            self.audioUrl = audioUrl
-            self.fileId = fileId
-            self.format = format
-            self.promptCacheBreakpoint = promptCacheBreakpoint
-        }
+    public enum BetaApplyPatchOperationParam: Hashable, Sendable, JSON.Coded {
+        indirect case betaApplyPatchCreateFileOperationParam(OpenAI.BetaApplyPatchCreateFileOperationParam)
+        indirect case betaApplyPatchDeleteFileOperationParam(OpenAI.BetaApplyPatchDeleteFileOperationParam)
+        indirect case betaApplyPatchUpdateFileOperationParam(OpenAI.BetaApplyPatchUpdateFileOperationParam)
+        case other(JSON)
     }
 }
 
-extension OpenAI.BetaToolAudioContent.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.BetaToolAudioContent {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case inputAudio = "input_audio"
+extension OpenAI.BetaApplyPatchOperationParam {
+    public static var coder: OpenAI.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("create_file") {
+                    return .betaApplyPatchCreateFileOperationParam(try OpenAI.BetaApplyPatchCreateFileOperationParam.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("update_file") {
+                    return .betaApplyPatchUpdateFileOperationParam(try OpenAI.BetaApplyPatchUpdateFileOperationParam.coder.parse(json: json))
+                }
+                if json.isObject && json["type"] == .string("delete_file") {
+                    return .betaApplyPatchDeleteFileOperationParam(try OpenAI.BetaApplyPatchDeleteFileOperationParam.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .betaApplyPatchCreateFileOperationParam(let value): try OpenAI.BetaApplyPatchCreateFileOperationParam.coder.json(value)
+                case .betaApplyPatchDeleteFileOperationParam(let value): try OpenAI.BetaApplyPatchDeleteFileOperationParam.coder.json(value)
+                case .betaApplyPatchUpdateFileOperationParam(let value): try OpenAI.BetaApplyPatchUpdateFileOperationParam.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

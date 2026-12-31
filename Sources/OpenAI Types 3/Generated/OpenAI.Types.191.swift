@@ -4,40 +4,40 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaMCPApprovalResponseResource: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.BetaMCPApprovalResponseResource.TypeValue
+    public struct BetaMCPApprovalRequest: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.BetaMCPApprovalRequest.TypeValue
         public var id: String
-        public var approvalRequestId: String
-        public var approve: Bool
+        public var serverLabel: String
+        public var name: String
+        public var arguments: String
         public var agent: OpenAI.BetaAgentTag?
-        public var reason: String?
 
-        public init(id: String, approvalRequestId: String, approve: Bool, agent: OpenAI.BetaAgentTag? = nil, reason: String? = nil) {
+        public init(id: String, serverLabel: String, name: String, arguments: String, agent: OpenAI.BetaAgentTag? = nil) {
             self.id = id
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
+            self.serverLabel = serverLabel
+            self.name = name
+            self.arguments = arguments
             self.agent = agent
-            self.reason = reason
-            self.type = .mcpApprovalResponse
+            self.type = .mcpApprovalRequest
         }
 
-        private init(type: OpenAI.BetaMCPApprovalResponseResource.TypeValue, id: String, approvalRequestId: String, approve: Bool, agent: OpenAI.BetaAgentTag?, reason: String?) {
+        private init(type: OpenAI.BetaMCPApprovalRequest.TypeValue, id: String, serverLabel: String, name: String, arguments: String, agent: OpenAI.BetaAgentTag?) {
             self.type = type
             self.id = id
-            self.approvalRequestId = approvalRequestId
-            self.approve = approve
+            self.serverLabel = serverLabel
+            self.name = name
+            self.arguments = arguments
             self.agent = agent
-            self.reason = reason
         }
     }
 }
 
-extension OpenAI.BetaMCPApprovalResponseResource.TypeValue {
+extension OpenAI.BetaMCPApprovalRequest.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaMCPApprovalResponseResource {
+extension OpenAI.BetaMCPApprovalRequest {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case mcpApprovalResponse = "mcp_approval_response"
+        case mcpApprovalRequest = "mcp_approval_request"
     }
 }

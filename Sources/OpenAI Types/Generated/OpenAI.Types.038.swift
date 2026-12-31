@@ -4,7 +4,7 @@ public import OpenAI_Types_1
 public import OpenAI_Types_5
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct VideoListResource: Hashable, Sendable, JSON.Coded {
         public let object: OpenAI.VideoListResource.Object
         public var data: [OpenAI.VideoResource]

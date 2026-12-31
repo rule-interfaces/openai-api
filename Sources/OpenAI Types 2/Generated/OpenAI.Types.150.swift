@@ -4,34 +4,34 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ResponseWebSearchCallSearchingEvent: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.ResponseWebSearchCallSearchingEvent.TypeValue
+    public struct ResponseImageGenCallCompletedEvent: Hashable, Sendable, JSON.Coded {
+        public let type: OpenAI.ResponseImageGenCallCompletedEvent.TypeValue
         public var outputIndex: Int64
-        public var itemId: String
         public var sequenceNumber: Int64
+        public var itemId: String
 
-        public init(outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        public init(outputIndex: Int64, sequenceNumber: Int64, itemId: String) {
             self.outputIndex = outputIndex
-            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
-            self.type = .responseWebSearchCallSearching
+            self.itemId = itemId
+            self.type = .responseImageGenerationCallCompleted
         }
 
-        private init(type: OpenAI.ResponseWebSearchCallSearchingEvent.TypeValue, outputIndex: Int64, itemId: String, sequenceNumber: Int64) {
+        private init(type: OpenAI.ResponseImageGenCallCompletedEvent.TypeValue, outputIndex: Int64, sequenceNumber: Int64, itemId: String) {
             self.type = type
             self.outputIndex = outputIndex
-            self.itemId = itemId
             self.sequenceNumber = sequenceNumber
+            self.itemId = itemId
         }
     }
 }
 
-extension OpenAI.ResponseWebSearchCallSearchingEvent.TypeValue {
+extension OpenAI.ResponseImageGenCallCompletedEvent.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.ResponseWebSearchCallSearchingEvent {
+extension OpenAI.ResponseImageGenCallCompletedEvent {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case responseWebSearchCallSearching = "response.web_search_call.searching"
+        case responseImageGenerationCallCompleted = "response.image_generation_call.completed"
     }
 }

@@ -5,68 +5,55 @@ public import OpenAI_Types_3
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BetaFunctionShellCallItemParam: Hashable, Sendable, JSON.Coded {
+    public struct BetaMultiAgentCallOutputItemParam: Hashable, Sendable, JSON.Coded {
         public var callId: String
-        public let type: OpenAI.BetaFunctionShellCallItemParam.TypeValue
-        public var action: OpenAI.BetaFunctionShellActionParam
+        public let type: OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue
+        public var action: OpenAI.BetaMultiAgentCallOutputItemParam.Action
+        public var output: [OpenAI.BetaOutputTextContentParam]
         public var agent: OpenAI.BetaAgentTagParam?
         public var id: String?
-        public var caller: OpenAI.BetaToolCallCallerParam?
-        public var status: OpenAI.BetaFunctionShellCallItemParam.Status?
-        public var environment: OpenAI.BetaFunctionShellCallItemParam.Environment?
 
-        public init(
-            callId: String,
-            action: OpenAI.BetaFunctionShellActionParam,
-            agent: OpenAI.BetaAgentTagParam? = nil,
-            id: String? = nil,
-            caller: OpenAI.BetaToolCallCallerParam? = nil,
-            status: OpenAI.BetaFunctionShellCallItemParam.Status? = nil,
-            environment: OpenAI.BetaFunctionShellCallItemParam.Environment? = nil
-        ) {
+        public init(callId: String, action: OpenAI.BetaMultiAgentCallOutputItemParam.Action, output: [OpenAI.BetaOutputTextContentParam], agent: OpenAI.BetaAgentTagParam? = nil, id: String? = nil) {
             self.callId = callId
             self.action = action
+            self.output = output
             self.agent = agent
             self.id = id
-            self.caller = caller
-            self.status = status
-            self.environment = environment
-            self.type = .shellCall
+            self.type = .multiAgentCallOutput
         }
 
         private init(
             callId: String,
-            type: OpenAI.BetaFunctionShellCallItemParam.TypeValue,
-            action: OpenAI.BetaFunctionShellActionParam,
+            type: OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue,
+            action: OpenAI.BetaMultiAgentCallOutputItemParam.Action,
+            output: [OpenAI.BetaOutputTextContentParam],
             agent: OpenAI.BetaAgentTagParam?,
-            id: String?,
-            caller: OpenAI.BetaToolCallCallerParam?,
-            status: OpenAI.BetaFunctionShellCallItemParam.Status?,
-            environment: OpenAI.BetaFunctionShellCallItemParam.Environment?
+            id: String?
         ) {
             self.callId = callId
             self.type = type
             self.action = action
+            self.output = output
             self.agent = agent
             self.id = id
-            self.caller = caller
-            self.status = status
-            self.environment = environment
         }
     }
 }
 
-extension OpenAI.BetaFunctionShellCallItemParam.TypeValue {
+extension OpenAI.BetaMultiAgentCallOutputItemParam.TypeValue {
     public var description: String { rawValue }
 }
 
-extension OpenAI.BetaFunctionShellCallItemParam.Status {
+extension OpenAI.BetaMultiAgentCallOutputItemParam.Action {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "in_progress": .inProgress
-            case "completed": .completed
-            case "incomplete": .incomplete
+            case "spawn_agent": .spawnAgent
+            case "interrupt_agent": .interruptAgent
+            case "list_agents": .listAgents
+            case "send_message": .sendMessage
+            case "followup_task": .followupTask
+            case "wait_agent": .waitAgent
             default: .other(rawValue)
             }
     }
@@ -75,52 +62,31 @@ extension OpenAI.BetaFunctionShellCallItemParam.Status {
 
     public var description: String {
         switch self {
-        case .inProgress: "in_progress"
-        case .completed: "completed"
-        case .incomplete: "incomplete"
+        case .spawnAgent: "spawn_agent"
+        case .interruptAgent: "interrupt_agent"
+        case .listAgents: "list_agents"
+        case .sendMessage: "send_message"
+        case .followupTask: "followup_task"
+        case .waitAgent: "wait_agent"
         case .other(let value): value
         }
     }
 }
 
-extension OpenAI.BetaFunctionShellCallItemParam.Environment {
-    public static var coder: OpenAI.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("container_reference") { return .betaContainerReferenceParam(try OpenAI.BetaContainerReferenceParam.coder.parse(json: json)) }
-                if json.isObject && json["type"] == .string("local") { return .betaLocalEnvironmentParam(try OpenAI.BetaLocalEnvironmentParam.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .betaLocalEnvironmentParam(let value): try OpenAI.BetaLocalEnvironmentParam.coder.json(value)
-                case .betaContainerReferenceParam(let value): try OpenAI.BetaContainerReferenceParam.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension OpenAI.BetaFunctionShellCallItemParam {
+extension OpenAI.BetaMultiAgentCallOutputItemParam {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case shellCall = "shell_call"
+        case multiAgentCallOutput = "multi_agent_call_output"
     }
 }
 
-extension OpenAI.BetaFunctionShellCallItemParam {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case inProgress
-        case completed
-        case incomplete
+extension OpenAI.BetaMultiAgentCallOutputItemParam {
+    public enum Action: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case spawnAgent
+        case interruptAgent
+        case listAgents
+        case sendMessage
+        case followupTask
+        case waitAgent
         case other(String)
-    }
-}
-
-extension OpenAI.BetaFunctionShellCallItemParam {
-    public enum Environment: Hashable, Sendable, JSON.Coded {
-        indirect case betaLocalEnvironmentParam(OpenAI.BetaLocalEnvironmentParam)
-        indirect case betaContainerReferenceParam(OpenAI.BetaContainerReferenceParam)
-        case other(JSON)
     }
 }

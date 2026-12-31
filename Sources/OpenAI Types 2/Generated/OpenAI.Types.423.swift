@@ -4,28 +4,13 @@ public import OpenAI_Types_1
 
 extension OpenAI {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct NamespaceToolRefParam: Hashable, Sendable, JSON.Coded {
-        public let type: OpenAI.NamespaceToolRefParam.TypeValue
-        public var name: String
+    public struct VideoAudioParam: Hashable, Sendable, JSON.Coded {
+        public var startSeconds: Double
+        public var audioUrl: String
 
-        public init(name: String) {
-            self.name = name
-            self.type = .namespace
+        public init(startSeconds: Double, audioUrl: String) {
+            self.startSeconds = startSeconds
+            self.audioUrl = audioUrl
         }
-
-        private init(type: OpenAI.NamespaceToolRefParam.TypeValue, name: String) {
-            self.type = type
-            self.name = name
-        }
-    }
-}
-
-extension OpenAI.NamespaceToolRefParam.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension OpenAI.NamespaceToolRefParam {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case namespace
     }
 }

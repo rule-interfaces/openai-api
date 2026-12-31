@@ -19,7 +19,7 @@ extension OpenAI.CreateSessionItemParam {
                 if json.isObject && json["type"] == .string("function_call_output") {
                     return .sessionFunctionParamFunctionCallOutput(try OpenAI.SessionFunctionParamFunctionCallOutput.coder.parse(json: json))
                 }
-                if true { return .any(try OpenAI.SessionMessageParam.coder.parse(json: json)) }
+                if json.isObject { return .any(try OpenAI.SessionMessageParam.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in

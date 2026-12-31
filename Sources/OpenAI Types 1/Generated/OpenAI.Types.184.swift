@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension OpenAI {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ClosedStatus: Hashable, Sendable, JSON.Coded {
         public let type: OpenAI.ClosedStatus.TypeValue
         public var reason: String?
