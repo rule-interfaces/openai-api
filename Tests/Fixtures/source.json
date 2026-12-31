@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/openai/openai-openapi/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE-MIT",
+    "unchanged": true
+  }
+]
