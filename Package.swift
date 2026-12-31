@@ -111,6 +111,8 @@ let package = Package(
                 .target(name: "OpenAI Types 3"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Form", package: "form"),
+                .product(name: "Form Macros", package: "form"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),

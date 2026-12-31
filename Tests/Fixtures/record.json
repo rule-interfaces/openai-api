@@ -1913,86 +1913,6 @@
     "OpenAI.API.Realtime.Calls.Request.Accept.TypeValue": {
       "realtime": "realtime"
     },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.NoiseReduction.TypeValue": {
-      "far_field": "farField",
-      "near_field": "nearField"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection": {
-      "object(type=semantic_vad)": "semanticVad",
-      "object(type=server_vad)": "serverVad"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad.Eagerness": {
-      "auto": "auto",
-      "high": "high",
-      "low": "low",
-      "medium": "medium"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad.TypeValue": {
-      "semantic_vad": "semanticVad"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.ServerVad.TypeValue": {
-      "server_vad": "serverVad"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.MaxOutputTokens": {
-      "integer": "integer",
-      "string(inf)": "inf"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model": {
-      "string": "text",
-      "string(enum)": "choice"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model.Choice": {
-      "gpt-4o-mini-realtime-preview": "gpt4OMiniRealtimePreview",
-      "gpt-4o-mini-realtime-preview-2024-12-17": "gpt4OMiniRealtimePreview2024MinusOne2minusOne7",
-      "gpt-4o-realtime-preview": "gpt4ORealtimePreview",
-      "gpt-4o-realtime-preview-2024-10-01": "gpt4ORealtimePreview2024MinusOne001",
-      "gpt-4o-realtime-preview-2024-12-17": "gpt4ORealtimePreview2024MinusOne2minusOne7",
-      "gpt-4o-realtime-preview-2025-06-03": "gpt4ORealtimePreview20250603",
-      "gpt-audio-1.5": "gptAudiominusOne5",
-      "gpt-audio-mini": "gptAudioMini",
-      "gpt-audio-mini-2025-10-06": "gptAudioMini2025MinusOne006",
-      "gpt-audio-mini-2025-12-15": "gptAudioMini2025MinusOne2minusOne5",
-      "gpt-realtime": "gptRealtime",
-      "gpt-realtime-1.5": "gptRealtimeminusOne5",
-      "gpt-realtime-2": "gptRealtime2",
-      "gpt-realtime-2.1": "gptRealtime21",
-      "gpt-realtime-2.1-mini": "gptRealtime21Mini",
-      "gpt-realtime-2025-08-28": "gptRealtime20250828",
-      "gpt-realtime-mini": "gptRealtimeMini",
-      "gpt-realtime-mini-2025-10-06": "gptRealtimeMini2025MinusOne006",
-      "gpt-realtime-mini-2025-12-15": "gptRealtimeMini2025MinusOne2minusOne5"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.OutputModalities": {
-      "audio": "audio",
-      "text": "text"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Prompt.Variables": {
-      "InputFileContent": "inputFileContent",
-      "InputImageContent": "inputImageContent",
-      "InputTextContent": "inputTextContent",
-      "string": "text"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.ToolChoice": {
-      "ToolChoiceFunction": "toolChoiceFunction",
-      "ToolChoiceMCP": "toolChoiceMcp",
-      "ToolChoiceOptions": "choice"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.ToolChoice.Choice": {
-      "auto": "auto",
-      "none": "none",
-      "required": "required"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Tools": {
-      "MCPTool": "mcpTool",
-      "RealtimeFunctionTool": "realtimeFunctionTool"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Tracing": {
-      "object": "tracingConfiguration",
-      "string(auto)": "auto"
-    },
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.TypeValue": {
-      "realtime": "realtime"
-    },
     "OpenAI.API.Realtime.ClientSecrets.Request.Create.ExpiresAfter.Anchor": {
       "created_at": "createdAt"
     },
@@ -5458,16 +5378,7 @@
       "BetaResponsesAudioUserMessage": "betaResponsesAudioUserMessage",
       "BetaResponsesCustomToolCallOutputItemParam": "betaResponsesCustomToolCallOutputItemParam",
       "BetaResponsesFunctionCallOutputItemParam": "betaResponsesFunctionCallOutputItemParam",
-      "BetaVideoInputItemParam": "any",
-      "object": "betaInputItem"
-    },
-    "OpenAI.BetaResponsesAudioInputItem.BetaInputItem": {
-      "BetaCompactionTriggerItemParam": "betaCompactionTriggerItemParam",
-      "BetaEasyInputMessage": "betaEasyInputMessage",
-      "BetaItem": "betaItem",
-      "BetaItemReferenceParam": "betaItemReferenceParam",
-      "BetaProgramItemParam": "betaProgramItemParam",
-      "BetaProgramOutputItemParam": "betaProgramOutputItemParam"
+      "BetaVideoInputItemParam": "any"
     },
     "OpenAI.BetaResponsesAudioUserMessage.Role": {
       "user": "user"
@@ -11290,16 +11201,7 @@
       "ResponsesAudioUserMessage": "responsesAudioUserMessage",
       "ResponsesCustomToolCallOutputItemParam": "responsesCustomToolCallOutputItemParam",
       "ResponsesFunctionCallOutputItemParam": "responsesFunctionCallOutputItemParam",
-      "VideoInputItemParam": "any",
-      "object": "inputItem"
-    },
-    "OpenAI.ResponsesAudioInputItem.InputItem": {
-      "CompactionTriggerItemParam": "compactionTriggerItemParam",
-      "EasyInputMessage": "easyInputMessage",
-      "Item": "item",
-      "ItemReferenceParam": "itemReferenceParam",
-      "ProgramItemParam": "programItemParam",
-      "ProgramOutputItemParam": "programOutputItemParam"
+      "VideoInputItemParam": "any"
     },
     "OpenAI.ResponsesAudioUserMessage.Role": {
       "user": "user"
@@ -13525,30 +13427,6 @@
     "OpenAI.API.Realtime.Calls.Request.Accept.TypeValue",
     "OpenAI.API.Realtime.Calls.Request.Create",
     "OpenAI.API.Realtime.Calls.Request.Create.Values",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.NoiseReduction",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.NoiseReduction.TypeValue",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad.Eagerness",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.SemanticVad.TypeValue",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.ServerVad",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Input.TurnDetection.ServerVad.TypeValue",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Audio.Output",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.MaxOutputTokens",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Model.Choice",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.OutputModalities",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Prompt",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Prompt.Variables",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.ToolChoice",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.ToolChoice.Choice",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Tools",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Tracing",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.Tracing.TracingConfiguration",
-    "OpenAI.API.Realtime.Calls.Request.Create.Values.Session.TypeValue",
     "OpenAI.API.Realtime.Calls.Request.Refer",
     "OpenAI.API.Realtime.Calls.Request.Reject",
     "OpenAI.API.Realtime.ClientSecrets.Request.Create",
@@ -14382,7 +14260,6 @@
     "OpenAI.BetaResponseWebSearchCallCompletedEvent.TypeValue",
     "OpenAI.BetaResponseWebSearchCallInProgressEvent.TypeValue",
     "OpenAI.BetaResponseWebSearchCallSearchingEvent.TypeValue",
-    "OpenAI.BetaResponsesAudioInputItem.BetaInputItem",
     "OpenAI.BetaResponsesAudioUserMessage.Role",
     "OpenAI.BetaResponsesCustomToolCallOutputItemParam.Output",
     "OpenAI.BetaResponsesCustomToolCallOutputItemParam.Output.InputAudio",
@@ -15789,7 +15666,6 @@
     "OpenAI.ResponseWebSearchCallCompletedEvent.TypeValue",
     "OpenAI.ResponseWebSearchCallInProgressEvent.TypeValue",
     "OpenAI.ResponseWebSearchCallSearchingEvent.TypeValue",
-    "OpenAI.ResponsesAudioInputItem.InputItem",
     "OpenAI.ResponsesAudioUserMessage.Role",
     "OpenAI.ResponsesCustomToolCallOutputItemParam.Output",
     "OpenAI.ResponsesCustomToolCallOutputItemParam.Output.InputAudio",
