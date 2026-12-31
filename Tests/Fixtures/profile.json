@@ -1,5 +1,6 @@
 {
   "namespace": "OpenAI",
+  "description": "Tests/Fixtures/openapi.yaml",
   "records": [
     "CreateChatCompletionStreamResponse",
     "Error"
