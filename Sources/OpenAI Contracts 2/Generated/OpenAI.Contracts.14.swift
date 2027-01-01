@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Form
 public import Form_Macros
 public import HTTP
@@ -24,7 +25,9 @@ extension OpenAIContracts2.Chat {
         public protocol Interface {
             var messages: OpenAIContracts2.Chat.Completions.Messages { get }
             func list(_ query: OpenAIContracts2.Chat.Completions.Request.ListQuery) async throws(OpenAI.Failure) -> OpenAI.ChatCompletionList
-            func createStream(_ request: OpenAIContracts2.Chat.Completions.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>
+            func createStream(
+                _ request: OpenAIContracts2.Chat.Completions.Request.Create
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>
             func create(_ request: OpenAIContracts2.Chat.Completions.Request.Create) async throws(OpenAI.Failure) -> OpenAI.CreateChatCompletionResponse
             func get(completionId: String) async throws(OpenAI.Failure) -> OpenAI.CreateChatCompletionResponse
             func update(completionId: String, _ request: OpenAIContracts2.Chat.Completions.Request.Update) async throws(OpenAI.Failure) -> OpenAI.CreateChatCompletionResponse

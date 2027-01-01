@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 import OpenAI_Contracts_4
 public import OpenAI_Types
 
@@ -15,7 +14,7 @@ extension OpenAI.Path.Agents.Session {
 }
 
 extension OpenAI.Path.Agents.Session.Events {
-    public func get(includeObfuscation: Bool? = nil) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.SessionEvent, OpenAI.Failure> {
+    public func get(includeObfuscation: Bool? = nil) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.SessionEvent, OpenAI.Failure> {
         try await self.contract.agents.sessions.events.get(sessionId: self.sessionId, OpenAIContracts4.Agents.Sessions.Events.Request.GetQuery(includeObfuscation: includeObfuscation))
     }
 

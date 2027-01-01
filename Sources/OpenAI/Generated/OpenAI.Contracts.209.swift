@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_2
 
 extension OpenAI.Path {
@@ -32,7 +31,7 @@ extension OpenAI.Path.Response {
         startingAfter: Int64? = nil,
         includeObfuscation: Bool? = nil,
         openaiBeta: [String]? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.BetaResponseStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.BetaResponseStreamEvent, OpenAI.Failure> {
         try await self.contract.responses.getBetaStream(
             responseId: self.responseId,
             OpenAIContracts2.Responses.Request.GetBetaQuery(include: include, startingAfter: startingAfter, includeObfuscation: includeObfuscation),
@@ -63,7 +62,7 @@ extension OpenAI.Path.Response {
         include: [OpenAIContracts2.Responses.Request.GetQuery.Include]? = nil,
         startingAfter: Int64? = nil,
         includeObfuscation: Bool? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ResponseStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ResponseStreamEvent, OpenAI.Failure> {
         try await self.contract.responses.getStream(
             responseId: self.responseId,
             OpenAIContracts2.Responses.Request.GetQuery(include: include, startingAfter: startingAfter, includeObfuscation: includeObfuscation)

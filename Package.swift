@@ -28,6 +28,7 @@ let package = Package(
         .trait(name: "Generator", description: "OpenAI Generator: writes each Generated folder of Sources from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/agent", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
@@ -182,6 +183,7 @@ let package = Package(
         .target(
             name: "OpenAI Contracts 2",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "OpenAI Types"),
                 .target(name: "OpenAI Types 1"),
                 .target(name: "OpenAI Types 2"),
@@ -209,6 +211,7 @@ let package = Package(
         .target(
             name: "OpenAI Contracts 3",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "OpenAI Types"),
                 .target(name: "OpenAI Types 1"),
                 .target(name: "OpenAI Types 2"),
@@ -239,6 +242,7 @@ let package = Package(
         .target(
             name: "OpenAI Contracts 4",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "OpenAI Types"),
                 .target(name: "OpenAI Types 1"),
                 .target(name: "OpenAI Types 2"),
@@ -283,6 +287,7 @@ let package = Package(
         .target(
             name: "OpenAI",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "OpenAI Contracts 1"),
                 .target(name: "OpenAI Contracts 2"),
                 .target(name: "OpenAI Contracts 3"),
@@ -332,6 +337,7 @@ let package = Package(
         .target(
             name: "OpenAI Language Model",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence", condition: .when(traits: ["LanguageModel"])),
                 .target(name: "OpenAI"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["LanguageModel"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["LanguageModel"])),
@@ -342,6 +348,7 @@ let package = Package(
         .target(
             name: "OpenAI Test Support",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "OpenAI"),
                 .product(name: "Interface", package: "interface"),
             ]
@@ -411,6 +418,7 @@ let package = Package(
         .testTarget(
             name: "OpenAI Language Model Tests",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .target(name: "OpenAI"),
                 .target(name: "OpenAI Language Model"),
                 .target(name: "OpenAI Test Support"),

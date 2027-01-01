@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -16,7 +17,7 @@ extension OpenAIContracts3.Images {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Generations: Generations.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: OpenAIContracts3.Images.Generations.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageGenStreamEvent, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts3.Images.Generations.Request.Create) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ImageGenStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts3.Images.Generations.Request.Create) async throws(OpenAI.Failure) -> OpenAI.ImagesResponse
         }
     }

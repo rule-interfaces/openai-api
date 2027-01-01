@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_3
 public import OpenAI_Types_3
 public import OpenAI_Types_4
@@ -72,7 +71,7 @@ extension OpenAI.Path.Threads.Runs {
         toolChoice: OpenAIContracts3.Threads.Runs.Request.CreateRequest.ToolChoice? = nil,
         parallelToolCalls: Bool? = nil,
         responseFormat: OpenAI.AssistantsApiResponseFormatOption? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.AssistantStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.AssistantStreamEvent, OpenAI.Failure> {
         try await self.contract.threads.runs.createStream(
             OpenAIContracts3.Threads.Runs.Request.CreateRequest(
                 assistantId: assistantId,

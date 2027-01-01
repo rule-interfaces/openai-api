@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_2
 public import OpenAI_Types_2
 public import OpenAI_Types_3
@@ -77,7 +76,7 @@ extension OpenAI.Path.Completions {
         temperature: Double? = nil,
         topP: Double? = nil,
         user: String? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateCompletionResponse, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateCompletionResponse, OpenAI.Failure> {
         try await self.contract.completions.createStream(
             OpenAIContracts2.Completions.Request.Create(
                 model: model,

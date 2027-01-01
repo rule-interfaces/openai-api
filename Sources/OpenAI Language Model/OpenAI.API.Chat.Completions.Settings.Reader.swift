@@ -1,15 +1,16 @@
 #if LanguageModel
+    import Async_Sequence
     import Language_Model
     import OpenAI
 
     extension OpenAI.API.Chat.Completions.Settings {
         struct Reader {
-            var chunks: HTTP.Stream<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>.Iterator
+            var chunks: Async.Sequence.Witness<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>.Iterator
             var deltas: [OpenAI.ChatCompletionMessageToolCallChunk] = []
             var tokens: Language.Model.Tokens?
             var ended = false
 
-            init(_ chunks: HTTP.Stream<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>) {
+            init(_ chunks: Async.Sequence.Witness<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>) {
                 self.chunks = chunks.makeAsyncIterator()
             }
         }

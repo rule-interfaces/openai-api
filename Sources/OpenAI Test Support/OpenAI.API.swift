@@ -1,4 +1,5 @@
 #if !hasFeature(Embedded)
+    import Async_Sequence
     import Interface
     public import OpenAI
 
@@ -17,7 +18,7 @@
         public static func streaming(_ chunks: [OpenAI.CreateChatCompletionStreamResponse]) -> Self {
             creating(
                 { _ throws(OpenAI.Failure) in throw .unreadable },
-                streaming: { _ throws(OpenAI.Failure) in HTTP.Stream(chunks) }
+                streaming: { _ throws(OpenAI.Failure) in Async.Sequence.Witness(chunks) }
             )
         }
 
@@ -29,7 +30,7 @@
             streaming:
                 @escaping @Sendable (
                     OpenAI.API.Chat.Completions.Request.Create
-                ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure> = {
+                ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure> = {
                     _ throws(OpenAI.Failure) in throw .unreadable
                 }
         ) -> Self {

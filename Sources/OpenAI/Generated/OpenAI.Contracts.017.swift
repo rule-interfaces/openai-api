@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_2
 public import OpenAI_Types_1
 public import OpenAI_Types_2
@@ -144,7 +143,7 @@ extension OpenAI.Path.Chat.Completions {
         parallelToolCalls: Bool? = nil,
         functionCall: OpenAIContracts2.Chat.Completions.Request.Create.FunctionCall? = nil,
         functions: [OpenAI.ChatCompletionFunctions]? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure> {
         try await self.contract.chat.completions.createStream(
             OpenAIContracts2.Chat.Completions.Request.Create(
                 messages: messages,

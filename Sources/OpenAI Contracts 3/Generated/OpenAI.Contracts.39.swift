@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -23,14 +24,14 @@ extension OpenAIContracts3.Threads {
     public struct Runs: Runs.Interface, Sendable {
         public protocol Interface {
             var steps: OpenAIContracts3.Threads.Runs.Steps { get }
-            func createStream(_ request: OpenAIContracts3.Threads.Runs.Request.CreateRequest) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.AssistantStreamEvent, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts3.Threads.Runs.Request.CreateRequest) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.AssistantStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts3.Threads.Runs.Request.CreateRequest) async throws(OpenAI.Failure) -> OpenAI.RunObject
             func get(threadId: String, _ query: OpenAIContracts3.Threads.Runs.Request.GetThreadIdQuery) async throws(OpenAI.Failure) -> OpenAI.ListRunsResponse
             func createStream(
                 threadId: String,
                 _ query: OpenAIContracts3.Threads.Runs.Request.CreateThreadIdQuery,
                 _ request: OpenAIContracts3.Threads.Runs.Request.CreateThreadId
-            ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.AssistantStreamEvent, OpenAI.Failure>
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.AssistantStreamEvent, OpenAI.Failure>
             func create(
                 threadId: String,
                 _ query: OpenAIContracts3.Threads.Runs.Request.CreateThreadIdQuery,
@@ -43,7 +44,7 @@ extension OpenAIContracts3.Threads {
                 threadId: String,
                 runId: String,
                 _ request: OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs
-            ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.AssistantStreamEvent, OpenAI.Failure>
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.AssistantStreamEvent, OpenAI.Failure>
             func submitToolOutputs(threadId: String, runId: String, _ request: OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs) async throws(OpenAI.Failure) -> OpenAI.RunObject
         }
     }

@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_3
 public import OpenAI_Types_2
 public import OpenAI_Types_4
@@ -78,7 +77,7 @@ extension OpenAI.Path.Images.Generations {
         style: OpenAIContracts3.Images.Generations.Request.Create.Style? = nil,
         safetyIdentifier: String? = nil,
         user: String? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageGenStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ImageGenStreamEvent, OpenAI.Failure> {
         try await self.contract.images.generations.createStream(
             OpenAIContracts3.Images.Generations.Request.Create(
                 prompt: prompt,

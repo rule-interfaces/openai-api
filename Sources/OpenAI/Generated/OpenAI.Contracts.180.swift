@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_4
 public import OpenAI_Types_1
 public import OpenAI_Types_2
@@ -73,7 +72,7 @@ extension OpenAI.Path.Agents.Sessions {
         accessPrograms: OpenAI.AccessProgramsParam2? = nil,
         promptCacheOptions: OpenAI.PromptCacheOptionsParam2? = nil,
         streamOptions: OpenAI.SessionStreamOptionsParam? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.SessionEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.SessionEvent, OpenAI.Failure> {
         try await self.contract.agents.sessions.createStream(
             OpenAIContracts4.Agents.Sessions.Request.Create(
                 environment: environment,

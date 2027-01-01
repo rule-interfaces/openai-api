@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
 public import OpenAI_Contracts_2
 public import OpenAI_Types_4
@@ -64,7 +64,7 @@ extension OpenAI.Path.Audio.Transcriptions {
         chunkingStrategy: OpenAIContracts2.Audio.Transcriptions.Request.Create.Values.ChunkingStrategy? = nil,
         knownSpeakerNames: [String]? = nil,
         knownSpeakerReferences: [String]? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateTranscriptionResponseStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateTranscriptionResponseStreamEvent, OpenAI.Failure> {
         try await self.contract.audio.transcriptions.createStream(
             OpenAIContracts2.Audio.Transcriptions.Request.Create(
                 file: file,

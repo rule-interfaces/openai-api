@@ -1,4 +1,5 @@
 #if LanguageModel
+    import Async_Sequence
     import JSON
     import JSON_Schema
     import Language_Model
@@ -112,7 +113,7 @@
         }
 
         static func streams(
-            _ answer: Result<HTTP.Stream<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>, OpenAI.Failure>,
+            _ answer: Result<Async.Sequence.Witness<OpenAI.CreateChatCompletionStreamResponse, OpenAI.Failure>, OpenAI.Failure>,
             completion: Result<OpenAI.CreateChatCompletionResponse, OpenAI.Failure> = .failure(.unreadable),
             sent: Sent = Sent()
         ) -> OpenAI.API.Chat.Completions {

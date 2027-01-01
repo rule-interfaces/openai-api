@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_3
 public import OpenAI_Types_5
 
@@ -35,7 +34,7 @@ extension OpenAI.Path.Thread.Run {
     @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func submitToolOutputsStream(
         toolOutputs: [OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs.ToolOutputs]
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.AssistantStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.AssistantStreamEvent, OpenAI.Failure> {
         try await self.contract.threads.runs.submitToolOutputsStream(threadId: self.threadId, runId: self.runId, OpenAIContracts3.Threads.Runs.Request.SubmitToolOutputs(toolOutputs: toolOutputs))
     }
 }

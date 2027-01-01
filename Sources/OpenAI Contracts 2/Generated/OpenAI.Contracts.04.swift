@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -29,7 +30,7 @@ extension OpenAIContracts2 {
             func createBetaStream(
                 _ headers: OpenAIContracts2.Responses.Request.CreateBetaHeaders,
                 _ request: OpenAIContracts2.Responses.Request.CreateBeta
-            ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.BetaResponseStreamEvent, OpenAI.Failure>
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.BetaResponseStreamEvent, OpenAI.Failure>
             func createBeta(
                 _ headers: OpenAIContracts2.Responses.Request.CreateBetaHeaders,
                 _ request: OpenAIContracts2.Responses.Request.CreateBeta
@@ -38,7 +39,7 @@ extension OpenAIContracts2 {
                 responseId: String,
                 _ query: OpenAIContracts2.Responses.Request.GetBetaQuery,
                 _ headers: OpenAIContracts2.Responses.Request.GetBetaHeaders
-            ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.BetaResponseStreamEvent, OpenAI.Failure>
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.BetaResponseStreamEvent, OpenAI.Failure>
             func getBeta(
                 responseId: String,
                 _ query: OpenAIContracts2.Responses.Request.GetBetaQuery,
@@ -46,9 +47,9 @@ extension OpenAIContracts2 {
             ) async throws(OpenAI.Failure) -> OpenAI.BetaResponse
             func deleteBeta(responseId: String, _ headers: OpenAIContracts2.Responses.Request.DeleteBetaHeaders) async throws(OpenAI.Failure) -> OpenAIContracts2.Responses.Reply.DeleteBeta
             func cancelBeta(responseId: String, _ headers: OpenAIContracts2.Responses.Request.CancelBetaHeaders) async throws(OpenAI.Failure) -> OpenAI.BetaResponse
-            func createStream(_ request: OpenAIContracts2.Responses.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ResponseStreamEvent, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts2.Responses.Request.Create) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ResponseStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts2.Responses.Request.Create) async throws(OpenAI.Failure) -> OpenAI.Response
-            func getStream(responseId: String, _ query: OpenAIContracts2.Responses.Request.GetQuery) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ResponseStreamEvent, OpenAI.Failure>
+            func getStream(responseId: String, _ query: OpenAIContracts2.Responses.Request.GetQuery) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ResponseStreamEvent, OpenAI.Failure>
             func get(responseId: String, _ query: OpenAIContracts2.Responses.Request.GetQuery) async throws(OpenAI.Failure) -> OpenAI.Response
             func delete(responseId: String) async throws(OpenAI.Failure) -> OpenAIContracts2.Responses.Reply.Delete
             func cancel(responseId: String) async throws(OpenAI.Failure) -> OpenAI.Response

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -16,7 +17,7 @@ extension OpenAIContracts2 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Completions: Completions.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: OpenAIContracts2.Completions.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateCompletionResponse, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts2.Completions.Request.Create) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateCompletionResponse, OpenAI.Failure>
             func create(_ request: OpenAIContracts2.Completions.Request.Create) async throws(OpenAI.Failure) -> OpenAI.CreateCompletionResponse
         }
     }

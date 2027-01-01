@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -18,7 +19,7 @@ extension OpenAIContracts4.Agents.Sessions {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Events: Events.Interface, Sendable {
         public protocol Interface {
-            func get(sessionId: String, _ query: OpenAIContracts4.Agents.Sessions.Events.Request.GetQuery) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.SessionEvent, OpenAI.Failure>
+            func get(sessionId: String, _ query: OpenAIContracts4.Agents.Sessions.Events.Request.GetQuery) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.SessionEvent, OpenAI.Failure>
             func update(
                 sessionId: String,
                 _ headers: OpenAIContracts4.Agents.Sessions.Events.Request.UpdateHeaders,

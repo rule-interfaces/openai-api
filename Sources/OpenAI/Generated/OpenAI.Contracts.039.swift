@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Multipart
 public import OpenAI_Contracts_3
 public import OpenAI_Types_1
@@ -95,7 +95,7 @@ extension OpenAI.Path.Images.Edits {
         moderation: OpenAIContracts3.Images.Edits.Request.Create.Moderation? = nil,
         background: OpenAIContracts3.Images.Edits.Request.Create.Background? = nil,
         partialImages: Int64? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageEditStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ImageEditStreamEvent, OpenAI.Failure> {
         try await self.contract.images.edits.createStream(
             OpenAIContracts3.Images.Edits.Request.Create(
                 prompt: prompt,
@@ -200,7 +200,7 @@ extension OpenAI.Path.Images.Edits {
         inputFidelity: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.InputFidelity? = nil,
         partialImages: Int64? = nil,
         quality: OpenAIContracts3.Images.Edits.Request.CreateMultipart.Values.Quality? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageEditStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ImageEditStreamEvent, OpenAI.Failure> {
         try await self.contract.images.edits.createMultipartStream(
             OpenAIContracts3.Images.Edits.Request.CreateMultipart(
                 image: image,

@@ -1,6 +1,6 @@
+public import Async_Sequence
 public import Byte
 public import HTTP
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 public import OpenAI_Contracts_2
 public import OpenAI_Types_3
@@ -36,7 +36,7 @@ extension OpenAI.Path.Audio.Speech {
         instructions: String? = nil,
         responseFormat: OpenAIContracts2.Audio.Speech.Request.Create.ResponseFormat? = nil,
         speed: Double? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateSpeechResponseStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateSpeechResponseStreamEvent, OpenAI.Failure> {
         try await self.contract.audio.speech.createStream(
             OpenAIContracts2.Audio.Speech.Request.Create(model: model, input: input, voice: voice, instructions: instructions, responseFormat: responseFormat, speed: speed)
         )

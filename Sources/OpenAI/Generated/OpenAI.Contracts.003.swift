@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import OpenAI_Contracts_2
 public import OpenAI_Types_1
 public import OpenAI_Types_2
@@ -135,7 +134,7 @@ extension OpenAI.Path.Responses {
         multiAgent: OpenAI.BetaMultiAgentParam? = nil,
         input: OpenAI.BetaInputParam? = nil,
         openaiBeta: [String]? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.BetaResponseStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.BetaResponseStreamEvent, OpenAI.Failure> {
         try await self.contract.responses.createBetaStream(
             OpenAIContracts2.Responses.Request.CreateBetaHeaders(openaiBeta: openaiBeta),
             OpenAIContracts2.Responses.Request.CreateBeta(
@@ -289,7 +288,7 @@ extension OpenAI.Path.Responses {
         contextManagement: [OpenAI.ContextManagementParam]? = nil,
         maxOutputTokens: Int64? = nil,
         input: OpenAI.InputParam? = nil
-    ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ResponseStreamEvent, OpenAI.Failure> {
+    ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ResponseStreamEvent, OpenAI.Failure> {
         try await self.contract.responses.createStream(
             OpenAIContracts2.Responses.Request.Create(
                 metadata: metadata,

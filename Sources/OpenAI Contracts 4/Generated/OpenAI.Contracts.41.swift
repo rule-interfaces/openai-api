@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Form
 public import Form_Macros
 public import HTTP
@@ -27,7 +28,7 @@ extension OpenAIContracts4.Agents {
             var traces: OpenAIContracts4.Agents.Sessions.Traces { get }
             var turns: OpenAIContracts4.Agents.Sessions.Turns { get }
             func list(_ query: OpenAIContracts4.Agents.Sessions.Request.ListQuery) async throws(OpenAI.Failure) -> OpenAI.SessionListResource
-            func createStream(_ request: OpenAIContracts4.Agents.Sessions.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.SessionEvent, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts4.Agents.Sessions.Request.Create) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.SessionEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts4.Agents.Sessions.Request.Create) async throws(OpenAI.Failure) -> OpenAI.SessionResource
             func get(sessionId: String) async throws(OpenAI.Failure) -> OpenAI.SessionResource
             func update(sessionId: String, _ request: OpenAIContracts4.Agents.Sessions.Request.Update) async throws(OpenAI.Failure) -> OpenAI.SessionResource

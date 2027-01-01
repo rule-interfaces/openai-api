@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Form
 public import Form_Macros
 public import HTTP
@@ -19,9 +20,11 @@ extension OpenAIContracts3.Images {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Edits: Edits.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: OpenAIContracts3.Images.Edits.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageEditStreamEvent, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts3.Images.Edits.Request.Create) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ImageEditStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts3.Images.Edits.Request.Create) async throws(OpenAI.Failure) -> OpenAI.ImagesResponse
-            func createMultipartStream(_ request: OpenAIContracts3.Images.Edits.Request.CreateMultipart) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.ImageEditStreamEvent, OpenAI.Failure>
+            func createMultipartStream(
+                _ request: OpenAIContracts3.Images.Edits.Request.CreateMultipart
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.ImageEditStreamEvent, OpenAI.Failure>
             func createMultipart(_ request: OpenAIContracts3.Images.Edits.Request.CreateMultipart) async throws(OpenAI.Failure) -> OpenAI.ImagesResponse
         }
     }

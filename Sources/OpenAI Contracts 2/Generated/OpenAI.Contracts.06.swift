@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Byte
 import Coder_Macros
 public import Form
@@ -21,7 +22,7 @@ extension OpenAIContracts2.Audio {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Speech: Speech.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: OpenAIContracts2.Audio.Speech.Request.Create) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateSpeechResponseStreamEvent, OpenAI.Failure>
+            func createStream(_ request: OpenAIContracts2.Audio.Speech.Request.Create) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateSpeechResponseStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts2.Audio.Speech.Request.Create) async throws(OpenAI.Failure) -> HTTP.Reply.Message<OpenAIContracts2.Audio.Speech.Reply.CreateHeaders, [Byte]>
         }
     }

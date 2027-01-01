@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Form
 public import Form_Macros
 public import HTTP
@@ -21,7 +22,7 @@ extension OpenAIContracts2.Audio {
         public protocol Interface {
             func createStream(
                 _ request: OpenAIContracts2.Audio.Transcriptions.Request.Create
-            ) async throws(OpenAI.Failure) -> HTTP.Stream<OpenAI.CreateTranscriptionResponseStreamEvent, OpenAI.Failure>
+            ) async throws(OpenAI.Failure) -> Async.Sequence.Witness<OpenAI.CreateTranscriptionResponseStreamEvent, OpenAI.Failure>
             func create(_ request: OpenAIContracts2.Audio.Transcriptions.Request.Create) async throws(OpenAI.Failure) -> OpenAIContracts2.Audio.Transcriptions.Reply.Create
         }
     }
