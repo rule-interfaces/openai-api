@@ -51,13 +51,12 @@
         }
 
         public func bound(_ turn: Language.Model.Turn) -> Language.Model.Tokens {
-            var text: [UInt8] = []
             do throws(JSON.Error) {
-                try OpenAI.API.Chat.Completions.Request.Create.coder.serialize(request(turn), into: &text)
+                let text = try OpenAI.API.Chat.Completions.Request.Create.coder.serialize(request(turn))
+                return Language.Model.Tokens(.init(UInt(text.count))) + limit
             } catch {
                 return limit
             }
-            return Language.Model.Tokens(.init(UInt(text.count))) + limit
         }
 
         static func message(_ entry: Language.Model.Entry) -> OpenAI.ChatCompletionRequestMessage {
