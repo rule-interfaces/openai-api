@@ -1,5 +1,6 @@
 #if Agent
     import Agent
+    import Clock_Concurrency
     import File_System_Test_Support
     import OpenAI_Agent_Sessions
     import OpenAI_Types_1
@@ -44,7 +45,7 @@
                     """
                 try File(sessions.path / "rollout-\(Self.id).jsonl").write.atomic([Byte](utf8: rollout).span)
                 var first: [Agent.Session] = []
-                for await read in OpenAI.Codex.sessions(home: home, clock: Swift.ContinuousClock())() {
+                for await read in OpenAI.Codex.sessions(home: home, clock: Clock.Test())() {
                     first = read
                     break
                 }

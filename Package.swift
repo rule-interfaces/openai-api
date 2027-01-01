@@ -49,6 +49,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
@@ -373,6 +374,7 @@ let package = Package(
                 .target(name: "OpenAI Agent Sessions"),
                 .product(name: "Agent", package: "agent", condition: .when(traits: ["Agent"])),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Agent"])),
+                .product(name: "Clock Concurrency", package: "clock", condition: .when(traits: ["Agent"])),
             ]
         ),
         .testTarget(
