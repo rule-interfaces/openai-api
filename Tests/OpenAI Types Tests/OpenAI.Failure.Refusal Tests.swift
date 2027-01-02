@@ -37,7 +37,7 @@ extension `OpenAI.Failure.Refusal Tests` {
         #expect(try Self.failure(body) == expected)
         var response = HTTP.Router.Response(status: .ok)
         try OpenAI.Failure.refusal.serialize(expected, into: &response)
-        #expect(String(decoding: (response.content ?? []).map(\.bitPattern), as: UTF8.self) == body)
+        #expect(String(decoding: response.content ?? [], as: UTF8.self) == body)
         #expect(response.status == .init(401))
     }
 

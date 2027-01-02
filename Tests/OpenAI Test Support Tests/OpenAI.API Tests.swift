@@ -32,7 +32,7 @@ extension `OpenAI.API Tests` {
     )
 
     static func content(_ request: HTTP.Router.Request) -> String {
-        String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+        String(decoding: request.content ?? [], as: UTF8.self)
     }
 
     @Test
@@ -233,7 +233,7 @@ extension `OpenAI.API Tests` {
                     IETF.RFC.`9110`.Message.Response(
                         status: .ok,
                         headers: [HTTP.Field(name: .contentType, value: .init(unchecked: "text/event-stream"))],
-                        content: HTTP.Client.Body(chunks: [Array(body.utf8).map(Byte.init(bitPattern:))])
+                        content: HTTP.Client.Body(chunks: [[Byte](bitPatterns: body.utf8)])
                     )
                 }
             )
@@ -280,7 +280,7 @@ extension `OpenAI.API Tests` {
                     IETF.RFC.`9110`.Message.Response(
                         status: .ok,
                         headers: [HTTP.Field(name: .contentType, value: .init(unchecked: "text/event-stream"))],
-                        content: HTTP.Client.Body(chunks: [Array(body.utf8).map(Byte.init(bitPattern:))])
+                        content: HTTP.Client.Body(chunks: [[Byte](utf8: body)])
                     )
                 }
             )
@@ -298,7 +298,7 @@ extension `OpenAI.API Tests` {
                     IETF.RFC.`9110`.Message.Response(
                         status: .ok,
                         headers: [HTTP.Field(name: .contentType, value: .init(unchecked: "text/event-stream"))],
-                        content: HTTP.Client.Body(chunks: [Array(body.utf8).map(Byte.init(bitPattern:))])
+                        content: HTTP.Client.Body(chunks: [[Byte](utf8: body)])
                     )
                 }
             )
@@ -326,7 +326,7 @@ extension `OpenAI.API Tests` {
         func `a refusal whose body is not an error keeps its status`() async throws {
             let api = OpenAI.API(
                 over: HTTP.Client.answered { _ in
-                    IETF.RFC.`9110`.Message.Response(status: .init(502), content: Array("<html>".utf8).map(Byte.init(bitPattern:)))
+                    IETF.RFC.`9110`.Message.Response(status: .init(502), content: [Byte](utf8: "<html>"))
                 }
             )
 
